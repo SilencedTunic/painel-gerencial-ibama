@@ -23,7 +23,7 @@ import time
 import traceback
 from pathlib import Path
 
-from coletores import cadastro, contratos, licitacoes, orcamento, pca, siorg
+from coletores import cadastro, contratos, licitacoes, orcamento, pca, siorg, viagens
 from coletores.comum import agora_iso, gravar_csv, ler_csv
 from validacao import validar
 
@@ -34,6 +34,7 @@ FONTES = {
     "pca": pca.coletar,
     "orcamento": orcamento.coletar,
     "siorg": siorg.coletar,
+    "viagens": viagens.coletar,
 }
 COLUNAS_STATUS = ["fonte", "situacao", "ultima_tentativa", "ultima_coleta_ok", "referencia", "tabelas",
                   "linhas", "segundos", "mensagem"]
@@ -122,7 +123,7 @@ def main() -> int:
     contexto = carregar_contexto(dir_dados, args.carga_inicial)
 
     ordem = [f for f in FONTES if f in args.fontes]
-    if "cadastro" not in ordem and not contexto["cnpjs"] and set(ordem) & {"contratos", "licitacoes", "pca"}:
+    if "cadastro" not in ordem and not contexto["cnpjs"] and set(ordem) & {"contratos", "licitacoes", "pca", "viagens"}:
         ordem.insert(0, "cadastro")  # as outras fontes dependem dele
 
     for nome in ordem:

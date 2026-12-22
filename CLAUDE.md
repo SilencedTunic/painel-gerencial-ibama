@@ -50,6 +50,7 @@ Teste local grava fora do OneDrive (ex.: scratchpad), nunca em `dados/` dentro d
 | `coletores/pca.py` | PCA do ano corrente e dos dois seguintes |
 | `coletores/orcamento.py` | Portal da Transparência (órgão SIAFI 20701, UO 44201): série anual desde 2014 deflacionada pelo IPCA (BCB, série 433), dotação e execução por ação/grupo/elemento, retrato diário em `historico/orcamento_acompanhamento.csv` |
 | `coletores/siorg.py` | estrutura vigente do Ibama no Siorg (unidade 1812 e subordinadas, com nível, caminho e unidade de 1º nível), alterações detectadas entre retratos e contagem mensal |
+| `coletores/viagens.py` | viagens a serviço (SCDP) pelo zip anual do Portal, órgão solicitante 20701; só agregados (resumo por mês, unidade, urgência, âmbito, grupo de cargo e antecedência da passagem; destinos) |
 | `sonda/sonda.py` | teste de acesso a todas as fontes (workflow "Sonda das fontes") |
 | `tests/` | testes dos contornos, sem rede |
 
@@ -94,7 +95,7 @@ vazio). Acentos chegam em UTF-8; "�" no terminal do Windows é só exibição.
 ## Dados pessoais (LGPD)
 
 Painel público: fornecedor pessoa física sai com CPF mascarado (`***.456.789-**`) e nome substituído por
-"Pessoa física". Pessoas e viagens (quando entrarem) só agregadas, sem nome nem CPF de servidor.
+"Pessoa física". Pessoas e viagens só agregadas, sem nome nem CPF de servidor; motivo e justificativa de urgência (texto livre) não são publicados.
 
 ## Pendências
 
@@ -102,7 +103,8 @@ Painel público: fornecedor pessoa física sai com CPF mascarado (`***.456.789-*
 - Orçamento: `valExecutado` do endpoint orcamento-despesa sem definição oficial confirmada; o acompanhamento diário só ganha "mesma data do ano anterior" depois de um ano de retratos.
 - DOU: a Leitura do Jornal não entrega mais `<script id="params">`; avaliar página nova ou INLABS.
 - Siorg: a API não expõe histórico nem cargos por unidade; as alterações só são detectadas a partir do 1º retrato publicado (22/12/2026). O endpoint `orgao-entidade/completa` ignora o filtro (devolve todos os órgãos).
-- Próximas fontes: viagens, pessoas. Depois: Power BI (PBIP + tema pela skill `ibama-visual-identity`).
+- Viagens: antecedência medida pela 1ª emissão de passagem (viagem sem passagem fica "Sem passagem"); o ano anterior só é recoletado até março (carga inicial: desde 2019).
+- Próximas fontes: pessoas. Depois: Power BI (PBIP + tema pela skill `ibama-visual-identity`).
 - Códigos do PCA sem tabela oficial confirmada (categoria, prioridade, status): publicados sem rótulo.
 
 ## Convenções
