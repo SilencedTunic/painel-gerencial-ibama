@@ -23,7 +23,7 @@ import time
 import traceback
 from pathlib import Path
 
-from coletores import cadastro, contratos, licitacoes, pca
+from coletores import cadastro, contratos, licitacoes, orcamento, pca
 from coletores.comum import agora_iso, gravar_csv, ler_csv
 from validacao import validar
 
@@ -32,6 +32,7 @@ FONTES = {
     "contratos": contratos.coletar,
     "licitacoes": licitacoes.coletar,
     "pca": pca.coletar,
+    "orcamento": orcamento.coletar,
 }
 COLUNAS_STATUS = ["fonte", "situacao", "ultima_tentativa", "ultima_coleta_ok", "referencia", "tabelas",
                   "linhas", "segundos", "mensagem"]
@@ -104,7 +105,7 @@ def rodar_fonte(nome: str, contexto: dict, dir_dados: Path, status_anterior: dic
             "referencia": max((s.referencia for s in saidas), default=""),
             "tabelas": len(gravadas), "linhas": linhas, "segundos": round(time.time() - inicio),
             "mensagem": "; ".join(recusas + avisos + sorted({s.observacao for s in saidas
-                                                              if s.observacao and nome == "cadastro"}))[:500]}
+                                                              if s.observacao and (nome == "cadastro" or "aviso" in s.observacao)}))[:500]}
 
 
 def main() -> int:
@@ -120,7 +121,7 @@ def main() -> int:
     contexto = carregar_contexto(dir_dados, args.carga_inicial)
 
     ordem = [f for f in FONTES if f in args.fontes]
-    if "cadastro" not in ordem and not contexto["cnpjs"]:
+    if "cadastro" not in ordem and not contexto["cnpjs"] and set(ordem) & {"contratos", "licitacoes", "pca"}:
         ordem.insert(0, "cadastro")  # as outras fontes dependem dele
 
     for nome in ordem:

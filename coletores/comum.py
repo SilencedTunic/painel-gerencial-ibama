@@ -102,7 +102,7 @@ def _servidor(url: str) -> str:
     return url.split("/")[2] if "://" in url else url
 
 
-def get_json(url: str, params: dict | None = None, timeout: int = 120):
+def get_json(url: str, params: dict | None = None, timeout: int = 120, headers: dict | None = None):
     """GET que devolve o JSON, None para 204 (sem conteúdo) e levanta ErroFonte no resto."""
     servidor = _servidor(url)
     if servidor in SERVIDORES_FORA:
@@ -111,7 +111,7 @@ def get_json(url: str, params: dict | None = None, timeout: int = 120):
     while True:
         time.sleep(PAUSA_ENTRE_CHAMADAS)
         try:
-            r = SESSAO.get(url, params=params, timeout=timeout)
+            r = SESSAO.get(url, params=params, timeout=timeout, headers=headers)
         except requests.RequestException as e:
             SERVIDORES_FORA[servidor] = type(e).__name__
             raise ErroFonte(f"{type(e).__name__} em {url}: {e}") from e

@@ -48,6 +48,7 @@ Teste local grava fora do OneDrive (ex.: scratchpad), nunca em `dados/` dentro d
 | `coletores/contratos.py` | contratos vigentes (todos os anos) + retrato mensal em `historico/` |
 | `coletores/licitacoes.py` | contratações da Lei 14.133 desde 2023 |
 | `coletores/pca.py` | PCA do ano corrente e dos dois seguintes |
+| `coletores/orcamento.py` | Portal da Transparência (órgão SIAFI 20701, UO 44201): série anual desde 2014 deflacionada pelo IPCA (BCB, série 433), dotação e execução por ação/grupo/elemento, retrato diário em `historico/orcamento_acompanhamento.csv` |
 | `sonda/sonda.py` | teste de acesso a todas as fontes (workflow "Sonda das fontes") |
 | `tests/` | testes dos contornos, sem rede |
 
@@ -96,9 +97,10 @@ Painel público: fornecedor pessoa física sai com CPF mascarado (`***.456.789-*
 
 ## Pendências
 
-- Chave do Portal da Transparência: cadastrada como segredo, mas recusada ("Chave de API inválida") em 22/12/2026.
+- Chave do Portal da Transparência: segredo `PORTAL_API_KEY`, aceita desde 22/12/2026. Só existe no Actions: o coletor de orçamento não roda localmente sem ela.
+- Orçamento: `valExecutado` do endpoint orcamento-despesa sem definição oficial confirmada; o acompanhamento diário só ganha "mesma data do ano anterior" depois de um ano de retratos.
 - DOU: a Leitura do Jornal não entrega mais `<script id="params">`; avaliar página nova ou INLABS.
-- Próximas fontes: Siorg, viagens, pessoas, orçamento. Depois: Power BI (PBIP + tema pela skill `ibama-visual-identity`).
+- Próximas fontes: Siorg, viagens, pessoas. Depois: Power BI (PBIP + tema pela skill `ibama-visual-identity`).
 - Códigos do PCA sem tabela oficial confirmada (categoria, prioridade, status): publicados sem rótulo.
 
 ## Convenções
