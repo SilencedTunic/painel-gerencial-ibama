@@ -1,0 +1,289 @@
+"""Força de trabalho e folha do Ibama, pelo download mensal de servidores do Portal da Transparência.
+
+Recorte: órgão SIAPE 40701 (Ibama). Atenção: no SIAPE o Ibama é 40701, e não 20701 (código SIAFI);
+por isso a API servidores/por-orgao com 20701 volta vazia. Entram quem tem exercício OU lotação no
+Ibama (cedidos a outros órgãos aparecem em categoria própria).
+
+LGPD: o arquivo traz nome, CPF parcial, matrícula e remuneração individual. Nada disso é publicado.
+Só saem contagens e somas agregadas. A remuneração sai só por categoria e grupo de cargo, em nível
+nacional (sem UF nem unidade), para que nenhuma soma corresponda a uma pessoa identificável.
+
+Tabelas (uma linha por mês de referência; meses anteriores ficam):
+- pessoas/forca_trabalho.csv: pessoas por categoria, situação do vínculo, grupo de cargo, UF de
+  exercício, tipo e nível de função, tempo no Ibama e tempo de serviço público.
+- pessoas/por_unidade.csv: pessoas por unidade de exercício (UORG do SIAPE) e categoria.
+- pessoas/folha.csv: remuneração por categoria e grupo de cargo.
+- historico/pessoas_serie.csv: total por categoria e ingressos no Ibama no mês.
+
+Cuidados com o arquivo do Portal:
+- uma linha por vínculo: quem tem função aparece duas vezes (linha do cargo e linha da função);
+  consolida por Id_SERVIDOR_PORTAL;
+- mês ainda não publicado responde 403 (não 404); procura o mais recente para trás;
+- CSV em cp1252 com bytes fora da tabela; valores "13974,74"; datas dd/mm/aaaa.
+"""
+
+from __future__ import annotations
+
+import csv
+import io
+import tempfile
+import zipfile
+from collections import defaultdict
+from datetime import date, datetime
+from pathlib import Path
+
+import requests
+
+from .comum import SESSAO, ErroFonte, Saida, hoje, ler_csv
+
+URL = "https://portaldatransparencia.gov.br/download-de-dados/servidores/{mes}_Servidores_SIAPE"
+ORGAO_SIAPE = "40701"
+MESES_CARGA_INICIAL = 24
+PROCURA_MESES = 4  # quantos meses para trás procurar o arquivo mais recente
+
+ARQ_FORCA = "pessoas/forca_trabalho.csv"
+ARQ_UNIDADE = "pessoas/por_unidade.csv"
+ARQ_FOLHA = "pessoas/folha.csv"
+ARQ_SERIE = "historico/pessoas_serie.csv"
+
+COLUNAS_FORCA = ["mes", "categoria", "em_exercicio_no_ibama", "situacao_vinculo", "grupo_cargo", "uf_exercicio",
+                 "tipo_funcao", "nivel_funcao", "faixa_tempo_ibama", "faixa_tempo_servico_publico", "pessoas"]
+COLUNAS_UNIDADE = ["mes", "codigo_uorg", "uorg", "uf_exercicio", "categoria", "pessoas"]
+VALORES = {"remuneracao_basica_bruta": "REMUNERAÇÃO BÁSICA BRUTA (R$)",
+           "gratificacao_natalina": "GRATIFICAÇÃO NATALINA (R$)", "ferias": "FÉRIAS (R$)",
+           "outras_eventuais": "OUTRAS REMUNERAÇÕES EVENTUAIS (R$)", "abate_teto": "ABATE-TETO (R$)",
+           "remuneracao_apos_deducoes": "REMUNERAÇÃO APÓS DEDUÇÕES OBRIGATÓRIAS (R$)",
+           "verbas_indenizatorias": "TOTAL DE VERBAS INDENIZATÓRIAS (R$)(*)"}
+COLUNAS_FOLHA = ["mes", "categoria", "grupo_cargo", "pessoas", "pessoas_com_pagamento"] + list(VALORES)
+COLUNAS_SERIE = ["mes", "categoria", "pessoas", "ingressos_no_mes", "remuneracao_basica_bruta"]
+FAIXAS_ANOS = ((5, "1. até 5 anos"), (10, "2. 6 a 10 anos"), (15, "3. 11 a 15 anos"), (20, "4. 16 a 20 anos"),
+               (25, "5. 21 a 25 anos"), (30, "6. 26 a 30 anos"))
+
+
+def numero(texto) -> float:
+    t = str(texto or "").strip()
+    if not t:
+        return 0.0
+    return float(t.replace(".", "").replace(",", ".")) if "," in t else float(t)
+
+
+def data_br(texto) -> date | None:
+    try:
+        return datetime.strptime(str(texto).strip(), "%d/%m/%Y").date()
+    except ValueError:
+        return None
+
+
+def faixa_anos(inicio: date | None, ref: date) -> str:
+    if not inicio:
+        return "Sem informação"
+    anos = (ref - inicio).days / 365.25
+    for limite, rotulo in FAIXAS_ANOS:
+        if anos <= limite:
+            return rotulo
+    return "7. mais de 30 anos"
+
+
+def grupo_cargo(cargo: str) -> str:
+    c = (cargo or "").strip().upper()
+    if not c or c in {"INVÁLIDO", "INVALIDO", "SEM INFORMAÇÃO", "SEM INFORMACAO", "-1"}:
+        return "Sem cargo efetivo"
+    for chave, grupo in (("ANALISTA AMBIENTAL", "Analista ambiental"), ("TECNICO AMBIENTAL", "Técnico ambiental"),
+                         ("ANALISTA ADMINISTRATIVO", "Analista administrativo"),
+                         ("TECNICO ADMINISTRATIVO", "Técnico administrativo"),
+                         ("PROCURADOR", "Procurador federal"), ("AUXILIAR", "Auxiliar administrativo"),
+                         ("AGENTE ADMINISTRATIVO", "Agente administrativo")):
+        if chave in c:
+            return grupo
+    return "Outros cargos"
+
+
+def categoria(p: dict) -> str:
+    """Classificação da força de trabalho a partir do vínculo principal."""
+    lot, exe = p["org_lotacao"] == ORGAO_SIAPE, p["org_exercicio"] == ORGAO_SIAPE
+    regime, sit = p["regime"].upper(), p["situacao"].upper()
+    if lot and not exe:
+        return "Cedido a outro órgão"
+    if exe and not lot:
+        return "Requisitado ou em exercício vindo de outro órgão"
+    if "TEMPORARIO" in regime or "TEMPORARIO" in sit:
+        return "Temporário: brigadista" if "BRIGADA" in p["uorg"].upper() else "Temporário: outros"
+    if "COMIS" in sit and p["grupo_cargo"] == "Sem cargo efetivo":
+        return "Comissionado sem vínculo"
+    if "CONSOLIDACAO" in regime:
+        return "Empregado (CLT)"
+    if "ATIVO EM OUTRO" in sit or "CEDIDO" in sit:
+        return "Cedido a outro órgão"
+    if p["grupo_cargo"] == "Sem cargo efetivo":
+        return "Outros vínculos"
+    return "Efetivo"
+
+
+def mes_anterior(mes: str, n: int = 1) -> str:
+    a, m = int(mes[:4]), int(mes[4:])
+    for _ in range(n):
+        a, m = (a - 1, 12) if m == 1 else (a, m - 1)
+    return f"{a}{m:02d}"
+
+
+def baixar(mes: str, pasta: Path) -> Path | None:
+    destino = pasta / f"servidores_{mes}.zip"
+    try:
+        with SESSAO.get(URL.format(mes=mes), stream=True, timeout=(30, 600)) as r:
+            if r.status_code in (403, 404):
+                return None
+            if r.status_code != 200:
+                raise ErroFonte(f"download de servidores {mes}: HTTP {r.status_code}")
+            with destino.open("wb") as f:
+                for bloco in r.iter_content(1 << 20):
+                    f.write(bloco)
+    except requests.RequestException as e:
+        raise ErroFonte(f"download de servidores {mes}: {type(e).__name__}: {e}") from e
+    if not zipfile.is_zipfile(destino):
+        raise ErroFonte(f"download de servidores {mes} não é um zip")
+    return destino
+
+
+def _ler(z: zipfile.ZipFile, sufixo: str):
+    nomes = [n for n in z.namelist() if n.endswith(sufixo)]
+    if not nomes:
+        raise ErroFonte(f"arquivo *{sufixo} ausente no zip de servidores (layout mudou?)")
+    leitor = csv.reader(io.TextIOWrapper(z.open(nomes[0]), encoding="cp1252", errors="replace", newline=""),
+                        delimiter=";")
+    cab = [c.strip() for c in next(leitor)]
+    return {c: i for i, c in enumerate(cab)}, leitor
+
+
+def _idx(cab: dict, nome: str) -> int:
+    if nome not in cab:
+        raise ErroFonte(f"coluna {nome} ausente no arquivo de servidores (layout mudou?)")
+    return cab[nome]
+
+
+def processar(caminho: Path, mes: str) -> tuple[list, list, list, dict]:
+    ref = date(int(mes[:4]), int(mes[4:]), 1)
+    with zipfile.ZipFile(caminho) as z:
+        cab, leitor = _ler(z, "_Cadastro.csv")
+        c = {n: _idx(cab, n) for n in ("Id_SERVIDOR_PORTAL", "DESCRICAO_CARGO", "SIGLA_FUNCAO", "NIVEL_FUNCAO",
+                                       "COD_UORG_EXERCICIO", "UORG_EXERCICIO", "COD_ORG_LOTACAO",
+                                       "COD_ORG_EXERCICIO", "TIPO_VINCULO", "SITUACAO_VINCULO",
+                                       "REGIME_JURIDICO", "DATA_INGRESSO_ORGAO",
+                                       "DATA_DIPLOMA_INGRESSO_SERVICOPUBLICO", "UF_EXERCICIO")}
+        ultimo = max(c.values())
+        vinculos = defaultdict(list)
+        for l in leitor:
+            if len(l) <= ultimo:
+                continue
+            if l[c["COD_ORG_EXERCICIO"]].strip() != ORGAO_SIAPE and l[c["COD_ORG_LOTACAO"]].strip() != ORGAO_SIAPE:
+                continue
+            vinculos[l[c["Id_SERVIDOR_PORTAL"]].strip()].append({k: l[i].strip() for k, i in c.items()})
+
+        cab, leitor = _ler(z, "_Remuneracao.csv")
+        i_id = _idx(cab, "Id_SERVIDOR_PORTAL")
+        iv = {k: _idx(cab, n) for k, n in VALORES.items()}
+        remun = defaultdict(lambda: defaultdict(float))
+        for l in leitor:
+            if len(l) > max(iv.values()) and l[i_id].strip() in vinculos:
+                for k, i in iv.items():
+                    remun[l[i_id].strip()][k] += numero(l[i])
+
+    pessoas = []
+    for idp, vs in vinculos.items():
+        principal = next((v for v in vs if v["TIPO_VINCULO"].lower() != "função"), vs[0])
+        funcao = next((v for v in vs if v["SIGLA_FUNCAO"] not in ("", "-1")), None)
+        uf = next((v["UF_EXERCICIO"] for v in vs if v["UF_EXERCICIO"] not in ("", "-1")), "")
+        p = {"org_lotacao": principal["COD_ORG_LOTACAO"], "org_exercicio": principal["COD_ORG_EXERCICIO"],
+             "regime": principal["REGIME_JURIDICO"], "situacao": principal["SITUACAO_VINCULO"],
+             "uorg": principal["UORG_EXERCICIO"], "codigo_uorg": principal["COD_UORG_EXERCICIO"],
+             "grupo_cargo": grupo_cargo(principal["DESCRICAO_CARGO"]), "uf": uf,
+             "tipo_funcao": funcao["SIGLA_FUNCAO"] if funcao else "Sem função",
+             "nivel_funcao": funcao["NIVEL_FUNCAO"] if funcao else "",
+             "ingresso": data_br(principal["DATA_INGRESSO_ORGAO"]),
+             "servico_publico": data_br(principal["DATA_DIPLOMA_INGRESSO_SERVICOPUBLICO"]),
+             "remun": remun.get(idp)}
+        if principal["TIPO_VINCULO"].lower() == "função" and p["grupo_cargo"] == "Sem cargo efetivo":
+            p["categoria"] = "Comissionado sem vínculo" if p["org_exercicio"] == ORGAO_SIAPE else "Cedido a outro órgão"
+        else:
+            p["categoria"] = categoria(p)
+        pessoas.append(p)
+
+    forca, unidade, folha, serie = defaultdict(int), defaultdict(int), {}, {}
+    for p in pessoas:
+        exe = "Sim" if p["org_exercicio"] == ORGAO_SIAPE else "Não"
+        forca[(mes, p["categoria"], exe, p["situacao"], p["grupo_cargo"], p["uf"], p["tipo_funcao"],
+               p["nivel_funcao"], faixa_anos(p["ingresso"], ref), faixa_anos(p["servico_publico"], ref))] += 1
+        unidade[(mes, p["codigo_uorg"], p["uorg"], p["uf"], p["categoria"])] += 1
+        f = folha.setdefault((mes, p["categoria"], p["grupo_cargo"]),
+                             {"pessoas": 0, "pessoas_com_pagamento": 0, **{k: 0.0 for k in VALORES}})
+        f["pessoas"] += 1
+        if p["remun"]:
+            f["pessoas_com_pagamento"] += 1
+            for k in VALORES:
+                f[k] += p["remun"][k]
+        s = serie.setdefault(p["categoria"], {"pessoas": 0, "ingressos_no_mes": 0, "remuneracao_basica_bruta": 0.0})
+        s["pessoas"] += 1
+        s["ingressos_no_mes"] += int(bool(p["ingresso"]) and p["ingresso"].year == ref.year
+                                     and p["ingresso"].month == ref.month)
+        s["remuneracao_basica_bruta"] += (p["remun"] or {}).get("remuneracao_basica_bruta", 0.0)
+
+    l_forca = [dict(zip(COLUNAS_FORCA, k + (n,))) for k, n in forca.items()]
+    l_unid = [dict(zip(COLUNAS_UNIDADE, k + (n,))) for k, n in unidade.items()]
+    l_folha = [dict(zip(COLUNAS_FOLHA[:3], k)) | {a: (round(b, 2) if isinstance(b, float) else b) for a, b in v.items()}
+               for k, v in folha.items()]
+    l_serie = [{"mes": mes, "categoria": k, **{a: (round(b, 2) if isinstance(b, float) else b) for a, b in v.items()}}
+               for k, v in serie.items()]
+    return l_forca, l_unid, l_folha, {"serie": l_serie, "pessoas": len(pessoas)}
+
+
+def coletar(contexto: dict) -> list[Saida]:
+    dir_dados = Path(contexto["dir_dados"])
+    ref = hoje()
+    atual = f"{ref.year}{ref.month:02d}"
+    carga = contexto.get("carga_inicial", False)
+    novos = {"forca": [], "unidade": [], "folha": [], "serie": []}
+    meses_ok, obs = [], []
+    with tempfile.TemporaryDirectory() as tmp:
+        # o mais recente publicado
+        mais_recente = None
+        for n in range(PROCURA_MESES + 1):
+            mes = mes_anterior(atual, n)
+            caminho = baixar(mes, Path(tmp))
+            if caminho:
+                mais_recente = (mes, caminho)
+                break
+        if not mais_recente:
+            raise ErroFonte(f"nenhum arquivo de servidores publicado nos últimos {PROCURA_MESES} meses")
+        fila = [mais_recente]
+        if carga:
+            fila += [(mes_anterior(mais_recente[0], n), None) for n in range(1, MESES_CARGA_INICIAL)]
+        for mes, caminho in fila:
+            caminho = caminho or baixar(mes, Path(tmp))
+            if not caminho:
+                obs.append(f"aviso: arquivo de {mes} não encontrado")
+                continue
+            f, u, fo, extra = processar(caminho, mes)
+            caminho.unlink()
+            if extra["pessoas"] < 1000:
+                raise ErroFonte(f"só {extra['pessoas']} pessoas do Ibama em {mes}; recorte ou layout mudou")
+            novos["forca"] += f
+            novos["unidade"] += u
+            novos["folha"] += fo
+            novos["serie"] += extra["serie"]
+            meses_ok.append(mes)
+            print(f"  {mes}: {extra['pessoas']} pessoas", flush=True)
+    obs.insert(0, f"meses processados: {', '.join(meses_ok)}")
+
+    def juntar(arq, linhas):
+        mantidas = [l for l in ler_csv(dir_dados / arq) if l.get("mes") not in meses_ok]
+        return sorted(mantidas + linhas, key=lambda l: tuple(str(v) for v in l.values()))
+
+    referencia = f"{meses_ok[0][:4]}-{meses_ok[0][4:]}"
+    return [
+        Saida(ARQ_FORCA, juntar(ARQ_FORCA, novos["forca"]), COLUNAS_FORCA, minimo_linhas=100,
+              referencia=referencia, observacao="; ".join(obs)),
+        Saida(ARQ_UNIDADE, juntar(ARQ_UNIDADE, novos["unidade"]), COLUNAS_UNIDADE, minimo_linhas=100,
+              referencia=referencia),
+        Saida(ARQ_FOLHA, juntar(ARQ_FOLHA, novos["folha"]), COLUNAS_FOLHA, minimo_linhas=5, referencia=referencia),
+        Saida(ARQ_SERIE, juntar(ARQ_SERIE, novos["serie"]), COLUNAS_SERIE, minimo_linhas=3,
+              tolerancia_queda=1.0, referencia=referencia),
+    ]

@@ -51,6 +51,7 @@ Teste local grava fora do OneDrive (ex.: scratchpad), nunca em `dados/` dentro d
 | `coletores/orcamento.py` | Portal da Transparência (órgão SIAFI 20701, UO 44201): série anual desde 2014 deflacionada pelo IPCA (BCB, série 433), dotação e execução por ação/grupo/elemento, retrato diário em `historico/orcamento_acompanhamento.csv` |
 | `coletores/siorg.py` | estrutura vigente do Ibama no Siorg (unidade 1812 e subordinadas, com nível, caminho e unidade de 1º nível), alterações detectadas entre retratos e contagem mensal |
 | `coletores/viagens.py` | viagens a serviço (SCDP) pelo zip anual do Portal, órgão solicitante 20701; só agregados (resumo por mês, unidade, urgência, âmbito, grupo de cargo e antecedência da passagem; destinos) |
+| `coletores/pessoas.py` | força de trabalho e folha pelo zip mensal de servidores do Portal (órgão SIAPE **40701**); consolida por pessoa; só agregados; remuneração só nacional por categoria e grupo de cargo |
 | `sonda/sonda.py` | teste de acesso a todas as fontes (workflow "Sonda das fontes") |
 | `tests/` | testes dos contornos, sem rede |
 
@@ -64,7 +65,7 @@ UASGs inativas (tipo "Unidade de conservação (antiga, hoje no ICMBio)").
 
 ## Códigos do Ibama (confirmados nas fontes em 22/12/2026)
 
-Siorg **1812** · órgão SIASG **20701** · UO **44201** · CNPJ raiz **03659166** (dezenas de filiais) ·
+Siorg **1812** · órgão SIASG e SIAFI **20701** · órgão SIAPE **40701** · UO **44201** · CNPJ raiz **03659166** (dezenas de filiais) ·
 CNPJ "órgão" no SIASG **03659166002156** · sede UASG **193099**.
 
 ## Defeitos conhecidos da API do Compras.gov.br e contornos
@@ -104,7 +105,8 @@ Painel público: fornecedor pessoa física sai com CPF mascarado (`***.456.789-*
 - DOU: a Leitura do Jornal não entrega mais `<script id="params">`; avaliar página nova ou INLABS.
 - Siorg: a API não expõe histórico nem cargos por unidade; as alterações só são detectadas a partir do 1º retrato publicado (22/12/2026). O endpoint `orgao-entidade/completa` ignora o filtro (devolve todos os órgãos).
 - Viagens: antecedência medida pela 1ª emissão de passagem ("Sem passagem" ou "Sem data de emissão"); em 2019 o Portal não marca urgência (todas "NÃO") nem data de emissão: publicado como "Sem informação"; o ano anterior só é recoletado até março (carga inicial: desde 2019).
-- Próximas fontes: pessoas. Depois: Power BI (PBIP + tema pela skill `ibama-visual-identity`).
+- Pessoas: abono de permanência e aposentados não estão no arquivo de servidores ativos (há downloads próprios de aposentados e pensionistas); "saídas" só por saldo entre meses (não se guarda id de servidor).
+- Próxima fonte: DOU (INLABS). Depois: Power BI (PBIP + tema pela skill `ibama-visual-identity`).
 - Códigos do PCA sem tabela oficial confirmada (categoria, prioridade, status): publicados sem rótulo.
 
 ## Convenções

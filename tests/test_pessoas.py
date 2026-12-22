@@ -1,0 +1,66 @@
+"""Testes do coletor de pessoas, sem rede: zip mínimo no layout do Portal."""
+
+import zipfile
+
+from coletores import pessoas
+
+CAB_C = ["Id_SERVIDOR_PORTAL", "NOME", "CPF", "MATRICULA", "DESCRICAO_CARGO", "CLASSE_CARGO", "REFERENCIA_CARGO",
+         "PADRAO_CARGO", "NIVEL_CARGO", "SIGLA_FUNCAO", "NIVEL_FUNCAO", "FUNCAO", "CODIGO_ATIVIDADE", "ATIVIDADE",
+         "OPCAO_PARCIAL", "COD_UORG_LOTACAO", "UORG_LOTACAO", "COD_ORG_LOTACAO", "ORG_LOTACAO",
+         "COD_ORGSUP_LOTACAO", "ORGSUP_LOTACAO", "COD_UORG_EXERCICIO", "UORG_EXERCICIO", "COD_ORG_EXERCICIO",
+         "ORG_EXERCICIO", "COD_ORGSUP_EXERCICIO", "ORGSUP_EXERCICIO", "COD_TIPO_VINCULO", "TIPO_VINCULO",
+         "SITUACAO_VINCULO", "DATA_INICIO_AFASTAMENTO", "DATA_TERMINO_AFASTAMENTO", "REGIME_JURIDICO",
+         "JORNADA_DE_TRABALHO", "DATA_INGRESSO_CARGOFUNCAO", "DATA_NOMEACAO_CARGOFUNCAO", "DATA_INGRESSO_ORGAO",
+         "DOCUMENTO_INGRESSO_SERVICOPUBLICO", "DATA_DIPLOMA_INGRESSO_SERVICOPUBLICO", "DIPLOMA_INGRESSO_CARGOFUNCAO",
+         "DIPLOMA_INGRESSO_ORGAO", "DIPLOMA_INGRESSO_SERVICOPUBLICO", "UF_EXERCICIO"]
+CAB_R = ["ANO", "MES", "Id_SERVIDOR_PORTAL", "CPF", "NOME"] + list(pessoas.VALORES.values())
+
+
+def cad(idp, cargo, tipo, sit, regime, org_lot="40701", org_exe="40701", uorg="DIPRO", uf="DF", sigla="-1",
+        nivel="-1", ingresso="01/02/2010"):
+    d = {c: "" for c in CAB_C}
+    d.update({"Id_SERVIDOR_PORTAL": idp, "NOME": "FULANO DE TAL", "CPF": "***.123.456-**", "DESCRICAO_CARGO": cargo,
+              "TIPO_VINCULO": tipo, "SITUACAO_VINCULO": sit, "REGIME_JURIDICO": regime, "COD_ORG_LOTACAO": org_lot,
+              "COD_ORG_EXERCICIO": org_exe, "UORG_EXERCICIO": uorg, "COD_UORG_EXERCICIO": "40701000000001",
+              "UF_EXERCICIO": uf, "SIGLA_FUNCAO": sigla, "NIVEL_FUNCAO": nivel, "DATA_INGRESSO_ORGAO": ingresso,
+              "DATA_DIPLOMA_INGRESSO_SERVICOPUBLICO": "01/02/1990"})
+    return ";".join(f'"{d[c]}"' for c in CAB_C)
+
+
+def montar(caminho):
+    c = [";".join(f'"{x}"' for x in CAB_C),
+         cad("1", "ANALISTA AMBIENTAL", "Cargo", "ATIVO PERMANENTE", "REGIME JURIDICO UNICO"),
+         cad("1", "Sem informação", "Função", "ATIVO PERMANENTE", "REGIME JURIDICO UNICO", sigla="FEX", nivel="0107",
+             uf="-1"),
+         cad("2", "Inválido", "Outros", "CONTRATO TEMPORARIO", "CONTRATO TEMPORARIO", uorg="BRIGADA PORTO VELHO-RO",
+             uf="RO", ingresso="03/11/2026"),
+         cad("3", "TECNICO AMBIENTAL", "Cargo", "ATIVO EM OUTRO ORGAO", "REGIME JURIDICO UNICO", org_exe="20113"),
+         cad("4", "PROFESSOR", "Cargo", "ATIVO PERMANENTE", "REGIME JURIDICO UNICO", org_lot="26405", org_exe="26405")]
+    vals = lambda v: ";".join(f'"{v}"' for _ in pessoas.VALORES)
+    r = [";".join(f'"{x}"' for x in CAB_R), f'"2026";"11";"1";"***";"FULANO";{vals("10.000,00")}',
+         f'"2026";"11";"2";"***";"OUTRO";{vals("2.000,00")}']
+    with zipfile.ZipFile(caminho, "w") as z:
+        z.writestr("202611_Cadastro.csv", ("\n".join(c) + "\n").encode("cp1252"))
+        z.writestr("202611_Remuneracao.csv", ("\n".join(r) + "\n").encode("cp1252"))
+
+
+def test_consolida_por_pessoa_classifica_e_anonimiza(tmp_path):
+    montar(tmp_path / "s.zip")
+    forca, unidade, folha, extra = pessoas.processar(tmp_path / "s.zip", "202611")
+    assert extra["pessoas"] == 3  # o professor de outro órgão fica fora; o servidor com função conta uma vez
+    cats = {s["categoria"]: s for s in extra["serie"]}
+    assert set(cats) == {"Efetivo", "Temporário: brigadista", "Cedido a outro órgão"}
+    assert cats["Temporário: brigadista"]["ingressos_no_mes"] == 1
+    ef = next(l for l in forca if l["categoria"] == "Efetivo")
+    assert ef["tipo_funcao"] == "FEX" and ef["nivel_funcao"] == "0107" and ef["uf_exercicio"] == "DF"
+    assert ef["faixa_tempo_ibama"] == "4. 16 a 20 anos" and ef["faixa_tempo_servico_publico"] == "7. mais de 30 anos"
+    f = next(l for l in folha if l["categoria"] == "Efetivo")
+    assert f["remuneracao_basica_bruta"] == 10000.0 and "uf_exercicio" not in f  # folha sem UF
+    tudo = str(forca) + str(unidade) + str(folha)
+    assert "FULANO" not in tudo and "123.456" not in tudo
+
+
+def test_mes_anterior_e_grupos():
+    assert pessoas.mes_anterior("202601") == "202512" and pessoas.mes_anterior("202611", 3) == "202608"
+    assert pessoas.grupo_cargo("Inválido") == "Sem cargo efetivo"
+    assert pessoas.grupo_cargo("PROCURADOR FEDERAL") == "Procurador federal"
