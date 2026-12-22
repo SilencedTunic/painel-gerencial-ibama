@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+sonda_resultado.json
+brutos/
+*.pbix
+.pbi/localSettings.json
+.pbi/cache.abf

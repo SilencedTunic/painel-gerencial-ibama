@@ -1,0 +1,30 @@
+name: Sonda das fontes
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "sonda/**"
+      - ".github/workflows/sonda.yml"
+
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar dependências
+        run: |
+          pip install requests playwright
+          python -m playwright install --with-deps chromium
+      - name: Rodar sonda
+        env:
+          PORTAL_API_KEY: ${{ secrets.PORTAL_API_KEY }}
+        run: python sonda/sonda.py --dou
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sonda_resultado
+          path: sonda_resultado.json
