@@ -1,11 +1,10 @@
-__pycache__/
+﻿__pycache__/
 *.pyc
 .venv/
 .env
 sonda_resultado.json
 brutos/
 *.pbix
-.pbi/localSettings.json
-.pbi/cache.abf
+.pbi/
 dados/
 .pytest_cache/
