@@ -147,7 +147,7 @@ def processar(caminho: Path, ano: int, cadastro_ug: dict[str, dict]) -> tuple[li
                 "grupo_cargo": grupo_cargo(l[i_cargo]), "valor_diarias": numero(l[i_vd]),
                 "valor_passagens": numero(l[i_vp]), "valor_outros": numero(l[i_out]),
                 "valor_devolucao": numero(l[i_dev]), "internacional": False, "qtde_diarias": 0.0,
-                "emissao": None, "ug": defaultdict(float)}
+                "emissao": None, "tem_passagem": False, "ug": defaultdict(float)}
 
         # 2) pagamentos: UG que mais pagou define a unidade
         cab, leitor = _ler(z, "_Pagamento.csv")
@@ -180,10 +180,17 @@ def processar(caminho: Path, ano: int, cadastro_ug: dict[str, dict]) -> tuple[li
         i_id, i_em = _col(cab, "identificador"), _col(cab, "data da emiss")
         for l in leitor:
             v = viagens.get(l[i_id].strip()) if len(l) > i_em else None
+            if v is not None:
+                v["tem_passagem"] = True
             d = data_br(l[i_em]) if v is not None else None
             if d and (v["emissao"] is None or d < v["emissao"]):
                 v["emissao"] = d
 
+    # o Portal não marcava urgência em anos antigos (2019: todas "NÃO"): sem nenhum "Sim" no ano,
+    # a urgência é publicada como "Sem informação", e não como 0% de urgentes
+    if viagens and not any(v["urgente"] == "Sim" for v in viagens.values()):
+        for v in viagens.values():
+            v["urgente"] = "Sem informação"
     resumo: dict[tuple, dict] = {}
     for v in viagens.values():
         ug = max(v["ug"].items(), key=lambda x: x[1])[0] if v["ug"] else ""
@@ -194,7 +201,8 @@ def processar(caminho: Path, ano: int, cadastro_ug: dict[str, dict]) -> tuple[li
         dias = (v["inicio"] - v["emissao"]).days if v["inicio"] and v["emissao"] else None
         chave = (ano, v["inicio"].month if v["inicio"] else "", ug, cad.get("nome_uasg", ""), cad.get("uf", ""),
                  v["situacao"], v["urgente"], "Internacional" if v["internacional"] else "Nacional",
-                 v["grupo_cargo"], faixa_antecedencia(dias))
+                 v["grupo_cargo"],
+                 "Sem data de emissão" if v["tem_passagem"] and dias is None else faixa_antecedencia(dias))
         a = resumo.setdefault(chave, {"viagens": 0, "qtde_diarias": 0.0, "valor_diarias": 0.0,
                                       "valor_passagens": 0.0, "valor_outros": 0.0, "valor_devolucao": 0.0})
         a["viagens"] += 1

@@ -103,7 +103,7 @@ Painel público: fornecedor pessoa física sai com CPF mascarado (`***.456.789-*
 - Orçamento: `valExecutado` do endpoint orcamento-despesa sem definição oficial confirmada; o acompanhamento diário só ganha "mesma data do ano anterior" depois de um ano de retratos.
 - DOU: a Leitura do Jornal não entrega mais `<script id="params">`; avaliar página nova ou INLABS.
 - Siorg: a API não expõe histórico nem cargos por unidade; as alterações só são detectadas a partir do 1º retrato publicado (22/12/2026). O endpoint `orgao-entidade/completa` ignora o filtro (devolve todos os órgãos).
-- Viagens: antecedência medida pela 1ª emissão de passagem (viagem sem passagem fica "Sem passagem"); o ano anterior só é recoletado até março (carga inicial: desde 2019).
+- Viagens: antecedência medida pela 1ª emissão de passagem ("Sem passagem" ou "Sem data de emissão"); em 2019 o Portal não marca urgência (todas "NÃO") nem data de emissão: publicado como "Sem informação"; o ano anterior só é recoletado até março (carga inicial: desde 2019).
 - Próximas fontes: pessoas. Depois: Power BI (PBIP + tema pela skill `ibama-visual-identity`).
 - Códigos do PCA sem tabela oficial confirmada (categoria, prioridade, status): publicados sem rótulo.
 

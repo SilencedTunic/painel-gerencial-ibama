@@ -69,3 +69,18 @@ def test_faixas_e_numeros():
     assert viagens.faixa_antecedencia(10) == "2. 6 a 10 dias"
     assert viagens.faixa_antecedencia(45) == "5. mais de 30 dias"
     assert viagens.numero("1.749,88") == 1749.88 and viagens.numero("") == 0.0
+
+
+def test_ano_sem_marcacao_de_urgencia_nem_data_de_emissao(tmp_path):
+    montar_zip(tmp_path / "v.zip")
+    import zipfile as zf
+    with zf.ZipFile(tmp_path / "v.zip") as z:
+        arquivos = {n: z.read(n).decode("cp1252") for n in z.namelist()}
+    arquivos["2026_Viagem.csv"] = arquivos["2026_Viagem.csv"].replace('"SIM"', '"NÃO"')
+    arquivos["2026_Passagem.csv"] = arquivos["2026_Passagem.csv"].replace('"02/03/2026"', '""')
+    with zf.ZipFile(tmp_path / "w.zip", "w") as z:
+        for n, t in arquivos.items():
+            z.writestr(n, t.encode("cp1252"))
+    resumo, _ = viagens.processar(tmp_path / "w.zip", 2026, {})
+    assert {l["urgente"] for l in resumo} == {"Sem informação"}
+    assert "Sem data de emissão" in {l["antecedencia_passagem"] for l in resumo}
