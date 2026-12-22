@@ -1,0 +1,120 @@
+"""Orquestrador da coleta diária do Painel Gerencial do Ibama.
+
+Uso:
+    python atualizar.py                         # todas as fontes, modo incremental
+    python atualizar.py --fontes contratos pca  # só algumas
+    python atualizar.py --carga-inicial         # recoleta o histórico completo
+
+Cada fonte roda isolada: a falha de uma não derruba as outras. Toda tabela passa pela validação
+antes de substituir a versão publicada em dados/. O resultado de cada fonte vai para
+dados/_status.csv (alimenta a "saúde das fontes" no painel) e o resumo para dados/_meta.json.
+
+Código de saída: 0 se todas as fontes atualizaram; 1 se alguma ficou desatualizada ou deu erro
+(o workflow publica o que deu certo e depois falha, para o GitHub avisar por e-mail).
+Sem IA: só requisições, transformações e regras fixas.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import time
+import traceback
+from pathlib import Path
+
+from coletores import cadastro, contratos, licitacoes, pca
+from coletores.comum import agora_iso, gravar_csv, ler_csv
+from validacao import validar
+
+FONTES = {
+    "cadastro": cadastro.coletar,
+    "contratos": contratos.coletar,
+    "licitacoes": licitacoes.coletar,
+    "pca": pca.coletar,
+}
+COLUNAS_STATUS = ["fonte", "situacao", "ultima_tentativa", "ultima_coleta_ok", "referencia", "tabelas",
+                  "linhas", "segundos", "mensagem"]
+
+
+def carregar_contexto(dir_dados: Path, carga_inicial: bool) -> dict:
+    return {
+        "dir_dados": str(dir_dados),
+        "carga_inicial": carga_inicial,
+        "uasgs": ler_csv(dir_dados / "cadastro/uasgs.csv"),
+        "cnpjs": ler_csv(dir_dados / "cadastro/cnpjs_ibama.csv"),
+    }
+
+
+def rodar_fonte(nome: str, contexto: dict, dir_dados: Path, status_anterior: dict) -> dict:
+    inicio = time.time()
+    agora = agora_iso()
+    base = {"fonte": nome, "ultima_tentativa": agora,
+            "ultima_coleta_ok": status_anterior.get("ultima_coleta_ok", "")}
+    try:
+        funcao = FONTES[nome]
+        saidas = funcao() if nome == "cadastro" else funcao(contexto)
+    except Exception as e:
+        traceback.print_exc()
+        return {**base, "situacao": "erro", "segundos": round(time.time() - inicio),
+                "mensagem": f"{type(e).__name__}: {e}"[:500]}
+
+    recusas, gravadas, linhas = [], [], 0
+    for s in saidas:
+        ok, motivo = validar(s, dir_dados)
+        print(f"  [{nome}] {s.arquivo}: {'OK' if ok else 'RECUSADA'} ({motivo}) {s.observacao}", flush=True)
+        if ok:
+            gravar_csv(dir_dados / s.arquivo, s.linhas, s.colunas)
+            gravadas.append(s.arquivo)
+            linhas += len(s.linhas)
+        else:
+            recusas.append(f"{s.arquivo}: {motivo}")
+
+    if nome == "cadastro":  # as outras fontes usam o cadastro recém-gravado (ou o anterior, se recusado)
+        contexto.update(carregar_contexto(dir_dados, contexto["carga_inicial"]))
+
+    situacao = "atualizado" if not recusas else "desatualizado"
+    return {**base, "situacao": situacao,
+            "ultima_coleta_ok": agora if not recusas else base["ultima_coleta_ok"],
+            "referencia": max((s.referencia for s in saidas), default=""),
+            "tabelas": len(gravadas), "linhas": linhas, "segundos": round(time.time() - inicio),
+            "mensagem": "; ".join(recusas)[:500]}
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--fontes", nargs="*", choices=list(FONTES), default=list(FONTES))
+    ap.add_argument("--carga-inicial", action="store_true")
+    ap.add_argument("--dir-dados", default="dados")
+    args = ap.parse_args()
+
+    dir_dados = Path(args.dir_dados)
+    dir_dados.mkdir(parents=True, exist_ok=True)
+    status = {s["fonte"]: s for s in ler_csv(dir_dados / "_status.csv")}
+    contexto = carregar_contexto(dir_dados, args.carga_inicial)
+
+    ordem = [f for f in FONTES if f in args.fontes]
+    if "cadastro" not in ordem and not contexto["cnpjs"]:
+        ordem.insert(0, "cadastro")  # as outras fontes dependem dele
+
+    for nome in ordem:
+        print(f"== {nome}", flush=True)
+        status[nome] = rodar_fonte(nome, contexto, dir_dados, status.get(nome, {}))
+        print(f"   -> {status[nome]['situacao']} em {status[nome]['segundos']} s "
+              f"{status[nome].get('mensagem', '')}", flush=True)
+
+    gravar_csv(dir_dados / "_status.csv", [status[f] for f in FONTES if f in status], COLUNAS_STATUS)
+    (dir_dados / "_meta.json").write_text(json.dumps({
+        "gerado_em": agora_iso(),
+        "carga_inicial": args.carga_inicial,
+        "fontes_executadas": ordem,
+        "status": {f: status[f]["situacao"] for f in ordem},
+        "aviso": "Painel experimental da Assessoria da Presidência do Ibama, a partir de dados públicos; "
+                 "não substitui as fontes oficiais.",
+    }, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    return 0 if all(status[f]["situacao"] == "atualizado" for f in ordem) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

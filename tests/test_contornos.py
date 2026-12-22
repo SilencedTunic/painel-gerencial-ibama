@@ -1,0 +1,112 @@
+"""Testes dos contornos aos defeitos conhecidos da API do Compras.gov.br e das regras de validação.
+
+Rodam sem rede: as respostas da API são simuladas.
+"""
+
+from datetime import date
+from pathlib import Path
+
+import pytest
+
+from coletores import comum, contratos, licitacoes
+from coletores.comum import ErroFonte, Saida, buscar_compras, dividir_por_data, mascarar_ni
+from validacao import validar
+
+
+def item(i):
+    return {"id": i, "dataVigenciaFinal": "2027-01-01"}
+
+
+def api_falsa(monkeypatch, registros_por_consulta):
+    """Simula _pagina_compras. registros_por_consulta(params) -> lista completa daquela consulta.
+
+    Reproduz o defeito real: a página 2 repete parte da página 1 e omite registros.
+    """
+    def pagina(url, params, pagina=1):
+        todos = registros_por_consulta(params)
+        total = len(todos)
+        if pagina == 1:
+            return todos[:500], total
+        # defeito: página 2 começa 62 registros antes, repetindo e omitindo
+        return todos[438:438 + 500][: max(0, total - 500)], total
+    monkeypatch.setattr(comum, "_pagina_compras", pagina)
+
+
+def test_paginacao_instavel_sem_divisor_falha(monkeypatch):
+    api_falsa(monkeypatch, lambda p: [item(i) for i in range(800)])
+    with pytest.raises(ErroFonte, match="Paginação instável"):
+        buscar_compras("url", {})
+
+
+def test_divisao_por_data_evita_paginacao(monkeypatch):
+    registros = [{"id": i, "fim": date(2027, 1, 1).toordinal() + i} for i in range(900)]
+
+    def consulta(params):
+        ini = date.fromisoformat(params["min"]).toordinal()
+        fim = date.fromisoformat(params["max"]).toordinal()
+        return [r for r in registros if ini <= r["fim"] <= fim]
+
+    api_falsa(monkeypatch, consulta)
+    saida = buscar_compras("url", {"min": "2027-01-01", "max": "2030-12-31"},
+                           divisor=dividir_por_data("min", "max"))
+    assert sorted(r["id"] for r in saida) == list(range(900))
+
+
+def test_registros_identicos_sao_removidos(monkeypatch):
+    api_falsa(monkeypatch, lambda p: [item(1), item(1), item(2)])
+    assert len(buscar_compras("url", {})) == 2
+
+
+def test_mascara_cpf_e_preserva_cnpj():
+    assert mascarar_ni("12345678901") == ("***.456.789-**", True)
+    assert mascarar_ni("03659166000102") == ("03659166000102", False)
+
+
+def test_faixas_de_vencimento():
+    assert contratos.faixa_vencimento(0).startswith("1.")
+    assert contratos.faixa_vencimento(45).startswith("2.")
+    assert contratos.faixa_vencimento(400).startswith("6.")
+
+
+def test_contrato_excluido_ou_vencido_fica_de_fora():
+    ref = date(2026, 12, 22)
+    base = {"dataVigenciaFinal": "2027-06-30", "codigoUnidadeGestora": "193099", "valorGlobal": 10}
+    assert contratos.transformar({**base, "contratoExcluido": True}, {}, ref) is None
+    assert contratos.transformar({**base, "dataVigenciaFinal": "2026-12-01"}, {}, ref) is None
+    assert contratos.transformar(base, {}, ref) is not None
+
+
+def test_fornecedor_pessoa_fisica_e_anonimizado():
+    ref = date(2026, 12, 22)
+    c = {"dataVigenciaFinal": "2027-06-30", "niFornecedor": "12345678901",
+         "nomeRazaoSocialFornecedor": "FULANO DE TAL", "valorGlobal": 10}
+    t = contratos.transformar(c, {}, ref)
+    assert t["fornecedor_nome"] == "Pessoa física" and "FULANO" not in str(t)
+
+
+def test_alerta_de_qualidade():
+    ref = date(2026, 12, 22)
+    c = {"valorGlobal": 100, "valorAcumulado": 1000}
+    assert "5x" in contratos.alertas(c, "2025-01-01", "2027-01-01", ref)
+    assert "10 anos" in contratos.alertas({"valorGlobal": 1}, "2025-01-01", "2045-01-01", ref)
+
+
+def test_trava_de_cnpj_que_zerou():
+    antes = [{"cnpj": "X", "ano": "2026"}] * 25
+    with pytest.raises(ErroFonte, match="voltaram vazios"):
+        licitacoes.conferir_quedas(antes, [], [2026])
+    licitacoes.conferir_quedas(antes, [{"cnpj": "X", "ano": "2026"}], [2026])  # não levanta
+
+
+def test_validacao_recusa_queda_brusca(tmp_path: Path):
+    colunas = ["a"]
+    comum.gravar_csv(tmp_path / "t.csv", [{"a": i} for i in range(100)], colunas)
+    ok, motivo = validar(Saida("t.csv", [{"a": 1}] * 50, colunas), tmp_path)
+    assert not ok and "queda" in motivo
+    ok, _ = validar(Saida("t.csv", [{"a": 1}] * 90, colunas), tmp_path)
+    assert ok
+
+
+def test_validacao_recusa_vazio(tmp_path: Path):
+    ok, motivo = validar(Saida("t.csv", [], ["a"], minimo_linhas=1), tmp_path)
+    assert not ok and "mínimo" in motivo

@@ -1,0 +1,92 @@
+name: Atualizar dados
+
+# Coleta diária às 05:00 de Brasília (08:00 UTC). Publica as tabelas no branch órfão `dados`
+# (sem histórico: cada execução substitui a anterior), que é o que o Power BI lê.
+on:
+  schedule:
+    - cron: "0 8 * * *"
+  workflow_dispatch:
+    inputs:
+      carga_inicial:
+        description: "Recoletar o histórico completo (licitações desde 2023, PCA do ano anterior)"
+        type: boolean
+        default: false
+      fontes:
+        description: "Fontes separadas por espaço (vazio = todas)"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atualizar-dados
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      TZ: America/Sao_Paulo
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependências
+        run: pip install -r requirements.txt
+
+      - name: Baixar a versão publicada (base da validação e dos anos mantidos)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git ls-remote --exit-code --heads origin dados > /dev/null; then
+            git clone --depth 1 --branch dados \
+              "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" dados
+            rm -rf dados/.git
+          else
+            mkdir -p dados
+          fi
+
+      - name: Coletar
+        id: coleta
+        continue-on-error: true
+        env:
+          PORTAL_API_KEY: ${{ secrets.PORTAL_API_KEY }}
+        run: |
+          ARGS=""
+          if [ "${{ inputs.carga_inicial }}" = "true" ]; then ARGS="$ARGS --carga-inicial"; fi
+          if [ -n "${{ inputs.fontes }}" ]; then ARGS="$ARGS --fontes ${{ inputs.fontes }}"; fi
+          python atualizar.py --dir-dados dados $ARGS
+
+      - name: Resumo
+        if: always()
+        run: |
+          {
+            echo "## Situação das fontes"
+            echo
+            python -c "import csv;r=list(csv.DictReader(open('dados/_status.csv',encoding='utf-8')));print('| Fonte | Situação | Linhas | Segundos | Mensagem |');print('|---|---|---|---|---|');[print(f\"| {x['fonte']} | {x['situacao']} | {x['linhas']} | {x['segundos']} | {x['mensagem'][:200]} |\") for x in r]"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publicar no branch dados
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dados
+          git init -q -b dados
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Dados de $(date +%Y-%m-%d) (execução ${{ github.run_id }})"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" HEAD:dados
+
+      - name: Falhar se alguma fonte não atualizou (o GitHub avisa por e-mail)
+        if: steps.coleta.outcome == 'failure'
+        run: |
+          echo "Uma ou mais fontes ficaram desatualizadas ou deram erro; ver o resumo."
+          exit 1

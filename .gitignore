@@ -7,3 +7,5 @@ brutos/
 *.pbix
 .pbi/localSettings.json
 .pbi/cache.abf
+dados/
+.pytest_cache/
