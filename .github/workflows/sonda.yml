@@ -18,12 +18,11 @@ jobs:
           python-version: "3.12"
       - name: Instalar dependências
         run: |
-          pip install requests playwright
-          python -m playwright install --with-deps chromium
+          pip install requests
       - name: Rodar sonda
         env:
           PORTAL_API_KEY: ${{ secrets.PORTAL_API_KEY }}
-        run: SONDA_AMOSTRA=1 python sonda/sonda.py --dou
+        run: SONDA_AMOSTRA=1 python sonda/sonda.py
       - uses: actions/upload-artifact@v4
         with:
           name: sonda_resultado
