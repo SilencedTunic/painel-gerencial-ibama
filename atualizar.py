@@ -63,7 +63,7 @@ def conferir_cobertura(nome: str, saidas: list, contexto: dict) -> list[str]:
     for s in saidas:
         for l in s.linhas:
             cod = str(l.get("codigo_uasg") or l.get("codigo_ug") or "")
-            if cod and cod not in cadastro:
+            if cod and not cod.startswith("-") and cod not in cadastro:  # "-11": UG sob sigilo na origem
                 fora[cod] = fora.get(cod, 0) + 1
     if not fora:
         return []
