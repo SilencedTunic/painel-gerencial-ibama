@@ -82,6 +82,8 @@ Achados ao testar com dados reais. Toda mudança nos coletores deve preservar es
 | 10 | Chave de negócio do PCA não é única | 344 itens, 285 combinações órgão/ano/UASG/artefato/item | chave = hash do registro bruto |
 | 11 | Superintendências migrando para órgão SIASG próprio | MT virou órgão 91343 (CNPJ 0013-46) em 19/12/2025; RJ virou 59457 (CNPJ 0017-70) em 21/12/2026; nenhuma das duas aparecia no cadastro pelo órgão 20701 | cadastro descobre a cada execução todos os órgãos cujo CNPJ tem a raiz 03659166 e as UASGs de cada um; contratos consultam todos esses órgãos; aviso de "unidade fora do cadastro" no status |
 | 12 | Limite de taxa sem aviso | HTTP 429 em rajadas, sem cabeçalho Retry-After | pausa de 0,5 s entre chamadas; no 429, espera de 15 s a 4 min, sem acionar o disjuntor |
+| 14 | Falha interna devolvida como "400 Requisição Inválida" | "Erro ao efetuar a consulta" em consultas válidas de licitações e PCA no Actions; a mesma chamada passou em seguida | esse 400 específico é repetido com espera (5 s a 1 min); 400 de parâmetro de verdade falha na hora |
+| 15 | Divisão por UASG pode não cobrir tudo | PCA 2025 do CNPJ 0019-31: 802 itens informados (624 distintos; 178 idênticos repetidos) | toda divisão confere se a soma das partes alcança o total da consulta original (`DivisaoIncompleta`); no PCA, tenta UASGs ativas e, se não fechar, todas |
 | 13 | PNCP instável | cadastro de órgãos respondeu 503 ao Actions e ficou fora do ar em 22/12/2026 | disjuntor por servidor (após esgotar tentativas, não chama mais nesta execução); cadastro segue com SIASG, UASGs e a lista de CNPJs da versão anterior |
 
 Outros: a API do PNCP responde 204 para "sem conteúdo" e 404 para "órgão sem unidades" (tratados como

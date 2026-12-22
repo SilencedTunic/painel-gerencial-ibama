@@ -35,6 +35,10 @@ PAUSA_ENTRE_CHAMADAS = float(os.environ.get("PAUSA_ENTRE_CHAMADAS", "0.5"))
 # Limite de taxa (HTTP 429): a API do Compras.gov.br freia rajadas de chamadas sem informar o limite
 # nem Retry-After (visto em 22/12/2026). Espera crescente, sem acionar o disjuntor.
 ESPERAS_429 = (15, 30, 60, 120, 240)
+# Falha interna devolvida como "400 Requisição Inválida / Erro ao efetuar a consulta" para consultas
+# válidas: a mesma chamada passou na tentativa seguinte (22/12/2026). Repetir com espera.
+ESPERAS_400_PASSAGEIRO = (5, 15, 30, 60)
+MARCA_400_PASSAGEIRO = "Erro ao efetuar a consulta"
 
 
 def hoje() -> date:
@@ -103,18 +107,24 @@ def get_json(url: str, params: dict | None = None, timeout: int = 120):
     servidor = _servidor(url)
     if servidor in SERVIDORES_FORA:
         raise ErroFonte(f"{servidor} fora do ar nesta execução ({SERVIDORES_FORA[servidor]})")
-    for espera in (*ESPERAS_429, None):
+    esperas_429, esperas_400 = list(ESPERAS_429), list(ESPERAS_400_PASSAGEIRO)
+    while True:
         time.sleep(PAUSA_ENTRE_CHAMADAS)
         try:
             r = SESSAO.get(url, params=params, timeout=timeout)
         except requests.RequestException as e:
             SERVIDORES_FORA[servidor] = type(e).__name__
             raise ErroFonte(f"{type(e).__name__} em {url}: {e}") from e
-        if r.status_code != 429:
+        if r.status_code == 429:
+            if not esperas_429:
+                raise ErroFonte(f"HTTP 429 persistente em {url} (limite de taxa)")
+            espera = esperas_429.pop(0)
+            print(f"  aviso: limite de taxa em {servidor}; aguardando {espera} s", flush=True)
+        elif r.status_code == 400 and MARCA_400_PASSAGEIRO in r.text and esperas_400:
+            espera = esperas_400.pop(0)
+            print(f"  aviso: erro 400 passageiro em {servidor}; nova tentativa em {espera} s", flush=True)
+        else:
             break
-        if espera is None:
-            raise ErroFonte(f"HTTP 429 persistente em {url} (limite de taxa)")
-        print(f"  aviso: limite de taxa em {servidor}; aguardando {espera} s", flush=True)
         time.sleep(espera)
     if r.status_code == 204 or (r.status_code == 200 and not r.content.strip()):
         return None
@@ -174,15 +184,26 @@ def buscar_compras(url: str, params: dict, divisor=None) -> list[dict]:
        se não somarem, levanta ErroFonte (melhor falhar do que publicar dado incompleto).
     Registros idênticos (duplicados na própria base) são removidos.
     """
+    return _sem_duplicatas(_buscar_bruto(url, params, divisor))
+
+
+class DivisaoIncompleta(ErroFonte):
+    """A soma das partes ficou abaixo do total da consulta original (a divisão não cobriu tudo)."""
+
+
+def _buscar_bruto(url: str, params: dict, divisor=None) -> list[dict]:
     itens, total = _pagina_compras(url, params)
     if total <= TAMANHO_PAGINA:
-        return _sem_duplicatas(itens)
+        return itens
     partes = divisor(params) if divisor else None
     if partes:
-        saida = []
+        bruto = []
         for p in partes:
-            saida += buscar_compras(url, p, divisor)
-        return _sem_duplicatas(saida)
+            bruto += _buscar_bruto(url, p, divisor)
+        if len(bruto) < total:
+            raise DivisaoIncompleta(f"Divisão incompleta em {url} {params}: partes somam {len(bruto)}, "
+                                    f"total informado {total}")
+        return bruto
     pagina = 1
     while len(itens) < total:
         pagina += 1
@@ -191,10 +212,10 @@ def buscar_compras(url: str, params: dict, divisor=None) -> list[dict]:
             break
         itens += mais
     unicos = _sem_duplicatas(itens)
-    if len(unicos) != total:
+    if len(itens) != total or len(unicos) != total:
         raise ErroFonte(f"Paginação instável em {url} {params}: {len(itens)} recebidos, "
                         f"{len(unicos)} únicos, total informado {total}")
-    return unicos
+    return itens
 
 
 def _sem_duplicatas(itens: list[dict]) -> list[dict]:

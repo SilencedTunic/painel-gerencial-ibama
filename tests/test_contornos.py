@@ -142,3 +142,41 @@ def test_limite_de_taxa_espera_e_nao_aciona_disjuntor(monkeypatch):
     comum.SERVIDORES_FORA.clear()
     assert comum.get_json("https://exemplo.gov.br/api") == {"ok": 1}
     assert not comum.SERVIDORES_FORA
+
+
+def test_400_passageiro_e_repetido(monkeypatch):
+    class Resp:
+        def __init__(self, status, texto):
+            self.status_code, self.text, self.content = status, texto, texto.encode()
+
+        def json(self):
+            return {"ok": 1}
+
+    respostas = iter([Resp(400, '{"detail":"Erro ao efetuar a consulta "}'), Resp(200, '{"ok": 1}')])
+    monkeypatch.setattr(comum.SESSAO, "get", lambda *a, **k: next(respostas))
+    monkeypatch.setattr(comum, "ESPERAS_400_PASSAGEIRO", (0,))
+    comum.SERVIDORES_FORA.clear()
+    assert comum.get_json("https://exemplo.gov.br/api") == {"ok": 1}
+
+
+def test_400_de_parametro_falha_na_hora(monkeypatch):
+    class Resp:
+        status_code, text, content = 400, '{"detail":"campo obrigatório"}', b"x"
+
+    monkeypatch.setattr(comum.SESSAO, "get", lambda *a, **k: Resp())
+    comum.SERVIDORES_FORA.clear()
+    with pytest.raises(ErroFonte, match="HTTP 400"):
+        comum.get_json("https://exemplo.gov.br/api")
+
+
+def test_divisao_que_nao_cobre_tudo_e_detectada(monkeypatch):
+    registros = [{"id": i, "uasg": "A" if i < 400 else "B"} for i in range(700)]
+
+    def consulta(params):
+        u = params.get("uasg")
+        return [r for r in registros if u is None or r["uasg"] == u]
+
+    api_falsa(monkeypatch, consulta)
+    with pytest.raises(comum.DivisaoIncompleta):
+        buscar_compras("url", {}, divisor=comum.dividir_por_valores("uasg", ["A"]))  # falta a UASG B
+    assert len(buscar_compras("url", {}, divisor=comum.dividir_por_valores("uasg", ["A", "B"]))) == 700

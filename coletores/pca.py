@@ -15,7 +15,8 @@ import hashlib
 import json
 from pathlib import Path
 
-from .comum import COMPRAS, ErroFonte, Saida, buscar_compras, data_iso, dividir_por_valores, hoje, ler_csv
+from .comum import (COMPRAS, DivisaoIncompleta, ErroFonte, Saida, buscar_compras, data_iso, dividir_por_valores,
+                    hoje, ler_csv)
 
 ARQUIVO = "pca/pca_itens.csv"
 TIPO_ITEM = {"M": "Material", "S": "Serviço"}
@@ -78,14 +79,20 @@ def coletar(contexto: dict) -> list[Saida]:
         raise ErroFonte("cadastro de CNPJs do Ibama vazio; rode a fonte 'cadastro' primeiro")
     uf_por_uasg = {u["codigo_uasg"]: u["uf"] for u in contexto.get("uasgs", [])}
     anos = anos_a_coletar(contexto.get("carga_inicial", False))
-    # se um CNPJ tiver mais de 500 itens no ano, a consulta é repetida UASG a UASG
-    por_uasg = dividir_por_valores("codigoUasg", sorted(uf_por_uasg))
+    # se um CNPJ tiver mais de 500 itens no ano, a consulta é repetida UASG a UASG: primeiro as ativas
+    # (barato); se a soma não fechar com o total, com todas as UASGs do cadastro
+    ativas = sorted(u["codigo_uasg"] for u in contexto.get("uasgs", []) if str(u.get("ativa")) == "True")
+    por_ativas = dividir_por_valores("codigoUasg", ativas)
+    por_todas = dividir_por_valores("codigoUasg", sorted(uf_por_uasg))
     novas = []
     for ano in anos:
         for cnpj in cnpjs:
-            for x in buscar_compras(f"{COMPRAS}/modulo-pgc/1_consultarPgcDetalhe",
-                                    {"orgao": cnpj, "anoPcaProjetoCompra": ano}, divisor=por_uasg):
-                novas.append(transformar(x, uf_por_uasg))
+            url, params = f"{COMPRAS}/modulo-pgc/1_consultarPgcDetalhe", {"orgao": cnpj, "anoPcaProjetoCompra": ano}
+            try:
+                itens = buscar_compras(url, params, divisor=por_ativas)
+            except DivisaoIncompleta:
+                itens = buscar_compras(url, params, divisor=por_todas)
+            novas += [transformar(x, uf_por_uasg) for x in itens]
 
     anteriores = ler_csv(Path(contexto["dir_dados"]) / ARQUIVO)
     mantidas = [l for l in anteriores if l.get("ano_pca") and int(l["ano_pca"]) not in anos]
