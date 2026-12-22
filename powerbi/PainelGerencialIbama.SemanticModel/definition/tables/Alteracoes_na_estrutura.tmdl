@@ -1,0 +1,80 @@
+table 'Alterações na estrutura'
+	lineageTag: 168a1487-8d28-5edd-a339-7d45c3bb091f
+
+	column data_deteccao
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: cf7b3943-a4e4-5f8b-b4e9-6057c180877b
+		summarizeBy: none
+		sourceColumn: data_deteccao
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo
+		dataType: string
+		lineageTag: 25ad2dfa-63f4-53d7-ab90-0804aca5d157
+		summarizeBy: none
+		sourceColumn: codigo
+
+		annotation SummarizationSetBy = Automatic
+
+	column sigla
+		dataType: string
+		lineageTag: 557eec0d-8f0e-5cac-9491-192de9acb4a9
+		summarizeBy: none
+		sourceColumn: sigla
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome
+		dataType: string
+		lineageTag: 2a524893-3729-511b-aa9e-6d7d898003fa
+		summarizeBy: none
+		sourceColumn: nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column sigla_nivel1
+		dataType: string
+		lineageTag: 03774908-efb1-5b86-968b-42f313f6482c
+		summarizeBy: none
+		sourceColumn: sigla_nivel1
+
+		annotation SummarizationSetBy = Automatic
+
+	column alteracao
+		dataType: string
+		lineageTag: f3e10036-cb4d-5990-bafb-4ab7c61af687
+		summarizeBy: none
+		sourceColumn: alteracao
+
+		annotation SummarizationSetBy = Automatic
+
+	column antes
+		dataType: string
+		lineageTag: 2aa99acd-4d6a-5d80-acd1-15d4ed936ce2
+		summarizeBy: none
+		sourceColumn: antes
+
+		annotation SummarizationSetBy = Automatic
+
+	column depois
+		dataType: string
+		lineageTag: b08cb50b-0793-562e-ac2e-df6e313e32d2
+		summarizeBy: none
+		sourceColumn: depois
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Alterações na estrutura' = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://raw.githubusercontent.com/SilencedTunic/painel-gerencial-ibama/dados/historico/siorg_alteracoes.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    SemVazio = Table.TransformColumns(Cabecalho, List.Transform(Table.ColumnNames(Cabecalho), (c) => {c, each if _ = "" then null else _})),
+				    Tipos = Table.TransformColumnTypes(SemVazio, {{"data_deteccao", type date}, {"codigo", type text}, {"sigla", type text}, {"nome", type text}, {"sigla_nivel1", type text}, {"alteracao", type text}, {"antes", type text}, {"depois", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

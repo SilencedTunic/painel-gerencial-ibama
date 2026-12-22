@@ -1,0 +1,256 @@
+table Contratos
+	lineageTag: d72d8e6d-b977-5550-84b3-8d8ca9c8bf8d
+
+	column id_contrato
+		dataType: string
+		lineageTag: 32994d6b-0c05-522f-aea7-3184c94f77df
+		summarizeBy: none
+		sourceColumn: id_contrato
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_ug
+		dataType: string
+		lineageTag: f38caecc-8e02-5673-90a7-10d86ad08463
+		summarizeBy: none
+		sourceColumn: codigo_ug
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_ug
+		dataType: string
+		lineageTag: f4ecb5f4-6bbb-5b4b-9f64-4192ec61751a
+		summarizeBy: none
+		sourceColumn: nome_ug
+
+		annotation SummarizationSetBy = Automatic
+
+	column uf
+		dataType: string
+		lineageTag: 95f5cd1b-78d5-528a-9da5-0e21a9bac0a4
+		summarizeBy: none
+		sourceColumn: uf
+
+		annotation SummarizationSetBy = Automatic
+
+	column numero_contrato
+		dataType: string
+		lineageTag: 535b60d8-0827-539f-907f-4674abcf3691
+		summarizeBy: none
+		sourceColumn: numero_contrato
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo
+		dataType: string
+		lineageTag: 2e485478-774d-5d8e-887a-d8f14e366f14
+		summarizeBy: none
+		sourceColumn: tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column eh_empenho
+		dataType: boolean
+		lineageTag: 966566c2-ef26-5884-9732-70db7616ba83
+		summarizeBy: none
+		sourceColumn: eh_empenho
+
+		annotation SummarizationSetBy = Automatic
+
+	column categoria
+		dataType: string
+		lineageTag: 5410842f-b225-5b75-997d-1227f2aa578d
+		summarizeBy: none
+		sourceColumn: categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column subcategoria
+		dataType: string
+		lineageTag: 7114cb62-19e3-593b-ac16-9b3142e75cf8
+		summarizeBy: none
+		sourceColumn: subcategoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column modalidade_compra
+		dataType: string
+		lineageTag: 73a3a4e8-7657-5178-a6f6-d3ddc70c01b9
+		summarizeBy: none
+		sourceColumn: modalidade_compra
+
+		annotation SummarizationSetBy = Automatic
+
+	column numero_compra
+		dataType: string
+		lineageTag: e72357dd-46c0-50ff-bfa6-84d7d0d99f9f
+		summarizeBy: none
+		sourceColumn: numero_compra
+
+		annotation SummarizationSetBy = Automatic
+
+	column receita_despesa
+		dataType: string
+		lineageTag: d2a9c03e-b7bb-5b25-8a48-226ab661f1ef
+		summarizeBy: none
+		sourceColumn: receita_despesa
+
+		annotation SummarizationSetBy = Automatic
+
+	column fornecedor_ni
+		dataType: string
+		lineageTag: 9cba28f6-2024-514b-8f54-24c9bd0019af
+		summarizeBy: none
+		sourceColumn: fornecedor_ni
+
+		annotation SummarizationSetBy = Automatic
+
+	column fornecedor_nome
+		dataType: string
+		lineageTag: e5bd5bc3-5a49-583c-97e3-4ad4df46e2e2
+		summarizeBy: none
+		sourceColumn: fornecedor_nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column fornecedor_pf
+		dataType: boolean
+		lineageTag: d28785bc-93fb-5bbb-80c5-bfb7f25cd082
+		summarizeBy: none
+		sourceColumn: fornecedor_pf
+
+		annotation SummarizationSetBy = Automatic
+
+	column processo
+		dataType: string
+		lineageTag: e21e76e2-4f66-569a-9cba-de30f44037a4
+		summarizeBy: none
+		sourceColumn: processo
+
+		annotation SummarizationSetBy = Automatic
+
+	column objeto
+		dataType: string
+		lineageTag: 28e1ff0d-7b3b-5bbb-b97a-65b691edeb9b
+		summarizeBy: none
+		sourceColumn: objeto
+
+		annotation SummarizationSetBy = Automatic
+
+	column vigencia_inicio
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 8bd3da20-dc38-5bad-be2d-ae1929840984
+		summarizeBy: none
+		sourceColumn: vigencia_inicio
+
+		annotation SummarizationSetBy = Automatic
+
+	column vigencia_fim
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 518b7fc4-860e-525d-8460-5e1aef066bd5
+		summarizeBy: none
+		sourceColumn: vigencia_fim
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_assinatura
+		dataType: int64
+		formatString: 0
+		lineageTag: 90227d83-ff7c-55f4-8c4f-4d0696995670
+		summarizeBy: none
+		sourceColumn: ano_assinatura
+
+		annotation SummarizationSetBy = Automatic
+
+	column dias_para_vencer
+		dataType: int64
+		formatString: #,0
+		lineageTag: ee12a0d3-d563-59dd-bf38-13c29629eb89
+		summarizeBy: none
+		sourceColumn: dias_para_vencer
+
+		annotation SummarizationSetBy = Automatic
+
+	column faixa_vencimento
+		dataType: string
+		lineageTag: 38eafdef-688f-5ab7-8f19-9ebc06a32f90
+		summarizeBy: none
+		sourceColumn: faixa_vencimento
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_global
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 03dc7183-83c4-5673-9ebb-274f9d062d6b
+		summarizeBy: sum
+		sourceColumn: valor_global
+
+		annotation SummarizationSetBy = Automatic
+
+	column numero_parcelas
+		dataType: int64
+		formatString: #,0
+		lineageTag: adcc7519-a91d-57b1-8c67-14478361b3c8
+		summarizeBy: none
+		sourceColumn: numero_parcelas
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_parcela
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 8bae4254-2098-57fb-8978-784c85cfe306
+		summarizeBy: sum
+		sourceColumn: valor_parcela
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_acumulado
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 4ca4451d-4b8b-5989-bf1c-0032c6b3603e
+		summarizeBy: sum
+		sourceColumn: valor_acumulado
+
+		annotation SummarizationSetBy = Automatic
+
+	column numero_controle_pncp
+		dataType: string
+		lineageTag: e59957d6-fb63-5e64-8a2a-13ea5e2fdb0a
+		summarizeBy: none
+		sourceColumn: numero_controle_pncp
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_inclusao
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 50d6e409-0670-52bb-8846-0fc662e4b23c
+		summarizeBy: none
+		sourceColumn: data_inclusao
+
+		annotation SummarizationSetBy = Automatic
+
+	column alerta_qualidade
+		dataType: string
+		lineageTag: f21478bc-47b9-57dd-b82a-fd602d33d3c5
+		summarizeBy: none
+		sourceColumn: alerta_qualidade
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Contratos = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://raw.githubusercontent.com/SilencedTunic/painel-gerencial-ibama/dados/contratos/contratos_vigentes.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    SemVazio = Table.TransformColumns(Cabecalho, List.Transform(Table.ColumnNames(Cabecalho), (c) => {c, each if _ = "" then null else _})),
+				    Tipos = Table.TransformColumnTypes(SemVazio, {{"id_contrato", type text}, {"codigo_ug", type text}, {"nome_ug", type text}, {"uf", type text}, {"numero_contrato", type text}, {"tipo", type text}, {"eh_empenho", type logical}, {"categoria", type text}, {"subcategoria", type text}, {"modalidade_compra", type text}, {"numero_compra", type text}, {"receita_despesa", type text}, {"fornecedor_ni", type text}, {"fornecedor_nome", type text}, {"fornecedor_pf", type logical}, {"processo", type text}, {"objeto", type text}, {"vigencia_inicio", type date}, {"vigencia_fim", type date}, {"ano_assinatura", Int64.Type}, {"dias_para_vencer", Int64.Type}, {"faixa_vencimento", type text}, {"valor_global", type number}, {"numero_parcelas", Int64.Type}, {"valor_parcela", type number}, {"valor_acumulado", type number}, {"numero_controle_pncp", type text}, {"data_inclusao", type date}, {"alerta_qualidade", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

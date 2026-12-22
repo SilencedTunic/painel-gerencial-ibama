@@ -1,0 +1,115 @@
+table Pessoas
+	lineageTag: 0febfb57-6286-530f-8d70-0a798aeb7773
+
+	column mes
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f236979-c661-594e-8caf-9e913c0d835f
+		summarizeBy: none
+		sourceColumn: mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column categoria
+		dataType: string
+		lineageTag: 0ac8edee-2713-5013-aa1d-fcea1f523dbc
+		summarizeBy: none
+		sourceColumn: categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column em_exercicio_no_ibama
+		dataType: string
+		lineageTag: 42907011-18d3-5d48-b275-1857505c2d53
+		summarizeBy: none
+		sourceColumn: em_exercicio_no_ibama
+
+		annotation SummarizationSetBy = Automatic
+
+	column situacao_vinculo
+		dataType: string
+		lineageTag: 47911b61-71f4-57c5-b96f-080f6d72c198
+		summarizeBy: none
+		sourceColumn: situacao_vinculo
+
+		annotation SummarizationSetBy = Automatic
+
+	column grupo_cargo
+		dataType: string
+		lineageTag: ac58fa93-8706-5935-94da-3d1d2c9ade5b
+		summarizeBy: none
+		sourceColumn: grupo_cargo
+
+		annotation SummarizationSetBy = Automatic
+
+	column uf_exercicio
+		dataType: string
+		lineageTag: 17f1e5ae-87d2-5624-b2a7-ea11929023ad
+		summarizeBy: none
+		sourceColumn: uf_exercicio
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_funcao
+		dataType: string
+		lineageTag: c7737de2-59cb-59ca-a6ab-3136be953148
+		summarizeBy: none
+		sourceColumn: tipo_funcao
+
+		annotation SummarizationSetBy = Automatic
+
+	column nivel_funcao
+		dataType: string
+		lineageTag: 3708c5bf-eb66-518a-9e6e-2f7cd1669153
+		summarizeBy: none
+		sourceColumn: nivel_funcao
+
+		annotation SummarizationSetBy = Automatic
+
+	column faixa_tempo_ibama
+		dataType: string
+		lineageTag: c63aec42-9bc1-5755-ba7c-4aadbec84cd7
+		summarizeBy: none
+		sourceColumn: faixa_tempo_ibama
+
+		annotation SummarizationSetBy = Automatic
+
+	column faixa_tempo_servico_publico
+		dataType: string
+		lineageTag: c3977c6c-5bf6-5ac5-8a88-c54d05348698
+		summarizeBy: none
+		sourceColumn: faixa_tempo_servico_publico
+
+		annotation SummarizationSetBy = Automatic
+
+	column pessoas
+		dataType: int64
+		formatString: #,0
+		lineageTag: adedfe56-54d5-5906-b0a5-8727676a471d
+		summarizeBy: sum
+		sourceColumn: pessoas
+
+		annotation SummarizationSetBy = Automatic
+
+	column competencia
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: ab48943c-c9d8-5d7d-9524-711e55036132
+		summarizeBy: none
+		sourceColumn: competencia
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Pessoas = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://raw.githubusercontent.com/SilencedTunic/painel-gerencial-ibama/dados/pessoas/forca_trabalho.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    SemVazio = Table.TransformColumns(Cabecalho, List.Transform(Table.ColumnNames(Cabecalho), (c) => {c, each if _ = "" then null else _})),
+				    Tipos = Table.TransformColumnTypes(SemVazio, {{"mes", Int64.Type}, {"categoria", type text}, {"em_exercicio_no_ibama", type text}, {"situacao_vinculo", type text}, {"grupo_cargo", type text}, {"uf_exercicio", type text}, {"tipo_funcao", type text}, {"nivel_funcao", type text}, {"faixa_tempo_ibama", type text}, {"faixa_tempo_servico_publico", type text}, {"pessoas", Int64.Type}}, "en-US"),
+				    Competencia = Table.AddColumn(Tipos, "competencia", each #date(Number.IntegerDivide([mes], 100), Number.Mod([mes], 100), 1), type date)
+				in
+				    Competencia
+
+	annotation PBI_ResultType = Table

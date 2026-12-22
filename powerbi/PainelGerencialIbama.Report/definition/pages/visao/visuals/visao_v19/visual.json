@@ -1,0 +1,146 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "visao_v19",
+  "position": {
+    "x": 24,
+    "y": 400,
+    "z": 19000,
+    "width": 1232,
+    "height": 270,
+    "tabOrder": 19000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fontes"
+                    }
+                  },
+                  "Property": "fonte"
+                }
+              },
+              "queryRef": "Fontes.fonte",
+              "nativeQueryRef": "fonte",
+              "displayName": "Fonte"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fontes"
+                    }
+                  },
+                  "Property": "situacao"
+                }
+              },
+              "queryRef": "Fontes.situacao",
+              "nativeQueryRef": "situacao",
+              "displayName": "Situação"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fontes"
+                    }
+                  },
+                  "Property": "ultima_coleta_ok"
+                }
+              },
+              "queryRef": "Fontes.ultima_coleta_ok",
+              "nativeQueryRef": "ultima_coleta_ok",
+              "displayName": "Última coleta com sucesso"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fontes"
+                    }
+                  },
+                  "Property": "referencia"
+                }
+              },
+              "queryRef": "Fontes.referencia",
+              "nativeQueryRef": "referencia",
+              "displayName": "Dado de origem até"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fontes"
+                    }
+                  },
+                  "Property": "mensagem"
+                }
+              },
+              "queryRef": "Fontes.mensagem",
+              "nativeQueryRef": "mensagem",
+              "displayName": "Observação"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Saúde das fontes'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#16316F'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

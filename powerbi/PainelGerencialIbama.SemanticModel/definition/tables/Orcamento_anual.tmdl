@@ -1,0 +1,103 @@
+table 'Orçamento anual'
+	lineageTag: 7e7605dd-c4c1-5993-a9c4-45ae91899d28
+
+	column ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 79f11a72-408d-539a-aa33-f42e5f17287f
+		summarizeBy: none
+		sourceColumn: ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column empenhado
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 26b1899b-4b71-5ee3-b5d6-46e39c123e90
+		summarizeBy: sum
+		sourceColumn: empenhado
+
+		annotation SummarizationSetBy = Automatic
+
+	column liquidado
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a589a45f-1a5c-5bad-86bf-373ba9b446d6
+		summarizeBy: sum
+		sourceColumn: liquidado
+
+		annotation SummarizationSetBy = Automatic
+
+	column pago
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3219993a-f5e6-5f6f-ae0f-decabb41a340
+		summarizeBy: sum
+		sourceColumn: pago
+
+		annotation SummarizationSetBy = Automatic
+
+	column ipca_fator
+		dataType: double
+		formatString: #,0.00
+		lineageTag: bb7867a7-b029-559e-b800-99f4e1e4fa54
+		summarizeBy: sum
+		sourceColumn: ipca_fator
+
+		annotation SummarizationSetBy = Automatic
+
+	column base_precos
+		dataType: string
+		lineageTag: c1adeda9-88a3-5fa8-92b8-4a68dee3a016
+		summarizeBy: none
+		sourceColumn: base_precos
+
+		annotation SummarizationSetBy = Automatic
+
+	column empenhado_real
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 53dda812-5c23-5294-b808-9703f4f89657
+		summarizeBy: sum
+		sourceColumn: empenhado_real
+
+		annotation SummarizationSetBy = Automatic
+
+	column liquidado_real
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 4ec2fb9a-51ec-59b3-95b0-265f58764cf6
+		summarizeBy: sum
+		sourceColumn: liquidado_real
+
+		annotation SummarizationSetBy = Automatic
+
+	column pago_real
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ca050784-47da-5170-a733-0c443fcff542
+		summarizeBy: sum
+		sourceColumn: pago_real
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_parcial
+		dataType: string
+		lineageTag: 02b8d519-39af-5757-98f6-854804ef5f8a
+		summarizeBy: none
+		sourceColumn: ano_parcial
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Orçamento anual' = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://raw.githubusercontent.com/SilencedTunic/painel-gerencial-ibama/dados/orcamento/serie_anual.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    SemVazio = Table.TransformColumns(Cabecalho, List.Transform(Table.ColumnNames(Cabecalho), (c) => {c, each if _ = "" then null else _})),
+				    Tipos = Table.TransformColumnTypes(SemVazio, {{"ano", Int64.Type}, {"empenhado", type number}, {"liquidado", type number}, {"pago", type number}, {"ipca_fator", type number}, {"base_precos", type text}, {"empenhado_real", type number}, {"liquidado_real", type number}, {"pago_real", type number}, {"ano_parcial", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

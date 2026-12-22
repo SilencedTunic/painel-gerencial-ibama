@@ -1,0 +1,240 @@
+table PCA
+	lineageTag: f6216a03-3fa0-5616-b1d0-7679d5bc6aee
+
+	column ano_pca
+		dataType: int64
+		formatString: 0
+		lineageTag: 2e9bee9e-b9ea-5dae-8a88-07dab01153fa
+		summarizeBy: none
+		sourceColumn: ano_pca
+
+		annotation SummarizationSetBy = Automatic
+
+	column cnpj
+		dataType: string
+		lineageTag: ce8e16dc-3f57-538e-a31e-f9d3a4cf0de3
+		summarizeBy: none
+		sourceColumn: cnpj
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_uasg
+		dataType: string
+		lineageTag: 49768c69-6955-58ff-9321-82bac3721a24
+		summarizeBy: none
+		sourceColumn: codigo_uasg
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_uasg
+		dataType: string
+		lineageTag: c0cb718b-acf5-5b26-b1e1-a639f6ff7189
+		summarizeBy: none
+		sourceColumn: nome_uasg
+
+		annotation SummarizationSetBy = Automatic
+
+	column uf
+		dataType: string
+		lineageTag: 7129e8a7-c071-5b36-b36c-1a20d6ab732f
+		summarizeBy: none
+		sourceColumn: uf
+
+		annotation SummarizationSetBy = Automatic
+
+	column numero_artefato
+		dataType: string
+		lineageTag: 2f7497ea-01e9-5a8d-8fdc-99bfa7ade7ba
+		summarizeBy: none
+		sourceColumn: numero_artefato
+
+		annotation SummarizationSetBy = Automatic
+
+	column titulo_projeto
+		dataType: string
+		lineageTag: fc4879af-8344-5f6d-8ded-82b798c5fd95
+		summarizeBy: none
+		sourceColumn: titulo_projeto
+
+		annotation SummarizationSetBy = Automatic
+
+	column descricao_projeto
+		dataType: string
+		lineageTag: 1c583aaa-c063-5ccf-abd9-e69157d07ff1
+		summarizeBy: none
+		sourceColumn: descricao_projeto
+
+		annotation SummarizationSetBy = Automatic
+
+	column descricao_objeto_dfd
+		dataType: string
+		lineageTag: 834e6088-b2de-5475-80f3-91025c8a5846
+		summarizeBy: none
+		sourceColumn: descricao_objeto_dfd
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_item
+		dataType: string
+		lineageTag: 32422989-418a-55e6-b2fe-f5c9710c926a
+		summarizeBy: none
+		sourceColumn: tipo_item
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_categoria_artefato
+		dataType: string
+		lineageTag: 2ead18f4-586b-595a-b9c6-e191a34bd139
+		summarizeBy: none
+		sourceColumn: codigo_categoria_artefato
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_item_catalogo
+		dataType: string
+		lineageTag: 8dd75650-d630-5ee5-8db1-8ea3c88995da
+		summarizeBy: none
+		sourceColumn: codigo_item_catalogo
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_catalogo
+		dataType: string
+		lineageTag: 67ee591b-74db-5176-af03-7090a52da639
+		summarizeBy: none
+		sourceColumn: item_catalogo
+
+		annotation SummarizationSetBy = Automatic
+
+	column grupo
+		dataType: string
+		lineageTag: 65706de6-6f68-50d9-a20a-d3c97ca41cb0
+		summarizeBy: none
+		sourceColumn: grupo
+
+		annotation SummarizationSetBy = Automatic
+
+	column classe
+		dataType: string
+		lineageTag: 72bd727c-f4b2-5769-8d5b-f7dfed789bf9
+		summarizeBy: none
+		sourceColumn: classe
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantidade
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 493908d1-0518-52ff-bab0-2eb5c864554a
+		summarizeBy: sum
+		sourceColumn: quantidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_unitario
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c79d021a-04f0-516e-b904-ffd19696821f
+		summarizeBy: sum
+		sourceColumn: valor_unitario
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_total
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 7c360e36-4f59-553f-984b-af94e0a59ec4
+		summarizeBy: sum
+		sourceColumn: valor_total
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_prioridade
+		dataType: string
+		lineageTag: 3108ba71-2f3a-573f-a363-ced8a9f271d3
+		summarizeBy: none
+		sourceColumn: codigo_prioridade
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_prevista_formalizacao
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 78ceeb42-d7d8-569d-950f-87190e24bcc4
+		summarizeBy: none
+		sourceColumn: data_prevista_formalizacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_inicio_processo
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 47832cd8-bfa4-5908-8d9c-244a3b52dcd2
+		summarizeBy: none
+		sourceColumn: data_inicio_processo
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_fim_processo
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 214e4f6c-17a2-5445-8a19-5c65d2763c4f
+		summarizeBy: none
+		sourceColumn: data_fim_processo
+
+		annotation SummarizationSetBy = Automatic
+
+	column duracao_processo_dias
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d0722341-84d4-5e94-9b82-44cbb50bc4e6
+		summarizeBy: sum
+		sourceColumn: duracao_processo_dias
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_status_execucao
+		dataType: string
+		lineageTag: 270ea76c-1cc6-517b-9ba1-0cdb04d9aedc
+		summarizeBy: none
+		sourceColumn: codigo_status_execucao
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_sustentavel
+		dataType: string
+		lineageTag: 9f3da717-a98d-594f-9c71-4c86abb44bf1
+		summarizeBy: none
+		sourceColumn: item_sustentavel
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_publicacao_pncp
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: fa4ca1c5-5559-520c-9316-2aaa00200fa0
+		summarizeBy: none
+		sourceColumn: data_publicacao_pncp
+
+		annotation SummarizationSetBy = Automatic
+
+	column chave
+		dataType: string
+		lineageTag: 6dd23410-a7a8-5de3-b2ff-7b8eccffa723
+		summarizeBy: none
+		sourceColumn: chave
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PCA = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://raw.githubusercontent.com/SilencedTunic/painel-gerencial-ibama/dados/pca/pca_itens.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    SemVazio = Table.TransformColumns(Cabecalho, List.Transform(Table.ColumnNames(Cabecalho), (c) => {c, each if _ = "" then null else _})),
+				    Tipos = Table.TransformColumnTypes(SemVazio, {{"ano_pca", Int64.Type}, {"cnpj", type text}, {"codigo_uasg", type text}, {"nome_uasg", type text}, {"uf", type text}, {"numero_artefato", type text}, {"titulo_projeto", type text}, {"descricao_projeto", type text}, {"descricao_objeto_dfd", type text}, {"tipo_item", type text}, {"codigo_categoria_artefato", type text}, {"codigo_item_catalogo", type text}, {"item_catalogo", type text}, {"grupo", type text}, {"classe", type text}, {"quantidade", type number}, {"valor_unitario", type number}, {"valor_total", type number}, {"codigo_prioridade", type text}, {"data_prevista_formalizacao", type date}, {"data_inicio_processo", type date}, {"data_fim_processo", type date}, {"duracao_processo_dias", type number}, {"codigo_status_execucao", type text}, {"item_sustentavel", type text}, {"data_publicacao_pncp", type date}, {"chave", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

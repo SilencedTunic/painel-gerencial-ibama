@@ -52,8 +52,18 @@ Teste local grava fora do OneDrive (ex.: scratchpad), nunca em `dados/` dentro d
 | `coletores/siorg.py` | estrutura vigente do Ibama no Siorg (unidade 1812 e subordinadas, com nível, caminho e unidade de 1º nível), alterações detectadas entre retratos e contagem mensal |
 | `coletores/viagens.py` | viagens a serviço (SCDP) pelo zip anual do Portal, órgão solicitante 20701; só agregados (resumo por mês, unidade, urgência, âmbito, grupo de cargo e antecedência da passagem; destinos) |
 | `coletores/pessoas.py` | força de trabalho e folha pelo zip mensal de servidores do Portal (órgão SIAPE **40701**); consolida por pessoa; só agregados; remuneração só nacional por categoria e grupo de cargo |
+| `powerbi/gerar_pbip.py` | gera o projeto Power BI (PBIP: modelo TMDL, medidas DAX, 8 páginas PBIR, tema da identidade). Não editar os arquivos gerados à mão |
 | `sonda/sonda.py` | teste de acesso a todas as fontes (workflow "Sonda das fontes") |
 | `tests/` | testes dos contornos, sem rede |
+
+## Power BI
+
+`python powerbi/gerar_pbip.py --logo <assets/logo_ibama.png da skill ibama-visual-identity>` recria
+`powerbi/PainelGerencialIbama.*`. Cada tabela lê um CSV do branch `dados` por URL literal. Validação antes de
+entregar: JSON contra os esquemas oficiais (github.com/microsoft/json-schemas, pasta fabric/item/report) e TMDL
+com `TmdlSerializer.DeserializeDatabaseFromFolder` da `Microsoft.PowerBI.Tabular.dll` do Power BI Desktop.
+Publicação (Adriano): abrir o .pbip, Atualizar, credencial Anônima e privacidade Pública para
+raw.githubusercontent.com, Publicar; no Service, atualização agendada às 08:00 e Arquivo > Inserir > Publicar na Web.
 
 ## Recorte: só o Ibama (Sede e Superintendências)
 
@@ -106,7 +116,7 @@ Painel público: fornecedor pessoa física sai com CPF mascarado (`***.456.789-*
 - Siorg: a API não expõe histórico nem cargos por unidade; as alterações só são detectadas a partir do 1º retrato publicado (22/12/2026). O endpoint `orgao-entidade/completa` ignora o filtro (devolve todos os órgãos).
 - Viagens: antecedência medida pela 1ª emissão de passagem ("Sem passagem" ou "Sem data de emissão"); em 2019 o Portal não marca urgência (todas "NÃO") nem data de emissão: publicado como "Sem informação"; o ano anterior só é recoletado até março (carga inicial: desde 2019).
 - Pessoas: abono de permanência e aposentados não estão no arquivo de servidores ativos (há downloads próprios de aposentados e pensionistas); "saídas" só por saldo entre meses (não se guarda id de servidor).
-- Próximo passo: Power BI (PBIP + tema pela skill `ibama-visual-identity`).
+- Power BI: primeira versão gerada em 22/12/2026; falta abrir no Desktop, conferir números contra as fontes e publicar.
 - Códigos do PCA sem tabela oficial confirmada (categoria, prioridade, status): publicados sem rótulo.
 
 ## Convenções

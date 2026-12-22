@@ -1,0 +1,231 @@
+table Medidas
+	lineageTag: acba220d-3ea8-5a7d-adf6-077409718a89
+
+	measure 'Coleta em' = FORMAT(MAX(Fontes[ultima_tentativa]), "dd/mm/yyyy hh:nn")
+		lineageTag: 90c66cc1-7188-55c3-a899-5c07a86b707d
+
+	measure 'Fontes em dia' = FORMAT(CALCULATE(COUNTROWS(Fontes), Fontes[situacao] = "atualizado"), "0") & " de " & FORMAT(COUNTROWS(Fontes), "0")
+		lineageTag: dbb5d067-0a26-55f2-adf7-e109eb4916f5
+
+	measure 'Ano do orçamento' = CALCULATE(MAX('Orçamento por ação'[ano]), ALLSELECTED('Orçamento por ação'))
+		formatString: 0
+		lineageTag: 0be4122d-8fee-5356-ad35-0dbba1de57cd
+
+	measure 'Dotação inicial' = VAR a = [Ano do orçamento] RETURN CALCULATE(SUM('Orçamento por ação'[dotacao_inicial]), 'Orçamento por ação'[ano] = a)
+		formatString: "R$" #,0
+		lineageTag: abc0adcc-5241-5f98-994e-19b698b24caa
+
+	measure 'Dotação atualizada' = VAR a = [Ano do orçamento] RETURN CALCULATE(SUM('Orçamento por ação'[dotacao_atualizada]), 'Orçamento por ação'[ano] = a)
+		formatString: "R$" #,0
+		lineageTag: c34158ce-fdef-50e8-8cf4-d8c3cc9af976
+
+	measure 'Empenhado (ação)' = VAR a = [Ano do orçamento] RETURN CALCULATE(SUM('Orçamento por ação'[empenhado]), 'Orçamento por ação'[ano] = a)
+		formatString: "R$" #,0
+		lineageTag: 0ea6beb2-fa40-5549-99c2-9ee227edf0e3
+
+	measure Empenhado = VAR a = [Ano do orçamento] RETURN CALCULATE(SUM('Orçamento anual'[empenhado]), 'Orçamento anual'[ano] = a)
+		formatString: "R$" #,0
+		lineageTag: cde87612-222a-5c17-a77a-39e82d1a5cac
+
+	measure Liquidado = VAR a = [Ano do orçamento] RETURN CALCULATE(SUM('Orçamento anual'[liquidado]), 'Orçamento anual'[ano] = a)
+		formatString: "R$" #,0
+		lineageTag: 4be9bda4-0760-5312-bbd3-30c75c33372b
+
+	measure Pago = VAR a = [Ano do orçamento] RETURN CALCULATE(SUM('Orçamento anual'[pago]), 'Orçamento anual'[ano] = a)
+		formatString: "R$" #,0
+		lineageTag: 59bc16ff-805b-5736-ac2a-f971973d287e
+
+	measure '% empenhado' = DIVIDE([Empenhado], [Dotação atualizada])
+		formatString: 0.0%
+		lineageTag: 0e74e795-1255-5510-8a53-6e665136d5ce
+
+	measure '% pago' = DIVIDE([Pago], [Dotação atualizada])
+		formatString: 0.0%
+		lineageTag: 828543ef-c349-52b0-9dfb-4d7bfaaa53d7
+
+	measure 'Pago (valores correntes)' = SUM('Orçamento anual'[pago])
+		formatString: "R$" #,0
+		lineageTag: 7776819e-48aa-5209-8665-21873e5da1ff
+
+	measure 'Pago (a preços de hoje)' = SUM('Orçamento anual'[pago_real])
+		formatString: "R$" #,0
+		lineageTag: 289abeb3-8f65-517c-af6e-91f96eab7e15
+
+	measure 'Base do IPCA' = "A preços de " & MAX('Orçamento anual'[base_precos]) & " (IPCA)"
+		lineageTag: f2470b7c-c89a-5493-9989-4158793f5ff0
+
+	measure 'Mês de pessoas' = CALCULATE(MAX(Pessoas[mes]), ALLSELECTED(Pessoas))
+		formatString: 0
+		lineageTag: ffb41f20-635c-52ba-bb35-2f758ca3e4f0
+
+	measure 'Pessoas no Ibama' = VAR m = [Mês de pessoas] RETURN CALCULATE(SUM(Pessoas[pessoas]), Pessoas[mes] = m, Pessoas[em_exercicio_no_ibama] = "Sim")
+		formatString: #,0
+		lineageTag: 34d86b6a-8408-55c7-ba9a-f91a318f041e
+
+	measure Efetivos = VAR m = [Mês de pessoas] RETURN CALCULATE(SUM(Pessoas[pessoas]), Pessoas[mes] = m, Pessoas[categoria] = "Efetivo")
+		formatString: #,0
+		lineageTag: 4b9dc09e-1457-57dc-96b1-5e0d51890019
+
+	measure Brigadistas = VAR m = [Mês de pessoas] RETURN CALCULATE(SUM(Pessoas[pessoas]), Pessoas[mes] = m, Pessoas[categoria] = "Temporário: brigadista")
+		formatString: #,0
+		lineageTag: 6db62009-5074-5424-b5b7-94414ae99abd
+
+	measure Requisitados = VAR m = [Mês de pessoas] RETURN CALCULATE(SUM(Pessoas[pessoas]), Pessoas[mes] = m, Pessoas[categoria] = "Requisitado ou em exercício vindo de outro órgão")
+		formatString: #,0
+		lineageTag: 423167c3-c1ff-5f2a-8fee-aaf5763f1324
+
+	measure Cedidos = VAR m = [Mês de pessoas] RETURN CALCULATE(SUM(Pessoas[pessoas]), Pessoas[mes] = m, Pessoas[categoria] = "Cedido a outro órgão")
+		formatString: #,0
+		lineageTag: 411d4708-612e-5a32-a6c3-3d0b1074473a
+
+	measure 'Com função' = VAR m = [Mês de pessoas] RETURN CALCULATE(SUM(Pessoas[pessoas]), Pessoas[mes] = m, Pessoas[em_exercicio_no_ibama] = "Sim", Pessoas[tipo_funcao] <> "Sem função")
+		formatString: #,0
+		lineageTag: ac6e6bbf-f718-5a06-a582-5fd8f54019c9
+
+	measure 'Pessoas (série)' = SUM('Pessoas mensal'[pessoas])
+		formatString: #,0
+		lineageTag: 1bbad62f-f670-58f1-96ab-e43e2f345e7d
+
+	measure 'Folha do mês' = VAR m = CALCULATE(MAX(Folha[mes]), ALLSELECTED(Folha)) RETURN CALCULATE(SUM(Folha[remuneracao_basica_bruta]), Folha[mes] = m)
+		formatString: "R$" #,0
+		lineageTag: cf66c0e2-f1cb-5c8f-8c17-448ac64d44d8
+
+	measure 'Pessoas na folha' = VAR m = CALCULATE(MAX(Folha[mes]), ALLSELECTED(Folha)) RETURN CALCULATE(SUM(Folha[pessoas]), Folha[mes] = m)
+		formatString: #,0
+		lineageTag: 8d032ba0-1b61-5ba6-b350-a84731dbc32d
+
+	measure 'Remuneração média' = DIVIDE([Folha do mês], [Pessoas na folha])
+		formatString: "R$" #,0
+		lineageTag: e5ba8f70-adc2-531c-a8a0-b54bb280bd2a
+
+	measure 'Contratos vigentes' = CALCULATE(COUNTROWS(Contratos), Contratos[eh_empenho] = FALSE())
+		formatString: #,0
+		lineageTag: 4ad784e6-ca97-5032-913c-573a68752b4a
+
+	measure 'Valor global vigente' = CALCULATE(SUM(Contratos[valor_global]), Contratos[eh_empenho] = FALSE())
+		formatString: "R$" #,0
+		lineageTag: 7db762d2-e530-5e2c-9cbb-0440b7def4cb
+
+	measure 'Vencem em 30 dias' = CALCULATE([Contratos vigentes], Contratos[dias_para_vencer] <= 30)
+		formatString: #,0
+		lineageTag: da833dc9-c720-5da3-b4b6-1089c31e2674
+
+	measure 'Vencem em 90 dias' = CALCULATE([Contratos vigentes], Contratos[dias_para_vencer] <= 90)
+		formatString: #,0
+		lineageTag: 7d6c8700-b5cc-5fa9-ab2a-5b6a4512772d
+
+	measure 'Ano das licitações' = CALCULATE(MAX('Licitações'[ano]), ALLSELECTED('Licitações'))
+		formatString: 0
+		lineageTag: 0aec5eec-6027-557b-ae5c-3578a206589d
+
+	measure 'Contratações no ano' = VAR a = [Ano das licitações] RETURN CALCULATE(COUNTROWS('Licitações'), 'Licitações'[ano] = a)
+		formatString: #,0
+		lineageTag: 4f4dd9f9-24b9-54fe-b549-35e96a42e834
+
+	measure 'Valor estimado no ano' = VAR a = [Ano das licitações] RETURN CALCULATE(SUM('Licitações'[valor_estimado]), 'Licitações'[ano] = a)
+		formatString: "R$" #,0
+		lineageTag: ed1f2cf4-8d5e-5043-b0d6-2959bf9c5914
+
+	measure 'Valor homologado no ano' = VAR a = [Ano das licitações] RETURN CALCULATE(SUM('Licitações'[valor_homologado]), 'Licitações'[ano] = a)
+		formatString: "R$" #,0
+		lineageTag: 40f7b3ff-f8dc-5cef-b451-66a3d3e749f0
+
+	measure '% contratação direta' = DIVIDE(CALCULATE([Contratações no ano], 'Licitações'[contratacao_direta] = TRUE()), [Contratações no ano])
+		formatString: 0.0%
+		lineageTag: 1e8e07a4-922c-56ff-83bb-d994e84797b2
+
+	measure 'Ano do PCA' = IF(ISFILTERED(PCA[ano_pca]), MAX(PCA[ano_pca]), YEAR(TODAY()))
+		formatString: 0
+		lineageTag: 108869c7-5dd9-5681-85a3-653adbeebcb4
+
+	measure 'Itens do PCA' = VAR a = [Ano do PCA] RETURN CALCULATE(COUNTROWS(PCA), PCA[ano_pca] = a)
+		formatString: #,0
+		lineageTag: f3af4967-3842-5682-9588-96b1d34d4ba5
+
+	measure 'Valor planejado' = VAR a = [Ano do PCA] RETURN CALCULATE(SUM(PCA[valor_total]), PCA[ano_pca] = a)
+		formatString: "R$" #,0
+		lineageTag: 818d1f19-e606-533f-bc63-4601ec61d30e
+
+	measure 'Valor planejado (todos os anos)' = SUM(PCA[valor_total])
+		formatString: "R$" #,0
+		lineageTag: ccc87fa0-f05a-5bae-bd3e-e9cf75e4d939
+
+	measure 'Ano das viagens' = CALCULATE(MAX(Viagens[ano]), ALLSELECTED(Viagens))
+		formatString: 0
+		lineageTag: f518c84d-ade4-53b8-9ca9-5596acb2a4d6
+
+	measure 'Viagens no ano' = VAR a = [Ano das viagens] RETURN CALCULATE(SUM(Viagens[viagens]), Viagens[ano] = a)
+		formatString: #,0
+		lineageTag: ae902322-54c8-5566-ba6e-3175189e2237
+
+	measure 'Gasto com viagens' = VAR a = [Ano das viagens] RETURN CALCULATE(SUM(Viagens[valor_total]), Viagens[ano] = a)
+		formatString: "R$" #,0
+		lineageTag: 68dcd726-c09c-52ad-881b-0ad683621379
+
+	measure '% urgentes' = VAR a = [Ano das viagens] RETURN DIVIDE(CALCULATE(SUM(Viagens[viagens]), Viagens[ano] = a, Viagens[urgente] = "Sim"), CALCULATE(SUM(Viagens[viagens]), Viagens[ano] = a, Viagens[urgente] IN {"Sim", "Não"}))
+		formatString: 0.0%
+		lineageTag: 1ca2c97a-99c3-54d5-90b5-b2020d3aeb73
+
+	measure '% passagem até 10 dias' = VAR a = [Ano das viagens] RETURN DIVIDE(CALCULATE(SUM(Viagens[viagens]), Viagens[ano] = a, Viagens[antecedencia_passagem] IN {"1. até 5 dias", "2. 6 a 10 dias"}), CALCULATE(SUM(Viagens[viagens]), Viagens[ano] = a, Viagens[antecedencia_passagem] IN {"1. até 5 dias", "2. 6 a 10 dias", "3. 11 a 20 dias", "4. 21 a 30 dias", "5. mais de 30 dias"}))
+		formatString: 0.0%
+		lineageTag: a1bd92cd-8f30-50b8-9c6d-97e433693f33
+
+	measure 'Gasto por ano' = SUM(Viagens[valor_total])
+		formatString: "R$" #,0
+		lineageTag: 7900fed9-bcdb-5a98-86d1-c6b8860c484a
+
+	measure 'Viagens ao destino' = VAR a = CALCULATE(MAX(Destinos[ano]), ALLSELECTED(Destinos)) RETURN CALCULATE(SUM(Destinos[viagens]), Destinos[ano] = a)
+		formatString: #,0
+		lineageTag: 67c8e263-5d8f-56db-a899-abc66f4d00f4
+
+	measure Unidades = COUNTROWS(Unidades)
+		formatString: #,0
+		lineageTag: 74c2e758-031e-55ac-b840-02efa9863534
+
+	measure 'Unidades de 1º nível' = CALCULATE(COUNTROWS(Unidades), Unidades[nivel] = 1)
+		formatString: #,0
+		lineageTag: c5e0bf3e-1eb1-5ad3-8eaf-ecc0b2d8411f
+
+	measure 'Superintendências' = CALCULATE(COUNTROWS(Unidades), LEFT(Unidades[sigla], 6) = "Supes-")
+		formatString: #,0
+		lineageTag: 7eed05f2-b195-5d31-bb1e-ff815f890f1c
+
+	measure 'Alterações detectadas' = COUNTROWS('Alterações na estrutura') + 0
+		formatString: #,0
+		lineageTag: cbce3967-1250-5f73-837e-bb7615792209
+
+	measure 'Origem orcamento' = "Dado de origem até " & CALCULATE(MAX(Fontes[referencia]), Fontes[fonte] = "orcamento")
+		lineageTag: cb292e77-4c45-5112-a3b7-581bd05474fe
+
+	measure 'Origem pessoas' = "Dado de origem até " & CALCULATE(MAX(Fontes[referencia]), Fontes[fonte] = "pessoas")
+		lineageTag: 308889be-90b5-5e2e-8cf5-c3f6a2ce6914
+
+	measure 'Origem contratos' = "Dado de origem até " & CALCULATE(MAX(Fontes[referencia]), Fontes[fonte] = "contratos")
+		lineageTag: 3b9951bd-cec4-5bcc-a3e4-3d6c3a2274a8
+
+	measure 'Origem licitacoes' = "Dado de origem até " & CALCULATE(MAX(Fontes[referencia]), Fontes[fonte] = "licitacoes")
+		lineageTag: 9d29b440-17e1-5f07-aaa5-f550da29148d
+
+	measure 'Origem pca' = "Dado de origem até " & CALCULATE(MAX(Fontes[referencia]), Fontes[fonte] = "pca")
+		lineageTag: 14ed4a37-2115-5f0d-9b27-45dbf68af1c6
+
+	measure 'Origem viagens' = "Dado de origem até " & CALCULATE(MAX(Fontes[referencia]), Fontes[fonte] = "viagens")
+		lineageTag: 4e856cb6-fa60-51b0-aef7-9eef8dfd39c8
+
+	measure 'Origem siorg' = "Dado de origem até " & CALCULATE(MAX(Fontes[referencia]), Fontes[fonte] = "siorg")
+		lineageTag: 03a94f6b-523d-56c6-83ea-2cb51a28bdf4
+
+	column Value
+		isHidden
+		lineageTag: 61ce9ce6-7e6e-5bab-ba1f-e7b5dd5eeac9
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Medidas = calculated
+		mode: import
+		source = ROW("Value", BLANK())
+
+	annotation PBI_Id = 989249f8ce705a00be66347d6f7ae4a0

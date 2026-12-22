@@ -1,0 +1,74 @@
+table Destinos
+	lineageTag: d5d28df0-e6a3-50e7-a3e9-e9f3d89235da
+
+	column ano
+		dataType: int64
+		formatString: 0
+		lineageTag: d594f7df-046b-5ac1-aaa2-1ee4030f71b0
+		summarizeBy: none
+		sourceColumn: ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column pais
+		dataType: string
+		lineageTag: 4b5dc837-5507-5857-a18d-87d2c2989ed9
+		summarizeBy: none
+		sourceColumn: pais
+
+		annotation SummarizationSetBy = Automatic
+
+	column uf
+		dataType: string
+		lineageTag: 86c81885-8088-5c91-a732-3ddac3352ad9
+		summarizeBy: none
+		sourceColumn: uf
+
+		annotation SummarizationSetBy = Automatic
+
+	column cidade
+		dataType: string
+		lineageTag: f2837582-615f-5608-827e-3ef6e28af66e
+		summarizeBy: none
+		sourceColumn: cidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column ambito
+		dataType: string
+		lineageTag: 909df53f-d4ad-5259-ba11-438d01f7cacc
+		summarizeBy: none
+		sourceColumn: ambito
+
+		annotation SummarizationSetBy = Automatic
+
+	column trechos
+		dataType: int64
+		formatString: #,0
+		lineageTag: 69baf4de-26cf-544e-9ecb-74842a8cf799
+		summarizeBy: sum
+		sourceColumn: trechos
+
+		annotation SummarizationSetBy = Automatic
+
+	column viagens
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5d0f015e-89ea-5a65-8cd0-fcbff3441f5c
+		summarizeBy: sum
+		sourceColumn: viagens
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Destinos = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://raw.githubusercontent.com/SilencedTunic/painel-gerencial-ibama/dados/viagens/destinos.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    SemVazio = Table.TransformColumns(Cabecalho, List.Transform(Table.ColumnNames(Cabecalho), (c) => {c, each if _ = "" then null else _})),
+				    Tipos = Table.TransformColumnTypes(SemVazio, {{"ano", Int64.Type}, {"pais", type text}, {"uf", type text}, {"cidade", type text}, {"ambito", type text}, {"trechos", Int64.Type}, {"viagens", Int64.Type}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

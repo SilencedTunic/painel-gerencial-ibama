@@ -1,0 +1,93 @@
+table Fontes
+	lineageTag: 97b948bc-ab95-5f6b-83b8-02cf97ed92d9
+
+	column fonte
+		dataType: string
+		lineageTag: c302ba1d-9939-55c8-8a2b-f873241f84c9
+		summarizeBy: none
+		sourceColumn: fonte
+
+		annotation SummarizationSetBy = Automatic
+
+	column situacao
+		dataType: string
+		lineageTag: cc9e467c-f98a-5579-85bc-b546ed0abb10
+		summarizeBy: none
+		sourceColumn: situacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column ultima_tentativa
+		dataType: dateTime
+		formatString: dd/mm/yyyy hh:nn
+		lineageTag: 604877f7-86d3-5958-8052-8017b9dd5ae2
+		summarizeBy: none
+		sourceColumn: ultima_tentativa
+
+		annotation SummarizationSetBy = Automatic
+
+	column ultima_coleta_ok
+		dataType: dateTime
+		formatString: dd/mm/yyyy hh:nn
+		lineageTag: 51b68cb6-31ce-55a8-b5f8-596485efb9c6
+		summarizeBy: none
+		sourceColumn: ultima_coleta_ok
+
+		annotation SummarizationSetBy = Automatic
+
+	column referencia
+		dataType: string
+		lineageTag: 2c060c37-dcdd-50c9-82f0-3d2e96016269
+		summarizeBy: none
+		sourceColumn: referencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column tabelas
+		dataType: int64
+		formatString: #,0
+		lineageTag: 312edfb3-fbe6-5451-a455-5f253179f6da
+		summarizeBy: none
+		sourceColumn: tabelas
+
+		annotation SummarizationSetBy = Automatic
+
+	column linhas
+		dataType: int64
+		formatString: #,0
+		lineageTag: 65c310ff-b455-57e5-9f8d-623b4b3f4815
+		summarizeBy: none
+		sourceColumn: linhas
+
+		annotation SummarizationSetBy = Automatic
+
+	column segundos
+		dataType: int64
+		formatString: #,0
+		lineageTag: d869420a-2fd3-5322-91e7-b0c78991cc89
+		summarizeBy: none
+		sourceColumn: segundos
+
+		annotation SummarizationSetBy = Automatic
+
+	column mensagem
+		dataType: string
+		lineageTag: e30a2d4e-2edd-5903-ad40-7deff4360f90
+		summarizeBy: none
+		sourceColumn: mensagem
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fontes = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://raw.githubusercontent.com/SilencedTunic/painel-gerencial-ibama/dados/_status.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    SemVazio = Table.TransformColumns(Cabecalho, List.Transform(Table.ColumnNames(Cabecalho), (c) => {c, each if _ = "" then null else _})),
+				    Tipos = Table.TransformColumnTypes(SemVazio, {{"fonte", type text}, {"situacao", type text}, {"referencia", type text}, {"tabelas", Int64.Type}, {"linhas", Int64.Type}, {"segundos", Int64.Type}, {"mensagem", type text}}, "en-US"),
+				    Horas = Table.TransformColumns(Tipos, {{"ultima_tentativa", each if _ = null then null else DateTimeZone.RemoveZone(DateTimeZone.FromText(_)), type datetime}, {"ultima_coleta_ok", each if _ = null then null else DateTimeZone.RemoveZone(DateTimeZone.FromText(_)), type datetime}})
+				in
+				    Horas
+
+	annotation PBI_ResultType = Table

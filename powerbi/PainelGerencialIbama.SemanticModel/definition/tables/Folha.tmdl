@@ -1,0 +1,131 @@
+table Folha
+	lineageTag: 4d99cce6-ed71-54e1-83f9-d58ce0fec00d
+
+	column mes
+		dataType: int64
+		formatString: 0
+		lineageTag: 08c02f2d-d827-5795-ae52-15b81d29ff9c
+		summarizeBy: none
+		sourceColumn: mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column categoria
+		dataType: string
+		lineageTag: f085a772-3ffb-5a12-9d61-3fb47270055c
+		summarizeBy: none
+		sourceColumn: categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column grupo_cargo
+		dataType: string
+		lineageTag: 21a25321-e1aa-5c19-9a04-1985cf2e1857
+		summarizeBy: none
+		sourceColumn: grupo_cargo
+
+		annotation SummarizationSetBy = Automatic
+
+	column pessoas
+		dataType: int64
+		formatString: #,0
+		lineageTag: 1d3718ab-505f-5cb4-8e1c-cb99b7bcfd4c
+		summarizeBy: sum
+		sourceColumn: pessoas
+
+		annotation SummarizationSetBy = Automatic
+
+	column pessoas_com_pagamento
+		dataType: int64
+		formatString: #,0
+		lineageTag: e1a9019e-30ff-5e45-a903-0d81d631bcb3
+		summarizeBy: none
+		sourceColumn: pessoas_com_pagamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column remuneracao_basica_bruta
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 2cf4ffb6-0ed4-5725-80a3-1b911efbef03
+		summarizeBy: sum
+		sourceColumn: remuneracao_basica_bruta
+
+		annotation SummarizationSetBy = Automatic
+
+	column gratificacao_natalina
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 85b43d2c-5498-5143-bc29-bb44a898393c
+		summarizeBy: sum
+		sourceColumn: gratificacao_natalina
+
+		annotation SummarizationSetBy = Automatic
+
+	column ferias
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e13dc19f-b2a3-5449-816f-acbf510d96b2
+		summarizeBy: sum
+		sourceColumn: ferias
+
+		annotation SummarizationSetBy = Automatic
+
+	column outras_eventuais
+		dataType: double
+		formatString: #,0.00
+		lineageTag: cfc7c22c-2477-5312-92c8-351deef77fed
+		summarizeBy: sum
+		sourceColumn: outras_eventuais
+
+		annotation SummarizationSetBy = Automatic
+
+	column abate_teto
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e7676b99-64a3-5fdb-9fdf-981f46c8dc8e
+		summarizeBy: sum
+		sourceColumn: abate_teto
+
+		annotation SummarizationSetBy = Automatic
+
+	column remuneracao_apos_deducoes
+		dataType: double
+		formatString: #,0.00
+		lineageTag: fc583ddd-d169-5885-8ebd-4a772492562d
+		summarizeBy: sum
+		sourceColumn: remuneracao_apos_deducoes
+
+		annotation SummarizationSetBy = Automatic
+
+	column verbas_indenizatorias
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 66e413d4-a766-5a3b-9606-5a054953b01c
+		summarizeBy: sum
+		sourceColumn: verbas_indenizatorias
+
+		annotation SummarizationSetBy = Automatic
+
+	column competencia
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 7b130c3e-1075-528b-93c6-86cf302808e8
+		summarizeBy: none
+		sourceColumn: competencia
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Folha = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://raw.githubusercontent.com/SilencedTunic/painel-gerencial-ibama/dados/pessoas/folha.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    SemVazio = Table.TransformColumns(Cabecalho, List.Transform(Table.ColumnNames(Cabecalho), (c) => {c, each if _ = "" then null else _})),
+				    Tipos = Table.TransformColumnTypes(SemVazio, {{"mes", Int64.Type}, {"categoria", type text}, {"grupo_cargo", type text}, {"pessoas", Int64.Type}, {"pessoas_com_pagamento", Int64.Type}, {"remuneracao_basica_bruta", type number}, {"gratificacao_natalina", type number}, {"ferias", type number}, {"outras_eventuais", type number}, {"abate_teto", type number}, {"remuneracao_apos_deducoes", type number}, {"verbas_indenizatorias", type number}}, "en-US"),
+				    Competencia = Table.AddColumn(Tipos, "competencia", each #date(Number.IntegerDivide([mes], 100), Number.Mod([mes], 100), 1), type date)
+				in
+				    Competencia
+
+	annotation PBI_ResultType = Table

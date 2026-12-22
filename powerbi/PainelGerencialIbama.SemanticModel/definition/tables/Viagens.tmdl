@@ -1,0 +1,160 @@
+table Viagens
+	lineageTag: 48351a42-3541-5735-bb2d-e491a86629a1
+
+	column ano
+		dataType: int64
+		formatString: 0
+		lineageTag: eaa84a55-ca6f-529d-a1c6-1c9f3c1a5d4c
+		summarizeBy: none
+		sourceColumn: ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes
+		dataType: int64
+		formatString: 0
+		lineageTag: 3825313b-7b9f-5a64-a435-f432af0d2b10
+		summarizeBy: none
+		sourceColumn: mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_ug
+		dataType: string
+		lineageTag: c791ff71-3877-5957-a45f-117bdd7b0b2a
+		summarizeBy: none
+		sourceColumn: codigo_ug
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_ug
+		dataType: string
+		lineageTag: af8ad11b-c230-5c72-9fba-9451c90c8918
+		summarizeBy: none
+		sourceColumn: nome_ug
+
+		annotation SummarizationSetBy = Automatic
+
+	column uf_unidade
+		dataType: string
+		lineageTag: 4f2ddacd-2297-5481-9982-41482ae126e3
+		summarizeBy: none
+		sourceColumn: uf_unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column situacao
+		dataType: string
+		lineageTag: 0f8e54eb-2007-5709-902e-19d66694600f
+		summarizeBy: none
+		sourceColumn: situacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column urgente
+		dataType: string
+		lineageTag: 90f53e1b-3bd0-5dd6-92c3-3bf86e8fb213
+		summarizeBy: none
+		sourceColumn: urgente
+
+		annotation SummarizationSetBy = Automatic
+
+	column ambito
+		dataType: string
+		lineageTag: 158f4d79-f9dd-5c22-b13d-53393690303d
+		summarizeBy: none
+		sourceColumn: ambito
+
+		annotation SummarizationSetBy = Automatic
+
+	column grupo_cargo
+		dataType: string
+		lineageTag: cec7d596-d41c-5e00-94e4-48f650f7882c
+		summarizeBy: none
+		sourceColumn: grupo_cargo
+
+		annotation SummarizationSetBy = Automatic
+
+	column antecedencia_passagem
+		dataType: string
+		lineageTag: e06d5605-d1ef-5b9f-a9bf-24c263452575
+		summarizeBy: none
+		sourceColumn: antecedencia_passagem
+
+		annotation SummarizationSetBy = Automatic
+
+	column viagens
+		dataType: int64
+		formatString: #,0
+		lineageTag: 6fe3aff1-fe35-50ea-9580-6b042dd72a14
+		summarizeBy: sum
+		sourceColumn: viagens
+
+		annotation SummarizationSetBy = Automatic
+
+	column qtde_diarias
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c0841113-2a04-512b-868e-efff821804f9
+		summarizeBy: sum
+		sourceColumn: qtde_diarias
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_diarias
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b44e5226-f4d3-5682-bc97-03b7a4ebc38f
+		summarizeBy: sum
+		sourceColumn: valor_diarias
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_passagens
+		dataType: double
+		formatString: #,0.00
+		lineageTag: de6a6d05-fd69-5551-9279-fd6f90078b42
+		summarizeBy: sum
+		sourceColumn: valor_passagens
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_outros
+		dataType: double
+		formatString: #,0.00
+		lineageTag: bfeabe2d-d3f0-5f0f-9c2b-de6076079b53
+		summarizeBy: sum
+		sourceColumn: valor_outros
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_devolucao
+		dataType: double
+		formatString: #,0.00
+		lineageTag: afcd9e99-d808-574f-92b0-b51cb9bf6260
+		summarizeBy: sum
+		sourceColumn: valor_devolucao
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_total
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c4126c96-d84b-5173-ab19-a204c7a36945
+		summarizeBy: sum
+		sourceColumn: valor_total
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Viagens = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://raw.githubusercontent.com/SilencedTunic/painel-gerencial-ibama/dados/viagens/viagens_resumo.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    SemVazio = Table.TransformColumns(Cabecalho, List.Transform(Table.ColumnNames(Cabecalho), (c) => {c, each if _ = "" then null else _})),
+				    Tipos = Table.TransformColumnTypes(SemVazio, {{"ano", Int64.Type}, {"mes", Int64.Type}, {"codigo_ug", type text}, {"nome_ug", type text}, {"uf_unidade", type text}, {"situacao", type text}, {"urgente", type text}, {"ambito", type text}, {"grupo_cargo", type text}, {"antecedencia_passagem", type text}, {"viagens", Int64.Type}, {"qtde_diarias", type number}, {"valor_diarias", type number}, {"valor_passagens", type number}, {"valor_outros", type number}, {"valor_devolucao", type number}, {"valor_total", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

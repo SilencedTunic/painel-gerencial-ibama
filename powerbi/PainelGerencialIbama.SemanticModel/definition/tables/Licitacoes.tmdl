@@ -1,0 +1,223 @@
+table 'Licitações'
+	lineageTag: 50c0f247-88dd-5fca-b252-9e84732b3bec
+
+	column numero_controle_pncp
+		dataType: string
+		lineageTag: b8b36fde-67e9-5d23-96e4-6e2278735ad6
+		summarizeBy: none
+		sourceColumn: numero_controle_pncp
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 32b52be7-9b7d-5ada-ad9a-eaa1f09463b2
+		summarizeBy: none
+		sourceColumn: ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column cnpj
+		dataType: string
+		lineageTag: 439f2f28-6ada-523c-84e2-fe267b442be1
+		summarizeBy: none
+		sourceColumn: cnpj
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_uasg
+		dataType: string
+		lineageTag: 210bec27-c2fe-56af-b29d-4e60414168db
+		summarizeBy: none
+		sourceColumn: codigo_uasg
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_uasg
+		dataType: string
+		lineageTag: badc3d2e-626c-5290-b241-3238158522d3
+		summarizeBy: none
+		sourceColumn: nome_uasg
+
+		annotation SummarizationSetBy = Automatic
+
+	column uf
+		dataType: string
+		lineageTag: 9e3cabb7-7df5-5567-972e-f65ce201cd89
+		summarizeBy: none
+		sourceColumn: uf
+
+		annotation SummarizationSetBy = Automatic
+
+	column municipio
+		dataType: string
+		lineageTag: a764addb-38b8-53e8-8004-bc6512fea938
+		summarizeBy: none
+		sourceColumn: municipio
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_modalidade
+		dataType: int64
+		formatString: 0
+		lineageTag: 279a6ecc-e3d8-55aa-bc52-b4a29bd2ff83
+		summarizeBy: none
+		sourceColumn: codigo_modalidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column modalidade
+		dataType: string
+		lineageTag: 67af589b-ecd9-5a62-ad5c-ae87d5694995
+		summarizeBy: none
+		sourceColumn: modalidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column contratacao_direta
+		dataType: boolean
+		lineageTag: 1989e755-57da-5172-b5c4-2bd8ff699d6d
+		summarizeBy: none
+		sourceColumn: contratacao_direta
+
+		annotation SummarizationSetBy = Automatic
+
+	column modo_disputa
+		dataType: string
+		lineageTag: c023f6ef-9212-579d-b375-36d49ce31d67
+		summarizeBy: none
+		sourceColumn: modo_disputa
+
+		annotation SummarizationSetBy = Automatic
+
+	column amparo_legal
+		dataType: string
+		lineageTag: e6977f00-2f66-5534-bc4f-36ab61c50535
+		summarizeBy: none
+		sourceColumn: amparo_legal
+
+		annotation SummarizationSetBy = Automatic
+
+	column srp
+		dataType: boolean
+		lineageTag: 1aaabf89-69cd-5413-8099-1a8b0cb3b8a3
+		summarizeBy: none
+		sourceColumn: srp
+
+		annotation SummarizationSetBy = Automatic
+
+	column numero_compra
+		dataType: string
+		lineageTag: 4c643418-9fbe-54a1-bc4a-ee2531f47199
+		summarizeBy: none
+		sourceColumn: numero_compra
+
+		annotation SummarizationSetBy = Automatic
+
+	column processo
+		dataType: string
+		lineageTag: d714ea9d-5844-5140-8544-ab663be4b37e
+		summarizeBy: none
+		sourceColumn: processo
+
+		annotation SummarizationSetBy = Automatic
+
+	column objeto
+		dataType: string
+		lineageTag: 5b17b884-a3bc-528a-8d24-33afaa21c63f
+		summarizeBy: none
+		sourceColumn: objeto
+
+		annotation SummarizationSetBy = Automatic
+
+	column situacao
+		dataType: string
+		lineageTag: 1892e4d3-8bbd-55b6-8839-0d776acac9ec
+		summarizeBy: none
+		sourceColumn: situacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column existe_resultado
+		dataType: boolean
+		lineageTag: 875539b0-0edc-59c2-8519-1bfa7da6a4b2
+		summarizeBy: none
+		sourceColumn: existe_resultado
+
+		annotation SummarizationSetBy = Automatic
+
+	column orcamento_sigiloso
+		dataType: string
+		lineageTag: f77e8db2-0db8-566b-a51f-7f10bea318d1
+		summarizeBy: none
+		sourceColumn: orcamento_sigiloso
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_publicacao
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: c1e31630-5458-5bc4-a65a-5a526d951a3f
+		summarizeBy: none
+		sourceColumn: data_publicacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_abertura_propostas
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 426b4839-c4bc-5b6f-b3bf-ffe207f1d152
+		summarizeBy: none
+		sourceColumn: data_abertura_propostas
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_encerramento_propostas
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 1556ef51-da62-5bd8-84e6-f7f126fbae98
+		summarizeBy: none
+		sourceColumn: data_encerramento_propostas
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_atualizacao
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 97d6fcae-f7f6-50d2-be5b-531891714629
+		summarizeBy: none
+		sourceColumn: data_atualizacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_estimado
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a4389b76-e4cb-5bcb-89e3-91c3f4bb8203
+		summarizeBy: sum
+		sourceColumn: valor_estimado
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_homologado
+		dataType: double
+		formatString: #,0.00
+		lineageTag: afe49ae1-afda-57f6-bfa3-106560b45279
+		summarizeBy: sum
+		sourceColumn: valor_homologado
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Licitações' = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://raw.githubusercontent.com/SilencedTunic/painel-gerencial-ibama/dados/licitacoes/contratacoes_14133.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    SemVazio = Table.TransformColumns(Cabecalho, List.Transform(Table.ColumnNames(Cabecalho), (c) => {c, each if _ = "" then null else _})),
+				    Tipos = Table.TransformColumnTypes(SemVazio, {{"numero_controle_pncp", type text}, {"ano", Int64.Type}, {"cnpj", type text}, {"codigo_uasg", type text}, {"nome_uasg", type text}, {"uf", type text}, {"municipio", type text}, {"codigo_modalidade", Int64.Type}, {"modalidade", type text}, {"contratacao_direta", type logical}, {"modo_disputa", type text}, {"amparo_legal", type text}, {"srp", type logical}, {"numero_compra", type text}, {"processo", type text}, {"objeto", type text}, {"situacao", type text}, {"existe_resultado", type logical}, {"orcamento_sigiloso", type text}, {"data_publicacao", type date}, {"data_abertura_propostas", type date}, {"data_encerramento_propostas", type date}, {"data_atualizacao", type date}, {"valor_estimado", type number}, {"valor_homologado", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

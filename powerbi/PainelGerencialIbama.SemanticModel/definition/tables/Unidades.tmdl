@@ -1,0 +1,161 @@
+table Unidades
+	lineageTag: 12633d5b-01be-526f-80e0-e6c755bced80
+
+	column codigo
+		dataType: string
+		lineageTag: c104b003-b17e-5dbf-8953-9638aee6169f
+		summarizeBy: none
+		sourceColumn: codigo
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_pai
+		dataType: string
+		lineageTag: b54fc59b-9d7d-5447-81a6-9b9645410f46
+		summarizeBy: none
+		sourceColumn: codigo_pai
+
+		annotation SummarizationSetBy = Automatic
+
+	column sigla
+		dataType: string
+		lineageTag: 2bf15338-c02a-58c9-8dd0-6390edc279e6
+		summarizeBy: none
+		sourceColumn: sigla
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome
+		dataType: string
+		lineageTag: 51bca381-2793-503f-bbe3-f59439a6b353
+		summarizeBy: none
+		sourceColumn: nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo
+		dataType: string
+		lineageTag: f9c608a3-88d9-58fc-b3a9-90b9f68e052b
+		summarizeBy: none
+		sourceColumn: tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_categoria
+		dataType: string
+		lineageTag: d378572a-63b4-577b-ac0c-cba885a64ff6
+		summarizeBy: none
+		sourceColumn: codigo_categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column categoria
+		dataType: string
+		lineageTag: a115b20b-6e8e-5136-bd06-a50d26828642
+		summarizeBy: none
+		sourceColumn: categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column area_atuacao
+		dataType: string
+		lineageTag: 26c8e85b-f55f-551a-a53c-a40aabcc162f
+		summarizeBy: none
+		sourceColumn: area_atuacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column nivel
+		dataType: int64
+		formatString: 0
+		lineageTag: 32f20360-ef99-5c41-a457-aec2fb46c6ab
+		summarizeBy: none
+		sourceColumn: nivel
+
+		annotation SummarizationSetBy = Automatic
+
+	column caminho
+		dataType: string
+		lineageTag: f9490443-ac77-5655-964f-44a0e0b3d0e9
+		summarizeBy: none
+		sourceColumn: caminho
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_nivel1
+		dataType: string
+		lineageTag: 832a5f16-98e9-5238-8964-95039a88eff7
+		summarizeBy: none
+		sourceColumn: codigo_nivel1
+
+		annotation SummarizationSetBy = Automatic
+
+	column sigla_nivel1
+		dataType: string
+		lineageTag: 31bbb201-aab5-5430-98af-3b6577d4f75c
+		summarizeBy: none
+		sourceColumn: sigla_nivel1
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_nivel1
+		dataType: string
+		lineageTag: 2edbafec-3d09-55cf-8302-2a274e8de1a8
+		summarizeBy: none
+		sourceColumn: nome_nivel1
+
+		annotation SummarizationSetBy = Automatic
+
+	column uf
+		dataType: string
+		lineageTag: c877add4-97f0-53c0-930c-1f357cee0e13
+		summarizeBy: none
+		sourceColumn: uf
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_ibge_municipio
+		dataType: string
+		lineageTag: d57e07dc-d229-593b-9e9f-825cc880fa77
+		summarizeBy: none
+		sourceColumn: codigo_ibge_municipio
+
+		annotation SummarizationSetBy = Automatic
+
+	column normatizacao
+		dataType: string
+		lineageTag: 9c012baa-393a-5e34-ae89-3fc6fbd69c0c
+		summarizeBy: none
+		sourceColumn: normatizacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column versao
+		dataType: string
+		lineageTag: 40604341-0299-5afc-befb-9a3077c55db4
+		summarizeBy: none
+		sourceColumn: versao
+
+		annotation SummarizationSetBy = Automatic
+
+	column vigente_desde
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: f23e6f5b-4a6e-5991-b64d-02926c1dec6f
+		summarizeBy: none
+		sourceColumn: vigente_desde
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Unidades = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://raw.githubusercontent.com/SilencedTunic/painel-gerencial-ibama/dados/siorg/unidades.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    SemVazio = Table.TransformColumns(Cabecalho, List.Transform(Table.ColumnNames(Cabecalho), (c) => {c, each if _ = "" then null else _})),
+				    Tipos = Table.TransformColumnTypes(SemVazio, {{"codigo", type text}, {"codigo_pai", type text}, {"sigla", type text}, {"nome", type text}, {"tipo", type text}, {"codigo_categoria", type text}, {"categoria", type text}, {"area_atuacao", type text}, {"nivel", Int64.Type}, {"caminho", type text}, {"codigo_nivel1", type text}, {"sigla_nivel1", type text}, {"nome_nivel1", type text}, {"uf", type text}, {"codigo_ibge_municipio", type text}, {"normatizacao", type text}, {"versao", type text}, {"vigente_desde", type date}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
