@@ -180,3 +180,21 @@ def test_divisao_que_nao_cobre_tudo_e_detectada(monkeypatch):
     with pytest.raises(comum.DivisaoIncompleta):
         buscar_compras("url", {}, divisor=comum.dividir_por_valores("uasg", ["A"]))  # falta a UASG B
     assert len(buscar_compras("url", {}, divisor=comum.dividir_por_valores("uasg", ["A", "B"]))) == 700
+
+
+def test_download_repete_405_passageiro_e_reconhece_ausente(monkeypatch, tmp_path):
+    class Resp:
+        def __init__(self, status):
+            self.status_code, self.url = status, "https://x/arquivo.zip"
+        def __enter__(self):
+            return self
+        def __exit__(self, *a):
+            return False
+        def iter_content(self, n):
+            yield b"PK"
+    respostas = iter([405, 200])
+    monkeypatch.setattr(comum.SESSAO, "get", lambda *a, **k: Resp(next(respostas)))
+    monkeypatch.setattr(comum.time, "sleep", lambda s: None)
+    assert comum.baixar_arquivo("https://x", tmp_path / "a.zip") == "https://x/arquivo.zip"
+    monkeypatch.setattr(comum.SESSAO, "get", lambda *a, **k: Resp(403))
+    assert comum.baixar_arquivo("https://x", tmp_path / "b.zip") is None

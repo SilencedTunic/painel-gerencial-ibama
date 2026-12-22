@@ -32,9 +32,7 @@ from collections import defaultdict
 from datetime import date, datetime
 from pathlib import Path
 
-import requests
-
-from .comum import SESSAO, ErroFonte, Saida, hoje, ler_csv
+from .comum import ErroFonte, Saida, baixar_arquivo, hoje, ler_csv
 
 URL = "https://portaldatransparencia.gov.br/download-de-dados/servidores/{mes}_Servidores_SIAPE"
 ORGAO_SIAPE = "40701"
@@ -128,17 +126,8 @@ def mes_anterior(mes: str, n: int = 1) -> str:
 
 def baixar(mes: str, pasta: Path) -> Path | None:
     destino = pasta / f"servidores_{mes}.zip"
-    try:
-        with SESSAO.get(URL.format(mes=mes), stream=True, timeout=(30, 600)) as r:
-            if r.status_code in (403, 404):
-                return None
-            if r.status_code != 200:
-                raise ErroFonte(f"download de servidores {mes}: HTTP {r.status_code}")
-            with destino.open("wb") as f:
-                for bloco in r.iter_content(1 << 20):
-                    f.write(bloco)
-    except requests.RequestException as e:
-        raise ErroFonte(f"download de servidores {mes}: {type(e).__name__}: {e}") from e
+    if baixar_arquivo(URL.format(mes=mes), destino) is None:
+        return None
     if not zipfile.is_zipfile(destino):
         raise ErroFonte(f"download de servidores {mes} não é um zip")
     return destino
@@ -257,7 +246,11 @@ def coletar(contexto: dict) -> list[Saida]:
         if carga:
             fila += [(mes_anterior(mais_recente[0], n), None) for n in range(1, MESES_CARGA_INICIAL)]
         for mes, caminho in fila:
-            caminho = caminho or baixar(mes, Path(tmp))
+            try:
+                caminho = caminho or baixar(mes, Path(tmp))
+            except ErroFonte as e:  # mês antigo da carga inicial: avisa e segue com os outros
+                obs.append(f"aviso: {mes} não baixou ({e})")
+                continue
             if not caminho:
                 obs.append(f"aviso: arquivo de {mes} não encontrado")
                 continue

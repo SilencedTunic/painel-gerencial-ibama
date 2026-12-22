@@ -32,9 +32,7 @@ from collections import defaultdict
 from datetime import date, datetime
 from pathlib import Path
 
-import requests
-
-from .comum import SESSAO, ErroFonte, Saida, hoje, ler_csv
+from .comum import ErroFonte, Saida, baixar_arquivo, hoje, ler_csv
 
 URL = "https://portaldatransparencia.gov.br/download-de-dados/viagens/{ano}"
 ORGAO = "20701"
@@ -91,18 +89,10 @@ def faixa_antecedencia(dias: int | None) -> str:
 def baixar(ano: int, pasta: Path) -> tuple[Path, str] | None:
     """Baixa o zip do ano; devolve (arquivo, data da base) ou None se o ano não existe no Portal."""
     destino = pasta / f"viagens_{ano}.zip"
-    try:
-        with SESSAO.get(URL.format(ano=ano), stream=True, timeout=(30, 600), allow_redirects=True) as r:
-            if r.status_code == 404:
-                return None
-            if r.status_code != 200:
-                raise ErroFonte(f"download de viagens {ano}: HTTP {r.status_code}")
-            with destino.open("wb") as f:
-                for bloco in r.iter_content(1 << 20):
-                    f.write(bloco)
-            m = re.search(r"(\d{8})_Viagens\.zip", r.url)
-    except requests.RequestException as e:
-        raise ErroFonte(f"download de viagens {ano}: {type(e).__name__}: {e}") from e
+    url_final = baixar_arquivo(URL.format(ano=ano), destino, ausente=(404,))
+    if url_final is None:
+        return None
+    m = re.search(r"(\d{8})_Viagens\.zip", url_final)
     if not zipfile.is_zipfile(destino):
         raise ErroFonte(f"download de viagens {ano} não é um zip (portal fora do ar ou página de erro)")
     base = f"{m.group(1)[:4]}-{m.group(1)[4:6]}-{m.group(1)[6:]}" if m else ""

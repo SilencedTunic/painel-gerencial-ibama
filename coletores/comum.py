@@ -265,3 +265,34 @@ def gravar_csv(caminho: Path, linhas: list[dict], colunas: list[str]) -> None:
         for linha in linhas:
             w.writerow({c: ("" if linha.get(c) is None else linha.get(c)) for c in colunas})
     os.replace(tmp, caminho)
+
+
+ESPERAS_DOWNLOAD = (30, 60, 120)
+
+
+def baixar_arquivo(url: str, destino: Path, ausente=(403, 404)) -> str | None:
+    """Baixa um arquivo grande em blocos. Devolve a URL final (após redirecionamentos) ou None se ausente.
+
+    O Portal da Transparência responde 405 ou 5xx de passagem depois de rajadas de downloads
+    (405 em 202412 no meio de uma carga de 24 meses, em 22/12/2026; o mesmo arquivo baixou em seguida):
+    repete com espera antes de desistir.
+    """
+    esperas = list(ESPERAS_DOWNLOAD)
+    while True:
+        try:
+            with SESSAO.get(url, stream=True, timeout=(30, 600)) as r:
+                if r.status_code in ausente:
+                    return None
+                if r.status_code == 200:
+                    with destino.open("wb") as f:
+                        for bloco in r.iter_content(1 << 20):
+                            f.write(bloco)
+                    return r.url
+                motivo = f"HTTP {r.status_code}"
+        except requests.RequestException as e:
+            motivo = f"{type(e).__name__}: {e}"
+        if not esperas:
+            raise ErroFonte(f"download de {url}: {motivo}")
+        espera = esperas.pop(0)
+        print(f"  aviso: download {motivo}; nova tentativa em {espera} s", flush=True)
+        time.sleep(espera)
