@@ -6,7 +6,7 @@ Repositório público: `SilencedTunic/painel-gerencial-ibama`.
 ## O que é
 
 Painel gerencial aberto a todo o Ibama (link público), só com dados públicos: orçamento, pessoas,
-licitações, contratos, PCA, Diário Oficial, Siorg e viagens; numa 2ª fase, a atividade-fim (autos de
+licitações, contratos, PCA, Siorg e viagens; numa 2ª fase, a atividade-fim (autos de
 infração, embargos, multas, licenças, LAI).
 
 **Regra central: a atualização diária é 100% Python + GitHub Actions, sem IA.** Agentes e skills servem
@@ -102,11 +102,11 @@ Painel público: fornecedor pessoa física sai com CPF mascarado (`***.456.789-*
 
 - Chave do Portal da Transparência: segredo `PORTAL_API_KEY`, aceita desde 22/12/2026. Só existe no Actions: o coletor de orçamento não roda localmente sem ela.
 - Orçamento: `valExecutado` do endpoint orcamento-despesa sem definição oficial confirmada; o acompanhamento diário só ganha "mesma data do ano anterior" depois de um ano de retratos.
-- DOU: a Leitura do Jornal não entrega mais `<script id="params">`; avaliar página nova ou INLABS.
+- DOU: fora do escopo por decisão de Adriano (22/12/2026). Se voltar: a Leitura do Jornal não entrega mais `<script id="params">`; caminho provável é o INLABS.
 - Siorg: a API não expõe histórico nem cargos por unidade; as alterações só são detectadas a partir do 1º retrato publicado (22/12/2026). O endpoint `orgao-entidade/completa` ignora o filtro (devolve todos os órgãos).
 - Viagens: antecedência medida pela 1ª emissão de passagem ("Sem passagem" ou "Sem data de emissão"); em 2019 o Portal não marca urgência (todas "NÃO") nem data de emissão: publicado como "Sem informação"; o ano anterior só é recoletado até março (carga inicial: desde 2019).
 - Pessoas: abono de permanência e aposentados não estão no arquivo de servidores ativos (há downloads próprios de aposentados e pensionistas); "saídas" só por saldo entre meses (não se guarda id de servidor).
-- Próxima fonte: DOU (INLABS). Depois: Power BI (PBIP + tema pela skill `ibama-visual-identity`).
+- Próximo passo: Power BI (PBIP + tema pela skill `ibama-visual-identity`).
 - Códigos do PCA sem tabela oficial confirmada (categoria, prioridade, status): publicados sem rótulo.
 
 ## Convenções
