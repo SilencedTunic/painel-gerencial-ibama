@@ -115,6 +115,8 @@ def conferir_quedas(anteriores: list[dict], novas: list[dict], anos: list[int], 
 def coletar(contexto: dict) -> list[Saida]:
     # todos os CNPJs da raiz, sem filtrar por unidade no PNCP (o 0021-56 não tem e publica)
     cnpjs = [c["cnpj"] for c in contexto["cnpjs"]]
+    if not cnpjs:
+        raise ErroFonte("cadastro de CNPJs do Ibama vazio; rode a fonte 'cadastro' primeiro")
     anos = anos_a_coletar(contexto.get("carga_inicial", False))
     novas = []
     for ano in anos:

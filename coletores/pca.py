@@ -15,7 +15,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from .comum import COMPRAS, Saida, buscar_compras, data_iso, dividir_por_valores, hoje, ler_csv
+from .comum import COMPRAS, ErroFonte, Saida, buscar_compras, data_iso, dividir_por_valores, hoje, ler_csv
 
 ARQUIVO = "pca/pca_itens.csv"
 TIPO_ITEM = {"M": "Material", "S": "Serviço"}
@@ -74,6 +74,8 @@ def anos_a_coletar(carga_inicial: bool) -> list[int]:
 def coletar(contexto: dict) -> list[Saida]:
     # todos os CNPJs da raiz, sem filtrar por unidade no PNCP (o 0021-56 não tem e publica)
     cnpjs = [c["cnpj"] for c in contexto["cnpjs"]]
+    if not cnpjs:
+        raise ErroFonte("cadastro de CNPJs do Ibama vazio; rode a fonte 'cadastro' primeiro")
     uf_por_uasg = {u["codigo_uasg"]: u["uf"] for u in contexto.get("uasgs", [])}
     anos = anos_a_coletar(contexto.get("carga_inicial", False))
     # se um CNPJ tiver mais de 500 itens no ano, a consulta é repetida UASG a UASG

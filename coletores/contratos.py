@@ -1,7 +1,8 @@
 """Contratos vigentes do Ibama (Compras.gov.br, módulo contratos).
 
-Recorte: todo contrato cuja vigência final é hoje ou depois, qualquer que seja o ano de assinatura
-(pedido de Adriano, 22/12/2026). Uma única consulta pelo órgão SIASG 20701 cobre todas as UASGs.
+Recorte: só o Ibama (Sede e Superintendências). Todo contrato cuja vigência final é hoje ou depois,
+qualquer que seja o ano de assinatura (pedido de Adriano, 22/12/2026). A consulta percorre todos os
+órgãos SIASG do Ibama descobertos no cadastro (20701 e os das Superintendências que migraram).
 
 Regras:
 - contratos marcados como excluídos (contratoExcluido) são descartados;
@@ -123,10 +124,16 @@ def coletar(contexto: dict) -> list[Saida]:
     # nome e UF da UG vêm do cadastro de UASGs: nos contratos a API às vezes traz o nome de outra
     # unidade (ex.: nomeOrgao "SUPERINT RS" num contrato da UG de Santa Catarina)
     cadastro_ug = {u["codigo_uasg"]: u for u in contexto.get("uasgs", [])}
-    brutos = buscar_compras(f"{COMPRAS}/modulo-contratos/1.2_consultarContratos_FimVigencia",
-                            {"codigoOrgao": ORGAO_SIASG, "dataVigenciaFinalMin": ref.isoformat(),
-                             "dataVigenciaFinalMax": VIGENCIA_MAXIMA},
-                            divisor=dividir_por_data("dataVigenciaFinalMin", "dataVigenciaFinalMax"))
+    # todos os órgãos SIASG do Ibama: Superintendências estão migrando para códigos próprios
+    # (MT = 91343, RJ = 59457); o 20701 sempre entra
+    orgaos = sorted({ORGAO_SIASG} | {int(o["codigo_orgao"]) for o in contexto.get("orgaos", [])
+                                     if str(o.get("codigo_orgao", "")).isdigit()})
+    brutos = []
+    for orgao in orgaos:
+        brutos += buscar_compras(f"{COMPRAS}/modulo-contratos/1.2_consultarContratos_FimVigencia",
+                                 {"codigoOrgao": orgao, "dataVigenciaFinalMin": ref.isoformat(),
+                                  "dataVigenciaFinalMax": VIGENCIA_MAXIMA},
+                                 divisor=dividir_por_data("dataVigenciaFinalMin", "dataVigenciaFinalMax"))
     vistos, linhas = set(), []
     for c in brutos:
         t = transformar(c, cadastro_ug, ref)

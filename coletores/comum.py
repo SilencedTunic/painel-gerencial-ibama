@@ -31,7 +31,10 @@ CNPJ_RAIZ = "03659166"
 CNPJ_ORGAO_UASG = "03659166002156"  # cnpjCpfOrgao das UASGs do órgão 20701
 SIORG_IBAMA = 1812
 
-PAUSA_ENTRE_CHAMADAS = float(os.environ.get("PAUSA_ENTRE_CHAMADAS", "0.2"))
+PAUSA_ENTRE_CHAMADAS = float(os.environ.get("PAUSA_ENTRE_CHAMADAS", "0.5"))
+# Limite de taxa (HTTP 429): a API do Compras.gov.br freia rajadas de chamadas sem informar o limite
+# nem Retry-After (visto em 22/12/2026). Espera crescente, sem acionar o disjuntor.
+ESPERAS_429 = (15, 30, 60, 120, 240)
 
 
 def hoje() -> date:
@@ -47,7 +50,7 @@ def criar_sessao() -> requests.Session:
     retry = Retry(
         total=5,
         backoff_factor=2,  # 2, 4, 8, 16, 32 s
-        status_forcelist=(429, 500, 502, 503, 504),
+        status_forcelist=(500, 502, 503, 504),  # 429 tem tratamento próprio em get_json
         allowed_methods=("GET", "HEAD"),
         respect_retry_after_header=True,
     )
@@ -86,13 +89,33 @@ class Saida:
     extra: dict = field(default_factory=dict)
 
 
+# Disjuntor: servidor que esgotou as tentativas fica "fora" até o fim da execução. Sem isso, um portal
+# fora do ar (o PNCP caiu em 22/12/2026) custa ~1 min de esperas por chamada e trava a coleta inteira.
+SERVIDORES_FORA: dict[str, str] = {}
+
+
+def _servidor(url: str) -> str:
+    return url.split("/")[2] if "://" in url else url
+
+
 def get_json(url: str, params: dict | None = None, timeout: int = 120):
     """GET que devolve o JSON, None para 204 (sem conteúdo) e levanta ErroFonte no resto."""
-    time.sleep(PAUSA_ENTRE_CHAMADAS)
-    try:
-        r = SESSAO.get(url, params=params, timeout=timeout)
-    except requests.RequestException as e:
-        raise ErroFonte(f"{type(e).__name__} em {url}: {e}") from e
+    servidor = _servidor(url)
+    if servidor in SERVIDORES_FORA:
+        raise ErroFonte(f"{servidor} fora do ar nesta execução ({SERVIDORES_FORA[servidor]})")
+    for espera in (*ESPERAS_429, None):
+        time.sleep(PAUSA_ENTRE_CHAMADAS)
+        try:
+            r = SESSAO.get(url, params=params, timeout=timeout)
+        except requests.RequestException as e:
+            SERVIDORES_FORA[servidor] = type(e).__name__
+            raise ErroFonte(f"{type(e).__name__} em {url}: {e}") from e
+        if r.status_code != 429:
+            break
+        if espera is None:
+            raise ErroFonte(f"HTTP 429 persistente em {url} (limite de taxa)")
+        print(f"  aviso: limite de taxa em {servidor}; aguardando {espera} s", flush=True)
+        time.sleep(espera)
     if r.status_code == 204 or (r.status_code == 200 and not r.content.strip()):
         return None
     if r.status_code != 200:

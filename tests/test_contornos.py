@@ -110,3 +110,35 @@ def test_validacao_recusa_queda_brusca(tmp_path: Path):
 def test_validacao_recusa_vazio(tmp_path: Path):
     ok, motivo = validar(Saida("t.csv", [], ["a"], minimo_linhas=1), tmp_path)
     assert not ok and "mínimo" in motivo
+
+
+def test_disjuntor_para_de_chamar_servidor_fora(monkeypatch):
+    chamadas = []
+
+    def falha(*a, **k):
+        chamadas.append(1)
+        raise comum.requests.ConnectionError("recusado")
+
+    monkeypatch.setattr(comum.SESSAO, "get", falha)
+    comum.SERVIDORES_FORA.clear()
+    for _ in range(3):
+        with pytest.raises(ErroFonte):
+            comum.get_json("https://exemplo.gov.br/api")
+    assert len(chamadas) == 1
+    comum.SERVIDORES_FORA.clear()
+
+
+def test_limite_de_taxa_espera_e_nao_aciona_disjuntor(monkeypatch):
+    class Resp:
+        def __init__(self, status):
+            self.status_code, self.content, self.text = status, b'{"ok": 1}', '{"ok": 1}'
+
+        def json(self):
+            return {"ok": 1}
+
+    respostas = iter([Resp(429), Resp(429), Resp(200)])
+    monkeypatch.setattr(comum.SESSAO, "get", lambda *a, **k: next(respostas))
+    monkeypatch.setattr(comum, "ESPERAS_429", (0, 0, 0))
+    comum.SERVIDORES_FORA.clear()
+    assert comum.get_json("https://exemplo.gov.br/api") == {"ok": 1}
+    assert not comum.SERVIDORES_FORA

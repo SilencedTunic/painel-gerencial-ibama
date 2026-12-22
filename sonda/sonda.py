@@ -56,6 +56,8 @@ def testar_json(nome, url, params=None, headers=None, minimo=1):
         n = _contar(corpo)
         ok = r.status_code == 200 and n is not None and n >= minimo
         obs = "" if ok else (r.text[:160].replace("\n", " ") if r.status_code != 200 else "contagem abaixo do mínimo")
+        if ok and os.environ.get("SONDA_AMOSTRA") and isinstance(corpo, list) and corpo:
+            obs = json.dumps(corpo[0], ensure_ascii=False)[:400]
         return {"fonte": nome, "ok": ok, "http": r.status_code, "registros": n, "seg": seg, "obs": obs}
     except Exception as e:  # rede, timeout, JSON inválido
         return {"fonte": nome, "ok": False, "http": None, "registros": None,
@@ -160,10 +162,19 @@ def main():
     if chave:
         h = {"chave-api-dados": chave}
         testes += [
-            lambda: testar_json("Portal API: órgão SIAFI 44201", f"{PORTAL_API}/orgaos-siafi",
-                                {"codigo": "44201", "pagina": 1}, h),
-            lambda: testar_json(f"Portal API: despesas por órgão {ano}", f"{PORTAL_API}/despesas/por-orgao",
-                                {"ano": ano, "orgao": "44201", "pagina": 1}, h),
+            lambda: testar_json("Portal API: órgãos SIAFI com 'MEIO AMBIENTE'", f"{PORTAL_API}/orgaos-siafi",
+                                {"descricao": "Recursos Naturais", "pagina": 1}, h),
+            lambda: testar_json("Portal API: órgão SIAFI 20701", f"{PORTAL_API}/orgaos-siafi",
+                                {"codigo": "20701", "pagina": 1}, h),
+            lambda: testar_json(f"Portal API: despesas por órgão {ano} (orgao=20701)",
+                                f"{PORTAL_API}/despesas/por-orgao", {"ano": ano, "orgao": "20701", "pagina": 1}, h),
+            lambda: testar_json(f"Portal API: despesas por órgão {ano} (orgaoSuperior=44000)",
+                                f"{PORTAL_API}/despesas/por-orgao",
+                                {"ano": ano, "orgaoSuperior": "44000", "pagina": 1}, h),
+            lambda: testar_json(f"Portal API: orçamento-despesa {ano} (UO 44201)", f"{PORTAL_API}/orcamento-despesa",
+                                {"ano": ano, "codUnidadeOrcamentaria": "44201", "pagina": 1}, h),
+            lambda: testar_json(f"Portal API: servidores por órgão (exercício 20701)",
+                                f"{PORTAL_API}/servidores/por-orgao", {"orgaoExercicio": "20701", "pagina": 1}, h),
         ]
     else:
         testes.append(lambda: {"fonte": "Portal API (orçamento)", "ok": False, "http": None, "registros": None,

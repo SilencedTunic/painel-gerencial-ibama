@@ -51,6 +51,14 @@ Teste local grava fora do OneDrive (ex.: scratchpad), nunca em `dados/` dentro d
 | `sonda/sonda.py` | teste de acesso a todas as fontes (workflow "Sonda das fontes") |
 | `tests/` | testes dos contornos, sem rede |
 
+## Recorte: só o Ibama (Sede e Superintendências)
+
+Regra de Adriano: todos os dados são cortados para o Ibama, e só ele. A âncora é a **raiz do CNPJ
+03659166**, que identifica a pessoa jurídica do Ibama. Órgãos SIASG, UASGs e CNPJs de filial são
+descobertos a partir dela a cada execução, porque as Superintendências têm UASGs próprias e algumas
+estão migrando para órgão SIASG próprio. Unidades antigas que hoje são do ICMBio aparecem só como
+UASGs inativas (tipo "Unidade de conservação (antiga, hoje no ICMBio)").
+
 ## Códigos do Ibama (confirmados nas fontes em 22/12/2026)
 
 Siorg **1812** · órgão SIASG **20701** · UO **44201** · CNPJ raiz **03659166** (dezenas de filiais) ·
@@ -72,6 +80,9 @@ Achados ao testar com dados reais. Toda mudança nos coletores deve preservar es
 | 8 | Resposta vazia indevida (200 sem itens, 204) em instabilidade | possível; não distinguível de "não há" numa chamada isolada | validação de queda total (> 30%) e trava por CNPJ: quem tinha 20+ contratações no ano e zera faz a fonte falhar |
 | 9 | Valores e datas incoerentes | valor acumulado 13x o global; categoria "A definir" | coluna `alerta_qualidade`; o dado de origem não é alterado |
 | 10 | Chave de negócio do PCA não é única | 344 itens, 285 combinações órgão/ano/UASG/artefato/item | chave = hash do registro bruto |
+| 11 | Superintendências migrando para órgão SIASG próprio | MT virou órgão 91343 (CNPJ 0013-46) em 19/12/2025; RJ virou 59457 (CNPJ 0017-70) em 21/12/2026; nenhuma das duas aparecia no cadastro pelo órgão 20701 | cadastro descobre a cada execução todos os órgãos cujo CNPJ tem a raiz 03659166 e as UASGs de cada um; contratos consultam todos esses órgãos; aviso de "unidade fora do cadastro" no status |
+| 12 | Limite de taxa sem aviso | HTTP 429 em rajadas, sem cabeçalho Retry-After | pausa de 0,5 s entre chamadas; no 429, espera de 15 s a 4 min, sem acionar o disjuntor |
+| 13 | PNCP instável | cadastro de órgãos respondeu 503 ao Actions e ficou fora do ar em 22/12/2026 | disjuntor por servidor (após esgotar tentativas, não chama mais nesta execução); cadastro segue com SIASG, UASGs e a lista de CNPJs da versão anterior |
 
 Outros: a API do PNCP responde 204 para "sem conteúdo" e 404 para "órgão sem unidades" (tratados como
 vazio). Acentos chegam em UTF-8; "�" no terminal do Windows é só exibição.

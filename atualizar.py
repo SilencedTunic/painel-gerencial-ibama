@@ -43,7 +43,31 @@ def carregar_contexto(dir_dados: Path, carga_inicial: bool) -> dict:
         "carga_inicial": carga_inicial,
         "uasgs": ler_csv(dir_dados / "cadastro/uasgs.csv"),
         "cnpjs": ler_csv(dir_dados / "cadastro/cnpjs_ibama.csv"),
+        "orgaos": ler_csv(dir_dados / "cadastro/orgaos_siasg.csv"),
     }
+
+
+def conferir_cobertura(nome: str, saidas: list, contexto: dict) -> list[str]:
+    """Avisa quando uma linha aponta para unidade fora do cadastro do Ibama (Sede e Superintendências).
+
+    Não descarta a linha: o recorte já é garantido na consulta (órgãos e CNPJs do Ibama). O aviso
+    indica que o cadastro precisa ser revisto (ex.: Superintendência que migrou de órgão SIASG).
+    """
+    if nome == "cadastro":
+        return []
+    cadastro = {u["codigo_uasg"] for u in contexto.get("uasgs", [])}
+    fora = {}
+    for s in saidas:
+        for l in s.linhas:
+            cod = str(l.get("codigo_uasg") or l.get("codigo_ug") or "")
+            if cod and cod not in cadastro:
+                fora[cod] = fora.get(cod, 0) + 1
+    if not fora:
+        return []
+    lista = ", ".join(f"{c} ({n})" for c, n in sorted(fora.items(), key=lambda x: -x[1])[:10])
+    aviso = f"unidades fora do cadastro do Ibama: {lista}"
+    print(f"  [{nome}] aviso: {aviso}", flush=True)
+    return [aviso]
 
 
 def rodar_fonte(nome: str, contexto: dict, dir_dados: Path, status_anterior: dict) -> dict:
@@ -53,13 +77,14 @@ def rodar_fonte(nome: str, contexto: dict, dir_dados: Path, status_anterior: dic
             "ultima_coleta_ok": status_anterior.get("ultima_coleta_ok", "")}
     try:
         funcao = FONTES[nome]
-        saidas = funcao() if nome == "cadastro" else funcao(contexto)
+        saidas = funcao(contexto)
     except Exception as e:
         traceback.print_exc()
         return {**base, "situacao": "erro", "segundos": round(time.time() - inicio),
                 "mensagem": f"{type(e).__name__}: {e}"[:500]}
 
     recusas, gravadas, linhas = [], [], 0
+    avisos = conferir_cobertura(nome, saidas, contexto)
     for s in saidas:
         ok, motivo = validar(s, dir_dados)
         print(f"  [{nome}] {s.arquivo}: {'OK' if ok else 'RECUSADA'} ({motivo}) {s.observacao}", flush=True)
@@ -78,7 +103,8 @@ def rodar_fonte(nome: str, contexto: dict, dir_dados: Path, status_anterior: dic
             "ultima_coleta_ok": agora if not recusas else base["ultima_coleta_ok"],
             "referencia": max((s.referencia for s in saidas), default=""),
             "tabelas": len(gravadas), "linhas": linhas, "segundos": round(time.time() - inicio),
-            "mensagem": "; ".join(recusas)[:500]}
+            "mensagem": "; ".join(recusas + avisos + sorted({s.observacao for s in saidas
+                                                              if s.observacao and nome == "cadastro"}))[:500]}
 
 
 def main() -> int:
