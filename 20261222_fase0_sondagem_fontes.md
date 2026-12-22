@@ -29,6 +29,16 @@ Consequência: **não filtrar por um único CNPJ.** Contratos filtram por órgã
 | Orçamento | API Portal da Transparência (`/despesas/por-orgao`, `/orcamento-despesa`) | Responde 401 sem chave: **precisa da chave de Adriano**. |
 | DOU | `in.gov.br/leiturajornal` | Redireciona (302) sem navegador; manter Playwright ou INLABS (precisa de login). |
 
+## Resultado no GitHub Actions (22/12/2026, execução 51166282660)
+
+Idêntico ao teste local: as 10 consultas que funcionam no PC também funcionam no Actions (IP dos EUA);
+nenhuma fonte bloqueia acesso estrangeiro. Pendentes nos dois ambientes:
+- **Portal da Transparência (orçamento):** falta cadastrar o segredo `PORTAL_API_KEY`.
+- **DOU:** a Leitura do Jornal não entrega mais o `<script id="params">` (timeout também no PC). A `ferramenta_dou`
+  do `status_presidencia` provavelmente parou pelo mesmo motivo. Próximo passo: investigar a página nova ou usar o INLABS.
+
+Decisão: **coleta toda no GitHub Actions**; o fallback local (Agendador de Tarefas) fica sem uso por enquanto.
+
 ## Observações técnicas
 
 - Acentos chegam corretos em UTF-8; o "�" visto no terminal é só exibição do Windows.
