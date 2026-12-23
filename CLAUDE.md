@@ -139,7 +139,7 @@ Painel público: fornecedor pessoa física sai com CPF mascarado (`***.456.789-*
 - Viagens: antecedência medida pela 1ª emissão de passagem ("Sem passagem" ou "Sem data de emissão"); em 2019 o Portal não marca urgência (todas "NÃO") nem data de emissão: publicado como "Sem informação"; o ano anterior só é recoletado até março (carga inicial: desde 2019).
 - Área: aproximada (UASG pelo tipo e UF, sem separar diretorias da Sede; SIAPE por nome abreviado, cerca de 3% "Não identificada" em 11/2026). Cobertura no status de pessoas.
 - Pessoas: abono de permanência e aposentados não estão no arquivo de servidores ativos (há downloads próprios de aposentados e pensionistas); "saídas" só por saldo entre meses (não se guarda id de servidor).
-- Power BI: 2ª versão (modelo em estrela, nove páginas) aberta no Desktop com dados reais em 22/12/2026; números conferidos contra os CSVs (orçamento, pessoas, contratos, licitações, viagens). Falta publicar.
+- Power BI: 2ª versão (modelo em estrela, nove páginas) aberta no Desktop com dados reais em 22/12/2026; números conferidos contra os CSVs (orçamento, pessoas, contratos, licitações, viagens). Publicada no "Meu workspace" de Adriano em 23/12/2026; faltam no Service a credencial Anônima, a atualização agendada e o "Publicar na Web".
 - Execução mensal: na carga inicial o Portal recusou 6 meses (entre eles janeiro de 2016, 2020, 2022 e 2024, que concentram a maior parte do empenho do ano); até a execução diária recuperá-los, esses anos ficam incompletos na série mensal (a série anual não é afetada).
 - Códigos do PCA sem tabela oficial confirmada (categoria, prioridade, status): publicados sem rótulo.
 
