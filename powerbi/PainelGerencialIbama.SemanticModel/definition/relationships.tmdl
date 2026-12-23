@@ -110,3 +110,19 @@ relationship 0e40fe50-d3ac-51d2-b222-6b50b7ece57c
 relationship 087ecea8-ac42-53f3-b25f-17d2ba901cf5
 	fromColumn: 'Arrecadação'.competencia
 	toColumn: 'Calendário'.data
+
+relationship fabb1896-b77a-5c79-87af-f0d9d50fbe56
+	fromColumn: LAI.competencia
+	toColumn: 'Calendário'.data
+
+relationship 08108c05-023b-516e-a16a-fd688e4e4b95
+	fromColumn: Sinaflor.competencia
+	toColumn: 'Calendário'.data
+
+relationship 53e9a4d0-d776-5280-9ca5-9b99f9af8c37
+	fromColumn: Sinaflor.uf
+	toColumn: UF.uf
+
+relationship 4863a7cd-aea4-5312-8885-2f895ad40cfe
+	fromColumn: Sinaflor.area_sigla
+	toColumn: 'Área'.area_sigla

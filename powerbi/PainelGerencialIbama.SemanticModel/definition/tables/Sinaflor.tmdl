@@ -1,0 +1,157 @@
+table Sinaflor
+	lineageTag: 6e00dd02-bbf1-5cc3-92d0-7f2aa8ee91d7
+
+	column ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 684d4860-ced2-5e48-943e-1e70e13d5133
+		summarizeBy: none
+		sourceColumn: ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes
+		dataType: int64
+		formatString: 0
+		lineageTag: 3e0f0f83-adc8-5e55-802b-992352df85c4
+		summarizeBy: none
+		sourceColumn: mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes_ref
+		dataType: string
+		lineageTag: 985fb28b-5bf7-5157-ac67-412c77c95021
+		summarizeBy: none
+		sourceColumn: mes_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column uf
+		dataType: string
+		lineageTag: 3ac96ca6-9b84-5d0c-94a3-f45546033879
+		summarizeBy: none
+		sourceColumn: uf
+
+		annotation SummarizationSetBy = Automatic
+
+	column orgao_emissor
+		dataType: string
+		lineageTag: 619bf2bd-3a3f-5012-8a5b-b894cfa3e96a
+		summarizeBy: none
+		sourceColumn: orgao_emissor
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_atividade
+		dataType: string
+		lineageTag: efa1156c-ac20-5c87-b11e-bc5d659823c4
+		summarizeBy: none
+		sourceColumn: tipo_atividade
+
+		annotation SummarizationSetBy = Automatic
+
+	column situacao
+		dataType: string
+		lineageTag: 0ff41743-cbf1-57d1-b2e6-d384bf64b61e
+		summarizeBy: none
+		sourceColumn: situacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column bioma
+		dataType: string
+		lineageTag: c5d0e673-893d-54ca-996e-03852da3fca8
+		summarizeBy: none
+		sourceColumn: bioma
+
+		annotation SummarizationSetBy = Automatic
+
+	column em_terra_indigena
+		dataType: string
+		lineageTag: d3f3a69f-1a3a-5f72-9c63-7d87b9fa7551
+		summarizeBy: none
+		sourceColumn: em_terra_indigena
+
+		annotation SummarizationSetBy = Automatic
+
+	column em_uc_federal
+		dataType: string
+		lineageTag: 41713572-35f2-56f2-9df4-5662863b7b42
+		summarizeBy: none
+		sourceColumn: em_uc_federal
+
+		annotation SummarizationSetBy = Automatic
+
+	column em_uc_estadual
+		dataType: string
+		lineageTag: d40e44bd-3bb1-5678-9410-b8453d8166df
+		summarizeBy: none
+		sourceColumn: em_uc_estadual
+
+		annotation SummarizationSetBy = Automatic
+
+	column emissor_ibama
+		dataType: string
+		lineageTag: 104111f7-cda1-5bba-af10-2a740e0c0bb1
+		summarizeBy: none
+		sourceColumn: emissor_ibama
+
+		annotation SummarizationSetBy = Automatic
+
+	column uf_emissor_ibama
+		dataType: string
+		lineageTag: f64e2b6a-6aa9-596c-bed1-49defc594362
+		summarizeBy: none
+		sourceColumn: uf_emissor_ibama
+
+		annotation SummarizationSetBy = Automatic
+
+	column area_sigla
+		dataType: string
+		lineageTag: cfbc9425-8c29-58d2-ba2e-d7bd1e194788
+		summarizeBy: none
+		sourceColumn: area_sigla
+
+		annotation SummarizationSetBy = Automatic
+
+	column autorizacoes
+		dataType: int64
+		formatString: #,0
+		lineageTag: e447bfb5-1b5e-5052-972d-590e9c8d9ea9
+		summarizeBy: none
+		sourceColumn: autorizacoes
+
+		annotation SummarizationSetBy = Automatic
+
+	column area_ha
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f4378ea0-d27c-51fc-97f5-c5c9d4791a17
+		summarizeBy: sum
+		sourceColumn: area_ha
+
+		annotation SummarizationSetBy = Automatic
+
+	column competencia
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: ca810b98-fd1f-5cb3-bb7b-d46373e9e7e4
+		summarizeBy: none
+		sourceColumn: competencia
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Sinaflor = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://raw.githubusercontent.com/SilencedTunic/painel-gerencial-ibama/dados/atividade_fim/sinaflor.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    SemVazio = Table.TransformColumns(Cabecalho, List.Transform(Table.ColumnNames(Cabecalho), (c) => {c, each if _ = "" then null else _})),
+				    Tipos = Table.TransformColumnTypes(SemVazio, {{"ano", Int64.Type}, {"mes", Int64.Type}, {"mes_ref", type text}, {"uf", type text}, {"orgao_emissor", type text}, {"tipo_atividade", type text}, {"situacao", type text}, {"bioma", type text}, {"em_terra_indigena", type text}, {"em_uc_federal", type text}, {"em_uc_estadual", type text}, {"emissor_ibama", type text}, {"uf_emissor_ibama", type text}, {"area_sigla", type text}, {"autorizacoes", Int64.Type}, {"area_ha", type number}}, "en-US"),
+				    D0 = Table.AddColumn(Tipos, "competencia", each if [mes_ref] = null then null else #date(Number.From(Text.Start([mes_ref], 4)), Number.From(Text.End([mes_ref], 2)), 1), type date)
+				in
+				    D0
+
+	annotation PBI_ResultType = Table

@@ -3,7 +3,7 @@
   "name": "pca_v09",
   "position": {
     "x": 12,
-    "y": 178,
+    "y": 170,
     "z": 9000,
     "height": 24,
     "width": 196,
@@ -42,7 +42,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Contratos'"
+                  "Value": "'Pessoas'"
                 }
               }
             },
@@ -266,7 +266,7 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'contratos'"
+                  "Value": "'pessoas'"
                 }
               }
             }

@@ -2,282 +2,120 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "licitacoes_v49",
   "position": {
-    "x": 236,
-    "y": 1418,
+    "x": 1028,
+    "y": 156,
     "z": 49000,
-    "height": 560,
-    "width": 1028,
+    "height": 28,
+    "width": 224,
     "tabOrder": 49000
   },
   "visual": {
-    "visualType": "tableEx",
-    "query": {
-      "queryState": {
-        "Values": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Licitações"
-                    }
-                  },
-                  "Property": "data_publicacao"
-                }
-              },
-              "queryRef": "Licitações.data_publicacao",
-              "nativeQueryRef": "data_publicacao",
-              "displayName": "Publicação"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Licitações"
-                    }
-                  },
-                  "Property": "uf"
-                }
-              },
-              "queryRef": "Licitações.uf",
-              "nativeQueryRef": "uf",
-              "displayName": "UF"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Licitações"
-                    }
-                  },
-                  "Property": "modalidade"
-                }
-              },
-              "queryRef": "Licitações.modalidade",
-              "nativeQueryRef": "modalidade",
-              "displayName": "Modalidade"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Licitações"
-                    }
-                  },
-                  "Property": "objeto_resumo"
-                }
-              },
-              "queryRef": "Licitações.objeto_resumo",
-              "nativeQueryRef": "objeto_resumo",
-              "displayName": "Objeto"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Licitações"
-                    }
-                  },
-                  "Property": "situacao"
-                }
-              },
-              "queryRef": "Licitações.situacao",
-              "nativeQueryRef": "situacao",
-              "displayName": "Situação"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Licitações"
-                    }
-                  },
-                  "Property": "valor_estimado"
-                }
-              },
-              "queryRef": "Licitações.valor_estimado",
-              "nativeQueryRef": "valor_estimado",
-              "displayName": "Estimado"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Licitações"
-                    }
-                  },
-                  "Property": "valor_homologado"
-                }
-              },
-              "queryRef": "Licitações.valor_homologado",
-              "nativeQueryRef": "valor_homologado",
-              "displayName": "Homologado"
-            }
-          ]
-        }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Licitações"
-                  }
-                },
-                "Property": "data_publicacao"
-              }
-            },
-            "direction": "Descending"
-          }
-        ],
-        "isDefaultSort": false
-      }
-    },
+    "visualType": "shape",
     "objects": {
-      "values": [
+      "shape": [
         {
           "properties": {
-            "wordWrap": {
+            "tileShape": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "'rectangle'"
                 }
               }
-            },
-            "fontSize": {
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "fill": [
+        {
+          "properties": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "false"
                 }
               }
             }
           }
         }
       ],
-      "columnHeaders": [
+      "outline": [
         {
           "properties": {
-            "wordWrap": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }
-          }
-        }
-      ],
-      "columnWidth": [
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "85D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Licitações.data_publicacao"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "35D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Licitações.uf"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "140D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Licitações.modalidade"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "380D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Licitações.objeto_resumo"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "120D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Licitações.situacao"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "95D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Licitações.valor_estimado"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "95D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Licitações.valor_homologado"
           }
         }
       ]
     },
     "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
       "title": [
         {
           "properties": {
@@ -290,8 +128,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'O que foi publicado por último?'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Var % contratação direta (texto)"
                 }
               }
             },
@@ -299,8 +142,13 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#16316F'"
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Var % contratação direta (cor)"
                     }
                   }
                 }
@@ -309,14 +157,48 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "8D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
                 }
               }
             },
             "bold": {
               "expr": {
                 "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
                   "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

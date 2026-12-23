@@ -9,22 +9,27 @@ Grade da página (1280 de largura; a altura cresce com o conteúdo, mínimo 720,
 
 from __future__ import annotations
 
-from .base import (AGUA, BORDA, BRANCO, CINZA_ESCURO, FONTE, NAVY, NAVY_CLARO, PRETO, SCHEMA, TERRA, V_VISUAL,
-                   coluna, cor, cor_medida, lit, medida, texto_medida)
+from .base import (AGUA, BORDA, BRANCO, CINZA_ESCURO, FAMILIAS, FONTE, NAVY, NAVY_CLARO, PRETO, SCHEMA, TERRA,
+                   V_VISUAL, VERDE, coluna, cor, cor_medida, lit, medida, texto_medida)
 from .modelo import CALENDARIO
 
-LARGURA, ALTURA = 1280, 740   # ALTURA: mínima (a coluna lateral vai até 726); a página cresce com o conteúdo
+LARGURA, ALTURA = 1280, 740   # ALTURA: mínima; cresce até o fim da coluna lateral e com o conteúdo
 Y_CONTEUDO = 82               # primeira linha abaixo do cabeçalho
 TRILHO = 220                # coluna lateral
 X0, X1 = 236, 1264          # área de conteúdo
 VAO = 12
 PASSO_FILTRO = 198          # filtro da página no cabeçalho (190 de largura: o rótulo cabe inteiro)
 
-# páginas na ordem da navegação: (nome interno, rótulo do botão)
-NAVEGACAO = [("visao", "Visão geral"), ("orcamento", "Orçamento"), ("arrecadacao", "Arrecadação"),
-             ("pessoas", "Pessoas"),
-             ("contratos", "Contratos"), ("licitacoes", "Licitações"), ("pca", "PCA"), ("viagens", "Viagens"),
-             ("estrutura", "Estrutura"), ("sobre", "Sobre os dados")]
+# navegação em grupos, na ordem do relatório: (família ou None, [(nome interno, rótulo do botão)])
+NAVEGACAO = [
+    ("gestao", [("visao", "Visão geral"), ("orcamento", "Orçamento"), ("arrecadacao", "Arrecadação"),
+                ("pessoas", "Pessoas"), ("contratos", "Contratos"), ("licitacoes", "Licitações"), ("pca", "PCA"),
+                ("viagens", "Viagens"), ("estrutura", "Estrutura"), ("lai", "Acesso à informação")]),
+    ("fim", [("sinaflor", "Sinaflor")]),
+    (None, [("sobre", "Sobre os dados")]),
+]
+FAMILIA_DA_PAGINA = {nome: fam for fam, itens in NAVEGACAO for nome, _ in itens}
+ORDEM_PAGINAS = [nome for _, itens in NAVEGACAO for nome, _ in itens]
 
 # filtros globais da coluna lateral (sincronizados em todas as páginas)
 FILTROS_GLOBAIS = [("Ano", CALENDARIO, "ano"), ("Mês", CALENDARIO, "mes_nome"), ("Região", "UF", "regiao"),
@@ -66,7 +71,9 @@ def paragrafos(linhas: list[tuple[str, dict]]) -> list[dict]:
 class Pagina:
     def __init__(self, nome: str, exibicao: str, subtitulo_medida: str, filtros_pagina=()):
         self.nome, self.exibicao, self.visuais = nome, exibicao, []
-        self.y, self.altura = Y_CONTEUDO, ALTURA
+        self.familia = FAMILIA_DA_PAGINA.get(nome)
+        self.acento = FAMILIAS[self.familia][0] if self.familia else NAVY
+        self.y, self.altura, self.altura_minima = Y_CONTEUDO, ALTURA, ALTURA
         self.trilho()
         self.cabecalho(exibicao, subtitulo_medida, filtros_pagina)
 
@@ -83,7 +90,7 @@ class Pagina:
             h = 10 + 15 * (len(nota) // 180 + 1)
             self.caixa_texto(X0, self.y, X1 - X0, h, [(nota, {"tamanho": 8, "cor": CINZA_ESCURO})])
             self.y += h
-        self.altura = max(ALTURA, round(self.y + 16))
+        self.altura = max(self.altura_minima, round(self.y + 16))
         for v in self._altura_total:
             v["position"]["height"] = self.altura
         return self
@@ -177,21 +184,16 @@ class Pagina:
         self.caixa_texto(62, 18, 152, 44, [("Painel Gerencial", {"tamanho": 12, "cor": NAVY, "negrito": True}),
                                            ("Ibama · dados públicos", {"tamanho": 8, "cor": CINZA_ESCURO})])
         y = 74
-        for nome, rotulo in NAVEGACAO:
-            ativa = nome == self.nome
-            self.add("actionButton", 12, y, 196, 24, objetos={
-                "icon": [{"properties": {"show": lit(False)}}],
-                "text": [{"properties": {"show": lit(True), "text": lit(rotulo), "fontFamily": lit(FONTE),
-                                         "fontSize": lit(10), "bold": lit(ativa),
-                                         "fontColor": cor(BRANCO if ativa else NAVY)}}],
-                "fill": [{"properties": {"show": lit(True), "fillColor": cor(NAVY if ativa else BRANCO),
-                                         "transparency": lit(0)}}],
-                "outline": [{"properties": {"show": lit(False)}}],
-                "shape": [{"properties": {"tileShape": lit("rectangleRounded"), "rectangleRoundedCurve": lit(6)}}]},
-                container={**SEM_MOLDURA, "visualLink": [{"properties": {
-                    "show": lit(True), "type": lit("PageNavigation"), "navigationSection": lit(nome)}}]})
-            y += 26
-        y += 8
+        for familia, itens in NAVEGACAO:
+            if familia:
+                self.caixa_texto(16, y, 190, 16, [(FAMILIAS[familia][1], {"tamanho": 8, "cor": CINZA_ESCURO,
+                                                                            "negrito": True})])
+                y += 18
+            for nome, rotulo in itens:
+                self.botao_pagina(y, nome, rotulo, familia)
+                y += 26
+            y += 6
+        y += 2
         self.caixa_texto(16, y, 190, 18, [("FILTROS", {"tamanho": 8, "cor": CINZA_ESCURO, "negrito": True})])
         y += 20
         for rotulo, tabela, campo in FILTROS_GLOBAIS:
@@ -206,12 +208,45 @@ class Pagina:
             "shape": [{"properties": {"tileShape": lit("rectangleRounded"), "rectangleRoundedCurve": lit(6)}}]},
             container={**SEM_MOLDURA, "visualLink": [{"properties": {"show": lit(True),
                                                                       "type": lit("ClearAllSlicers")}}]})
+        self.altura_minima = max(ALTURA, y + 2 + 26 + 14)
+
+    def faixa(self, x, y, w, h, c):
+        """Retângulo sólido sem contorno (marcador e faixa de família)."""
+        return self.add("shape", x, y, w, h, objetos={
+            "shape": [{"properties": {"tileShape": lit("rectangle")}}],
+            "fill": [{"properties": {"show": lit(True), "fillColor": cor(c), "transparency": lit(0)}}],
+            "outline": [{"properties": {"show": lit(False)}}]}, container=SEM_MOLDURA)
+
+    def botao_pagina(self, y, nome, rotulo, familia):
+        """Botão de navegação; na família atividade-fim, com o marcador verde à esquerda."""
+        ativa = nome == self.nome
+        self.add("actionButton", 12, y, 196, 24, objetos={
+            "icon": [{"properties": {"show": lit(False)}}],
+            "text": [{"properties": {"show": lit(True), "text": lit(rotulo), "fontFamily": lit(FONTE),
+                                     "fontSize": lit(10), "bold": lit(ativa),
+                                     "fontColor": cor(BRANCO if ativa else NAVY)}}],
+            "fill": [{"properties": {"show": lit(True), "fillColor": cor(NAVY if ativa else BRANCO),
+                                     "transparency": lit(0)}}],
+            "outline": [{"properties": {"show": lit(False)}}],
+            "shape": [{"properties": {"tileShape": lit("rectangleRounded"), "rectangleRoundedCurve": lit(6)}}]},
+            container={**SEM_MOLDURA, "visualLink": [{"properties": {
+                "show": lit(True), "type": lit("PageNavigation"), "navigationSection": lit(nome)}}]})
+        if familia and familia != "gestao":   # marcador da família à esquerda do botão
+            self.faixa(12, y + 2, 4, 20, FAMILIAS[familia][0])
 
     def cabecalho(self, texto: str, subtitulo_medida: str, filtros_pagina):
         filtros_pagina = list(filtros_pagina)
         limite = X1 - PASSO_FILTRO * len(filtros_pagina) - 12   # o subtítulo não invade os filtros da página
-        self.caixa_texto(X0, 8, limite - X0, 36, [(texto, {"tamanho": 18, "cor": NAVY, "negrito": True})])
-        self.texto_medida_esquerda(X0, 44, limite - X0, 32, subtitulo_medida, tamanho=9, quebra=True)
+        if self.familia:   # faixa na cor da família e o nome dela acima do título (a cor nunca vem sozinha)
+            self.faixa(X0, 8, 4, 40, self.acento)
+            self.caixa_texto(X0 + 12, 4, 200, 14, [(FAMILIAS[self.familia][1], {"tamanho": 7, "cor": CINZA_ESCURO,
+                                                                                 "negrito": True})])
+            self.caixa_texto(X0 + 12, 16, limite - X0 - 12, 32, [(texto, {"tamanho": 18, "cor": NAVY,
+                                                                          "negrito": True})])
+            self.texto_medida_esquerda(X0 + 12, 48, limite - X0 - 12, 30, subtitulo_medida, tamanho=9, quebra=True)
+        else:
+            self.caixa_texto(X0, 8, limite - X0, 36, [(texto, {"tamanho": 18, "cor": NAVY, "negrito": True})])
+            self.texto_medida_esquerda(X0, 44, limite - X0, 32, subtitulo_medida, tamanho=9, quebra=True)
         # filtros da página, alinhados à direita do cabeçalho
         x = X1
         for rotulo, tabela, campo in reversed(filtros_pagina):
@@ -241,6 +276,8 @@ class Pagina:
             "fill": [{"properties": {"show": lit(True), "fillColor": cor(BRANCO), "transparency": lit(0)}}],
             "outline": [{"properties": {"show": lit(True), "lineColor": cor(BORDA), "weight": lit(1)}}]},
             container=SEM_MOLDURA)
+        if self.familia == "fim":
+            self.faixa(x + 1, y + 10, 4, h - 20, self.acento)
         self.caixa_texto(x + 12, y + 8, w - 24, 18, [(rotulo, {"tamanho": 9, "cor": CINZA_ESCURO})])
         largo = w >= 220
         cor_valor = TERRA if destaque else NAVY
@@ -262,7 +299,7 @@ class Pagina:
                          "categoryAxis": [{"properties": {"show": lit(False)}}],
                          "valueAxis": [{"properties": {"show": lit(False), "gridlineShow": lit(False)}}],
                          "legend": [{"properties": {"show": lit(False)}}],
-                         "dataPoint": [{"properties": {"fill": cor(AGUA)}}],
+                         "dataPoint": [{"properties": {"fill": cor(VERDE if self.familia == "fim" else AGUA)}}],
                          "lineStyles": [{"properties": {"strokeWidth": lit(2), "showMarker": lit(False)}}]},
                      container=SEM_MOLDURA, ordenar=(coluna(CALENDARIO, "mes_ref"), "Ascending"))
 
@@ -298,7 +335,10 @@ class Pagina:
                                                        else legenda), "position": lit("Top")}}]}
         objetos["valueAxis"] = [{"properties": {"labelDisplayUnits": lit(unidades or 1), "fontSize": lit(8)}}]
         if not serie:
-            paleta = cores or ([NAVY] if len(medidas) == 1 else [NAVY, AGUA, NAVY_CLARO, TERRA])
+            if self.familia == "fim":
+                paleta = cores or ([VERDE] if len(medidas) == 1 else [VERDE, NAVY, AGUA, TERRA])
+            else:
+                paleta = cores or ([NAVY] if len(medidas) == 1 else [NAVY, AGUA, NAVY_CLARO, TERRA])
             objetos["dataPoint"] = [{"properties": {"fill": cor(c)}, "selector": {"metadata": f"Medidas.{mm}"}}
                                     for mm, c in zip(medidas, paleta)]
         eixo = {"fontSize": lit(9)}

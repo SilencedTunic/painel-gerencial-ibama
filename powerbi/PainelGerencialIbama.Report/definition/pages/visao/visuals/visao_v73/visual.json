@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "visao_v73",
   "position": {
-    "x": 768,
+    "x": 248,
     "y": 340,
     "z": 73000,
     "height": 36,
-    "width": 172,
+    "width": 236,
     "tabOrder": 73000
   },
   "visual": {
@@ -134,7 +134,7 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Contratações no ano (texto)"
+                  "Property": "Contratos vigentes (texto)"
                 }
               }
             },

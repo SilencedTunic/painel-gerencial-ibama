@@ -16,6 +16,10 @@ AMARELO, AZUL_ACO = "#FBB901", "#387DC0"
 PRETO, CINZA_ESCURO, CINZA_CLARO, BRANCO = "#1F1A17", "#595959", "#D9D9D9", "#FFFFFF"
 # neutros do desenho executivo: fundo da página, borda dos cartões e tons claros da série
 FUNDO, BORDA, NAVY_CLARO = "#F4F6FA", "#E3E8F0", "#8EA0C8"
+# famílias de páginas (decisão de Adriano, 23/12/2026): gestão em Navy, atividade-fim em Verde. A cor da família
+# só entra em preenchimento (faixa, marcador, série de gráfico), nunca em texto: verde em texto pequeno não tem
+# contraste (regra da skill); a família também vem escrita (rótulo do grupo e do cabeçalho), não só na cor
+FAMILIAS = {"gestao": (NAVY, "GESTÃO"), "fim": (VERDE, "ATIVIDADE-FIM")}
 FONTE = "Segoe UI"  # Rawline não existe no Power BI Service: substituta humanista sem serifa
 
 SCHEMA = "https://developer.microsoft.com/json-schemas/fabric/"

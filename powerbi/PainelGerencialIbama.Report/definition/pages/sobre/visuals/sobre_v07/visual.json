@@ -3,7 +3,7 @@
   "name": "sobre_v07",
   "position": {
     "x": 12,
-    "y": 126,
+    "y": 118,
     "z": 7000,
     "height": 24,
     "width": 196,
@@ -42,7 +42,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Arrecadação'"
+                  "Value": "'Orçamento'"
                 }
               }
             },
@@ -266,7 +266,7 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'arrecadacao'"
+                  "Value": "'orcamento'"
                 }
               }
             }

@@ -3,7 +3,7 @@
   "name": "viagens_v14",
   "position": {
     "x": 12,
-    "y": 308,
+    "y": 300,
     "z": 14000,
     "height": 24,
     "width": 196,
@@ -42,7 +42,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Sobre os dados'"
+                  "Value": "'Estrutura'"
                 }
               }
             },
@@ -266,7 +266,7 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'sobre'"
+                  "Value": "'estrutura'"
                 }
               }
             }

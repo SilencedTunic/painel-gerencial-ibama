@@ -3,7 +3,7 @@
   "name": "licitacoes_v08",
   "position": {
     "x": 12,
-    "y": 152,
+    "y": 144,
     "z": 8000,
     "height": 24,
     "width": 196,
@@ -42,7 +42,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Pessoas'"
+                  "Value": "'Arrecadação'"
                 }
               }
             },
@@ -266,7 +266,7 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'pessoas'"
+                  "Value": "'arrecadacao'"
                 }
               }
             }

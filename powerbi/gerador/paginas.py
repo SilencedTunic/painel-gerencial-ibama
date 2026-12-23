@@ -1,4 +1,4 @@
-"""As dez páginas do painel, em layout de fluxo: cada linha ocupa a largura toda ou a divide em colunas, e a
+"""As doze páginas do painel, em layout de fluxo: cada linha ocupa a largura toda ou a divide em colunas, e a
 página cresce para baixo até caber tudo sem cortar texto (o relatório rola na vertical).
 
 Regras de leitura: gráfico de barras com altura para todas as categorias (`altura_barras`), linha do tempo longa
@@ -7,9 +7,9 @@ em largura inteira, tabela com quebra de linha, contagem sem "Mil".
 
 from __future__ import annotations
 
-from .base import CINZA_ESCURO, NAVY, TERRA, coluna, medida
+from .base import CINZA_ESCURO, NAVY, NAVY_CLARO, TERRA, VERDE, coluna, medida
 from .modelo import CALENDARIO as CAL
-from .visuais import VAO, X0, X1, Pagina, altura_barras, colunas_grade
+from .visuais import ORDEM_PAGINAS, VAO, X0, X1, Pagina, altura_barras, colunas_grade
 
 MI, BI = 1e6, 1e9
 W = X1 - X0          # largura útil
@@ -78,7 +78,8 @@ def visao() -> Pagina:
               coluna("Fontes", "ultima_coleta_ok", "Última coleta com sucesso"),
               coluna("Fontes", "referencia", "Dado de origem até"), coluna("Fontes", "mensagem", "Observação")],
              "As fontes estão em dia?", larguras=[190, 90, 140, 110, 420])
-    return p.fechar("Dados públicos (Portal da Transparência, Compras.gov.br, PNCP, Siorg, Banco Central). Painel "
+    return p.fechar("Dados públicos (Portal da Transparência, Compras.gov.br, PNCP, Siorg, Banco Central, CGU/Fala.BR, "
+                    "PAMGIA/Ibama). Painel "
                     "experimental da Assessoria da Presidência do Ibama; não substitui as fontes oficiais. " + LEITURA)
 
 
@@ -430,6 +431,112 @@ def estrutura() -> Pagina:
                     "dos retratos, desde 22/12/2026.")
 
 
+def lai() -> Pagina:
+    p = Pagina("lai", "Acesso à informação", "Subtítulo lai",
+               [("Decisão", "LAI", "decisao"), ("Assunto", "LAI", "assunto")])
+    p.indicadores([("Pedidos no ano", "Pedidos LAI no ano (texto)", "Pedidos LAI", "Pedidos LAI (12 meses)"),
+                   ("Respondidos no prazo", "% no prazo (texto)", "% no prazo", "% no prazo (12 meses)"),
+                   ("Tempo médio de resposta", "Tempo médio de resposta (texto)", "Tempo médio de resposta",
+                    "Tempo médio de resposta (12 meses)"),
+                   ("Acesso negado", "% acesso negado (texto)", "% acesso negado", "% acesso negado (12 meses)")])
+    y = p.linha(H_LINHA)
+    p.grafico("lineChart", X0, y, W, H_LINHA, "Quantos pedidos chegam?", (CAL, "mes_ref"), ["Pedidos LAI (mês)"],
+              subtitulo="Pedidos de acesso à informação por mês de registro, desde 2012", rotulos=False)
+    duas(p, H_MEIA,
+         lambda x, y, w, h: p.grafico(
+             "clusteredColumnChart", x, y, w, h, "Quantos por ano?", (CAL, "ano"), ["Pedidos LAI (mês)"],
+             subtitulo="Pedidos registrados em cada ano"),
+         lambda x, y, w, h: p.grafico(
+             "hundredPercentStackedColumnChart", x, y, w, h, "O que se decide?", (CAL, "ano"),
+             ["Pedidos LAI (mês)"], serie=("LAI", "decisao"), subtitulo="Pedidos por decisão, em cada ano",
+             rotulos=False))
+    duas(p, H_MEIA,
+         lambda x, y, w, h: p.grafico(
+             "clusteredColumnChart", x, y, w, h, "Responde-se a tempo?", (CAL, "ano"), ["% no prazo (período)"],
+             subtitulo="Pedidos respondidos até o prazo de atendimento, sobre os respondidos"),
+         lambda x, y, w, h: p.grafico(
+             "clusteredColumnChart", x, y, w, h, "Em quantos dias?", (CAL, "ano"),
+             ["Tempo médio de resposta (período)"], subtitulo="Dias, em média, do registro à resposta",
+             cores=[NAVY_CLARO]))
+    duas(p, altura_barras(8, 30),
+         lambda x, y, w, h: p.grafico(
+             "clusteredBarChart", x, y, w, h, "Como os pedidos foram decididos?", ("LAI", "decisao"),
+             ["Pedidos LAI no ano"], subtitulo="Pedidos do ano por decisão", ordem="valor", margem=50),
+         lambda x, y, w, h: p.grafico(
+             "clusteredBarChart", x, y, w, h, "Quanto tempo levou?", ("LAI", "tempo_resposta"),
+             ["Pedidos LAI no ano"], subtitulo="Pedidos do ano por tempo até a resposta"))
+    h = altura_barras(10, 26)
+    y = p.linha(h)
+    p.grafico("clusteredBarChart", X0, y, W, h, "Sobre o que se pergunta?", ("LAI", "assunto"),
+              ["Assuntos LAI (10 maiores)"], subtitulo="10 assuntos mais frequentes no ano, como o Fala.BR os classifica",
+              ordem="valor", margem=40)
+    return p.fechar("Fonte: CGU, dados abertos do Fala.BR (pedidos de acesso à informação), órgão destinatário Ibama. "
+                    "Os pedidos vão ao órgão: esta página não responde aos filtros de UF e área. \"No prazo\" compara "
+                    "a data de resposta com o prazo de atendimento do pedido (com prorrogação, quando houve). Motivos "
+                    "e textos das respostas não são publicados. " + LEITURA)
+
+
+def sinaflor() -> Pagina:
+    p = Pagina("sinaflor", "Sinaflor", "Subtítulo sinaflor",
+               [("Tipo de atividade", "Sinaflor", "tipo_atividade"), ("Emitida pelo Ibama", "Sinaflor",
+                                                                      "emissor_ibama")])
+    p.indicadores([("Autorizações no ano", "Autorizações no ano (texto)", "Autorizações", "Autorizações (12 meses)"),
+                   ("Área autorizada no ano", "Área autorizada no ano (texto)", "Área autorizada",
+                    "Área autorizada (12 meses)"),
+                   ("Área de manejo florestal no ano", "Área de manejo no ano (texto)", "Área de manejo",
+                    "Área de manejo (12 meses)"),
+                   ("Emitidas pelo Ibama no ano", "Autorizações do Ibama no ano (texto)", "Autorizações do Ibama",
+                    "Autorizações do Ibama (12 meses)")])
+    y = p.linha(H_LINHA)
+    p.grafico("lineChart", X0, y, W, H_LINHA, "Quantas autorizações se emitem?", (CAL, "mes_ref"),
+              ["Autorizações (mês)"], subtitulo="Autorizações por mês de início da validade, no Brasil inteiro",
+              rotulos=False)
+    duas(p, H_MEIA,
+         lambda x, y, w, h: p.grafico(
+             "columnChart", x, y, w, h, "De que tipo?", (CAL, "ano"), ["Autorizações (mês)"],
+             serie=("Sinaflor", "tipo_atividade"), subtitulo="Autorizações por ano e tipo de atividade",
+             rotulos=False),
+         lambda x, y, w, h: p.grafico(
+             "clusteredColumnChart", x, y, w, h, "Quanto se autoriza suprimir?", (CAL, "ano"),
+             [("Área autorizada (mês)", "Supressão e uso alternativo"), ("Área de manejo (mês)", "Manejo (PMFS/POA)")],
+             subtitulo="Hectares por ano; manejo é área explorada sob plano, não desmatada", rotulos=False,
+             unidades=1e3))
+    y = p.linha(H_MEIA)
+    p.grafico("clusteredColumnChart", X0, y, W, H_MEIA, "Onde?", ("UF", "uf"), ["Autorizações no ano"],
+              subtitulo="Autorizações do ano pela UF do empreendimento", ordem="valor")
+    duas(p, altura_barras(15, 26),
+         lambda x, y, w, h: p.grafico(
+             "clusteredBarChart", x, y, w, h, "Quem emite?", ("Sinaflor", "orgao_emissor"),
+             ["Órgãos emissores (15 maiores)"], subtitulo="15 órgãos que mais emitiram no ano", ordem="valor",
+             margem=55),
+         lambda x, y, w, h: p.grafico(
+             "clusteredBarChart", x, y, w, h, "Em que bioma?", ("Sinaflor", "bioma"),
+             [("Área autorizada no ano", "Supressão e uso alternativo"), ("Área de manejo no ano", "Manejo")],
+             subtitulo="Hectares no ano por bioma", ordem="valor", unidades=1e3))
+    p.indicadores([("Em terra indígena (no ano)", "Em terra indígena no ano (texto)", "Em terra indígena", None),
+                   ("Em UC federal (no ano)", "Em UC federal no ano (texto)", "Em UC federal", None),
+                   ("Em UC estadual (no ano)", "Em UC estadual no ano (texto)", "Em UC estadual", None),
+                   ("Área das autorizações do Ibama no ano", "Área autorizada pelo Ibama no ano (texto)",
+                    "Área autorizada pelo Ibama", None)])
+    duas(p, H_MEIA,
+         lambda x, y, w, h: p.grafico(
+             "clusteredColumnChart", x, y, w, h, "Quanto o Ibama emite?", (CAL, "ano"),
+             ["Autorizações do Ibama (mês)"], subtitulo="Autorizações emitidas por Superintendências do Ibama"),
+         lambda x, y, w, h: p.tabela(
+             x, y, w, h, [coluna("Sinaflor", "orgao_emissor", "Superintendência"),
+                          coluna("Sinaflor", "tipo_atividade", "Tipo"),
+                          medida("Autorizações do Ibama (mês)", "Autorizações"),
+                          medida("Área autorizada pelo Ibama (mês)", "Hectares")],
+             "Emitido pelo Ibama", ordenar=(medida("Autorizações do Ibama (mês)"), "Descending"),
+             subtitulo="No período filtrado (sem filtro, desde 2013)", larguras=[220, 110, 80, 80]))
+    return p.fechar("Fonte: PAMGIA (Ibama), camada pública das autorizações do Sinaflor, agregada no servidor, sem dado "
+                    "do detentor. Exceção ao recorte do painel: o Sinaflor é coordenado pelo Ibama, mas quase todas as "
+                    "autorizações são de órgãos estaduais e municipais; a página mostra o Brasil inteiro e separa o "
+                    "que o Ibama emitiu. O filtro de UF segue o empreendimento; o de área só alcança as autorizações "
+                    "do Ibama. Data: início da validade (a camada não traz a data de emissão). Área calculada pelo "
+                    "PAMGIA sobre o polígono. " + LEITURA)
+
+
 SOBRE = [
     ("O que é", "Painel experimental da Assessoria da Presidência do Ibama, feito só com dados públicos. Não substitui "
                 "as fontes oficiais."),
@@ -439,7 +546,8 @@ SOBRE = [
                 "indicador usa o dado mais recente; \"no ano\" soma de janeiro até o último mês disponível e a "
                 "variação compara com o mesmo período do ano anterior."),
     ("Recorte", "Só o Ibama, com Sede e Superintendências (CNPJ raiz 03659166; órgão SIAFI e SIASG 20701; órgão SIAPE "
-                "40701; Siorg 1812)."),
+                "40701; Siorg 1812). Exceção: o Sinaflor mostra o Brasil inteiro, com o que o Ibama emitiu à parte."),
+    ("Famílias de páginas", "Gestão (faixa azul) e Atividade-fim (faixa verde), como na navegação."),
     ("Área", "É aproximada. Compras, contratos, execução e viagens só distinguem Sede e Superintendências (as diretorias "
              "não têm unidade gestora própria). Em pessoas, a área sai do nome da unidade no SIAPE (cerca de 3% "
              "\"Não identificada\"); brigadas contam na Dipro, por causa do Prevfogo."),
@@ -455,6 +563,10 @@ SOBRE = [
                                     "corrente e dos dois seguintes."),
     ("Viagens", "Viagens a serviço (SCDP) com o Ibama como órgão solicitante, inclusive as não realizadas. Em 2019 a "
                 "origem não informa urgência."),
+    ("Acesso à informação", "Pedidos de LAI ao Ibama desde 2012 pelos dados abertos do Fala.BR (CGU), por mês de "
+                            "registro, com decisão, assunto e prazo. Sem dados do solicitante nem texto das respostas."),
+    ("Sinaflor", "Autorizações de supressão de vegetação, uso alternativo do solo, manejo (PMFS/POA) e floresta "
+                 "plantada, pela camada pública do PAMGIA, agregada no servidor, sem nome nem CPF/CNPJ do detentor."),
     ("Dados pessoais", "Nenhum nome ou CPF de servidor é publicado. Fornecedor pessoa física aparece como \"Pessoa "
                        "física\", com CPF mascarado."),
     ("Código e dados", "github.com/SilencedTunic/painel-gerencial-ibama (dados no branch \"dados\")."),
@@ -464,7 +576,7 @@ SOBRE = [
 def sobre() -> Pagina:
     p = Pagina("sobre", "Sobre os dados", "Subtítulo sobre")
     metade = (len(SOBRE) + 1) // 2
-    h = 590
+    h = 760
     y = p.linha(h)
     for i, bloco in enumerate((SOBRE[:metade], SOBRE[metade:])):
         x, w = g(2, i)
@@ -477,5 +589,6 @@ def sobre() -> Pagina:
 
 
 def paginas() -> list[Pagina]:
-    return [visao(), orcamento(), arrecadacao(), pessoas(), contratos(), licitacoes(), pca(), viagens(), estrutura(),
-            sobre()]
+    todas = {p.nome: p for p in (visao(), orcamento(), arrecadacao(), pessoas(), contratos(), licitacoes(), pca(),
+                                 viagens(), estrutura(), lai(), sinaflor(), sobre())}
+    return [todas[n] for n in ORDEM_PAGINAS]   # a ordem do relatório é a da navegação

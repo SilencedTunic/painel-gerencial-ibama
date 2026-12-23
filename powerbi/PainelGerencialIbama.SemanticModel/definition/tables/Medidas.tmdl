@@ -37,6 +37,12 @@ table Medidas
 	measure 'Origem receitas' = "Dado de origem até " & CALCULATE(MAX(Fontes[referencia]), Fontes[fonte] = "receitas")
 		lineageTag: 2252129e-27a5-57ba-9198-9d9a94d2ecb5
 
+	measure 'Origem lai' = "Dado de origem até " & CALCULATE(MAX(Fontes[referencia]), Fontes[fonte] = "lai")
+		lineageTag: c65857ee-557c-522a-9397-dce47fc61ec9
+
+	measure 'Origem sinaflor' = "Dado de origem até " & CALCULATE(MAX(Fontes[referencia]), Fontes[fonte] = "sinaflor")
+		lineageTag: b4119f9b-76c0-5df0-abb4-b34b4cdf7025
+
 	measure 'Ref execução' = CALCULATE(MAX('Execução'[competencia]), ALLSELECTED())
 		formatString: mmm/yyyy
 		lineageTag: b406e14d-9012-5f75-b014-53e9d0d75997
@@ -936,6 +942,347 @@ table Medidas
 		formatString: "R$" #,0
 		lineageTag: efd241a0-c560-553e-81e1-875bdc2fa31e
 
+	measure 'Ref LAI' = CALCULATE(MAX(LAI[competencia]), ALLSELECTED())
+		formatString: mmm/yyyy
+		lineageTag: 7c72027e-3d13-56fc-bb33-a174acdb55e1
+
+	measure 'Pedidos LAI (mês)' = SUM(LAI[pedidos])
+		formatString: #,0
+		lineageTag: 819d995e-233f-5c6d-89ce-5795caba35ed
+
+	measure 'Pedidos LAI no ano' = VAR d = [Ref LAI] RETURN CALCULATE([Pedidos LAI (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0))
+		formatString: #,0
+		lineageTag: 4116a191-4c3c-599d-895c-bada75352b20
+
+	measure 'Pedidos LAI no ano anterior' = VAR d = [Ref LAI] RETURN CALCULATE([Pedidos LAI (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(EDATE(d, -12), 0))
+		formatString: #,0
+		lineageTag: 6f1bb524-f7df-521a-b09d-72ce51b711f6
+
+	measure 'Pedidos LAI no ano (texto)' = VAR v = [Pedidos LAI no ano] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
+		lineageTag: 2439d7bb-9bcb-5366-b5d0-07fe825b90b5
+
+	measure 'Var Pedidos LAI (texto)' = VAR a = [Pedidos LAI no ano] VAR b = [Pedidos LAI no ano anterior] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " sobre o ano anterior")
+		lineageTag: 8879b3bd-9bfb-5ed2-af30-4f3f692f62a9
+
+	measure 'Var Pedidos LAI (cor)' = VAR a = [Pedidos LAI no ano] VAR b = [Pedidos LAI no ano anterior] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "#595959", IF(v >= 0, "#595959", "#595959"))
+		lineageTag: af6446c8-ff61-58a5-81ff-a3092c6abdb5
+
+	measure 'Pedidos LAI (12 meses)' = VAR u = [Ref LAI] VAR d = MAX('Calendário'[mes_ref]) RETURN IF(d > EDATE(u, -12) && d <= u, [Pedidos LAI (mês)])
+		formatString: #,0
+		lineageTag: 85eefe3d-1a59-514e-8140-c8bf5efbfc12
+
+	measure '% no prazo (período)' = DIVIDE(CALCULATE([Pedidos LAI (mês)], KEEPFILTERS(LAI[no_prazo] = "Sim")), CALCULATE([Pedidos LAI (mês)], KEEPFILTERS(LAI[no_prazo] IN {"Sim", "Não"})))
+		formatString: 0.0%
+		lineageTag: 859ae537-65dd-5ac4-afc1-6e0f6abd91dd
+
+	measure 'Tempo médio de resposta (período)' = DIVIDE(SUM(LAI[dias_resposta]), CALCULATE([Pedidos LAI (mês)], KEEPFILTERS(LAI[faixa_resposta] <> "5. Sem resposta")))
+		formatString: 0.0
+		lineageTag: d4e57495-fc9d-5c35-a029-2df2ae21d139
+
+	measure '% acesso concedido (período)' = DIVIDE(CALCULATE([Pedidos LAI (mês)], KEEPFILTERS(LAI[decisao] = "Acesso Concedido")), CALCULATE([Pedidos LAI (mês)], KEEPFILTERS(LAI[faixa_resposta] <> "5. Sem resposta")))
+		formatString: 0.0%
+		lineageTag: 53be4b97-9136-5773-ba3b-7550a43f2ed2
+
+	measure '% acesso negado (período)' = DIVIDE(CALCULATE([Pedidos LAI (mês)], KEEPFILTERS(LAI[decisao] = "Acesso Negado")), CALCULATE([Pedidos LAI (mês)], KEEPFILTERS(LAI[faixa_resposta] <> "5. Sem resposta")))
+		formatString: 0.0%
+		lineageTag: 4b9cb6a6-a5c9-5791-95b8-c63519d838ce
+
+	measure '% no prazo' = VAR d = [Ref LAI] RETURN CALCULATE([% no prazo (período)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0))
+		formatString: 0.0%
+		lineageTag: 90c744da-a6af-5808-a034-02350271c543
+
+	measure '% no prazo (ano anterior)' = VAR d = [Ref LAI] RETURN CALCULATE([% no prazo (período)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(EDATE(d, -12), 0))
+		formatString: 0.0%
+		lineageTag: eab35ab8-d665-59c5-9cdc-25beab5d98de
+
+	measure '% no prazo (texto)' = VAR v = [% no prazo] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "0.0%", "pt-BR"))
+		lineageTag: ae666082-2bdb-5132-905c-e8d2476be667
+
+	measure 'Var % no prazo (texto)' = VAR a = [% no prazo] VAR b = [% no prazo (ano anterior)] VAR v = a - b RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v) * 100, "0.0", "pt-BR") & " p.p." & " sobre o ano anterior")
+		lineageTag: a8a10aef-24bd-57bd-bb33-1f7d6a482697
+
+	measure 'Var % no prazo (cor)' = VAR a = [% no prazo] VAR b = [% no prazo (ano anterior)] VAR v = a - b RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "#595959", IF(v >= 0, "#16316F", "#9E441D"))
+		lineageTag: 9afbe2cb-2330-55e2-aadb-da59fb7d05ab
+
+	measure '% no prazo (12 meses)' = VAR u = [Ref LAI] VAR d = MAX('Calendário'[mes_ref]) RETURN IF(d > EDATE(u, -12) && d <= u, [% no prazo (período)])
+		formatString: 0.0%
+		lineageTag: 8a537c48-ccfa-5ff4-b014-af01511a298d
+
+	measure '% acesso concedido' = VAR d = [Ref LAI] RETURN CALCULATE([% acesso concedido (período)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0))
+		formatString: 0.0%
+		lineageTag: dc65df91-a58c-5514-8aea-ab695cd8de4f
+
+	measure '% acesso concedido (ano anterior)' = VAR d = [Ref LAI] RETURN CALCULATE([% acesso concedido (período)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(EDATE(d, -12), 0))
+		formatString: 0.0%
+		lineageTag: a31f30dc-544f-5295-8af8-d9cea6221cae
+
+	measure '% acesso concedido (texto)' = VAR v = [% acesso concedido] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "0.0%", "pt-BR"))
+		lineageTag: 274b7d27-e90a-5c1d-af3e-5b02229c62a9
+
+	measure 'Var % acesso concedido (texto)' = VAR a = [% acesso concedido] VAR b = [% acesso concedido (ano anterior)] VAR v = a - b RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v) * 100, "0.0", "pt-BR") & " p.p." & " sobre o ano anterior")
+		lineageTag: 928dde0a-60ec-5d51-bfc0-9a18f3a6230c
+
+	measure 'Var % acesso concedido (cor)' = VAR a = [% acesso concedido] VAR b = [% acesso concedido (ano anterior)] VAR v = a - b RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "#595959", IF(v >= 0, "#16316F", "#9E441D"))
+		lineageTag: 51115e78-f257-5486-94cd-92278ecb17d0
+
+	measure '% acesso concedido (12 meses)' = VAR u = [Ref LAI] VAR d = MAX('Calendário'[mes_ref]) RETURN IF(d > EDATE(u, -12) && d <= u, [% acesso concedido (período)])
+		formatString: 0.0%
+		lineageTag: f4cd6628-aa65-5462-ae11-ea3c43f6bfad
+
+	measure '% acesso negado' = VAR d = [Ref LAI] RETURN CALCULATE([% acesso negado (período)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0))
+		formatString: 0.0%
+		lineageTag: 79235176-965d-5b5b-97a1-01268d374f45
+
+	measure '% acesso negado (ano anterior)' = VAR d = [Ref LAI] RETURN CALCULATE([% acesso negado (período)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(EDATE(d, -12), 0))
+		formatString: 0.0%
+		lineageTag: f6f555bc-71c2-514c-b66b-3430979868cd
+
+	measure '% acesso negado (texto)' = VAR v = [% acesso negado] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "0.0%", "pt-BR"))
+		lineageTag: 847ce19d-4be6-5d3b-8629-5fdac3d4928a
+
+	measure 'Var % acesso negado (texto)' = VAR a = [% acesso negado] VAR b = [% acesso negado (ano anterior)] VAR v = a - b RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v) * 100, "0.0", "pt-BR") & " p.p." & " sobre o ano anterior")
+		lineageTag: 86c69fca-6f3e-5e1b-9e0f-17d6ad1df62c
+
+	measure 'Var % acesso negado (cor)' = VAR a = [% acesso negado] VAR b = [% acesso negado (ano anterior)] VAR v = a - b RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "#595959", IF(v >= 0, "#9E441D", "#16316F"))
+		lineageTag: d40f4969-6084-5356-9d84-a2a54eecad5c
+
+	measure '% acesso negado (12 meses)' = VAR u = [Ref LAI] VAR d = MAX('Calendário'[mes_ref]) RETURN IF(d > EDATE(u, -12) && d <= u, [% acesso negado (período)])
+		formatString: 0.0%
+		lineageTag: 64412a86-865b-58fd-a53d-e4175e863993
+
+	measure 'Tempo médio de resposta' = VAR d = [Ref LAI] RETURN CALCULATE([Tempo médio de resposta (período)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0))
+		formatString: 0.0
+		lineageTag: a371a14d-4ad7-5d13-b8a2-ef90e75feb55
+
+	measure 'Tempo médio de resposta (ano anterior)' = VAR d = [Ref LAI] RETURN CALCULATE([Tempo médio de resposta (período)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(EDATE(d, -12), 0))
+		formatString: 0.0
+		lineageTag: 28a59f82-65fb-580b-9868-d8f604f1b1bc
+
+	measure 'Tempo médio de resposta (texto)' = VAR v = [Tempo médio de resposta] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "0.0", "pt-BR") & " dias")
+		lineageTag: 60f92ae1-0a97-5f46-b7b5-83ea379ab55e
+
+	measure 'Var Tempo médio de resposta (texto)' = VAR a = [Tempo médio de resposta] VAR b = [Tempo médio de resposta (ano anterior)] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " sobre o ano anterior")
+		lineageTag: e583f13e-05da-53a3-afd4-a9cf9cf97532
+
+	measure 'Var Tempo médio de resposta (cor)' = VAR a = [Tempo médio de resposta] VAR b = [Tempo médio de resposta (ano anterior)] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "#595959", IF(v >= 0, "#9E441D", "#16316F"))
+		lineageTag: 7acb8513-4938-5c9e-a532-f3d6ae485e6a
+
+	measure 'Tempo médio de resposta (12 meses)' = VAR u = [Ref LAI] VAR d = MAX('Calendário'[mes_ref]) RETURN IF(d > EDATE(u, -12) && d <= u, [Tempo médio de resposta (período)])
+		formatString: 0.0
+		lineageTag: aba926d7-ca13-5d6f-b1fa-867b39334b6a
+
+	measure 'Assuntos LAI (10 maiores)' = IF(RANKX(ALLSELECTED(LAI[assunto]), [Pedidos LAI no ano]) <= 10, [Pedidos LAI no ano])
+		formatString: #,0
+		lineageTag: 904858ea-d07d-5afc-9de9-75d1d95ec91b
+
+	measure 'Ref Sinaflor' = CALCULATE(MAX(Sinaflor[competencia]), ALLSELECTED())
+		formatString: mmm/yyyy
+		lineageTag: 7d0530fd-f99f-501b-bfeb-0de6a9b751a8
+
+	measure 'Autorizações (mês)' = SUM(Sinaflor[autorizacoes])
+		formatString: #,0
+		lineageTag: 324d7c4b-d048-5395-b01b-665a9090da66
+
+	measure 'Autorizações no ano' = VAR d = [Ref Sinaflor] RETURN CALCULATE([Autorizações (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0))
+		formatString: #,0
+		lineageTag: ade3aa2b-63d7-5b65-abfe-6d2f43a632c7
+
+	measure 'Autorizações no ano anterior' = VAR d = [Ref Sinaflor] RETURN CALCULATE([Autorizações (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(EDATE(d, -12), 0))
+		formatString: #,0
+		lineageTag: 64b6b267-1a16-59e6-92ae-32eca7115af6
+
+	measure 'Autorizações no ano (texto)' = VAR v = [Autorizações no ano] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
+		lineageTag: 364d9ac0-c322-562c-b6db-00a2266681b6
+
+	measure 'Var Autorizações (texto)' = VAR a = [Autorizações no ano] VAR b = [Autorizações no ano anterior] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " sobre o ano anterior")
+		lineageTag: 034c5a99-c83e-5132-a591-af10a30e7503
+
+	measure 'Var Autorizações (cor)' = VAR a = [Autorizações no ano] VAR b = [Autorizações no ano anterior] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "#595959", IF(v >= 0, "#595959", "#595959"))
+		lineageTag: 2464edbb-38ba-5235-b80d-9a293a611ddc
+
+	measure 'Autorizações (12 meses)' = VAR u = [Ref Sinaflor] VAR d = MAX('Calendário'[mes_ref]) RETURN IF(d > EDATE(u, -12) && d <= u, [Autorizações (mês)])
+		formatString: #,0
+		lineageTag: 3f813605-fc34-5ce8-a1d2-900853f1d21c
+
+	measure 'Área autorizada (mês)' = CALCULATE(SUM(Sinaflor[area_ha]), KEEPFILTERS(Sinaflor[tipo_atividade] <> "PMFS/POA"))
+		formatString: #,0
+		lineageTag: 9e534249-561c-594d-8389-350c95947480
+
+	measure 'Área autorizada no ano' = VAR d = [Ref Sinaflor] RETURN CALCULATE([Área autorizada (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0))
+		formatString: #,0
+		lineageTag: b9248a97-1301-58ad-8526-dfa047db6ff7
+
+	measure 'Área autorizada no ano anterior' = VAR d = [Ref Sinaflor] RETURN CALCULATE([Área autorizada (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(EDATE(d, -12), 0))
+		formatString: #,0
+		lineageTag: 22a4df50-cca3-5700-9c8a-93f9d59ee7ee
+
+	measure 'Área autorizada no ano (texto)' = VAR v = [Área autorizada no ano] RETURN IF(ISBLANK(v), "sem dado", IF(v >= 1E6, FORMAT(v / 1E6, "#,0.00", "pt-BR") & " mi ha", IF(v >= 1E3, FORMAT(v / 1E3, "#,0.0", "pt-BR") & " mil ha", FORMAT(v, "#,0", "pt-BR") & " ha")))
+		lineageTag: b1fc70fb-e12a-5e15-9215-f6a149291883
+
+	measure 'Var Área autorizada (texto)' = VAR a = [Área autorizada no ano] VAR b = [Área autorizada no ano anterior] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " sobre o ano anterior")
+		lineageTag: 7200ea8a-bf4c-5788-90e0-fd869a2f6e5b
+
+	measure 'Var Área autorizada (cor)' = VAR a = [Área autorizada no ano] VAR b = [Área autorizada no ano anterior] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "#595959", IF(v >= 0, "#595959", "#595959"))
+		lineageTag: efb04770-8a71-503d-83af-584936c15669
+
+	measure 'Área autorizada (12 meses)' = VAR u = [Ref Sinaflor] VAR d = MAX('Calendário'[mes_ref]) RETURN IF(d > EDATE(u, -12) && d <= u, [Área autorizada (mês)])
+		formatString: #,0
+		lineageTag: 9e1b6415-bb61-5cad-a2a3-53d9e4a2e465
+
+	measure 'Área de manejo (mês)' = CALCULATE(SUM(Sinaflor[area_ha]), KEEPFILTERS(Sinaflor[tipo_atividade] = "PMFS/POA"))
+		formatString: #,0
+		lineageTag: 8a245219-a81e-58e0-930d-51b0671d16ba
+
+	measure 'Área de manejo no ano' = VAR d = [Ref Sinaflor] RETURN CALCULATE([Área de manejo (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0))
+		formatString: #,0
+		lineageTag: 01c7f5e2-a7b5-5740-8575-04af15e16db9
+
+	measure 'Área de manejo no ano anterior' = VAR d = [Ref Sinaflor] RETURN CALCULATE([Área de manejo (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(EDATE(d, -12), 0))
+		formatString: #,0
+		lineageTag: 76f81682-6ad5-5229-bddb-6166107711cb
+
+	measure 'Área de manejo no ano (texto)' = VAR v = [Área de manejo no ano] RETURN IF(ISBLANK(v), "sem dado", IF(v >= 1E6, FORMAT(v / 1E6, "#,0.00", "pt-BR") & " mi ha", IF(v >= 1E3, FORMAT(v / 1E3, "#,0.0", "pt-BR") & " mil ha", FORMAT(v, "#,0", "pt-BR") & " ha")))
+		lineageTag: c84defba-2b18-51f8-ae19-e22298387e4f
+
+	measure 'Var Área de manejo (texto)' = VAR a = [Área de manejo no ano] VAR b = [Área de manejo no ano anterior] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " sobre o ano anterior")
+		lineageTag: 45b6c203-4a48-56d3-a1ca-e5676fc4f1bd
+
+	measure 'Var Área de manejo (cor)' = VAR a = [Área de manejo no ano] VAR b = [Área de manejo no ano anterior] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "#595959", IF(v >= 0, "#595959", "#595959"))
+		lineageTag: cd047037-df94-5bd4-86a5-a22e953ab76f
+
+	measure 'Área de manejo (12 meses)' = VAR u = [Ref Sinaflor] VAR d = MAX('Calendário'[mes_ref]) RETURN IF(d > EDATE(u, -12) && d <= u, [Área de manejo (mês)])
+		formatString: #,0
+		lineageTag: df0fa147-bffd-54f1-a427-c118c5a44dcf
+
+	measure 'Autorizações do Ibama (mês)' = CALCULATE(SUM(Sinaflor[autorizacoes]), KEEPFILTERS(Sinaflor[emissor_ibama] = "Sim"))
+		formatString: #,0
+		lineageTag: cc9646ff-333e-5102-b07d-481b51364bd5
+
+	measure 'Autorizações do Ibama no ano' = VAR d = [Ref Sinaflor] RETURN CALCULATE([Autorizações do Ibama (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0))
+		formatString: #,0
+		lineageTag: fc43261b-d604-52b9-b7b0-e3a7fe87c25e
+
+	measure 'Autorizações do Ibama no ano anterior' = VAR d = [Ref Sinaflor] RETURN CALCULATE([Autorizações do Ibama (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(EDATE(d, -12), 0))
+		formatString: #,0
+		lineageTag: 84c95372-c138-5cd0-ba4f-39cbc1f09603
+
+	measure 'Autorizações do Ibama no ano (texto)' = VAR v = [Autorizações do Ibama no ano] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
+		lineageTag: a6739d82-53a5-5c4d-999d-928c72b004a1
+
+	measure 'Var Autorizações do Ibama (texto)' = VAR a = [Autorizações do Ibama no ano] VAR b = [Autorizações do Ibama no ano anterior] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " sobre o ano anterior")
+		lineageTag: 77570083-ce10-57de-ad4b-1ac79cfd4b1c
+
+	measure 'Var Autorizações do Ibama (cor)' = VAR a = [Autorizações do Ibama no ano] VAR b = [Autorizações do Ibama no ano anterior] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "#595959", IF(v >= 0, "#595959", "#595959"))
+		lineageTag: 44601ebc-77ca-5a66-983a-dc9770886597
+
+	measure 'Autorizações do Ibama (12 meses)' = VAR u = [Ref Sinaflor] VAR d = MAX('Calendário'[mes_ref]) RETURN IF(d > EDATE(u, -12) && d <= u, [Autorizações do Ibama (mês)])
+		formatString: #,0
+		lineageTag: c50a9ef9-08d0-56ce-9974-d9635c0121dc
+
+	measure 'Área autorizada pelo Ibama (mês)' = CALCULATE(SUM(Sinaflor[area_ha]), KEEPFILTERS(Sinaflor[emissor_ibama] = "Sim"))
+		formatString: #,0
+		lineageTag: 1e3d6ec3-d418-5706-b977-4df69ba7da1e
+
+	measure 'Área autorizada pelo Ibama no ano' = VAR d = [Ref Sinaflor] RETURN CALCULATE([Área autorizada pelo Ibama (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0))
+		formatString: #,0
+		lineageTag: 01afdfe8-d736-5c4f-899c-06ced830ed20
+
+	measure 'Área autorizada pelo Ibama no ano anterior' = VAR d = [Ref Sinaflor] RETURN CALCULATE([Área autorizada pelo Ibama (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(EDATE(d, -12), 0))
+		formatString: #,0
+		lineageTag: a51b2a59-b647-5eca-a6b3-01c387bcdc4d
+
+	measure 'Área autorizada pelo Ibama no ano (texto)' = VAR v = [Área autorizada pelo Ibama no ano] RETURN IF(ISBLANK(v), "sem dado", IF(v >= 1E6, FORMAT(v / 1E6, "#,0.00", "pt-BR") & " mi ha", IF(v >= 1E3, FORMAT(v / 1E3, "#,0.0", "pt-BR") & " mil ha", FORMAT(v, "#,0", "pt-BR") & " ha")))
+		lineageTag: f37bf3fb-05c0-5043-bc0c-51ae917bdbf4
+
+	measure 'Var Área autorizada pelo Ibama (texto)' = VAR a = [Área autorizada pelo Ibama no ano] VAR b = [Área autorizada pelo Ibama no ano anterior] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " sobre o ano anterior")
+		lineageTag: b31e7d99-12af-5f9e-ac4b-a370d012b7bf
+
+	measure 'Var Área autorizada pelo Ibama (cor)' = VAR a = [Área autorizada pelo Ibama no ano] VAR b = [Área autorizada pelo Ibama no ano anterior] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "#595959", IF(v >= 0, "#595959", "#595959"))
+		lineageTag: 3909599f-6ff2-5114-8225-eec0cc6f8fe9
+
+	measure 'Área autorizada pelo Ibama (12 meses)' = VAR u = [Ref Sinaflor] VAR d = MAX('Calendário'[mes_ref]) RETURN IF(d > EDATE(u, -12) && d <= u, [Área autorizada pelo Ibama (mês)])
+		formatString: #,0
+		lineageTag: 06e468cb-8b12-5753-8515-398fb48ad0ad
+
+	measure 'Em terra indígena (mês)' = CALCULATE(SUM(Sinaflor[autorizacoes]), KEEPFILTERS(Sinaflor[em_terra_indigena] = "Sim"))
+		formatString: #,0
+		lineageTag: 22d27332-0765-515c-a75e-d99f7d9312ad
+
+	measure 'Em terra indígena no ano' = VAR d = [Ref Sinaflor] RETURN CALCULATE([Em terra indígena (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0))
+		formatString: #,0
+		lineageTag: 5c601e89-e55f-5c58-8d40-843670db474d
+
+	measure 'Em terra indígena no ano anterior' = VAR d = [Ref Sinaflor] RETURN CALCULATE([Em terra indígena (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(EDATE(d, -12), 0))
+		formatString: #,0
+		lineageTag: 79e0a381-e5a3-5918-8b4f-d8493d7d734b
+
+	measure 'Em terra indígena no ano (texto)' = VAR v = [Em terra indígena no ano] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
+		lineageTag: 54e65b62-46a6-5cd7-9b43-7fb4a444bd0d
+
+	measure 'Var Em terra indígena (texto)' = VAR a = [Em terra indígena no ano] VAR b = [Em terra indígena no ano anterior] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " sobre o ano anterior")
+		lineageTag: d9817de6-d9dd-57f7-8945-e2ebe08ecd40
+
+	measure 'Var Em terra indígena (cor)' = VAR a = [Em terra indígena no ano] VAR b = [Em terra indígena no ano anterior] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "#595959", IF(v >= 0, "#595959", "#595959"))
+		lineageTag: 71686b15-c7c3-56a0-bd56-9269a198412b
+
+	measure 'Em terra indígena (12 meses)' = VAR u = [Ref Sinaflor] VAR d = MAX('Calendário'[mes_ref]) RETURN IF(d > EDATE(u, -12) && d <= u, [Em terra indígena (mês)])
+		formatString: #,0
+		lineageTag: 1376cae2-51b5-5039-bb80-228dd1688c79
+
+	measure 'Em UC federal (mês)' = CALCULATE(SUM(Sinaflor[autorizacoes]), KEEPFILTERS(Sinaflor[em_uc_federal] = "Sim"))
+		formatString: #,0
+		lineageTag: 68ab60c6-8b9f-53b4-b388-d2dc923e75e5
+
+	measure 'Em UC federal no ano' = VAR d = [Ref Sinaflor] RETURN CALCULATE([Em UC federal (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0))
+		formatString: #,0
+		lineageTag: b0281b4e-51df-524a-ad31-162146be91a6
+
+	measure 'Em UC federal no ano anterior' = VAR d = [Ref Sinaflor] RETURN CALCULATE([Em UC federal (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(EDATE(d, -12), 0))
+		formatString: #,0
+		lineageTag: 1b798f94-f096-5e89-81e1-95c349a1c23e
+
+	measure 'Em UC federal no ano (texto)' = VAR v = [Em UC federal no ano] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
+		lineageTag: e2fa8607-7f26-550e-b498-4cbdb83809ac
+
+	measure 'Var Em UC federal (texto)' = VAR a = [Em UC federal no ano] VAR b = [Em UC federal no ano anterior] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " sobre o ano anterior")
+		lineageTag: 9b6140cf-4409-566b-9967-861bade8daa6
+
+	measure 'Var Em UC federal (cor)' = VAR a = [Em UC federal no ano] VAR b = [Em UC federal no ano anterior] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "#595959", IF(v >= 0, "#595959", "#595959"))
+		lineageTag: 34d2f5bd-d778-56a6-98aa-1b8b02f1e1e0
+
+	measure 'Em UC federal (12 meses)' = VAR u = [Ref Sinaflor] VAR d = MAX('Calendário'[mes_ref]) RETURN IF(d > EDATE(u, -12) && d <= u, [Em UC federal (mês)])
+		formatString: #,0
+		lineageTag: 49ac0a52-5c5a-5cb9-a489-0c165c78aae7
+
+	measure 'Em UC estadual (mês)' = CALCULATE(SUM(Sinaflor[autorizacoes]), KEEPFILTERS(Sinaflor[em_uc_estadual] = "Sim"))
+		formatString: #,0
+		lineageTag: 580ef7b8-ce60-5d60-92c7-9f1eff4da22e
+
+	measure 'Em UC estadual no ano' = VAR d = [Ref Sinaflor] RETURN CALCULATE([Em UC estadual (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0))
+		formatString: #,0
+		lineageTag: 79a7f037-8017-54e2-9fd1-ee8b63d52ace
+
+	measure 'Em UC estadual no ano anterior' = VAR d = [Ref Sinaflor] RETURN CALCULATE([Em UC estadual (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(EDATE(d, -12), 0))
+		formatString: #,0
+		lineageTag: b8ae4a25-56b3-5dd0-bdf0-fb8bc07346e7
+
+	measure 'Em UC estadual no ano (texto)' = VAR v = [Em UC estadual no ano] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
+		lineageTag: bfce095a-3dd1-5e30-9d2c-d59077499902
+
+	measure 'Var Em UC estadual (texto)' = VAR a = [Em UC estadual no ano] VAR b = [Em UC estadual no ano anterior] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " sobre o ano anterior")
+		lineageTag: 08cfb1d5-a87d-5b82-8425-655c564bfab7
+
+	measure 'Var Em UC estadual (cor)' = VAR a = [Em UC estadual no ano] VAR b = [Em UC estadual no ano anterior] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "#595959", IF(v >= 0, "#595959", "#595959"))
+		lineageTag: 8b1f62a6-a832-5860-a02f-5db825617330
+
+	measure 'Em UC estadual (12 meses)' = VAR u = [Ref Sinaflor] VAR d = MAX('Calendário'[mes_ref]) RETURN IF(d > EDATE(u, -12) && d <= u, [Em UC estadual (mês)])
+		formatString: #,0
+		lineageTag: 753ec2c2-36d7-521b-9984-8292f86bfdf2
+
+	measure 'Órgãos emissores (15 maiores)' = IF(RANKX(ALLSELECTED(Sinaflor[orgao_emissor]), [Autorizações no ano]) <= 15, [Autorizações no ano])
+		formatString: #,0
+		lineageTag: 5faea031-f2b9-521b-8c8b-6199a941c1dd
+
 	measure 'Subtítulo visão' = "Coleta de " & [Coleta em] & " · " & [Fontes em dia] & IF(LEN([Período]) > 0, " · " & [Período])
 		lineageTag: 735fc2d1-00a7-5949-b721-3b1b57a8c011
 
@@ -962,6 +1309,12 @@ table Medidas
 
 	measure 'Subtítulo estrutura' = "Estrutura vigente no Siorg (unidade 1812)" & " · " & [Origem siorg]
 		lineageTag: 66203ced-610f-5b1c-8c3f-ef187796875f
+
+	measure 'Subtítulo lai' = "Pedidos de acesso à informação ao Ibama até " & FORMAT([Ref LAI], "mmm/yyyy", "pt-BR") & " · " & [Origem lai] & IF(LEN([Período]) > 0, " · " & [Período])
+		lineageTag: 3404067f-9246-5867-aa20-9937de134ddf
+
+	measure 'Subtítulo sinaflor' = "Autorizações no Brasil inteiro, por início da validade, até " & FORMAT([Ref Sinaflor], "mmm/yyyy", "pt-BR") & " · " & [Origem sinaflor] & IF(LEN([Período]) > 0, " · " & [Período])
+		lineageTag: 104b1049-cce9-5b86-a5fa-83be2b928615
 
 	measure 'Subtítulo sobre' = "Como o painel é feito e o que cada número quer dizer" & " · " & "Coleta de " & [Coleta em]
 		lineageTag: a8143450-657e-59ad-a0d6-51d8a45f12a9

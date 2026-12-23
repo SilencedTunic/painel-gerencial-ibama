@@ -3,14 +3,14 @@
   "name": "pessoas_v65",
   "position": {
     "x": 236,
-    "y": 1882,
+    "y": 198,
     "z": 65000,
-    "height": 346,
-    "width": 508,
+    "height": 330,
+    "width": 1028,
     "tabOrder": 65000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "columnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Pessoas"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "grupo_cargo"
+                  "Property": "mes_ref"
                 }
               },
-              "queryRef": "Pessoas.grupo_cargo",
-              "nativeQueryRef": "grupo_cargo"
+              "queryRef": "Calendário.mes_ref",
+              "nativeQueryRef": "mes_ref"
             }
           ]
         },
@@ -41,11 +41,29 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Pessoas no Ibama"
+                  "Property": "Pessoas no Ibama (mês)"
                 }
               },
-              "queryRef": "Medidas.Pessoas no Ibama",
-              "nativeQueryRef": "Pessoas no Ibama"
+              "queryRef": "Medidas.Pessoas no Ibama (mês)",
+              "nativeQueryRef": "Pessoas no Ibama (mês)"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pessoas"
+                    }
+                  },
+                  "Property": "categoria"
+                }
+              },
+              "queryRef": "Pessoas.categoria",
+              "nativeQueryRef": "categoria"
             }
           ]
         }
@@ -54,16 +72,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Medidas"
+                    "Entity": "Calendário"
                   }
                 },
-                "Property": "Pessoas no Ibama"
+                "Property": "mes_ref"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ],
         "isDefaultSort": false
@@ -76,7 +94,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -104,31 +122,6 @@
                   "Value": "1D"
                 }
               }
-            },
-            "enableBackground": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "backgroundColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "backgroundTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
-                }
-              }
             }
           }
         }
@@ -139,7 +132,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -147,6 +140,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'Top'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
                 }
               }
             }
@@ -173,26 +173,6 @@
           }
         }
       ],
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#16316F'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Pessoas no Ibama"
-          }
-        }
-      ],
       "categoryAxis": [
         {
           "properties": {
@@ -200,13 +180,6 @@
               "expr": {
                 "Literal": {
                   "Value": "9D"
-                }
-              }
-            },
-            "maxMarginFactor": {
-              "expr": {
-                "Literal": {
-                  "Value": "45D"
                 }
               }
             }
@@ -228,7 +201,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Que cargos?'"
+                  "Value": "'Como se compõe a força de trabalho, mês a mês?'"
                 }
               }
             },
@@ -273,7 +246,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Em exercício por grupo de cargo'"
+                  "Value": "'Pessoas em exercício por categoria'"
                 }
               }
             },

@@ -3,7 +3,7 @@
   "name": "pca_v12",
   "position": {
     "x": 12,
-    "y": 256,
+    "y": 248,
     "z": 12000,
     "height": 24,
     "width": 196,
@@ -42,7 +42,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Viagens'"
+                  "Value": "'PCA'"
                 }
               }
             },
@@ -63,7 +63,7 @@
             "bold": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -72,7 +72,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#16316F'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
@@ -103,7 +103,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#16316F'"
                     }
                   }
                 }
@@ -266,7 +266,7 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'viagens'"
+                  "Value": "'pca'"
                 }
               }
             }

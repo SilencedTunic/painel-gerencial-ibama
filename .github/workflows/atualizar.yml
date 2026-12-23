@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       carga_inicial:
-        description: "Recoletar o histórico completo (licitações desde 2023, execução desde 2014, viagens desde 2019 etc.)"
+        description: "Recoletar o histórico completo (licitações desde 2023, execução desde 2014, viagens desde 2019, LAI desde 2012 etc.)"
         type: boolean
         default: false
       fontes:

@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "licitacoes_v40",
   "position": {
-    "x": 1028,
+    "x": 508,
     "y": 90,
     "z": 40000,
     "height": 18,
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Contratação direta",
+                    "value": "Valor estimado no ano",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9pt",

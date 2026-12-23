@@ -3,14 +3,14 @@
   "name": "viagens_v55",
   "position": {
     "x": 236,
-    "y": 1848,
+    "y": 198,
     "z": 55000,
-    "height": 310,
+    "height": 330,
     "width": 1028,
     "tabOrder": 55000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "UF"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "uf"
+                  "Property": "mes_ref"
                 }
               },
-              "queryRef": "UF.uf",
-              "nativeQueryRef": "uf"
+              "queryRef": "Calendário.mes_ref",
+              "nativeQueryRef": "mes_ref"
             }
           ]
         },
@@ -41,11 +41,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Viagens no ano"
+                  "Property": "Viagens (mês)"
                 }
               },
-              "queryRef": "Medidas.Viagens no ano",
-              "nativeQueryRef": "Viagens no ano"
+              "queryRef": "Medidas.Viagens (mês)",
+              "nativeQueryRef": "Viagens (mês)"
             }
           ]
         }
@@ -54,16 +54,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Medidas"
+                    "Entity": "Calendário"
                   }
                 },
-                "Property": "Viagens no ano"
+                "Property": "mes_ref"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ],
         "isDefaultSort": false
@@ -76,7 +76,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -102,31 +102,6 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
-                }
-              }
-            },
-            "enableBackground": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "backgroundColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "backgroundTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
                 }
               }
             }
@@ -189,7 +164,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Viagens no ano"
+            "metadata": "Medidas.Viagens (mês)"
           }
         }
       ],
@@ -200,6 +175,26 @@
               "expr": {
                 "Literal": {
                   "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -221,7 +216,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'De onde se viaja?'"
+                  "Value": "'Como evoluem as viagens?'"
                 }
               }
             },
@@ -266,7 +261,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Viagens no ano pela UF da unidade solicitante; \"(Em branco)\" = unidade protegida por sigilo'"
+                  "Value": "'Viagens por mês de início, desde 2019'"
                 }
               }
             },

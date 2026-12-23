@@ -17,3 +17,35 @@ def test_pbip_gerado_sem_referencias_quebradas(tmp_path):
     gerar_pbip(tmp_path, None)
     assert validar.validar_referencias(tmp_path) == []
     assert (tmp_path / "PainelGerencialIbama.SemanticModel" / "definition" / "relationships.tmdl").exists()
+
+
+def _paginas():
+    sys.path.insert(0, str(RAIZ))
+    from gerador.paginas import paginas
+    return paginas()
+
+
+def test_toda_pagina_tem_familia_na_navegacao():
+    from gerador.visuais import FAMILIA_DA_PAGINA, ORDEM_PAGINAS
+    ps = _paginas()
+    assert [p.nome for p in ps] == ORDEM_PAGINAS
+    assert all(p.nome in FAMILIA_DA_PAGINA for p in ps)
+    assert FAMILIA_DA_PAGINA["sinaflor"] == "fim" and FAMILIA_DA_PAGINA["lai"] == "gestao"
+
+
+def test_verde_nunca_em_texto():
+    """A cor da atividade-fim só entra em preenchimento: verde em texto pequeno não tem contraste (skill)."""
+    import json
+    from gerador.base import VERDE
+    for p in _paginas():
+        for v in p.visuais:
+            texto = json.dumps(v["visual"].get("objects", {}).get("text", [])) + json.dumps(
+                v["visual"].get("objects", {}).get("general", [])) + json.dumps(
+                v["visual"].get("visualContainerObjects", {}).get("title", []))
+            assert VERDE not in texto, f"{p.nome}/{v['name']}"
+
+
+def test_coluna_lateral_cabe_na_pagina():
+    for p in _paginas():
+        fim = max(v["position"]["y"] + v["position"]["height"] for v in p.visuais if v["position"]["x"] < 220)
+        assert fim <= p.altura, p.nome

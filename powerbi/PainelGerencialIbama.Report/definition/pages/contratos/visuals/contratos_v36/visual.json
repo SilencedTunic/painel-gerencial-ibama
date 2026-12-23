@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "contratos_v36",
   "position": {
-    "x": 664,
+    "x": 248,
     "y": 90,
     "z": 36000,
     "height": 18,
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Vencem em 30 dias",
+                    "value": "Contratos vigentes",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9pt",

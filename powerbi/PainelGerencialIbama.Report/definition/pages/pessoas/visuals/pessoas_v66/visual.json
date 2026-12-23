@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "pessoas_v66",
   "position": {
-    "x": 756,
-    "y": 1882,
+    "x": 236,
+    "y": 540,
     "z": 66000,
-    "height": 346,
+    "height": 310,
     "width": 508,
     "tabOrder": 66000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Pessoas"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "funcao"
+                  "Property": "mes_ref"
                 }
               },
-              "queryRef": "Pessoas.funcao",
-              "nativeQueryRef": "funcao"
+              "queryRef": "Calendário.mes_ref",
+              "nativeQueryRef": "mes_ref"
             }
           ]
         },
@@ -41,11 +41,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Com função"
+                  "Property": "Brigadistas (mês)"
                 }
               },
-              "queryRef": "Medidas.Com função",
-              "nativeQueryRef": "Com função"
+              "queryRef": "Medidas.Brigadistas (mês)",
+              "nativeQueryRef": "Brigadistas (mês)"
             }
           ]
         }
@@ -54,16 +54,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Medidas"
+                    "Entity": "Calendário"
                   }
                 },
-                "Property": "Com função"
+                "Property": "mes_ref"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ],
         "isDefaultSort": false
@@ -76,7 +76,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -102,31 +102,6 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
-                }
-              }
-            },
-            "enableBackground": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "backgroundColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "backgroundTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
                 }
               }
             }
@@ -181,7 +156,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#16316F'"
+                      "Value": "'#9E441D'"
                     }
                   }
                 }
@@ -189,7 +164,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Com função"
+            "metadata": "Medidas.Brigadistas (mês)"
           }
         }
       ],
@@ -202,11 +177,24 @@
                   "Value": "9D"
                 }
               }
-            },
-            "maxMarginFactor": {
+            }
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "strokeWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "40D"
+                  "Value": "2D"
+                }
+              }
+            },
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -228,7 +216,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quem tem função?'"
+                  "Value": "'Quando a brigada cresce?'"
                 }
               }
             },
@@ -273,7 +261,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Em exercício com função, por tipo de função (sigla do SIAPE)'"
+                  "Value": "'Brigadistas temporários por mês (sazonalidade do fogo)'"
                 }
               }
             },

@@ -4,7 +4,7 @@
 - modelo.py: tabelas, dimensões, relações e medidas (TMDL);
 - tema.py: tema do relatório e régua de cinco cores;
 - visuais.py: página com coluna lateral, indicadores, gráficos, tabelas e filtros (PBIR);
-- paginas.py: as dez páginas;
+- paginas.py: as doze páginas, em duas famílias (gestão e atividade-fim);
 - relatorio.py: grava o relatório.
 """
 

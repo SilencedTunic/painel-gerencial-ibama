@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "estrutura_v42",
   "position": {
-    "x": 236,
-    "y": 1738,
+    "x": 1028,
+    "y": 90,
     "z": 42000,
-    "height": 25,
-    "width": 1028,
+    "height": 18,
+    "width": 224,
     "tabOrder": 42000
   },
   "visual": {
@@ -19,10 +19,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Fonte: Siorg (estruturaorganizacional.dados.gov.br). Alterações detectadas pela comparação diária dos retratos, desde 22/12/2026.",
+                    "value": "Alterações detectadas",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "8pt",
+                      "fontSize": "9pt",
                       "color": "#595959"
                     }
                   }

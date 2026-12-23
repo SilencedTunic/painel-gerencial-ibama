@@ -3,7 +3,7 @@
   "name": "pessoas_v11",
   "position": {
     "x": 12,
-    "y": 230,
+    "y": 222,
     "z": 11000,
     "height": 24,
     "width": 196,
@@ -42,7 +42,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'PCA'"
+                  "Value": "'Licitações'"
                 }
               }
             },
@@ -266,7 +266,7 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'pca'"
+                  "Value": "'licitacoes'"
                 }
               }
             }

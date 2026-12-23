@@ -1,0 +1,142 @@
+table LAI
+	lineageTag: 5472ac6f-7e28-5c1f-9d5e-32cfd4e217e0
+
+	column mes
+		dataType: string
+		lineageTag: 7bda7e05-aa2b-59da-9d4b-674866950879
+		summarizeBy: none
+		sourceColumn: mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano
+		dataType: int64
+		formatString: 0
+		lineageTag: ffff56b6-b834-57a5-9b09-36521ce2df1e
+		summarizeBy: none
+		sourceColumn: ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column situacao
+		dataType: string
+		lineageTag: bf56c13e-d034-50ab-a747-1e63e95bdf62
+		summarizeBy: none
+		sourceColumn: situacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column decisao
+		dataType: string
+		lineageTag: b5b23653-4a1b-54d5-86ff-77e3c5574b38
+		summarizeBy: none
+		sourceColumn: decisao
+
+		annotation SummarizationSetBy = Automatic
+
+	column especificacao_decisao
+		dataType: string
+		lineageTag: 8ca368f0-f7f3-5a68-a0c9-b59aeb352aac
+		summarizeBy: none
+		sourceColumn: especificacao_decisao
+
+		annotation SummarizationSetBy = Automatic
+
+	column assunto
+		dataType: string
+		lineageTag: 4a91d034-4b73-5615-b9ef-85911030b15a
+		summarizeBy: none
+		sourceColumn: assunto
+
+		annotation SummarizationSetBy = Automatic
+
+	column origem
+		dataType: string
+		lineageTag: 6a53fb98-57e6-53a2-89a1-8d153a07f3f4
+		summarizeBy: none
+		sourceColumn: origem
+
+		annotation SummarizationSetBy = Automatic
+
+	column prorrogado
+		dataType: string
+		lineageTag: b7ff32cd-a8e2-5949-832f-10008214e487
+		summarizeBy: none
+		sourceColumn: prorrogado
+
+		annotation SummarizationSetBy = Automatic
+
+	column reencaminhado
+		dataType: string
+		lineageTag: 41edbbae-fd9a-5972-b0ea-708de50f9d77
+		summarizeBy: none
+		sourceColumn: reencaminhado
+
+		annotation SummarizationSetBy = Automatic
+
+	column faixa_resposta
+		dataType: string
+		lineageTag: 6016f918-7352-5c9f-af0d-b465e7e71c35
+		summarizeBy: none
+		sourceColumn: faixa_resposta
+
+		annotation SummarizationSetBy = Automatic
+
+	column no_prazo
+		dataType: string
+		lineageTag: c222e142-b259-5cfa-a9d5-47cfb6e72c78
+		summarizeBy: none
+		sourceColumn: no_prazo
+
+		annotation SummarizationSetBy = Automatic
+
+	column pedidos
+		dataType: int64
+		formatString: #,0
+		lineageTag: 21115ac6-df4a-5cf2-aa83-00891ca2f163
+		summarizeBy: none
+		sourceColumn: pedidos
+
+		annotation SummarizationSetBy = Automatic
+
+	column dias_resposta
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0dbfdca5-5551-5702-8861-eafc166dc6dc
+		summarizeBy: none
+		sourceColumn: dias_resposta
+
+		annotation SummarizationSetBy = Automatic
+
+	column competencia
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: ba378457-3418-5ff6-9afd-b6d886fdad89
+		summarizeBy: none
+		sourceColumn: competencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column tempo_resposta
+		dataType: string
+		lineageTag: fb86e3b6-faaa-5713-a741-0233847879de
+		summarizeBy: none
+		sourceColumn: tempo_resposta
+		sortByColumn: faixa_resposta
+
+		annotation SummarizationSetBy = Automatic
+
+	partition LAI = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://raw.githubusercontent.com/SilencedTunic/painel-gerencial-ibama/dados/atividade_fim/lai_pedidos.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    SemVazio = Table.TransformColumns(Cabecalho, List.Transform(Table.ColumnNames(Cabecalho), (c) => {c, each if _ = "" then null else _})),
+				    Tipos = Table.TransformColumnTypes(SemVazio, {{"mes", type text}, {"ano", Int64.Type}, {"situacao", type text}, {"decisao", type text}, {"especificacao_decisao", type text}, {"assunto", type text}, {"origem", type text}, {"prorrogado", type text}, {"reencaminhado", type text}, {"faixa_resposta", type text}, {"no_prazo", type text}, {"pedidos", Int64.Type}, {"dias_resposta", Int64.Type}}, "en-US"),
+				    D0 = Table.AddColumn(Tipos, "competencia", each if [mes] = null then null else #date(Number.From(Text.Start([mes], 4)), Number.From(Text.End([mes], 2)), 1), type date),
+				    D1 = Table.AddColumn(D0, "tempo_resposta", each if [faixa_resposta] = null then null else if Text.Contains([faixa_resposta], ". ") then Text.AfterDelimiter([faixa_resposta], ". ") else [faixa_resposta], type text)
+				in
+				    D1
+
+	annotation PBI_ResultType = Table

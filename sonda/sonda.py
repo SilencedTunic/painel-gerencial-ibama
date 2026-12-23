@@ -27,6 +27,8 @@ PNCP = "https://pncp.gov.br/api/consulta"
 SIORG = "https://estruturaorganizacional.dados.gov.br"
 PORTAL_API = "https://api.portaldatransparencia.gov.br/api-de-dados"
 PORTAL_DL = "https://portaldatransparencia.gov.br/download-de-dados"
+FALABR = "https://dadosabertos-download.cgu.gov.br/FalaBR/Arquivos_FalaBR"
+PAMGIA = "https://pamgia.ibama.gov.br/server/rest/services"
 
 
 def _contar(corpo):
@@ -34,7 +36,7 @@ def _contar(corpo):
     if isinstance(corpo, list):
         return len(corpo)
     if isinstance(corpo, dict):
-        for chave in ("totalRegistros", "quantidadeTotal"):
+        for chave in ("totalRegistros", "quantidadeTotal", "count"):
             if chave in corpo:
                 return corpo[chave]
         for chave in ("resultado", "data", "unidades"):
@@ -68,9 +70,12 @@ def testar_download(nome, url):
     """Segue o redirecionamento do Portal e confere o tamanho do zip sem baixá-lo."""
     inicio = time.time()
     try:
-        r = requests.get(url, headers=UA, timeout=TIMEOUT, allow_redirects=False)
+        r = requests.get(url, headers=UA, timeout=TIMEOUT, allow_redirects=False, stream=True)
+        r.close()
         destino = r.headers.get("Location", "")
-        if r.status_code not in (301, 302, 303, 307, 308) or not destino:
+        if r.status_code == 200:   # servido direto, sem redirecionamento (Fala.BR)
+            destino = url
+        elif r.status_code not in (301, 302, 303, 307, 308) or not destino:
             return {"fonte": nome, "ok": False, "http": r.status_code, "registros": None,
                     "seg": round(time.time() - inicio, 1), "obs": "sem redirecionamento para o arquivo"}
         h = requests.head(destino, headers=UA, timeout=TIMEOUT, allow_redirects=True)
@@ -156,6 +161,10 @@ def main():
                             minimo=100),
         lambda: testar_download(f"Viagens {ano} (download Portal)", f"{PORTAL_DL}/viagens/{ano}"),
         lambda: testar_download(f"Receitas {ano} (download Portal)", f"{PORTAL_DL}/receitas/{ano}"),
+        lambda: testar_download(f"Pedidos LAI {ano} (download Fala.BR)", f"{FALABR}/Pedidos_csv_{ano}.zip"),
+        lambda: testar_json("Sinaflor (PAMGIA, contagem)",
+                            f"{PAMGIA}/SINAFLORGEO/sinaflor_proj_externo_merge_a/MapServer/6/query",
+                            {"f": "json", "where": "1=1", "returnCountOnly": "true"}, minimo=1000),
     ]
     for mes in ultimo_mes_servidores():
         testes.append(lambda mes=mes: testar_download(f"Servidores {mes} (download Portal)",

@@ -23,8 +23,8 @@ import time
 import traceback
 from pathlib import Path
 
-from coletores import (cadastro, contratos, licitacoes, orcamento, orcamento_mensal, pca, pessoas, receitas,
-                       siorg, viagens)
+from coletores import (cadastro, contratos, lai, licitacoes, orcamento, orcamento_mensal, pca, pessoas, receitas,
+                       sinaflor, siorg, viagens)
 from coletores.comum import agora_iso, gravar_csv, ler_csv
 from validacao import validar
 
@@ -39,6 +39,8 @@ FONTES = {
     "siorg": siorg.coletar,
     "viagens": viagens.coletar,
     "pessoas": pessoas.coletar,
+    "lai": lai.coletar,
+    "sinaflor": sinaflor.coletar,
 }
 COLUNAS_STATUS = ["fonte", "situacao", "ultima_tentativa", "ultima_coleta_ok", "referencia", "tabelas",
                   "linhas", "segundos", "mensagem"]

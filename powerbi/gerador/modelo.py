@@ -82,7 +82,8 @@ def primeiro_de_janeiro(col: str = "ano") -> tuple[str, str, str]:
 
 NOMES = {"cadastro": "Cadastro de unidades", "contratos": "Contratos", "licitacoes": "Licitações", "pca": "PCA",
          "orcamento": "Orçamento (série anual e dotação)", "orcamento_mensal": "Execução mensal",
-         "receitas": "Arrecadação", "siorg": "Estrutura (Siorg)", "viagens": "Viagens", "pessoas": "Pessoas"}
+         "receitas": "Arrecadação", "siorg": "Estrutura (Siorg)", "viagens": "Viagens", "pessoas": "Pessoas",
+         "lai": "Acesso à informação (LAI)", "sinaflor": "Sinaflor"}
 NOMES_FONTES = ("Record.FieldOrDefault([" + ", ".join(f'{k} = "{v}"' for k, v in NOMES.items()) + "], [fonte], [fonte])")
 
 # ------------------------------------------------------------------------------------------------ dimensões
@@ -241,6 +242,16 @@ TABELAS: list[Tabela] = [
                       ("realizado_real", "num", "each if [ipca_fator] = null or [realizado] = null then null "
                                                 "else [realizado] * [ipca_fator]"),
                       nome_legivel("detalhamento", "detalhamento_legivel")]),
+    Tabela("LAI", "atividade_fim/lai_pedidos.csv",
+           ["mes", "ano:int", "situacao", "decisao", "especificacao_decisao", "assunto", "origem", "prorrogado",
+            "reencaminhado", "faixa_resposta", "no_prazo", "pedidos:int", "dias_resposta:int"],
+           derivadas=[competencia_texto("mes"), faixa_sem_prefixo("faixa_resposta", "tempo_resposta")],
+           ordenar={"tempo_resposta": "faixa_resposta"}),
+    Tabela("Sinaflor", "atividade_fim/sinaflor.csv",
+           ["ano:int", "mes:int", "mes_ref", "uf", "orgao_emissor", "tipo_atividade", "situacao", "bioma",
+            "em_terra_indigena", "em_uc_federal", "em_uc_estadual", "emissor_ibama", "uf_emissor_ibama",
+            "area_sigla", "autorizacoes:int", "area_ha:num"],
+           derivadas=[competencia_texto("mes_ref")]),
 ]
 POR_NOME = {t.nome: t for t in TABELAS}
 
@@ -274,6 +285,10 @@ RELACOES = [
     ("Viagens", "codigo_ug", "Unidade", "codigo_uasg", True),
     ("Destinos", "data_ref", CALENDARIO, "data", True),
     ("Arrecadação", "competencia", CALENDARIO, "data", True),   # sem UF e área: tudo cai na Matriz
+    ("LAI", "competencia", CALENDARIO, "data", True),           # sem UF e área: o pedido vai ao órgão
+    ("Sinaflor", "competencia", CALENDARIO, "data", True),
+    ("Sinaflor", "uf", "UF", "uf", True),                       # UF do empreendimento
+    ("Sinaflor", "area_sigla", "Área", "area_sigla", True),     # só as emitidas pelo Ibama têm área
 ]
 
 # ------------------------------------------------------------------------------------------------ medidas
@@ -371,7 +386,7 @@ def montar_medidas() -> None:
                  f'CONCATENATEX(VALUES({CAL}[ano]), {CAL}[ano], ", ", {CAL}[ano], ASC), '
                  f'BLANK())')
     for fonte in ("orcamento", "orcamento_mensal", "pessoas", "contratos", "licitacoes", "pca", "viagens", "siorg",
-                  "receitas"):
+                  "receitas", "lai", "sinaflor"):
         m(f"Origem {fonte}", f'"Dado de origem até " & CALCULATE(MAX(Fontes[referencia]), Fontes[fonte] = "{fonte}")')
 
     # ---- orçamento: execução mensal (responde a UF e área) e orçamento da despesa (nacional)
@@ -584,6 +599,73 @@ def montar_medidas() -> None:
           f"VAR u = [Ref arrecadação] VAR a = YEAR(u) - {delta} VAR mm = MAX({CAL}[mes]) RETURN {corte}"
           f"CALCULATE([Arrecadado (mês)], REMOVEFILTERS({CAL}), {CAL}[ano] = a, {CAL}[mes] <= mm))", MOEDA)
 
+    # ---- LAI: pedidos de acesso à informação (sem UF e área)
+    m("Ref LAI", ref("LAI", "competencia"), "mmm/yyyy")
+    respondidos = "KEEPFILTERS(LAI[faixa_resposta] <> \"5. Sem resposta\")"
+    m("Pedidos LAI (mês)", "SUM(LAI[pedidos])", INTEIRO)
+    m("Pedidos LAI no ano", no_ano("Pedidos LAI (mês)", "Ref LAI"), INTEIRO)
+    m("Pedidos LAI no ano anterior", ano_anterior("Pedidos LAI (mês)", "Ref LAI"), INTEIRO)
+    texto("Pedidos LAI no ano", "inteiro")
+    variacao("Pedidos LAI", "Pedidos LAI no ano", "Pedidos LAI no ano anterior", "0")
+    m("Pedidos LAI (12 meses)", ultimos_12("Pedidos LAI (mês)", "Ref LAI"), INTEIRO)
+    m("% no prazo (período)", "DIVIDE(CALCULATE([Pedidos LAI (mês)], KEEPFILTERS(LAI[no_prazo] = \"Sim\")), "
+                              "CALCULATE([Pedidos LAI (mês)], KEEPFILTERS(LAI[no_prazo] IN {\"Sim\", \"Não\"})))", PCT)
+    m("Tempo médio de resposta (período)", f"DIVIDE(SUM(LAI[dias_resposta]), CALCULATE([Pedidos LAI (mês)], "
+                                           f"{respondidos}))", "0.0")
+    for decisao, rot in (("Acesso Concedido", "% acesso concedido"), ("Acesso Negado", "% acesso negado")):
+        m(f"{rot} (período)", f"DIVIDE(CALCULATE([Pedidos LAI (mês)], KEEPFILTERS(LAI[decisao] = \"{decisao}\")), "
+                              f"CALCULATE([Pedidos LAI (mês)], {respondidos}))", PCT)
+    for base, rot, sentido in (("% no prazo (período)", "% no prazo", "+"),
+                               ("% acesso concedido (período)", "% acesso concedido", "+"),
+                               ("% acesso negado (período)", "% acesso negado", "-")):
+        m(rot, no_ano(base, "Ref LAI"), PCT)
+        m(f"{rot} (ano anterior)", ano_anterior(base, "Ref LAI"), PCT)
+        texto(rot, "pct")
+        variacao(rot, rot, f"{rot} (ano anterior)", sentido, pontos=True)
+        m(f"{rot} (12 meses)", ultimos_12(base, "Ref LAI"), PCT)
+    m("Tempo médio de resposta", no_ano("Tempo médio de resposta (período)", "Ref LAI"), "0.0")
+    m("Tempo médio de resposta (ano anterior)", ano_anterior("Tempo médio de resposta (período)", "Ref LAI"), "0.0")
+    m("Tempo médio de resposta (texto)", 'VAR v = [Tempo médio de resposta] RETURN IF(ISBLANK(v), "sem dado", '
+                                         'FORMAT(v, "0.0", "pt-BR") & " dias")')
+    variacao("Tempo médio de resposta", "Tempo médio de resposta", "Tempo médio de resposta (ano anterior)", "-")
+    m("Tempo médio de resposta (12 meses)", ultimos_12("Tempo médio de resposta (período)", "Ref LAI"), "0.0")
+    m("Assuntos LAI (10 maiores)", "IF(RANKX(ALLSELECTED(LAI[assunto]), [Pedidos LAI no ano]) <= 10, "
+                                   "[Pedidos LAI no ano])", INTEIRO)
+
+    # ---- Sinaflor: país inteiro (exceção ao recorte), com o que o Ibama emitiu à parte
+    m("Ref Sinaflor", ref("Sinaflor", "competencia"), "mmm/yyyy")
+    ibama = "KEEPFILTERS(Sinaflor[emissor_ibama] = \"Sim\")"
+    sem_manejo = "KEEPFILTERS(Sinaflor[tipo_atividade] <> \"PMFS/POA\")"
+    manejo = "KEEPFILTERS(Sinaflor[tipo_atividade] = \"PMFS/POA\")"
+    series_sf = {
+        "Autorizações": ("SUM(Sinaflor[autorizacoes])", INTEIRO, "inteiro"),
+        "Área autorizada": (f"CALCULATE(SUM(Sinaflor[area_ha]), {sem_manejo})", "#,0", "ha"),
+        "Área de manejo": (f"CALCULATE(SUM(Sinaflor[area_ha]), {manejo})", "#,0", "ha"),
+        "Autorizações do Ibama": (f"CALCULATE(SUM(Sinaflor[autorizacoes]), {ibama})", INTEIRO, "inteiro"),
+        "Área autorizada pelo Ibama": (f"CALCULATE(SUM(Sinaflor[area_ha]), {ibama})", "#,0", "ha"),
+        "Em terra indígena": ("CALCULATE(SUM(Sinaflor[autorizacoes]), "
+                              "KEEPFILTERS(Sinaflor[em_terra_indigena] = \"Sim\"))", INTEIRO, "inteiro"),
+        "Em UC federal": ("CALCULATE(SUM(Sinaflor[autorizacoes]), KEEPFILTERS(Sinaflor[em_uc_federal] = \"Sim\"))",
+                          INTEIRO, "inteiro"),
+        "Em UC estadual": ("CALCULATE(SUM(Sinaflor[autorizacoes]), "
+                           "KEEPFILTERS(Sinaflor[em_uc_estadual] = \"Sim\"))", INTEIRO, "inteiro"),
+    }
+    for rot, (dax, fmt, tipo) in series_sf.items():
+        m(f"{rot} (mês)", dax, fmt)
+        m(f"{rot} no ano", no_ano(f"{rot} (mês)", "Ref Sinaflor"), fmt)
+        m(f"{rot} no ano anterior", ano_anterior(f"{rot} (mês)", "Ref Sinaflor"), fmt)
+        if tipo == "ha":
+            m(f"{rot} no ano (texto)", f"VAR v = [{rot} no ano] RETURN IF(ISBLANK(v), \"sem dado\", "
+                                       "IF(v >= 1E6, FORMAT(v / 1E6, \"#,0.00\", \"pt-BR\") & \" mi ha\", "
+                                       "IF(v >= 1E3, FORMAT(v / 1E3, \"#,0.0\", \"pt-BR\") & \" mil ha\", "
+                                       "FORMAT(v, \"#,0\", \"pt-BR\") & \" ha\")))")
+        else:
+            texto(f"{rot} no ano", "inteiro")
+        variacao(rot, f"{rot} no ano", f"{rot} no ano anterior", "0")
+        m(f"{rot} (12 meses)", ultimos_12(f"{rot} (mês)", "Ref Sinaflor"), fmt)
+    m("Órgãos emissores (15 maiores)", "IF(RANKX(ALLSELECTED(Sinaflor[orgao_emissor]), [Autorizações no ano]) <= 15, "
+                                       "[Autorizações no ano])", INTEIRO)
+
     # ---- subtítulos dinâmicos das páginas
     sep = ' & " · " & '
     subt = {
@@ -600,6 +682,10 @@ def montar_medidas() -> None:
         "viagens": ['"Viagens a serviço (SCDP) até " & FORMAT([Ref viagens], "mmm/yyyy", "pt-BR")',
                     "[Origem viagens]", "[Período]"],
         "estrutura": ['"Estrutura vigente no Siorg (unidade 1812)"', "[Origem siorg]"],
+        "lai": ['"Pedidos de acesso à informação ao Ibama até " & FORMAT([Ref LAI], "mmm/yyyy", "pt-BR")',
+                "[Origem lai]", "[Período]"],
+        "sinaflor": ['"Autorizações no Brasil inteiro, por início da validade, até " & '
+                     'FORMAT([Ref Sinaflor], "mmm/yyyy", "pt-BR")', "[Origem sinaflor]", "[Período]"],
         "sobre": ['"Como o painel é feito e o que cada número quer dizer"', '"Coleta de " & [Coleta em]'],
     }
     for pagina, partes in subt.items():

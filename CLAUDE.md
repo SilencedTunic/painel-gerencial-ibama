@@ -5,9 +5,10 @@ Repositório público: `SilencedTunic/painel-gerencial-ibama`.
 
 ## O que é
 
-Painel gerencial aberto a todo o Ibama (link público), só com dados públicos: orçamento, pessoas,
-licitações, contratos, PCA, Siorg e viagens; numa 2ª fase, a atividade-fim (autos de
-infração, embargos, multas, licenças, LAI).
+Painel gerencial aberto a todo o Ibama (link público), só com dados públicos. Duas famílias de páginas:
+**Gestão** (orçamento, arrecadação, pessoas, licitações, contratos, PCA, viagens, Siorg e LAI) e **Atividade-fim**
+(Sinaflor; na fila: autos de infração e embargos, depois CTF, focos e PRODES/DETER). Levantamento das bases da
+atividade-fim: `docs/20261223_levantamento_atividade_fim.md`.
 
 **Regra central: a atualização diária é 100% Python + GitHub Actions, sem IA.** Agentes e skills servem
 só para construir e manter, acionados por Adriano.
@@ -55,7 +56,10 @@ Teste local grava fora do OneDrive (ex.: scratchpad), nunca em `dados/` dentro d
 | `coletores/viagens.py` | viagens a serviço (SCDP) pelo zip anual do Portal, órgão solicitante 20701; só agregados (resumo por mês, unidade, urgência, âmbito, grupo de cargo e antecedência da passagem; destinos) |
 | `coletores/pessoas.py` | força de trabalho e folha pelo zip mensal de servidores do Portal (órgão SIAPE **40701**); consolida por pessoa; só agregados; remuneração só nacional por categoria e grupo de cargo; `uf_unidade` (UF pelo nome da unidade: o SIAPE põe brigadas de RO e MS em DF) e área |
 | `coletores/receitas.py` | arrecadação (receitas próprias) pelo download `receitas` do Portal (sem chave), órgão 20701, desde 2013: previsto, lançado e realizado por mês do lançamento e detalhamento, com `grupo` (TCFA, multas ambientais, multas de legislação específica, bens perdidos, CFEM, serviços administrativos, outras) e `parcela` (principal, multas e juros, dívida ativa); tudo lançado na UG Matriz (sem UF nem área); de 2013 a 2015 o Portal lança o ano em dezembro; total anual conferido com a API (só com a chave) |
-| `powerbi/gerar_pbip.py` e `powerbi/gerador/` | geram o projeto Power BI (PBIP): modelo em estrela (`modelo.py`), tema (`tema.py`), blocos visuais (`visuais.py`), dez páginas (`paginas.py`). Não editar os arquivos gerados à mão |
+| `coletores/pamgia.py` | consultas agregadas ao PAMGIA (ArcGIS Server público do Ibama): agrupamento no servidor, divisão por ano e mês acima de 2.000 grupos, conferência da soma com a contagem da camada; base das fontes da atividade-fim |
+| `coletores/sinaflor.py` | autorizações do Sinaflor pelo PAMGIA (camada `SINAFLORGEO/sinaflor_proj_externo_merge_a`): **Brasil inteiro** (exceção ao recorte, abaixo), por mês de início da validade, UF, órgão emissor, tipo, situação, bioma, TI e UC; `emissor_ibama` e área da Superintendência emissora; sem dado do detentor |
+| `coletores/lai.py` | pedidos de acesso à informação ao Ibama pelo download do Fala.BR (CGU, sem chave), desde 2012: por mês de registro, situação, decisão, assunto, prazo e faixa de tempo de resposta; sem solicitante e sem texto livre (motivo, detalhamento); `ano` = ano do arquivo da CGU |
+| `powerbi/gerar_pbip.py` e `powerbi/gerador/` | geram o projeto Power BI (PBIP): modelo em estrela (`modelo.py`), tema (`tema.py`), blocos visuais (`visuais.py`), doze páginas em duas famílias (`paginas.py`). Não editar os arquivos gerados à mão |
 | `powerbi/validar.py` e `powerbi/validar_tmdl.ps1` | validação do PBIP (esquemas oficiais, campos, medidas, relações, DAX; TMDL pela biblioteca do Desktop); `validar.py <pasta>` valida uma cópia de teste |
 | `sonda/sonda.py` | teste de acesso a todas as fontes (workflow "Sonda das fontes") |
 | `tests/` | testes dos contornos, sem rede |
@@ -85,6 +89,10 @@ em `powerbi/.esquemas/`, campos, medidas, relações e referências DAX) e `powe
 - Para conferir no Desktop sem mexer no repositório: `gerar_pbip.py --destino <scratchpad>`; se uma coluna ou arquivo
   novo ainda não está no branch `dados`, servir uma cópia local e gerar com `PAINEL_URL_DADOS=http://localhost:<porta>/`
   (a atualização do Desktop é tudo ou nada: um CSV ou coluna ausente bloqueia todas as consultas).
+- Famílias (decisão de Adriano, 23/12/2026): `NAVEGACAO` em `visuais.py` agrupa as páginas em Gestão (Navy) e
+  Atividade-fim (Verde `#1DA838`); página nova entra no grupo certo e herda a cor. Verde só em preenchimento (faixa do
+  cabeçalho, marcador na navegação, faixa dos indicadores, minigráfico e série única dos gráficos), nunca em texto;
+  o nome da família vem escrito no cabeçalho e na navegação (teste `test_verde_nunca_em_texto`).
 - Formas e botões: cor, texto e contorno vão no estado `"selector": {"id": "default"}`, mas o `show` fica numa entrada
   sem seletor (senão o Desktop desliga o texto do botão). Texto de medida alinhado à esquerda = título dinâmico de uma
   forma invisível (o cartão clássico só centraliza).
@@ -99,6 +107,10 @@ Regra de Adriano: todos os dados são cortados para o Ibama, e só ele. A âncor
 descobertos a partir dela a cada execução, porque as Superintendências têm UASGs próprias e algumas
 estão migrando para órgão SIASG próprio. Unidades antigas que hoje são do ICMBio aparecem só como
 UASGs inativas (tipo "Unidade de conservação (antiga, hoje no ICMBio)").
+
+**Exceção: Sinaflor** (decisão de Adriano, 23/12/2026). O sistema é coordenado pelo Ibama, mas das 88 mil
+autorizações só cerca de 300 são de Superintendências do Ibama; a tabela traz o Brasil inteiro e marca
+`emissor_ibama`. O filtro de UF segue o empreendimento; o de área só alcança as autorizações do Ibama.
 
 ## Códigos do Ibama (confirmados nas fontes em 22/12/2026)
 
@@ -125,6 +137,9 @@ Achados ao testar com dados reais. Toda mudança nos coletores deve preservar es
 | 12 | Limite de taxa sem aviso | HTTP 429 em rajadas, sem cabeçalho Retry-After | pausa de 0,5 s entre chamadas; no 429, espera de 15 s a 4 min, sem acionar o disjuntor |
 | 14 | Falha interna devolvida como "400 Requisição Inválida" | "Erro ao efetuar a consulta" em consultas válidas de licitações e PCA no Actions; a mesma chamada passou em seguida | esse 400 específico é repetido com espera (5 s a 1 min); 400 de parâmetro de verdade falha na hora |
 | 15 | Divisão por UASG pode não cobrir tudo | PCA 2025 do CNPJ 0019-31: 802 itens informados (624 distintos; 178 idênticos repetidos) | toda divisão confere se a soma das partes alcança o total da consulta original (`DivisaoIncompleta`); no PCA, tenta UASGs ativas e, se não fechar, todas |
+| 16 | Portal de dados abertos do Ibama (CKAN) desativado | dadosabertos.ibama.gov.br redireciona para o dados.gov.br; links antigos de autos, embargos e SISLIC respondem 403 (23/12/2026) | bases da atividade-fim vêm do PAMGIA (`coletores/pamgia.py`) |
+| 17 | PAMGIA (ArcGIS) recusa o User-Agent padrão do Python e devolve erro como HTTP 200 | 403 com `Python-urllib`; `{"error": ...}` com status 200 | sessão de `comum.py` com User-Agent próprio; `pamgia.consultar` transforma `error` em ErroFonte |
+| 18 | PAMGIA corta toda resposta em 2.000 linhas | `maxRecordCount` 2000; `exceededTransferLimit` | agrupamento no servidor por ano (mês a mês se passar) e soma conferida com `returnCountOnly` (`DivisaoIncompleta`) |
 | 13 | PNCP instável | cadastro de órgãos respondeu 503 ao Actions e ficou fora do ar em 22/12/2026 | disjuntor por servidor (após esgotar tentativas, não chama mais nesta execução); cadastro segue com SIASG, UASGs e a lista de CNPJs da versão anterior |
 
 Outros: a API do PNCP responde 204 para "sem conteúdo" e 404 para "órgão sem unidades" (tratados como
@@ -150,6 +165,12 @@ Painel público: fornecedor pessoa física sai com CPF mascarado (`***.456.789-*
 - Filtro de área: orçamento, contratos, licitações, PCA e viagens só distinguem Sede e Superintendências (diretorias não têm unidade gestora); escolher uma diretoria deixa essas páginas vazias, como as notas das páginas avisam. Arrecadação, folha e ingressos não respondem a UF e área.
 - Auditoria da 3ª rodada (23/12/2026): `docs/20261223_auditoria_painel.md`.
 - Códigos do PCA sem tabela oficial confirmada (categoria, prioridade, status): publicados sem rótulo.
+- Atividade-fim: Emergências ambientais (Siema) adiadas por decisão de Adriano (23/12/2026): a camada pública
+  `01_Publicacoes/emergencias_ambientais` não recebe registros desde 10/2025. Próximas: autos de infração e embargos
+  (PAMGIA). Licenciamento federal sem fonte pública viva (SISLIC parado em 2021 no CKAN desativado).
+- Sinaflor: a camada não tem data de emissão (usa início da validade); área de PMFS/POA é de manejo, não de supressão.
+- LAI: o arquivo do Fala.BR é por ano de registro e é regerado todo dia; a execução diária recoleta o ano corrente e o
+  anterior. "No prazo" compara a resposta com `PrazoAtendimento` (já com a prorrogação).
 
 ## Convenções
 

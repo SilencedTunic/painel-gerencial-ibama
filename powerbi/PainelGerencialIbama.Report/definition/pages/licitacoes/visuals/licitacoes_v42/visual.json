@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "licitacoes_v42",
   "position": {
-    "x": 1028,
+    "x": 508,
     "y": 156,
     "z": 42000,
     "height": 28,
@@ -134,7 +134,7 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Var % contratação direta (texto)"
+                  "Property": "Var Valor estimado no ano (texto)"
                 }
               }
             },
@@ -148,7 +148,7 @@
                           "Entity": "Medidas"
                         }
                       },
-                      "Property": "Var % contratação direta (cor)"
+                      "Property": "Var Valor estimado no ano (cor)"
                     }
                   }
                 }

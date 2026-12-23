@@ -3,10 +3,10 @@
   "name": "viagens_v31",
   "position": {
     "x": 248,
-    "y": 156,
+    "y": 48,
     "z": 31000,
-    "height": 28,
-    "width": 224,
+    "height": 30,
+    "width": 410,
     "tabOrder": 31000
   },
   "visual": {
@@ -134,7 +134,7 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Var Viagens (texto)"
+                  "Property": "Subtítulo viagens"
                 }
               }
             },
@@ -142,13 +142,8 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Medidas"
-                        }
-                      },
-                      "Property": "Var Viagens (cor)"
+                    "Literal": {
+                      "Value": "'#595959'"
                     }
                   }
                 }
@@ -157,7 +152,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "9D"
                 }
               }
             },

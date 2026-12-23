@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "pessoas_v67",
   "position": {
-    "x": 236,
-    "y": 2240,
+    "x": 756,
+    "y": 540,
     "z": 67000,
-    "height": 266,
-    "width": 1028,
+    "height": 310,
+    "width": 508,
     "tabOrder": 67000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Folha"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "categoria"
+                  "Property": "mes_ref"
                 }
               },
-              "queryRef": "Folha.categoria",
-              "nativeQueryRef": "categoria"
+              "queryRef": "Calendário.mes_ref",
+              "nativeQueryRef": "mes_ref"
             }
           ]
         },
@@ -41,11 +41,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Folha do mês"
+                  "Property": "Ingressos no mês"
                 }
               },
-              "queryRef": "Medidas.Folha do mês",
-              "nativeQueryRef": "Folha do mês"
+              "queryRef": "Medidas.Ingressos no mês",
+              "nativeQueryRef": "Ingressos no mês"
             }
           ]
         }
@@ -54,16 +54,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Medidas"
+                    "Entity": "Calendário"
                   }
                 },
-                "Property": "Folha do mês"
+                "Property": "mes_ref"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ],
         "isDefaultSort": false
@@ -76,7 +76,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -99,38 +99,6 @@
               }
             },
             "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1000000.0D"
-                }
-              }
-            },
-            "enableBackground": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "backgroundColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "backgroundTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
-                }
-              }
-            },
-            "labelPrecision": {
               "expr": {
                 "Literal": {
                   "Value": "1D"
@@ -166,7 +134,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000.0D"
+                  "Value": "1D"
                 }
               }
             },
@@ -196,7 +164,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Folha do mês"
+            "metadata": "Medidas.Ingressos no mês"
           }
         }
       ],
@@ -207,13 +175,6 @@
               "expr": {
                 "Literal": {
                   "Value": "9D"
-                }
-              }
-            },
-            "maxMarginFactor": {
-              "expr": {
-                "Literal": {
-                  "Value": "35D"
                 }
               }
             }
@@ -235,7 +196,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quanto custa a folha do mês?'"
+                  "Value": "'Quantos entram a cada mês?'"
                 }
               }
             },
@@ -280,7 +241,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Remuneração básica bruta por categoria, Ibama inteiro'"
+                  "Value": "'Ingressos no Ibama por mês, todas as categorias'"
                 }
               }
             },
