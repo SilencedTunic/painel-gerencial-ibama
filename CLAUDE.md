@@ -15,7 +15,7 @@ só para construir e manter, acionados por Adriano.
 ## Arquitetura
 
 ```
-Fontes públicas → GitHub Actions (cron 08:00 UTC = 05:00 BRT, atualizar.py) → validação
+Fontes públicas → GitHub Actions (cron 08:17 UTC = 05:17 BRT; minuto quebrado porque na hora cheia o GitHub descarta agendamentos, atualizar.py) → validação
    → CSVs no branch órfão `dados` (force-push, sem histórico)
    → Power BI Service lê por URL raw fixa (anônima, sem gateway) → "Publicar na Web" → card no hub
 ```

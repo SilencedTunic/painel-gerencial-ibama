@@ -4,7 +4,7 @@ name: Atualizar dados
 # (sem histórico: cada execução substitui a anterior), que é o que o Power BI lê.
 on:
   schedule:
-    - cron: "0 8 * * *"
+    - cron: "17 8 * * *"   # minuto quebrado: na hora cheia o GitHub descarta agendamentos sob carga
   workflow_dispatch:
     inputs:
       carga_inicial:
