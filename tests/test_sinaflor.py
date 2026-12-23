@@ -36,3 +36,9 @@ def test_preparar_marca_ibama_e_area():
 def test_regra_do_alerta_separa_manejo():
     assert f"> {sf.LIMITE_AREA_MANEJO_HA}" in sf.EXPR_ALERTA and f"> {sf.LIMITE_AREA_HA}" in sf.EXPR_ALERTA
     assert sf.GRUPOS[-1] == ("alerta", sf.EXPR_ALERTA)
+
+
+def test_colunas_da_saida_batem_com_as_linhas():
+    linha = sf.preparar([{"ano": 2025, "mes": 1, "uf": "PA", "orgao_emissor": "X", "n": 1, "area_ha": 1,
+                          "alerta": "N"}], None)[0]
+    assert set(sf.COLUNAS) == set(linha)

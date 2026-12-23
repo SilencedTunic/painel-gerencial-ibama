@@ -39,7 +39,7 @@ GRUPOS = [("uf", "uf"), ("orgao_emissor", "nm_orgao"), ("tipo_atividade", "tipo_
           ("situacao", "status_autorizacao"), ("bioma", "bioma_pamgia"), ("em_terra_indigena", "presen_ti"),
           ("em_uc_federal", "presen_uc_fed"), ("em_uc_estadual", "presen_uc_est"), ("alerta", EXPR_ALERTA)]
 SOMAS = {"area_ha": "area_pamgia_ha"}
-COLUNAS = (["ano", "mes", "mes_ref"] + [g for g, _ in GRUPOS]
+COLUNAS = (["ano", "mes", "mes_ref"] + [g for g, _ in GRUPOS if g != "alerta"]
            + ["emissor_ibama", "uf_emissor_ibama", "area_sigla", "autorizacoes", "area_ha", "alerta_qualidade"])
 SEM_INFORMACAO = "Sem informação"
 
