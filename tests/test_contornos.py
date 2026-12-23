@@ -198,3 +198,15 @@ def test_download_repete_405_passageiro_e_reconhece_ausente(monkeypatch, tmp_pat
     assert comum.baixar_arquivo("https://x", tmp_path / "a.zip") == "https://x/arquivo.zip"
     monkeypatch.setattr(comum.SESSAO, "get", lambda *a, **k: Resp(403))
     assert comum.baixar_arquivo("https://x", tmp_path / "b.zip") is None
+
+
+def test_serie_de_contratos_substitui_o_mes_corrente():
+    from datetime import date
+    from coletores.contratos import serie_mensal
+    anteriores = [{"mes_referencia": "2026-11", "codigo_ug": "193099", "qtde_contratos": "10"},
+                  {"mes_referencia": "2026-12", "codigo_ug": "193099", "qtde_contratos": "99"}]
+    linhas = [{"codigo_ug": "193099", "uf": "DF", "categoria": "Serviços", "eh_empenho": "False", "valor_global": "10"},
+              {"codigo_ug": "193099", "uf": "DF", "categoria": "Serviços", "eh_empenho": "False", "valor_global": "5"}]
+    serie = serie_mensal(linhas, date(2026, 12, 22), anteriores)
+    assert [l["mes_referencia"] for l in serie] == ["2026-11", "2026-12"]
+    assert serie[-1]["qtde_contratos"] == 2 and serie[-1]["valor_global"] == 15.0

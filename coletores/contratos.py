@@ -15,8 +15,9 @@ from __future__ import annotations
 
 from collections import defaultdict
 from datetime import date
+from pathlib import Path
 
-from .comum import (COMPRAS, ORGAO_SIASG, Saida, buscar_compras, data_iso, dividir_por_data, hoje,
+from .comum import (COMPRAS, ORGAO_SIASG, Saida, buscar_compras, data_iso, dividir_por_data, hoje, ler_csv,
                     mascarar_ni)
 
 COLUNAS = [
@@ -27,6 +28,9 @@ COLUNAS = [
     "valor_parcela", "valor_acumulado", "numero_controle_pncp", "data_inclusao", "alerta_qualidade",
 ]
 COLUNAS_HIST = ["mes_referencia", "categoria", "eh_empenho", "qtde_contratos", "valor_global"]
+# série única (o Power Query não lista pasta): um retrato por mês, por UG, substituído ao longo do mês
+ARQ_SERIE = "historico/contratos_serie.csv"
+COLUNAS_SERIE = ["mes_referencia", "codigo_ug", "uf", "categoria", "eh_empenho", "qtde_contratos", "valor_global"]
 
 VIGENCIA_MAXIMA = "2060-12-31"
 
@@ -119,6 +123,19 @@ def agregar_mes(linhas: list[dict], ref: date) -> list[dict]:
              "valor_global": round(v, 2)} for (cat, emp), (q, v) in sorted(soma.items())]
 
 
+def serie_mensal(linhas: list[dict], ref: date, anteriores: list[dict]) -> list[dict]:
+    """Acrescenta (ou substitui) o retrato do mês corrente na série de contratos vigentes."""
+    mes = ref.strftime("%Y-%m")
+    soma = defaultdict(lambda: [0, 0.0])
+    for l in linhas:
+        soma[(l["codigo_ug"], l["uf"], l["categoria"], l["eh_empenho"])][0] += 1
+        soma[(l["codigo_ug"], l["uf"], l["categoria"], l["eh_empenho"])][1] += float(l["valor_global"] or 0)
+    atuais = [{"mes_referencia": mes, "codigo_ug": ug, "uf": uf, "categoria": cat, "eh_empenho": emp,
+               "qtde_contratos": q, "valor_global": round(v, 2)}
+              for (ug, uf, cat, emp), (q, v) in sorted(soma.items())]
+    return [l for l in anteriores if l.get("mes_referencia") != mes] + atuais
+
+
 def coletar(contexto: dict) -> list[Saida]:
     ref = hoje()
     # nome e UF da UG vêm do cadastro de UASGs: nos contratos a API às vezes traz o nome de outra
@@ -146,4 +163,7 @@ def coletar(contexto: dict) -> list[Saida]:
               referencia=ref.isoformat()),
         Saida(f"historico/contratos_vigentes_{ref.strftime('%Y%m')}.csv", agregar_mes(linhas, ref), COLUNAS_HIST,
               minimo_linhas=1, tolerancia_queda=None, referencia=ref.isoformat()),
+        Saida(ARQ_SERIE, serie_mensal(linhas, ref, ler_csv(Path(contexto["dir_dados"]) / ARQ_SERIE)
+                                      if contexto.get("dir_dados") else []),
+              COLUNAS_SERIE, minimo_linhas=1, tolerancia_queda=1.0, referencia=ref.isoformat()),
     ]

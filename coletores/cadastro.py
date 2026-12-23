@@ -16,11 +16,12 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
+from .areas import Areas
 from .comum import (COMPRAS, CNPJ_ORGAO_UASG, CNPJ_RAIZ, ORGAO_SIASG, PNCP_API, ErroFonte, Saida,
                     buscar_compras, get_json, hoje, ler_csv, so_digitos)
 
 COLUNAS_UASG = ["codigo_uasg", "nome_uasg", "tipo_unidade", "uf", "municipio", "codigo_ibge", "codigo_orgao",
-                "cnpj_orgao", "cnpj_uasg", "codigo_siorg", "uso_sisg", "ativa", "origem"]
+                "cnpj_orgao", "cnpj_uasg", "codigo_siorg", "uso_sisg", "ativa", "origem", "area_sigla"]
 COLUNAS_ORGAO = ["codigo_orgao", "nome_orgao", "cnpj_orgao", "ativo"]
 COLUNAS_CNPJ = ["cnpj", "razao_social", "origem", "qtde_unidades_pncp"]
 
@@ -185,6 +186,14 @@ def coletar_tudo(anteriores: list[dict] | None = None) -> tuple[list[dict], list
 def coletar(contexto: dict) -> list[Saida]:
     ref = hoje().isoformat()
     orgaos, uasgs, cnpjs, avisos = coletar_tudo(contexto.get("cnpjs"))
+    # área pela estrutura do Siorg já publicada (o Siorg roda depois; a versão anterior basta)
+    siorg = ler_csv(Path(contexto["dir_dados"]) / "siorg/unidades.csv") if contexto.get("dir_dados") else []
+    if siorg:
+        areas = Areas(siorg)
+        for u in uasgs:
+            u["area_sigla"] = areas.de_uasg(u)
+    else:
+        avisos.append("aviso: siorg/unidades.csv ausente; UASGs sem área")
     obs = "; ".join(avisos)
     return [
         Saida("cadastro/orgaos_siasg.csv", orgaos, COLUNAS_ORGAO, minimo_linhas=1, referencia=ref, observacao=obs),

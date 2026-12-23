@@ -32,6 +32,7 @@ from collections import defaultdict
 from datetime import date, datetime
 from pathlib import Path
 
+from .areas import NAO_IDENTIFICADA, Areas, uf_do_nome
 from .comum import ErroFonte, Saida, baixar_arquivo, hoje, ler_csv
 
 URL = "https://portaldatransparencia.gov.br/download-de-dados/servidores/{mes}_Servidores_SIAPE"
@@ -45,8 +46,9 @@ ARQ_FOLHA = "pessoas/folha.csv"
 ARQ_SERIE = "historico/pessoas_serie.csv"
 
 COLUNAS_FORCA = ["mes", "categoria", "em_exercicio_no_ibama", "situacao_vinculo", "grupo_cargo", "uf_exercicio",
+                 "uf_unidade", "area_sigla",
                  "tipo_funcao", "nivel_funcao", "faixa_tempo_ibama", "faixa_tempo_servico_publico", "pessoas"]
-COLUNAS_UNIDADE = ["mes", "codigo_uorg", "uorg", "uf_exercicio", "categoria", "pessoas"]
+COLUNAS_UNIDADE = ["mes", "codigo_uorg", "uorg", "uf_exercicio", "uf_unidade", "area_sigla", "categoria", "pessoas"]
 VALORES = {"remuneracao_basica_bruta": "REMUNERAÇÃO BÁSICA BRUTA (R$)",
            "gratificacao_natalina": "GRATIFICAÇÃO NATALINA (R$)", "ferias": "FÉRIAS (R$)",
            "outras_eventuais": "OUTRAS REMUNERAÇÕES EVENTUAIS (R$)", "abate_teto": "ABATE-TETO (R$)",
@@ -149,7 +151,7 @@ def _idx(cab: dict, nome: str) -> int:
     return cab[nome]
 
 
-def processar(caminho: Path, mes: str) -> tuple[list, list, list, dict]:
+def processar(caminho: Path, mes: str, areas: Areas | None = None) -> tuple[list, list, list, dict]:
     ref = date(int(mes[:4]), int(mes[4:]), 1)
     with zipfile.ZipFile(caminho) as z:
         cab, leitor = _ler(z, "_Cadastro.csv")
@@ -197,11 +199,16 @@ def processar(caminho: Path, mes: str) -> tuple[list, list, list, dict]:
         pessoas.append(p)
 
     forca, unidade, folha, serie = defaultdict(int), defaultdict(int), {}, {}
+    sem_area = 0
     for p in pessoas:
         exe = "Sim" if p["org_exercicio"] == ORGAO_SIAPE else "Não"
-        forca[(mes, p["categoria"], exe, p["situacao"], p["grupo_cargo"], p["uf"], p["tipo_funcao"],
+        # UF da unidade pelo nome ("BRIGADA PORTO VELHO-RO" vem com UF de exercício DF no SIAPE)
+        uf_unid = uf_do_nome(p["uorg"]) or p["uf"]
+        area = areas.de_uorg(p["uorg"])[0] if areas else ""
+        sem_area += area == NAO_IDENTIFICADA
+        forca[(mes, p["categoria"], exe, p["situacao"], p["grupo_cargo"], p["uf"], uf_unid, area, p["tipo_funcao"],
                p["nivel_funcao"], faixa_anos(p["ingresso"], ref), faixa_anos(p["servico_publico"], ref))] += 1
-        unidade[(mes, p["codigo_uorg"], p["uorg"], p["uf"], p["categoria"])] += 1
+        unidade[(mes, p["codigo_uorg"], p["uorg"], p["uf"], uf_unid, area, p["categoria"])] += 1
         f = folha.setdefault((mes, p["categoria"], p["grupo_cargo"]),
                              {"pessoas": 0, "pessoas_com_pagamento": 0, **{k: 0.0 for k in VALORES}})
         f["pessoas"] += 1
@@ -221,7 +228,7 @@ def processar(caminho: Path, mes: str) -> tuple[list, list, list, dict]:
                for k, v in folha.items()]
     l_serie = [{"mes": mes, "categoria": k, **{a: (round(b, 2) if isinstance(b, float) else b) for a, b in v.items()}}
                for k, v in serie.items()]
-    return l_forca, l_unid, l_folha, {"serie": l_serie, "pessoas": len(pessoas)}
+    return l_forca, l_unid, l_folha, {"serie": l_serie, "pessoas": len(pessoas), "sem_area": sem_area}
 
 
 def coletar(contexto: dict) -> list[Saida]:
@@ -231,6 +238,10 @@ def coletar(contexto: dict) -> list[Saida]:
     carga = contexto.get("carga_inicial", False)
     novos = {"forca": [], "unidade": [], "folha": [], "serie": []}
     meses_ok, obs = [], []
+    siorg = ler_csv(dir_dados / "siorg/unidades.csv")
+    areas = Areas(siorg) if siorg else None
+    if not areas:
+        obs.append("aviso: siorg/unidades.csv ausente; pessoas sem área")
     with tempfile.TemporaryDirectory() as tmp:
         # o mais recente publicado
         mais_recente = None
@@ -254,7 +265,7 @@ def coletar(contexto: dict) -> list[Saida]:
             if not caminho:
                 obs.append(f"aviso: arquivo de {mes} não encontrado")
                 continue
-            f, u, fo, extra = processar(caminho, mes)
+            f, u, fo, extra = processar(caminho, mes, areas)
             caminho.unlink()
             if extra["pessoas"] < 1000:
                 raise ErroFonte(f"só {extra['pessoas']} pessoas do Ibama em {mes}; recorte ou layout mudou")
@@ -262,6 +273,9 @@ def coletar(contexto: dict) -> list[Saida]:
             novos["unidade"] += u
             novos["folha"] += fo
             novos["serie"] += extra["serie"]
+            if not meses_ok and areas:  # cobertura do casamento de áreas no mês mais recente
+                obs.append(f"área não identificada para {extra['sem_area']} de {extra['pessoas']} pessoas "
+                           f"({extra['sem_area'] / extra['pessoas']:.1%})")
             meses_ok.append(mes)
             print(f"  {mes}: {extra['pessoas']} pessoas", flush=True)
     obs.insert(0, f"meses processados: {', '.join(meses_ok)}")
