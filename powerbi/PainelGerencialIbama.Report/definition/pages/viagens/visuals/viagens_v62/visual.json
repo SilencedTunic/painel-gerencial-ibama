@@ -3,14 +3,14 @@
   "name": "viagens_v62",
   "position": {
     "x": 236,
-    "y": 1848,
+    "y": 862,
     "z": 62000,
     "height": 310,
     "width": 1028,
     "tabOrder": 62000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "hundredPercentStackedColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "UF"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "uf"
+                  "Property": "ano"
                 }
               },
-              "queryRef": "UF.uf",
-              "nativeQueryRef": "uf"
+              "queryRef": "Calendário.ano",
+              "nativeQueryRef": "ano"
             }
           ]
         },
@@ -41,11 +41,29 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Viagens por UF"
+                  "Property": "Viagens com passagem (mês)"
                 }
               },
-              "queryRef": "Medidas.Viagens por UF",
-              "nativeQueryRef": "Viagens por UF"
+              "queryRef": "Medidas.Viagens com passagem (mês)",
+              "nativeQueryRef": "Viagens com passagem (mês)"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Viagens"
+                    }
+                  },
+                  "Property": "antecedencia"
+                }
+              },
+              "queryRef": "Viagens.antecedencia",
+              "nativeQueryRef": "antecedencia"
             }
           ]
         }
@@ -54,16 +72,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Medidas"
+                    "Entity": "Calendário"
                   }
                 },
-                "Property": "Viagens por UF"
+                "Property": "ano"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ],
         "isDefaultSort": false
@@ -76,7 +94,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -104,31 +122,6 @@
                   "Value": "1D"
                 }
               }
-            },
-            "enableBackground": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "backgroundColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "backgroundTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
-                }
-              }
             }
           }
         }
@@ -139,7 +132,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -154,6 +147,13 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
                 }
               }
             }
@@ -180,26 +180,6 @@
           }
         }
       ],
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#16316F'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Viagens por UF"
-          }
-        }
-      ],
       "categoryAxis": [
         {
           "properties": {
@@ -207,6 +187,13 @@
               "expr": {
                 "Literal": {
                   "Value": "9D"
+                }
+              }
+            },
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Categorical'"
                 }
               }
             }
@@ -228,7 +215,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'De onde se viaja?'"
+                  "Value": "'Com quanta antecedência se compra?'"
                 }
               }
             },
@@ -273,7 +260,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Viagens no ano pela UF da unidade solicitante; as de unidades protegidas por sigilo, sem UF, ficam fora'"
+                  "Value": "'Só viagens com passagem emitida (a maioria viaja sem passagem), pela antecedência da 1ª emissão; em 2019 o Portal não traz a data de emissão'"
                 }
               }
             },

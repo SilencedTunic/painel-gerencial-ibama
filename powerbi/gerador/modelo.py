@@ -83,12 +83,13 @@ def primeiro_de_janeiro(col: str = "ano") -> tuple[str, str, str]:
 NOMES = {"cadastro": "Cadastro de unidades", "contratos": "Contratos", "licitacoes": "Licitações", "pca": "PCA",
          "orcamento": "Orçamento (série anual e dotação)", "orcamento_mensal": "Execução mensal",
          "receitas": "Arrecadação", "siorg": "Estrutura (Siorg)", "viagens": "Viagens", "pessoas": "Pessoas",
-         "lai": "Acesso à informação (LAI)", "sinaflor": "Sinaflor"}
+         "lai": "Acesso à informação (LAI)", "sinaflor": "Sinaflor", "focos": "Focos de calor (INPE)",
+         "deter": "Alertas DETER (INPE)", "prodes": "Desmatamento PRODES (INPE)"}
 NOMES_FONTES = ("Record.FieldOrDefault([" + ", ".join(f'{k} = "{v}"' for k, v in NOMES.items()) + "], [fonte], [fonte])")
 
 # ------------------------------------------------------------------------------------------------ dimensões
 M_CALENDARIO = f"""let
-    Inicio = #date(2012, 1, 1),   // LAI desde 2012
+    Inicio = #date(2000, 1, 1),   // PRODES desde 2001 (ano PRODES de ago/2000 a jul/2001), focos desde 2003
     Dias = Duration.Days(#date({ANO_FIM_CALENDARIO}, 12, 31) - Inicio) + 1,
     Lista = List.Dates(Inicio, Dias, #duration(1, 0, 0, 0)),
     Base = Table.FromList(Lista, Splitter.SplitByNothing(), {{"data"}}),
@@ -116,6 +117,12 @@ UFS = [("AC", "Acre", "Norte"), ("AL", "Alagoas", "Nordeste"), ("AM", "Amazonas"
        ("SE", "Sergipe", "Nordeste"), ("SP", "São Paulo", "Sudeste"), ("TO", "Tocantins", "Norte")]
 M_UF = ("let\n    Fonte = #table(type table [uf = text, nome_uf = text, regiao = text], {\n        "
         + ",\n        ".join(f'{{"{u}", "{n}", "{r}"}}' for u, n, r in UFS) + "\n    })\nin\n    Fonte")
+
+# biomas do IBGE (focos de calor) e os recortes do PRODES e do DETER, que usam a Amazônia Legal
+BIOMAS = [("Amazônia", 1), ("Amazônia Legal", 2), ("Cerrado", 3), ("Caatinga", 4), ("Mata Atlântica", 5),
+          ("Pampa", 6), ("Pantanal", 7), ("Sem informação", 8)]
+M_BIOMA = ("let\n    Fonte = #table(type table [bioma = text, ordem_bioma = Int64.Type], {\n        "
+           + ",\n        ".join(f'{{"{b}", {o}}}' for b, o in BIOMAS) + "\n    })\nin\n    Fonte")
 
 AREAS_EXTRAS = [("Sede", "Sede (unidades centrais)", "Sede e unidades centrais"),
                 ("Não identificada", "Não identificada", "Outras"),
@@ -146,6 +153,8 @@ TABELAS: list[Tabela] = [
            ocultas={"ordem_mes_ano", "ordem_trimestre"}),
     Tabela("UF", None, ["uf", "nome_uf", "regiao"], m=M_UF, chave="uf"),
     Tabela("Área", None, ["area_sigla", "area_nome", "tipo_area"], m=M_AREA, chave="area_sigla"),
+    Tabela("Bioma", None, ["bioma", "ordem_bioma:int"], m=M_BIOMA, chave="bioma", ordenar={"bioma": "ordem_bioma"},
+           ocultas={"ordem_bioma"}),
     Tabela("Unidade", "cadastro/uasgs.csv",
            ["codigo_uasg", "nome_uasg", "tipo_unidade", "uf", "municipio", "codigo_ibge", "codigo_orgao", "cnpj_orgao",
             "cnpj_uasg", "codigo_siorg", "uso_sisg", "ativa", "origem", "area_sigla"], chave="codigo_uasg"),
@@ -252,6 +261,13 @@ TABELAS: list[Tabela] = [
             "em_terra_indigena", "em_uc_federal", "em_uc_estadual", "emissor_ibama", "uf_emissor_ibama",
             "area_sigla", "autorizacoes:int", "area_ha:num", "alerta_qualidade"],
            derivadas=[competencia_texto("mes_ref")]),
+    Tabela("Focos", "atividade_fim/focos_calor.csv", ["mes_ref", "uf", "bioma", "focos:int", "arquivo"],
+           derivadas=[competencia_texto("mes_ref")]),
+    Tabela("DETER", "atividade_fim/deter_alertas.csv",
+           ["mes_ref", "bioma", "uf", "classe", "grupo", "alertas:int", "area_km2:num", "area_uc_km2:num"],
+           derivadas=[competencia_texto("mes_ref")]),
+    Tabela("PRODES", "atividade_fim/prodes_desmatamento.csv",
+           ["ano_prodes:int", "data_ref:data", "bioma", "uf", "area_km2:num", "poligonos:int", "feicoes_camada:int"]),
 ]
 POR_NOME = {t.nome: t for t in TABELAS}
 
@@ -289,6 +305,16 @@ RELACOES = [
     ("Sinaflor", "competencia", CALENDARIO, "data", True),
     ("Sinaflor", "uf", "UF", "uf", True),                       # UF do empreendimento
     ("Sinaflor", "area_sigla", "Área", "area_sigla", True),     # só as emitidas pelo Ibama têm área
+    # contexto da atividade-fim (INPE), Brasil inteiro: UF e bioma, sem área do Ibama
+    ("Focos", "competencia", CALENDARIO, "data", True),
+    ("Focos", "uf", "UF", "uf", True),
+    ("Focos", "bioma", "Bioma", "bioma", True),
+    ("DETER", "competencia", CALENDARIO, "data", True),
+    ("DETER", "uf", "UF", "uf", True),
+    ("DETER", "bioma", "Bioma", "bioma", True),
+    ("PRODES", "data_ref", CALENDARIO, "data", True),           # ano PRODES (ago a jul) em 31/07
+    ("PRODES", "uf", "UF", "uf", True),
+    ("PRODES", "bioma", "Bioma", "bioma", True),
 ]
 
 # ------------------------------------------------------------------------------------------------ medidas
@@ -401,7 +427,7 @@ def montar_medidas() -> None:
                  f'CONCATENATEX(VALUES({CAL}[ano]), {CAL}[ano], ", ", {CAL}[ano], ASC), '
                  f'BLANK())')
     for fonte in ("orcamento", "orcamento_mensal", "pessoas", "contratos", "licitacoes", "pca", "viagens", "siorg",
-                  "receitas", "lai", "sinaflor"):
+                  "receitas", "lai", "sinaflor", "focos", "deter", "prodes"):
         m(f"Origem {fonte}", f'"Dado de origem até " & CALCULATE(MAX(Fontes[referencia]), Fontes[fonte] = "{fonte}")')
 
     # ---- orçamento: execução mensal (responde a UF e área) e orçamento da despesa (nacional)
@@ -614,9 +640,6 @@ def montar_medidas() -> None:
         variacao(nome, nome, f"{nome} (ano anterior)", "0")
         m(f"{rot} (12 meses)", ultimos_12(f"{rot} (mês)", "Ref arrecadação"), MOEDA)
     m("Arrecadado (mês, desde 2016)", f"IF(MAX({CAL}[ano]) >= 2016, [Arrecadado (mês)])", MOEDA)
-    # de 2013 a 2015 o Portal lança o ano em dezembro: a soma móvel começa em dez/2016 (12 meses desde jan/2016)
-    m("Arrecadado (12 meses móveis)", movel_12("Arrecadado (mês)", "Ref arrecadação", "Arrecadação", "competencia",
-                                               inicio="DATE(2016, 1, 1)"), MOEDA)
     m("Previsto no ano", f"VAR a = YEAR([Ref arrecadação]) RETURN CALCULATE(SUM('Arrecadação'[previsto]), "
                          f"REMOVEFILTERS({CAL}), 'Arrecadação'[ano] = a)", MOEDA)
     m("Previsto (período)", "SUM('Arrecadação'[previsto])", MOEDA)
@@ -706,6 +729,60 @@ def montar_medidas() -> None:
     m("Órgãos emissores (15 maiores)", "IF(RANKX(ALLSELECTED(Sinaflor[orgao_emissor]), [Autorizações no ano]) <= 15, "
                                        "[Autorizações no ano])", INTEIRO)
 
+    # ---- contexto da atividade-fim (INPE), Brasil inteiro: focos de calor, alertas DETER e PRODES
+    m("Ref focos", ref("Focos", "competencia"), "mmm/yyyy")
+    m("Focos (mês)", "SUM(Focos[focos])", INTEIRO)
+    m("Focos no ano", no_ano("Focos (mês)", "Ref focos"), INTEIRO)
+    m("Focos no ano anterior", ano_anterior("Focos (mês)", "Ref focos"), INTEIRO)
+    texto("Focos no ano", "inteiro")
+    variacao("Focos", "Focos no ano", "Focos no ano anterior", "-")
+    m("Focos (12 meses)", ultimos_12("Focos (mês)", "Ref focos"), INTEIRO)
+    m("Focos (média 12 meses)", movel_12("Focos (mês)", "Ref focos", "Focos", "competencia", True), INTEIRO)
+    m("Focos no mês de pico (texto)",
+      f"VAR d = [Ref focos] VAR meses = CALCULATETABLE(VALUES({CAL}[mes_ref]), REMOVEFILTERS({CAL}), "
+      f"{CAL}[data] >= DATE(YEAR(d), 1, 1) && {CAL}[data] <= EOMONTH(d, 0)) "
+      f"VAR n = MAXX(meses, [Focos (mês)]) VAR pico = MAXX(FILTER(meses, [Focos (mês)] = n), {CAL}[mes_ref]) "
+      f"RETURN IF(ISBLANK(n), \"sem dado\", FORMAT(n, \"#,0\", \"pt-BR\") & \" em \" & "
+      f"FORMAT(pico, \"mmmm\", \"pt-BR\"))")
+    for rot, delta in (("ano de referência", 0), ("ano anterior", 1)):
+        corte = ("IF(a = YEAR(u) && mm > MONTH(u), BLANK(), " if delta == 0 else "(")
+        m(f"Focos acumulados ({rot})",
+          f"VAR u = [Ref focos] VAR a = YEAR(u) - {delta} VAR mm = MAX({CAL}[mes]) RETURN {corte}"
+          f"CALCULATE([Focos (mês)], REMOVEFILTERS({CAL}), {CAL}[ano] = a, {CAL}[mes] <= mm))", INTEIRO)
+    m("Focos por UF", "IF(NOT ISBLANK(SELECTEDVALUE(UF[uf])), [Focos no ano])", INTEIRO)
+
+    m("Ref DETER", ref("DETER", "competencia"), "mmm/yyyy")
+    desm = "KEEPFILTERS(DETER[grupo] = \"Desmatamento\")"
+    m("Alertas DETER (mês)", "SUM(DETER[alertas])", INTEIRO)
+    m("Área em alertas (mês)", "SUM(DETER[area_km2])", "#,0.0")
+    m("Área desmatada DETER (mês)", f"CALCULATE(SUM(DETER[area_km2]), {desm})", "#,0.0")
+    for rot, fmt in (("Alertas DETER", INTEIRO), ("Área desmatada DETER", "#,0.0"), ("Área em alertas", "#,0.0")):
+        m(f"{rot} no ano", no_ano(f"{rot} (mês)", "Ref DETER"), fmt)
+        m(f"{rot} no ano anterior", ano_anterior(f"{rot} (mês)", "Ref DETER"), fmt)
+        texto(f"{rot} no ano", "inteiro")
+        variacao(rot, f"{rot} no ano", f"{rot} no ano anterior", "-")
+        m(f"{rot} (12 meses)", ultimos_12(f"{rot} (mês)", "Ref DETER"), fmt)
+    m("Área desmatada DETER (média 12 meses)",
+      movel_12("Área desmatada DETER (mês)", "Ref DETER", "DETER", "competencia", True), "#,0.0")
+    m("Área desmatada DETER por UF", "IF(NOT ISBLANK(SELECTEDVALUE(UF[uf])), [Área desmatada DETER no ano])",
+      "#,0.0")
+
+    # último ano que todos os biomas da seleção já têm (o Cerrado publica antes: 2026 enquanto os outros param em 2025)
+    m("Ref PRODES", "CALCULATE(MINX(VALUES(PRODES[bioma]), CALCULATE(MAX(PRODES[data_ref]))), ALLSELECTED())", "yyyy")
+    m("Desmatamento PRODES (km²)", "SUM(PRODES[area_km2])", "#,0")
+    m("Desmatamento PRODES no ano",
+      f"VAR a = YEAR([Ref PRODES]) RETURN CALCULATE(SUM(PRODES[area_km2]), REMOVEFILTERS({CAL}), "
+      f"PRODES[ano_prodes] = a)", "#,0")
+    m("Desmatamento PRODES no ano anterior",
+      f"VAR a = YEAR([Ref PRODES]) - 1 RETURN CALCULATE(SUM(PRODES[area_km2]), REMOVEFILTERS({CAL}), "
+      f"PRODES[ano_prodes] = a)", "#,0")
+    texto("Desmatamento PRODES no ano", "inteiro")
+    variacao("Desmatamento PRODES", "Desmatamento PRODES no ano", "Desmatamento PRODES no ano anterior", "-",
+             contra="sobre o ano PRODES anterior")
+    m("Ano PRODES (texto)", 'VAR a = YEAR([Ref PRODES]) RETURN IF(ISBLANK([Ref PRODES]), "sem dado", '
+                            '"ago/" & (a - 1) & " a jul/" & a)')
+    m("Desmatamento PRODES por UF", "IF(NOT ISBLANK(SELECTEDVALUE(UF[uf])), [Desmatamento PRODES no ano])", "#,0")
+
     # ---- subtítulos dinâmicos das páginas
     sep = ' & " · " & '
     subt = {
@@ -726,6 +803,11 @@ def montar_medidas() -> None:
                 "[Origem lai]", "[Período]"],
         "sinaflor": ['"Autorizações no Brasil inteiro, por início da validade, até " & '
                      'FORMAT([Ref Sinaflor], "mmm/yyyy", "pt-BR")', "[Origem sinaflor]", "[Período]"],
+        "focos": ['"Focos de calor no Brasil (satélite de referência do INPE) até " & '
+                  'FORMAT([Ref focos], "mmm/yyyy", "pt-BR")', "[Origem focos]", "[Período]"],
+        "desmatamento": ['"PRODES até o ano " & YEAR([Ref PRODES]) & " e alertas DETER até " & '
+                         'FORMAT([Ref DETER], "mmm/yyyy", "pt-BR") & ", Brasil inteiro"', "[Origem deter]",
+                         "[Período]"],
         "sobre": ['"Como o painel é feito e o que cada número quer dizer"', '"Coleta de " & [Coleta em]'],
     }
     for pagina, partes in subt.items():

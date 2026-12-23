@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "sinaflor_v63",
   "position": {
-    "x": 756,
-    "y": 1184,
+    "x": 236,
+    "y": 540,
     "z": 63000,
-    "height": 476,
+    "height": 310,
     "width": 508,
     "tabOrder": 63000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "columnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Sinaflor"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "bioma"
+                  "Property": "ano"
                 }
               },
-              "queryRef": "Sinaflor.bioma",
-              "nativeQueryRef": "bioma"
+              "queryRef": "Calendário.ano",
+              "nativeQueryRef": "ano"
             }
           ]
         },
@@ -41,27 +41,29 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Área autorizada no ano"
+                  "Property": "Autorizações (mês)"
                 }
               },
-              "queryRef": "Medidas.Área autorizada no ano",
-              "nativeQueryRef": "Área autorizada no ano",
-              "displayName": "Supressão e uso alternativo"
-            },
+              "queryRef": "Medidas.Autorizações (mês)",
+              "nativeQueryRef": "Autorizações (mês)"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
             {
               "field": {
-                "Measure": {
+                "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Medidas"
+                      "Entity": "Sinaflor"
                     }
                   },
-                  "Property": "Área de manejo no ano"
+                  "Property": "tipo_atividade"
                 }
               },
-              "queryRef": "Medidas.Área de manejo no ano",
-              "nativeQueryRef": "Área de manejo no ano",
-              "displayName": "Manejo"
+              "queryRef": "Sinaflor.tipo_atividade",
+              "nativeQueryRef": "tipo_atividade"
             }
           ]
         }
@@ -70,16 +72,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Medidas"
+                    "Entity": "Calendário"
                   }
                 },
-                "Property": "Área autorizada no ano"
+                "Property": "ano"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ],
         "isDefaultSort": false
@@ -92,7 +94,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -117,39 +119,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000.0D"
-                }
-              }
-            },
-            "enableBackground": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "backgroundColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "backgroundTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
+                  "Value": "1D"
                 }
               }
             }
@@ -196,7 +166,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000.0D"
+                  "Value": "1D"
                 }
               }
             },
@@ -210,44 +180,6 @@
           }
         }
       ],
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1DA838'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Área autorizada no ano"
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#16316F'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Área de manejo no ano"
-          }
-        }
-      ],
       "categoryAxis": [
         {
           "properties": {
@@ -258,10 +190,10 @@
                 }
               }
             },
-            "maxMarginFactor": {
+            "axisType": {
               "expr": {
                 "Literal": {
-                  "Value": "40D"
+                  "Value": "'Categorical'"
                 }
               }
             }
@@ -283,7 +215,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Em que bioma?'"
+                  "Value": "'De que tipo?'"
                 }
               }
             },
@@ -328,7 +260,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Hectares no ano por bioma'"
+                  "Value": "'Autorizações por ano e tipo de atividade'"
                 }
               }
             },

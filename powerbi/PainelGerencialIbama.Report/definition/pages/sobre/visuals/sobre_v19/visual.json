@@ -3,7 +3,7 @@
   "name": "sobre_v19",
   "position": {
     "x": 12,
-    "y": 408,
+    "y": 406,
     "z": 19000,
     "height": 24,
     "width": 196,
@@ -42,7 +42,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Sobre os dados'"
+                  "Value": "'Focos de calor'"
                 }
               }
             },
@@ -63,7 +63,7 @@
             "bold": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -72,7 +72,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#16316F'"
                     }
                   }
                 }
@@ -103,7 +103,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#16316F'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
@@ -266,7 +266,7 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'sobre'"
+                  "Value": "'focos'"
                 }
               }
             }

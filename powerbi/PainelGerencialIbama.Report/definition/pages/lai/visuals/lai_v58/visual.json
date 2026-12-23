@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "lai_v58",
   "position": {
-    "x": 756,
-    "y": 1184,
+    "x": 236,
+    "y": 198,
     "z": 58000,
-    "height": 310,
-    "width": 508,
+    "height": 330,
+    "width": 1028,
     "tabOrder": 58000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
         "Category": {
@@ -23,11 +23,11 @@
                       "Entity": "Calendário"
                     }
                   },
-                  "Property": "ano"
+                  "Property": "mes_ref"
                 }
               },
-              "queryRef": "Calendário.ano",
-              "nativeQueryRef": "ano"
+              "queryRef": "Calendário.mes_ref",
+              "nativeQueryRef": "mes_ref"
             }
           ]
         },
@@ -41,11 +41,27 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Tempo médio de resposta (período)"
+                  "Property": "Pedidos LAI (mês)"
                 }
               },
-              "queryRef": "Medidas.Tempo médio de resposta (período)",
-              "nativeQueryRef": "Tempo médio de resposta (período)"
+              "queryRef": "Medidas.Pedidos LAI (mês)",
+              "nativeQueryRef": "Pedidos LAI (mês)",
+              "displayName": "No mês"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Pedidos LAI (média 12 meses)"
+                }
+              },
+              "queryRef": "Medidas.Pedidos LAI (média 12 meses)",
+              "nativeQueryRef": "Pedidos LAI (média 12 meses)",
+              "displayName": "Média de 12 meses"
             }
           ]
         }
@@ -60,7 +76,7 @@
                     "Entity": "Calendário"
                   }
                 },
-                "Property": "ano"
+                "Property": "mes_ref"
               }
             },
             "direction": "Ascending"
@@ -76,7 +92,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -104,31 +120,6 @@
                   "Value": "1D"
                 }
               }
-            },
-            "enableBackground": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "backgroundColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "backgroundTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
-                }
-              }
             }
           }
         }
@@ -139,7 +130,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -154,6 +145,13 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
                 }
               }
             }
@@ -188,7 +186,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#8EA0C8'"
+                      "Value": "'#16316F'"
                     }
                   }
                 }
@@ -196,7 +194,25 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Tempo médio de resposta (período)"
+            "metadata": "Medidas.Pedidos LAI (mês)"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#595959'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Pedidos LAI (média 12 meses)"
           }
         }
       ],
@@ -209,14 +225,48 @@
                   "Value": "9D"
                 }
               }
-            },
-            "axisType": {
+            }
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "strokeWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "'Categorical'"
+                  "Value": "2D"
+                }
+              }
+            },
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
+          }
+        },
+        {
+          "properties": {
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "lineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dashed'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Pedidos LAI (média 12 meses)"
           }
         }
       ]
@@ -235,7 +285,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Em quantos dias?'"
+                  "Value": "'Quantos pedidos chegam?'"
                 }
               }
             },
@@ -280,7 +330,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Dias, em média, do registro à resposta'"
+                  "Value": "'Pedidos de acesso à informação por mês de registro, desde 2012; a linha tracejada é a média dos 12 meses até cada mês'"
                 }
               }
             },

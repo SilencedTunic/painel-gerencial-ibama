@@ -25,7 +25,7 @@ NAVEGACAO = [
     ("gestao", [("visao", "Visão geral"), ("orcamento", "Orçamento"), ("arrecadacao", "Arrecadação"),
                 ("pessoas", "Pessoas"), ("contratos", "Contratos"), ("licitacoes", "Licitações"), ("pca", "PCA"),
                 ("viagens", "Viagens"), ("estrutura", "Estrutura"), ("lai", "Acesso à informação")]),
-    ("fim", [("sinaflor", "Sinaflor")]),
+    ("fim", [("sinaflor", "Sinaflor"), ("focos", "Focos de calor"), ("desmatamento", "Desmatamento")]),
     (None, [("sobre", "Sobre os dados")]),
 ]
 FAMILIA_DA_PAGINA = {nome: fam for fam, itens in NAVEGACAO for nome, _ in itens}
@@ -186,16 +186,16 @@ class Pagina:
         y = 74
         for familia, itens in NAVEGACAO:
             if familia:
-                self.caixa_texto(16, y, 190, 16, [(FAMILIAS[familia][1], {"tamanho": 8, "cor": CINZA_ESCURO,
+                self.caixa_texto(16, y, 190, 20, [(FAMILIAS[familia][1], {"tamanho": 8, "cor": CINZA_ESCURO,
                                                                             "negrito": True})])
-                y += 18
+                y += 20
             for nome, rotulo in itens:
                 self.botao_pagina(y, nome, rotulo, familia)
                 y += 26
             y += 6
         y += 2
-        self.caixa_texto(16, y, 190, 18, [("FILTROS", {"tamanho": 8, "cor": CINZA_ESCURO, "negrito": True})])
-        y += 20
+        self.caixa_texto(16, y, 190, 20, [("FILTROS", {"tamanho": 8, "cor": CINZA_ESCURO, "negrito": True})])
+        y += 22
         for rotulo, tabela, campo in FILTROS_GLOBAIS:
             self.filtro(12, y, 196, 54, tabela, campo, rotulo, sync=f"global_{campo}")
             y += 56
@@ -239,14 +239,16 @@ class Pagina:
         limite = X1 - PASSO_FILTRO * len(filtros_pagina) - 12   # o subtítulo não invade os filtros da página
         if self.familia:   # faixa na cor da família e o nome dela acima do título (a cor nunca vem sozinha)
             self.faixa(X0, 8, 4, 40, self.acento)
-            self.caixa_texto(X0 + 12, 4, 200, 14, [(FAMILIAS[self.familia][1], {"tamanho": 7, "cor": CINZA_ESCURO,
-                                                                                 "negrito": True})])
-            self.caixa_texto(X0 + 12, 16, limite - X0 - 12, 32, [(texto, {"tamanho": 18, "cor": NAVY,
+            # caixas com folga sobre a altura do texto: a caixa de texto do Power BI mostra barra de rolagem quando
+            # o texto encosta na borda (7 pt em 14 px e 18 pt em 32 px mostravam, 23/12/2026)
+            self.caixa_texto(X0 + 12, 0, 240, 20, [(FAMILIAS[self.familia][1], {"tamanho": 7, "cor": CINZA_ESCURO,
+                                                                                "negrito": True})])
+            self.caixa_texto(X0 + 12, 14, limite - X0 - 12, 44, [(texto, {"tamanho": 18, "cor": NAVY,
                                                                           "negrito": True})])
-            self.texto_medida_esquerda(X0 + 12, 48, limite - X0 - 12, 30, subtitulo_medida, tamanho=9, quebra=True)
+            self.texto_medida_esquerda(X0 + 12, 56, limite - X0 - 12, 26, subtitulo_medida, tamanho=9, quebra=True)
         else:
-            self.caixa_texto(X0, 8, limite - X0, 36, [(texto, {"tamanho": 18, "cor": NAVY, "negrito": True})])
-            self.texto_medida_esquerda(X0, 44, limite - X0, 32, subtitulo_medida, tamanho=9, quebra=True)
+            self.caixa_texto(X0, 4, limite - X0, 44, [(texto, {"tamanho": 18, "cor": NAVY, "negrito": True})])
+            self.texto_medida_esquerda(X0, 48, limite - X0, 32, subtitulo_medida, tamanho=9, quebra=True)
         # filtros da página, alinhados à direita do cabeçalho
         x = X1
         for rotulo, tabela, campo in reversed(filtros_pagina):
@@ -278,7 +280,7 @@ class Pagina:
             container=SEM_MOLDURA)
         if self.familia == "fim":
             self.faixa(x + 1, y + 10, 4, h - 20, self.acento)
-        self.caixa_texto(x + 12, y + 8, w - 24, 18, [(rotulo, {"tamanho": 9, "cor": CINZA_ESCURO})])
+        self.caixa_texto(x + 12, y + 6, w - 24, 21, [(rotulo, {"tamanho": 9, "cor": CINZA_ESCURO})])
         largo = w >= 220
         cor_valor = TERRA if destaque else NAVY
         if largo:

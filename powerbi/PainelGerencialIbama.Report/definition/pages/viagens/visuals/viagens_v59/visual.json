@@ -3,14 +3,14 @@
   "name": "viagens_v59",
   "position": {
     "x": 236,
-    "y": 1184,
+    "y": 198,
     "z": 59000,
-    "height": 346,
-    "width": 508,
+    "height": 330,
+    "width": 1028,
     "tabOrder": 59000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
         "Category": {
@@ -23,11 +23,11 @@
                       "Entity": "Calendário"
                     }
                   },
-                  "Property": "ano"
+                  "Property": "mes_ref"
                 }
               },
-              "queryRef": "Calendário.ano",
-              "nativeQueryRef": "ano"
+              "queryRef": "Calendário.mes_ref",
+              "nativeQueryRef": "mes_ref"
             }
           ]
         },
@@ -41,11 +41,27 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "% urgentes (período)"
+                  "Property": "Viagens (mês)"
                 }
               },
-              "queryRef": "Medidas.% urgentes (período)",
-              "nativeQueryRef": "% urgentes (período)"
+              "queryRef": "Medidas.Viagens (mês)",
+              "nativeQueryRef": "Viagens (mês)",
+              "displayName": "No mês"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Viagens (média 12 meses)"
+                }
+              },
+              "queryRef": "Medidas.Viagens (média 12 meses)",
+              "nativeQueryRef": "Viagens (média 12 meses)",
+              "displayName": "Média de 12 meses"
             }
           ]
         }
@@ -60,7 +76,7 @@
                     "Entity": "Calendário"
                   }
                 },
-                "Property": "ano"
+                "Property": "mes_ref"
               }
             },
             "direction": "Ascending"
@@ -76,7 +92,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -104,31 +120,6 @@
                   "Value": "1D"
                 }
               }
-            },
-            "enableBackground": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "backgroundColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "backgroundTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
-                }
-              }
             }
           }
         }
@@ -139,7 +130,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -154,6 +145,13 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
                 }
               }
             }
@@ -176,20 +174,6 @@
                   "Value": "8D"
                 }
               }
-            },
-            "start": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
-                }
-              }
-            },
-            "end": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
             }
           }
         }
@@ -202,7 +186,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#9E441D'"
+                      "Value": "'#16316F'"
                     }
                   }
                 }
@@ -210,7 +194,25 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.% urgentes (período)"
+            "metadata": "Medidas.Viagens (mês)"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#595959'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Viagens (média 12 meses)"
           }
         }
       ],
@@ -223,14 +225,48 @@
                   "Value": "9D"
                 }
               }
-            },
-            "axisType": {
+            }
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "strokeWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "'Categorical'"
+                  "Value": "2D"
+                }
+              }
+            },
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
+          }
+        },
+        {
+          "properties": {
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "lineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dashed'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Viagens (média 12 meses)"
           }
         }
       ]
@@ -249,7 +285,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'A urgência está caindo?'"
+                  "Value": "'Como evoluem as viagens?'"
                 }
               }
             },
@@ -294,7 +330,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Viagens urgentes sobre o total (2019 sem informação)'"
+                  "Value": "'Viagens por mês de início, desde 2019; a linha tracejada é a média dos 12 meses até cada mês'"
                 }
               }
             },

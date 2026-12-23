@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "arrecadacao_v41",
   "position": {
-    "x": 508,
-    "y": 108,
+    "x": 248,
+    "y": 156,
     "z": 41000,
-    "height": 36,
-    "width": 172,
+    "height": 28,
+    "width": 224,
     "tabOrder": 41000
   },
   "visual": {
@@ -134,7 +134,7 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Multas arrecadado no ano (texto)"
+                  "Property": "Var Arrecadado no ano (texto)"
                 }
               }
             },
@@ -142,8 +142,13 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#16316F'"
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Var Arrecadado no ano (cor)"
                     }
                   }
                 }
@@ -152,7 +157,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "19D"
+                  "Value": "8D"
                 }
               }
             },
@@ -166,7 +171,7 @@
             "bold": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -180,7 +185,7 @@
             "titleWrap": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             }

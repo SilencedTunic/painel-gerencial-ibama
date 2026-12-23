@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "visao_v72",
   "position": {
-    "x": 248,
-    "y": 322,
+    "x": 1028,
+    "y": 204,
     "z": 72000,
-    "height": 18,
+    "height": 21,
     "width": 224,
     "tabOrder": 72000
   },
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Contratos vigentes",
+                    "value": "Arrecadado sobre o previsto",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9pt",

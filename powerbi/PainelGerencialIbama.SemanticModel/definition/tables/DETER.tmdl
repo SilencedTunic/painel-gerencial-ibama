@@ -1,0 +1,92 @@
+table DETER
+	lineageTag: d25d5ebf-a7fe-5e80-b9e6-a042d766d9a9
+
+	column mes_ref
+		dataType: string
+		lineageTag: 29effb5e-1232-50d0-bd2d-7438f9154380
+		summarizeBy: none
+		sourceColumn: mes_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column bioma
+		dataType: string
+		lineageTag: 21373b34-e452-5a88-a060-bf6276588c13
+		summarizeBy: none
+		sourceColumn: bioma
+
+		annotation SummarizationSetBy = Automatic
+
+	column uf
+		dataType: string
+		lineageTag: d350f09a-4998-54aa-918f-0b79442a480f
+		summarizeBy: none
+		sourceColumn: uf
+
+		annotation SummarizationSetBy = Automatic
+
+	column classe
+		dataType: string
+		lineageTag: 715e169e-004b-5a2c-8ba6-041da8926f58
+		summarizeBy: none
+		sourceColumn: classe
+
+		annotation SummarizationSetBy = Automatic
+
+	column grupo
+		dataType: string
+		lineageTag: 354ac0bf-0718-556a-945c-6144e5867c7c
+		summarizeBy: none
+		sourceColumn: grupo
+
+		annotation SummarizationSetBy = Automatic
+
+	column alertas
+		dataType: int64
+		formatString: #,0
+		lineageTag: f54acf83-3304-5d21-bb15-be485c5389cb
+		summarizeBy: none
+		sourceColumn: alertas
+
+		annotation SummarizationSetBy = Automatic
+
+	column area_km2
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 4a8a85af-d10c-5589-9f2a-24085b7c0161
+		summarizeBy: sum
+		sourceColumn: area_km2
+
+		annotation SummarizationSetBy = Automatic
+
+	column area_uc_km2
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 7b242e1a-13a3-5720-9a40-159ee6cd593b
+		summarizeBy: sum
+		sourceColumn: area_uc_km2
+
+		annotation SummarizationSetBy = Automatic
+
+	column competencia
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: a160aa78-ca78-56f9-b196-c42adf194bbb
+		summarizeBy: none
+		sourceColumn: competencia
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DETER = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://raw.githubusercontent.com/SilencedTunic/painel-gerencial-ibama/dados/atividade_fim/deter_alertas.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    SemVazio = Table.TransformColumns(Cabecalho, List.Transform(Table.ColumnNames(Cabecalho), (c) => {c, each if _ = "" then null else _})),
+				    Tipos = Table.TransformColumnTypes(SemVazio, {{"mes_ref", type text}, {"bioma", type text}, {"uf", type text}, {"classe", type text}, {"grupo", type text}, {"alertas", Int64.Type}, {"area_km2", type number}, {"area_uc_km2", type number}}, "en-US"),
+				    D0 = Table.AddColumn(Tipos, "competencia", each if [mes_ref] = null then null else #date(Number.From(Text.Start([mes_ref], 4)), Number.From(Text.End([mes_ref], 2)), 1), type date)
+				in
+				    D0
+
+	annotation PBI_ResultType = Table

@@ -12,6 +12,7 @@ A chave do Portal da Transparência vem da variável de ambiente PORTAL_API_KEY.
 import argparse
 import json
 import os
+import re
 import sys
 import time
 from datetime import date, timedelta
@@ -29,6 +30,7 @@ PORTAL_API = "https://api.portaldatransparencia.gov.br/api-de-dados"
 PORTAL_DL = "https://portaldatransparencia.gov.br/download-de-dados"
 FALABR = "https://dadosabertos-download.cgu.gov.br/FalaBR/Arquivos_FalaBR"
 PAMGIA = "https://pamgia.ibama.gov.br/server/rest/services"
+INPE_FOCOS = "https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv"
 
 
 def _contar(corpo):
@@ -84,6 +86,23 @@ def testar_download(nome, url):
         return {"fonte": nome, "ok": ok, "http": h.status_code, "registros": None,
                 "seg": round(time.time() - inicio, 1),
                 "obs": f"{destino.rsplit('/', 1)[-1]} ({tam / 1e6:.0f} MB)"}
+    except Exception as e:
+        return {"fonte": nome, "ok": False, "http": None, "registros": None,
+                "seg": round(time.time() - inicio, 1), "obs": f"{type(e).__name__}: {e}"[:200]}
+
+
+def testar_wfs(nome, ws, camada, minimo=1000):
+    """Contagem de uma camada do TerraBrasilis (INPE): PRODES e DETER."""
+    inicio = time.time()
+    url = f"https://terrabrasilis.dpi.inpe.br/geoserver/{ws}/ows"
+    try:
+        r = requests.get(url, params={"service": "WFS", "request": "GetFeature", "version": "2.0.0",
+                                      "typeNames": f"{ws}:{camada}", "resultType": "hits"},
+                         headers=UA, timeout=TIMEOUT)
+        m = re.search(r'numberMatched="(\d+)"', r.text)
+        n = int(m.group(1)) if m else None
+        return {"fonte": nome, "ok": bool(n and n >= minimo), "http": r.status_code, "registros": n,
+                "seg": round(time.time() - inicio, 1), "obs": "" if m else r.text[:150]}
     except Exception as e:
         return {"fonte": nome, "ok": False, "http": None, "registros": None,
                 "seg": round(time.time() - inicio, 1), "obs": f"{type(e).__name__}: {e}"[:200]}
@@ -165,6 +184,12 @@ def main():
         lambda: testar_json("Sinaflor (PAMGIA, contagem)",
                             f"{PAMGIA}/SINAFLORGEO/sinaflor_proj_externo_merge_a/MapServer/6/query",
                             {"f": "json", "where": "1=1", "returnCountOnly": "true"}, minimo=1000),
+        lambda: testar_download(f"Focos de calor {ano - 1} (INPE, satélite de referência)",
+                                f"{INPE_FOCOS}/anual/Brasil_sat_ref/focos_br_ref_{ano - 1}.zip"),
+        lambda: testar_wfs("DETER Amazônia Legal (TerraBrasilis)", "deter-amz", "deter_amz"),
+        lambda: testar_wfs("DETER Cerrado (TerraBrasilis)", "deter-cerrado-nb", "deter_cerrado"),
+        lambda: testar_wfs("PRODES Amazônia Legal (TerraBrasilis)", "prodes-legal-amz", "yearly_deforestation"),
+        lambda: testar_wfs("PRODES Pantanal (TerraBrasilis)", "prodes-pantanal-nb", "yearly_deforestation"),
     ]
     for mes in ultimo_mes_servidores():
         testes.append(lambda mes=mes: testar_download(f"Servidores {mes} (download Portal)",

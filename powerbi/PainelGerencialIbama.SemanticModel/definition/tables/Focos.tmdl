@@ -1,0 +1,66 @@
+table Focos
+	lineageTag: 77e6d89f-8f1c-5300-a327-14fdc15eef94
+
+	column mes_ref
+		dataType: string
+		lineageTag: 4e5cbcf1-54f6-5470-8f32-4a1477866e3a
+		summarizeBy: none
+		sourceColumn: mes_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column uf
+		dataType: string
+		lineageTag: 3ea894cd-b596-59ba-8429-fe0060b62488
+		summarizeBy: none
+		sourceColumn: uf
+
+		annotation SummarizationSetBy = Automatic
+
+	column bioma
+		dataType: string
+		lineageTag: 290e32c2-f90a-5822-927a-b26c3d601369
+		summarizeBy: none
+		sourceColumn: bioma
+
+		annotation SummarizationSetBy = Automatic
+
+	column focos
+		dataType: int64
+		formatString: #,0
+		lineageTag: 1d44a11c-b096-58df-95d6-f5ccce4b232c
+		summarizeBy: none
+		sourceColumn: focos
+
+		annotation SummarizationSetBy = Automatic
+
+	column arquivo
+		dataType: string
+		lineageTag: 4617e4e6-1d0f-5b8e-ad98-f6e01246229e
+		summarizeBy: none
+		sourceColumn: arquivo
+
+		annotation SummarizationSetBy = Automatic
+
+	column competencia
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: b9cacc69-0570-50a3-baf6-3ff6226917c2
+		summarizeBy: none
+		sourceColumn: competencia
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Focos = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://raw.githubusercontent.com/SilencedTunic/painel-gerencial-ibama/dados/atividade_fim/focos_calor.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    SemVazio = Table.TransformColumns(Cabecalho, List.Transform(Table.ColumnNames(Cabecalho), (c) => {c, each if _ = "" then null else _})),
+				    Tipos = Table.TransformColumnTypes(SemVazio, {{"mes_ref", type text}, {"uf", type text}, {"bioma", type text}, {"focos", Int64.Type}, {"arquivo", type text}}, "en-US"),
+				    D0 = Table.AddColumn(Tipos, "competencia", each if [mes_ref] = null then null else #date(Number.From(Text.Start([mes_ref], 4)), Number.From(Text.End([mes_ref], 2)), 1), type date)
+				in
+				    D0
+
+	annotation PBI_ResultType = Table

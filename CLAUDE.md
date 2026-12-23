@@ -7,7 +7,7 @@ Repositório público: `SilencedTunic/painel-gerencial-ibama`.
 
 Painel gerencial aberto a todo o Ibama (link público), só com dados públicos. Duas famílias de páginas:
 **Gestão** (orçamento, arrecadação, pessoas, licitações, contratos, PCA, viagens, Siorg e LAI) e **Atividade-fim**
-(Sinaflor; na fila: autos de infração e embargos, depois CTF, focos e PRODES/DETER). Levantamento das bases da
+(Sinaflor, focos de calor e desmatamento PRODES/DETER; na fila: autos de infração e embargos, depois CTF). Levantamento das bases da
 atividade-fim: `docs/20261223_levantamento_atividade_fim.md`.
 
 **Regra central: a atualização diária é 100% Python + GitHub Actions, sem IA.** Agentes e skills servem
@@ -58,8 +58,12 @@ Teste local grava fora do OneDrive (ex.: scratchpad), nunca em `dados/` dentro d
 | `coletores/receitas.py` | arrecadação (receitas próprias) pelo download `receitas` do Portal (sem chave), órgão 20701, desde 2013: previsto, lançado e realizado por mês do lançamento e detalhamento, com `grupo` (TCFA, multas ambientais, multas de legislação específica, bens perdidos, CFEM, serviços administrativos, outras) e `parcela` (principal, multas e juros, dívida ativa); tudo lançado na UG Matriz (sem UF nem área); de 2013 a 2015 o Portal lança o ano em dezembro; total anual conferido com a API (só com a chave) |
 | `coletores/pamgia.py` | consultas agregadas ao PAMGIA (ArcGIS Server público do Ibama): agrupamento no servidor, divisão por ano e mês acima de 2.000 grupos, conferência da soma com a contagem da camada; base das fontes da atividade-fim |
 | `coletores/sinaflor.py` | autorizações do Sinaflor pelo PAMGIA (camada `SINAFLORGEO/sinaflor_proj_externo_merge_a`): **Brasil inteiro** (exceção ao recorte, abaixo), por mês de início da validade, UF, órgão emissor, tipo, situação, bioma, TI e UC; `emissor_ibama` e área da Superintendência emissora; sem dado do detentor |
+| `coletores/focos.py` | focos de calor do INPE (Programa Queimadas, sem chave) pelo **satélite de referência AQUA_M-T**, desde 2003, **Brasil inteiro**: anos fechados pelo zip anual de referência, ano corrente pelos arquivos mensais (todos os satélites) filtrados; por mês (GMT), UF e bioma; `arquivo` diz se o mês veio do anual ou do mensal (o anual substitui os mensais quando sai) |
+| `coletores/terrabrasilis.py` | leitura só de atributos das camadas WFS do TerraBrasilis (INPE), com os contornos 19 a 22 abaixo |
+| `coletores/deter.py` | alertas do DETER (Amazônia Legal desde 08/2016, Cerrado desde 05/2018), **Brasil inteiro**: por mês da imagem, bioma, UF e classe (rótulo em português e grupo "Desmatamento" = corte raso e mineração, como o INPE soma); alertas e km²; recoleta tudo a cada execução (cerca de 1 min) |
+| `coletores/prodes.py` | desmatamento anual mapeado pelo PRODES nos seis biomas (6,9 milhões de polígonos), **Brasil inteiro**: por ano PRODES (ago a jul, `data_ref` 31/07), bioma e UF, só a classe desmatamento; a execução diária só pede a contagem de cada bioma (`feicoes_camada` na própria tabela) e baixa de novo apenas o bioma que mudou |
 | `coletores/lai.py` | pedidos de acesso à informação ao Ibama pelo download do Fala.BR (CGU, sem chave), desde 2012: por mês de registro, situação, decisão, assunto, prazo e faixa de tempo de resposta; sem solicitante e sem texto livre (motivo, detalhamento); `ano` = ano do arquivo da CGU |
-| `powerbi/gerar_pbip.py` e `powerbi/gerador/` | geram o projeto Power BI (PBIP): modelo em estrela (`modelo.py`), tema (`tema.py`), blocos visuais (`visuais.py`), doze páginas em duas famílias (`paginas.py`). Não editar os arquivos gerados à mão |
+| `powerbi/gerar_pbip.py` e `powerbi/gerador/` | geram o projeto Power BI (PBIP): modelo em estrela (`modelo.py`), tema (`tema.py`), blocos visuais (`visuais.py`), catorze páginas em duas famílias (`paginas.py`). Não editar os arquivos gerados à mão |
 | `powerbi/validar.py` e `powerbi/validar_tmdl.ps1` | validação do PBIP (esquemas oficiais, campos, medidas, relações, DAX; TMDL pela biblioteca do Desktop); `validar.py <pasta>` valida uma cópia de teste |
 | `sonda/sonda.py` | teste de acesso a todas as fontes (workflow "Sonda das fontes") |
 | `tests/` | testes dos contornos, sem rede |
@@ -70,7 +74,8 @@ Teste local grava fora do OneDrive (ex.: scratchpad), nunca em `dados/` dentro d
 `powerbi/PainelGerencialIbama.*`. Antes de abrir ou entregar: `python powerbi/validar.py` (esquemas oficiais em cache
 em `powerbi/.esquemas/`, campos, medidas, relações e referências DAX) e `powerbi/validar_tmdl.ps1`.
 
-- Modelo em estrela: dimensões Calendário (2012 a 2030, por causa da LAI), UF (com região), Área (1º nível do Siorg + Sede, Não
+- Modelo em estrela: dimensões Calendário (2000 a 2030, por causa do PRODES e dos focos), UF (com região), Bioma (biomas
+  do IBGE, "Amazônia Legal" do PRODES e do DETER e "Sem informação"), Área (1º nível do Siorg + Sede, Não
   identificada e Unidade antiga) e Unidade (UASG/UG), todas no Power Query. Cada fato liga no Calendário pela sua data
   e na Unidade ou direto em UF e Área. Contratos: fim da vigência ativa, início inativa (`USERELATIONSHIP`).
 - Medidas: data de referência por fato = mês mais recente dentro da seleção (`ALLSELECTED`); "no ano" vai de janeiro
@@ -80,11 +85,12 @@ em `powerbi/.esquemas/`, campos, medidas, relações e referências DAX) e `powe
   filtros da página no cabeçalho, indicadores com variação e minigráfico de 12 meses.
 - Painel "Filtros" nativo oculto para o leitor (`outspacePane` visível = falso em `report.json`); no Desktop o autor
   continua vendo o painel no modo de edição. Legenda sem o título do campo.
-- Séries no tempo (decisão de Adriano, 23/12/2026): onde há lançamento pontual (liquidado e pago, arrecadação, valor de
-  licitações), o gráfico mostra a **soma de 12 meses móveis**; onde só há sazonalidade (viagens, LAI, Sinaflor,
-  brigadistas), a série mensal ganha a **média de 12 meses tracejada** (`tracejadas` em `Pagina.grafico`). As duas
+- Séries no tempo (decisão de Adriano, 23/12/2026): onde há lançamento pontual (liquidado e pago, valor de licitações), o
+  gráfico mostra a **soma de 12 meses móveis**; onde só há sazonalidade (viagens, LAI, Sinaflor, brigadistas, focos,
+  DETER), a série mensal ganha a **média de 12 meses tracejada** (`tracejadas` em `Pagina.grafico`). As duas
   (`movel_12` em `modelo.py`) ficam em branco depois do mês de referência e nos 11 primeiros meses da série (janela
-  incompleta); arrecadação começa em 2016. O empenho fica fora da soma móvel: empenhos grandes que mudam entre janeiro
+  incompleta). A arrecadação por grupo aparece em colunas por ano (decisão de Adriano, 23/12/2026: a área de 12 meses
+  não agradou). O empenho fica fora da soma móvel: empenhos grandes que mudam entre janeiro
   e fevereiro criariam degraus falsos. Gráficos de percentual com `eixo_max=1`; colunas `valor_*` com formato R$.
 - Layout em fluxo (`Pagina.linha`/`fechar`): largura fixa de 1280, altura que cresce com o conteúdo e
   `displayOption` "FitToWidth" (o relatório rola na vertical). Regras contra texto cortado: barras com altura para todas
@@ -101,6 +107,9 @@ em `powerbi/.esquemas/`, campos, medidas, relações e referências DAX) e `powe
   Atividade-fim (Verde `#1DA838`); página nova entra no grupo certo e herda a cor. Verde só em preenchimento (faixa do
   cabeçalho, marcador na navegação, faixa dos indicadores, minigráfico e série única dos gráficos), nunca em texto;
   o nome da família vem escrito no cabeçalho e na navegação (teste `test_verde_nunca_em_texto`).
+- Caixas de texto com folga sobre a altura da fonte (cabeçalho: 7 pt em 20 px, 18 pt em 44 px): quando o texto
+  encosta na borda, o Power BI mostra uma barrinha de rolagem no canto (vista por Adriano em todos os títulos,
+  23/12/2026).
 - Formas e botões: cor, texto e contorno vão no estado `"selector": {"id": "default"}`, mas o `show` fica numa entrada
   sem seletor (senão o Desktop desliga o texto do botão). Texto de medida alinhado à esquerda = título dinâmico de uma
   forma invisível (o cartão clássico só centraliza).
@@ -116,7 +125,8 @@ descobertos a partir dela a cada execução, porque as Superintendências têm U
 estão migrando para órgão SIASG próprio. Unidades antigas que hoje são do ICMBio aparecem só como
 UASGs inativas (tipo "Unidade de conservação (antiga, hoje no ICMBio)").
 
-**Exceção: Sinaflor** (decisão de Adriano, 23/12/2026). O sistema é coordenado pelo Ibama, mas das 88 mil
+**Exceções: Sinaflor, focos de calor, DETER e PRODES** (decisões de Adriano, 23/12/2026). Focos e desmatamento são
+contexto do país inteiro, não ação do Ibama, e não respondem ao filtro de área. Sinaflor: O sistema é coordenado pelo Ibama, mas das 88 mil
 autorizações só cerca de 300 são de Superintendências do Ibama; a tabela traz o Brasil inteiro e marca
 `emissor_ibama`. O filtro de UF segue o empreendimento; o de área só alcança as autorizações do Ibama.
 
@@ -148,6 +158,10 @@ Achados ao testar com dados reais. Toda mudança nos coletores deve preservar es
 | 16 | Portal de dados abertos do Ibama (CKAN) desativado | dadosabertos.ibama.gov.br redireciona para o dados.gov.br; links antigos de autos, embargos e SISLIC respondem 403 (23/12/2026) | bases da atividade-fim vêm do PAMGIA (`coletores/pamgia.py`) |
 | 17 | PAMGIA (ArcGIS) recusa o User-Agent padrão do Python e devolve erro como HTTP 200 | 403 com `Python-urllib`; `{"error": ...}` com status 200 | sessão de `comum.py` com User-Agent próprio; `pamgia.consultar` transforma `error` em ErroFonte |
 | 18 | PAMGIA corta toda resposta em 2.000 linhas | `maxRecordCount` 2000; `exceededTransferLimit` | agrupamento no servidor por ano (mês a mês se passar) e soma conferida com `returnCountOnly` (`DivisaoIncompleta`) |
+| 19 | TerraBrasilis: WFS 2.0.0 com `propertyName` quebra no PRODES de Caatinga, Mata Atlântica e Pantanal | `ArrayIndexOutOfBoundsException: Can handle 5 attributes only` (23/12/2026) | PRODES pelo WFS 1.0.0; contagem (`resultType=hits`) pelo 2.0.0 |
+| 20 | TerraBrasilis: PRODES devolve no máximo 50 mil linhas, corta sem aviso e o deslocamento fica lento no fim da camada | Amazônia: 50.074 feições com fid de 0 a 50 mil, resposta com 50.000; página no fim do Cerrado em 28 s | blocos por faixa de `fid` (CQL_FILTER, 3 s), cada um com a contagem conferida antes e dividido ao meio se passar do limite; soma conferida com o `numberMatched` |
+| 21 | TerraBrasilis: DETER com FID repetido (histórico e atual com o mesmo gid) | 474.926 linhas, 171.147 FIDs distintos | camada inteira num pedido só (o DETER não tem o limite de 50 mil); número de linhas conferido com o `numberMatched` |
+| 22 | TerraBrasilis: PRODES do Pampa ignora `propertyName` e manda a geometria; erro como XML ou "Falha interna" com HTTP 200 | 23/12/2026 | colunas separadas na leitura; resposta sem cabeçalho `FID` vira nova tentativa e depois ErroFonte |
 | 13 | PNCP instável | cadastro de órgãos respondeu 503 ao Actions e ficou fora do ar em 22/12/2026 | disjuntor por servidor (após esgotar tentativas, não chama mais nesta execução); cadastro segue com SIASG, UASGs e a lista de CNPJs da versão anterior |
 
 Outros: a API do PNCP responde 204 para "sem conteúdo" e 404 para "órgão sem unidades" (tratados como
@@ -179,6 +193,11 @@ Painel público: fornecedor pessoa física sai com CPF mascarado (`***.456.789-*
 - Sinaflor: a camada não tem data de emissão (usa início da validade); área de PMFS/POA é de manejo, não de supressão.
   Área implausível na origem (polígonos de milhões de ha, 23/12/2026) vai em `alerta_qualidade` e fica fora das somas de
   área (acima de 100 mil ha em supressão, uso alternativo ou floresta plantada; de 1 milhão de ha em manejo).
+- Focos, DETER e PRODES (23/12/2026): o PRODES é a soma dos polígonos mapeados, não a taxa oficial (estimada pelo
+  INPE com correção de nuvens); nos primeiros anos, os biomas além da Amazônia têm PRODES bienal. O DETER só cobre a
+  Amazônia Legal e o Cerrado e é alerta, não medição. Focos só do satélite de referência (o mensal de todos os
+  satélites tem até 120 MB; a execução diária baixa o mês corrente e o anterior). A Amazônia do PRODES e do DETER é a
+  Amazônia Legal; a dos focos é o bioma (duas entradas na dimensão Bioma).
 - LAI: o arquivo do Fala.BR é por ano de registro e é regerado todo dia; a execução diária recoleta o ano corrente e o
   anterior. "No prazo" compara a resposta com `PrazoAtendimento` (já com a prorrogação).
 

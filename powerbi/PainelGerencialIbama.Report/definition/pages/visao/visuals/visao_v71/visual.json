@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "visao_v71",
   "position": {
-    "x": 236,
-    "y": 314,
+    "x": 1016,
+    "y": 198,
     "z": 71000,
     "height": 104,
     "width": 248,

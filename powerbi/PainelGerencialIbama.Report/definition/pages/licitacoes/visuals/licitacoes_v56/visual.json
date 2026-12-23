@@ -2,122 +2,65 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "licitacoes_v56",
   "position": {
-    "x": 236,
-    "y": 1418,
+    "x": 756,
+    "y": 540,
     "z": 56000,
-    "height": 560,
-    "width": 1028,
+    "height": 310,
+    "width": 508,
     "tabOrder": 56000
   },
   "visual": {
-    "visualType": "tableEx",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
-        "Values": {
+        "Category": {
           "projections": [
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Licitações"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "data_publicacao"
+                  "Property": "mes_ref"
                 }
               },
-              "queryRef": "Licitações.data_publicacao",
-              "nativeQueryRef": "data_publicacao",
-              "displayName": "Publicação"
-            },
+              "queryRef": "Calendário.mes_ref",
+              "nativeQueryRef": "mes_ref"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Licitações"
+                      "Entity": "Medidas"
                     }
                   },
-                  "Property": "uf"
+                  "Property": "Valor estimado (12 meses móveis)"
                 }
               },
-              "queryRef": "Licitações.uf",
-              "nativeQueryRef": "uf",
-              "displayName": "UF"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Licitações"
-                    }
-                  },
-                  "Property": "modalidade"
-                }
-              },
-              "queryRef": "Licitações.modalidade",
-              "nativeQueryRef": "modalidade",
-              "displayName": "Modalidade"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Licitações"
-                    }
-                  },
-                  "Property": "objeto_resumo"
-                }
-              },
-              "queryRef": "Licitações.objeto_resumo",
-              "nativeQueryRef": "objeto_resumo",
-              "displayName": "Objeto"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Licitações"
-                    }
-                  },
-                  "Property": "situacao"
-                }
-              },
-              "queryRef": "Licitações.situacao",
-              "nativeQueryRef": "situacao",
-              "displayName": "Situação"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Licitações"
-                    }
-                  },
-                  "Property": "valor_estimado"
-                }
-              },
-              "queryRef": "Licitações.valor_estimado",
-              "nativeQueryRef": "valor_estimado",
+              "queryRef": "Medidas.Valor estimado (12 meses móveis)",
+              "nativeQueryRef": "Valor estimado (12 meses móveis)",
               "displayName": "Estimado"
             },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Licitações"
+                      "Entity": "Medidas"
                     }
                   },
-                  "Property": "valor_homologado"
+                  "Property": "Valor homologado (12 meses móveis)"
                 }
               },
-              "queryRef": "Licitações.valor_homologado",
-              "nativeQueryRef": "valor_homologado",
+              "queryRef": "Medidas.Valor homologado (12 meses móveis)",
+              "nativeQueryRef": "Valor homologado (12 meses móveis)",
               "displayName": "Homologado"
             }
           ]
@@ -130,26 +73,85 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Licitações"
+                    "Entity": "Calendário"
                   }
                 },
-                "Property": "data_publicacao"
+                "Property": "mes_ref"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ],
         "isDefaultSort": false
       }
     },
     "objects": {
-      "values": [
+      "labels": [
         {
           "properties": {
-            "wordWrap": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#595959'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000000.0D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "show": {
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
+                }
+              }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             },
@@ -163,116 +165,94 @@
           }
         }
       ],
-      "columnHeaders": [
+      "valueAxis": [
         {
           "properties": {
-            "wordWrap": {
+            "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "1000000.0D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
                 }
               }
             }
           }
         }
       ],
-      "columnWidth": [
+      "dataPoint": [
         {
           "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "85D"
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#16316F'"
+                    }
+                  }
                 }
               }
             }
           },
           "selector": {
-            "metadata": "Licitações.data_publicacao"
+            "metadata": "Medidas.Valor estimado (12 meses móveis)"
           }
         },
         {
           "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "35D"
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0093DD'"
+                    }
+                  }
                 }
               }
             }
           },
           "selector": {
-            "metadata": "Licitações.uf"
+            "metadata": "Medidas.Valor homologado (12 meses móveis)"
           }
-        },
+        }
+      ],
+      "categoryAxis": [
         {
           "properties": {
-            "value": {
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "140D"
+                  "Value": "9D"
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "Licitações.modalidade"
           }
-        },
+        }
+      ],
+      "lineStyles": [
         {
           "properties": {
-            "value": {
+            "strokeWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "380D"
+                  "Value": "2D"
+                }
+              }
+            },
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "Licitações.objeto_resumo"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "120D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Licitações.situacao"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "95D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Licitações.valor_estimado"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "95D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Licitações.valor_homologado"
           }
         }
       ]
@@ -291,7 +271,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'O que foi publicado por último?'"
+                  "Value": "'Quanto se estima e quanto se homologa?'"
                 }
               }
             },
@@ -317,6 +297,44 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Soma dos 12 meses até cada mês de publicação'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#595959'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
                 }
               }
             }

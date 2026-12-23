@@ -3,10 +3,10 @@
   "name": "pessoas_v74",
   "position": {
     "x": 236,
-    "y": 3002,
+    "y": 2338,
     "z": 74000,
-    "height": 266,
-    "width": 1028,
+    "height": 294,
+    "width": 508,
     "tabOrder": 74000
   },
   "visual": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Folha"
+                      "Entity": "Pessoas"
                     }
                   },
-                  "Property": "categoria"
+                  "Property": "tempo_servico"
                 }
               },
-              "queryRef": "Folha.categoria",
-              "nativeQueryRef": "categoria"
+              "queryRef": "Pessoas.tempo_servico",
+              "nativeQueryRef": "tempo_servico"
             }
           ]
         },
@@ -41,11 +41,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Folha do mês"
+                  "Property": "Efetivos"
                 }
               },
-              "queryRef": "Medidas.Folha do mês",
-              "nativeQueryRef": "Folha do mês"
+              "queryRef": "Medidas.Efetivos",
+              "nativeQueryRef": "Efetivos"
             }
           ]
         }
@@ -54,16 +54,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Medidas"
+                    "Entity": "Pessoas"
                   }
                 },
-                "Property": "Folha do mês"
+                "Property": "tempo_servico"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ],
         "isDefaultSort": false
@@ -101,7 +101,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000.0D"
+                  "Value": "1D"
                 }
               }
             },
@@ -127,13 +127,6 @@
               "expr": {
                 "Literal": {
                   "Value": "15D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
                 }
               }
             }
@@ -173,7 +166,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000.0D"
+                  "Value": "1D"
                 }
               }
             },
@@ -203,7 +196,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Folha do mês"
+            "metadata": "Medidas.Efetivos"
           }
         }
       ],
@@ -220,7 +213,7 @@
             "maxMarginFactor": {
               "expr": {
                 "Literal": {
-                  "Value": "35D"
+                  "Value": "40D"
                 }
               }
             }
@@ -242,7 +235,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quanto custa a folha do mês?'"
+                  "Value": "'Há quanto tempo no serviço público?'"
                 }
               }
             },
@@ -287,7 +280,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Remuneração básica bruta por categoria, Ibama inteiro'"
+                  "Value": "'Efetivos por tempo de serviço público'"
                 }
               }
             },

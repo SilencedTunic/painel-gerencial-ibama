@@ -3,17 +3,53 @@
   "name": "arrecadacao_v57",
   "position": {
     "x": 236,
-    "y": 1288,
+    "y": 198,
     "z": 57000,
-    "height": 1000,
+    "height": 330,
     "width": 1028,
     "tabOrder": 57000
   },
   "visual": {
-    "visualType": "tableEx",
+    "visualType": "columnChart",
     "query": {
       "queryState": {
-        "Values": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Calendário"
+                    }
+                  },
+                  "Property": "ano"
+                }
+              },
+              "queryRef": "Calendário.ano",
+              "nativeQueryRef": "ano"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Arrecadado (período)"
+                }
+              },
+              "queryRef": "Medidas.Arrecadado (período)",
+              "nativeQueryRef": "Arrecadado (período)"
+            }
+          ]
+        },
+        "Series": {
           "projections": [
             {
               "field": {
@@ -27,83 +63,7 @@
                 }
               },
               "queryRef": "Arrecadação.grupo",
-              "nativeQueryRef": "grupo",
-              "displayName": "Grupo"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Arrecadação"
-                    }
-                  },
-                  "Property": "detalhamento_legivel"
-                }
-              },
-              "queryRef": "Arrecadação.detalhamento_legivel",
-              "nativeQueryRef": "detalhamento_legivel",
-              "displayName": "Receita"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Arrecadação"
-                    }
-                  },
-                  "Property": "parcela"
-                }
-              },
-              "queryRef": "Arrecadação.parcela",
-              "nativeQueryRef": "parcela",
-              "displayName": "Parcela"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Arrecadado no ano"
-                }
-              },
-              "queryRef": "Medidas.Arrecadado no ano",
-              "nativeQueryRef": "Arrecadado no ano",
-              "displayName": "Arrecadado no ano"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Arrecadado no ano (ano anterior)"
-                }
-              },
-              "queryRef": "Medidas.Arrecadado no ano (ano anterior)",
-              "nativeQueryRef": "Arrecadado no ano (ano anterior)",
-              "displayName": "Mesmo período do ano anterior"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Previsto no ano"
-                }
-              },
-              "queryRef": "Medidas.Previsto no ano",
-              "nativeQueryRef": "Previsto no ano",
-              "displayName": "Previsto no ano"
+              "nativeQueryRef": "grupo"
             }
           ]
         }
@@ -112,29 +72,88 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Medidas"
+                    "Entity": "Calendário"
                   }
                 },
-                "Property": "Arrecadado no ano"
+                "Property": "ano"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ],
         "isDefaultSort": false
       }
     },
     "objects": {
-      "values": [
+      "labels": [
         {
           "properties": {
-            "wordWrap": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#595959'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000000.0D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "show": {
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
+                }
+              }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             },
@@ -148,102 +167,43 @@
           }
         }
       ],
-      "columnHeaders": [
+      "valueAxis": [
         {
           "properties": {
-            "wordWrap": {
+            "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "1000000.0D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
                 }
               }
             }
           }
         }
       ],
-      "columnWidth": [
+      "categoryAxis": [
         {
           "properties": {
-            "value": {
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "150D"
+                  "Value": "9D"
+                }
+              }
+            },
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Categorical'"
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "Arrecadação.grupo"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "330D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Arrecadação.detalhamento_legivel"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "100D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Arrecadação.parcela"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "120D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Arrecadado no ano"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "120D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Arrecadado no ano (ano anterior)"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "120D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Previsto no ano"
           }
         }
       ]
@@ -262,7 +222,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'De onde vem cada real?'"
+                  "Value": "'Quanto se arrecada por ano, e de quê?'"
                 }
               }
             },
@@ -307,7 +267,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Receitas do ano por detalhamento, como o Portal as publica'"
+                  "Value": "'Total de cada ano por grupo de receita; o ano corrente vai até o último mês publicado'"
                 }
               }
             },

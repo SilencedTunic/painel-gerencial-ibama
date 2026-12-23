@@ -1,0 +1,76 @@
+table PRODES
+	lineageTag: 7906e453-3c08-5d2e-8f00-1c9f77f47ebe
+
+	column ano_prodes
+		dataType: int64
+		formatString: #,0
+		lineageTag: c27483e6-b0b5-5f42-8cf7-fea80ab0baa0
+		summarizeBy: none
+		sourceColumn: ano_prodes
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_ref
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: b7bb66bd-3018-5473-9757-9395d1f1c4ad
+		summarizeBy: none
+		sourceColumn: data_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column bioma
+		dataType: string
+		lineageTag: 3d6bd5e6-dae0-5416-b1f4-8de0d3fff6b5
+		summarizeBy: none
+		sourceColumn: bioma
+
+		annotation SummarizationSetBy = Automatic
+
+	column uf
+		dataType: string
+		lineageTag: 3b30a756-d6d0-5209-b899-04d4bbdff60d
+		summarizeBy: none
+		sourceColumn: uf
+
+		annotation SummarizationSetBy = Automatic
+
+	column area_km2
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 290b61e2-1d30-5dd6-8149-25127e7857ad
+		summarizeBy: sum
+		sourceColumn: area_km2
+
+		annotation SummarizationSetBy = Automatic
+
+	column poligonos
+		dataType: int64
+		formatString: #,0
+		lineageTag: 251492eb-5bce-5e95-a0dd-4ea9499991a8
+		summarizeBy: none
+		sourceColumn: poligonos
+
+		annotation SummarizationSetBy = Automatic
+
+	column feicoes_camada
+		dataType: int64
+		formatString: #,0
+		lineageTag: acffe157-0517-5f2a-8f13-110ef9891820
+		summarizeBy: none
+		sourceColumn: feicoes_camada
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PRODES = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://raw.githubusercontent.com/SilencedTunic/painel-gerencial-ibama/dados/atividade_fim/prodes_desmatamento.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    SemVazio = Table.TransformColumns(Cabecalho, List.Transform(Table.ColumnNames(Cabecalho), (c) => {c, each if _ = "" then null else _})),
+				    Tipos = Table.TransformColumnTypes(SemVazio, {{"ano_prodes", Int64.Type}, {"data_ref", type date}, {"bioma", type text}, {"uf", type text}, {"area_km2", type number}, {"poligonos", Int64.Type}, {"feicoes_camada", Int64.Type}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

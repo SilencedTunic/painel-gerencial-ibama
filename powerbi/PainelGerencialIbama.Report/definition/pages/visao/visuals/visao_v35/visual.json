@@ -3,10 +3,10 @@
   "name": "visao_v35",
   "position": {
     "x": 248,
-    "y": 156,
+    "y": 56,
     "z": 35000,
-    "height": 28,
-    "width": 224,
+    "height": 26,
+    "width": 1004,
     "tabOrder": 35000
   },
   "visual": {
@@ -134,7 +134,7 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Var % empenhado (texto)"
+                  "Property": "Subtítulo visão"
                 }
               }
             },
@@ -142,13 +142,8 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Medidas"
-                        }
-                      },
-                      "Property": "Var % empenhado (cor)"
+                    "Literal": {
+                      "Value": "'#595959'"
                     }
                   }
                 }
@@ -157,7 +152,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "9D"
                 }
               }
             },

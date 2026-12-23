@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "licitacoes_v44",
   "position": {
-    "x": 768,
-    "y": 90,
+    "x": 508,
+    "y": 88,
     "z": 44000,
-    "height": 18,
+    "height": 21,
     "width": 224,
     "tabOrder": 44000
   },
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Valor homologado no ano",
+                    "value": "Valor estimado no ano",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9pt",

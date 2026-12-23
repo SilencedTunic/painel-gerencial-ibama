@@ -1,0 +1,41 @@
+table Bioma
+	lineageTag: d167b54c-1f4f-5c2d-96d0-a706ac6479de
+
+	column bioma
+		dataType: string
+		isKey
+		lineageTag: 9a9be719-e8e7-5a44-9833-c75f384acd82
+		summarizeBy: none
+		sourceColumn: bioma
+		sortByColumn: ordem_bioma
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordem_bioma
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: b7485fa7-12bb-5f48-ac37-a4eea48a6881
+		summarizeBy: none
+		sourceColumn: ordem_bioma
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Bioma = m
+		mode: import
+		source =
+				let
+				    Fonte = #table(type table [bioma = text, ordem_bioma = Int64.Type], {
+				        {"Amazônia", 1},
+				        {"Amazônia Legal", 2},
+				        {"Cerrado", 3},
+				        {"Caatinga", 4},
+				        {"Mata Atlântica", 5},
+				        {"Pampa", 6},
+				        {"Pantanal", 7},
+				        {"Sem informação", 8}
+				    })
+				in
+				    Fonte
+
+	annotation PBI_ResultType = Table

@@ -43,6 +43,15 @@ table Medidas
 	measure 'Origem sinaflor' = "Dado de origem até " & CALCULATE(MAX(Fontes[referencia]), Fontes[fonte] = "sinaflor")
 		lineageTag: b4119f9b-76c0-5df0-abb4-b34b4cdf7025
 
+	measure 'Origem focos' = "Dado de origem até " & CALCULATE(MAX(Fontes[referencia]), Fontes[fonte] = "focos")
+		lineageTag: 3919926a-749c-5441-af23-55f995cc8450
+
+	measure 'Origem deter' = "Dado de origem até " & CALCULATE(MAX(Fontes[referencia]), Fontes[fonte] = "deter")
+		lineageTag: 5839b5ff-a218-5294-945e-97fafe18d07f
+
+	measure 'Origem prodes' = "Dado de origem até " & CALCULATE(MAX(Fontes[referencia]), Fontes[fonte] = "prodes")
+		lineageTag: 9926885c-1e7b-580c-b524-c51efad346d8
+
 	measure 'Ref execução' = CALCULATE(MAX('Execução'[competencia]), ALLSELECTED())
 		formatString: mmm/yyyy
 		lineageTag: b406e14d-9012-5f75-b014-53e9d0d75997
@@ -969,10 +978,6 @@ table Medidas
 		formatString: "R$" #,0
 		lineageTag: f38bc518-3306-5618-93ce-67e656865c0d
 
-	measure 'Arrecadado (12 meses móveis)' = VAR d = MAX('Calendário'[mes_ref]) VAR u = [Ref arrecadação] VAR p = MAX(CALCULATE(MIN('Arrecadação'[competencia]), REMOVEFILTERS('Calendário')), DATE(2016, 1, 1)) RETURN IF(ISBLANK(u) || d > u || d < EDATE(DATE(YEAR(p), MONTH(p), 1), 11), BLANK(), CALCULATE([Arrecadado (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] > EOMONTH(d, -12) && 'Calendário'[data] <= EOMONTH(d, 0)))
-		formatString: "R$" #,0
-		lineageTag: 9fdb90b7-fb93-5e8d-94e6-0761eaf31805
-
 	measure 'Previsto no ano' = VAR a = YEAR([Ref arrecadação]) RETURN CALCULATE(SUM('Arrecadação'[previsto]), REMOVEFILTERS('Calendário'), 'Arrecadação'[ano] = a)
 		formatString: "R$" #,0
 		lineageTag: 3ce40ac9-3c83-5b7f-b38e-9aa07a3189e2
@@ -1363,6 +1368,173 @@ table Medidas
 		formatString: #,0
 		lineageTag: 5faea031-f2b9-521b-8c8b-6199a941c1dd
 
+	measure 'Ref focos' = CALCULATE(MAX(Focos[competencia]), ALLSELECTED())
+		formatString: mmm/yyyy
+		lineageTag: 2d288b8a-dcf1-5bd0-b8a4-1e55112b21fe
+
+	measure 'Focos (mês)' = SUM(Focos[focos])
+		formatString: #,0
+		lineageTag: 38e21afe-f030-51a1-a910-9489dfb82c56
+
+	measure 'Focos no ano' = VAR d = [Ref focos] RETURN CALCULATE([Focos (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0))
+		formatString: #,0
+		lineageTag: 5c941d0a-4f93-5e0b-832c-d51ecc3f3516
+
+	measure 'Focos no ano anterior' = VAR d = [Ref focos] RETURN CALCULATE([Focos (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(EDATE(d, -12), 0))
+		formatString: #,0
+		lineageTag: 01c42ed6-d7bc-50a4-a4d5-1c400abc9cb3
+
+	measure 'Focos no ano (texto)' = VAR v = [Focos no ano] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
+		lineageTag: 6de7d37f-a0f1-5450-abc0-92fcbada512e
+
+	measure 'Var Focos (texto)' = VAR a = [Focos no ano] VAR b = [Focos no ano anterior] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " sobre o ano anterior")
+		lineageTag: 16c258f4-266b-5677-a5b8-814552e6d219
+
+	measure 'Var Focos (cor)' = VAR a = [Focos no ano] VAR b = [Focos no ano anterior] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "#595959", IF(v >= 0, "#9E441D", "#16316F"))
+		lineageTag: 6098911c-1f2c-5725-a061-1f451f892767
+
+	measure 'Focos (12 meses)' = VAR u = [Ref focos] VAR d = MAX('Calendário'[mes_ref]) RETURN IF(d > EDATE(u, -12) && d <= u, [Focos (mês)])
+		formatString: #,0
+		lineageTag: d69948d8-98ec-5798-bf6d-79c2d28e8e4c
+
+	measure 'Focos (média 12 meses)' = VAR d = MAX('Calendário'[mes_ref]) VAR u = [Ref focos] VAR p = CALCULATE(MIN(Focos[competencia]), REMOVEFILTERS('Calendário')) RETURN IF(ISBLANK(u) || d > u || d < EDATE(DATE(YEAR(p), MONTH(p), 1), 11), BLANK(), DIVIDE(CALCULATE([Focos (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] > EOMONTH(d, -12) && 'Calendário'[data] <= EOMONTH(d, 0)), 12))
+		formatString: #,0
+		lineageTag: d698fc01-12aa-59d7-93c2-b7f9ed2f7402
+
+	measure 'Focos no mês de pico (texto)' = VAR d = [Ref focos] VAR meses = CALCULATETABLE(VALUES('Calendário'[mes_ref]), REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0)) VAR n = MAXX(meses, [Focos (mês)]) VAR pico = MAXX(FILTER(meses, [Focos (mês)] = n), 'Calendário'[mes_ref]) RETURN IF(ISBLANK(n), "sem dado", FORMAT(n, "#,0", "pt-BR") & " em " & FORMAT(pico, "mmmm", "pt-BR"))
+		lineageTag: 7d90cc4e-5e8d-5c80-b859-b9a050039b4e
+
+	measure 'Focos acumulados (ano de referência)' = VAR u = [Ref focos] VAR a = YEAR(u) - 0 VAR mm = MAX('Calendário'[mes]) RETURN IF(a = YEAR(u) && mm > MONTH(u), BLANK(), CALCULATE([Focos (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[ano] = a, 'Calendário'[mes] <= mm))
+		formatString: #,0
+		lineageTag: e95c9276-97dc-5501-b879-ec90cdfddd42
+
+	measure 'Focos acumulados (ano anterior)' = VAR u = [Ref focos] VAR a = YEAR(u) - 1 VAR mm = MAX('Calendário'[mes]) RETURN (CALCULATE([Focos (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[ano] = a, 'Calendário'[mes] <= mm))
+		formatString: #,0
+		lineageTag: fd7c4d47-0c4e-541e-82a6-4ff1d8a2a953
+
+	measure 'Focos por UF' = IF(NOT ISBLANK(SELECTEDVALUE(UF[uf])), [Focos no ano])
+		formatString: #,0
+		lineageTag: 0edde1a0-b97e-59bf-a79b-65cde38a929c
+
+	measure 'Ref DETER' = CALCULATE(MAX(DETER[competencia]), ALLSELECTED())
+		formatString: mmm/yyyy
+		lineageTag: af455912-5d10-5628-9645-b458fa4a5f15
+
+	measure 'Alertas DETER (mês)' = SUM(DETER[alertas])
+		formatString: #,0
+		lineageTag: 015d9b13-9570-544a-af64-c1950d3d9de1
+
+	measure 'Área em alertas (mês)' = SUM(DETER[area_km2])
+		formatString: #,0.0
+		lineageTag: cdca3bac-181a-5b03-9041-8666c5beccd4
+
+	measure 'Área desmatada DETER (mês)' = CALCULATE(SUM(DETER[area_km2]), KEEPFILTERS(DETER[grupo] = "Desmatamento"))
+		formatString: #,0.0
+		lineageTag: 508ed8d9-4adc-537a-8926-856cfa1a48a0
+
+	measure 'Alertas DETER no ano' = VAR d = [Ref DETER] RETURN CALCULATE([Alertas DETER (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0))
+		formatString: #,0
+		lineageTag: 68bbb0f1-5539-5f0d-8d4c-3ed5f5ed126e
+
+	measure 'Alertas DETER no ano anterior' = VAR d = [Ref DETER] RETURN CALCULATE([Alertas DETER (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(EDATE(d, -12), 0))
+		formatString: #,0
+		lineageTag: 48beadff-d339-54de-8638-38b18e318a30
+
+	measure 'Alertas DETER no ano (texto)' = VAR v = [Alertas DETER no ano] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
+		lineageTag: 64105106-c5d2-55b1-a857-a0996b1e0955
+
+	measure 'Var Alertas DETER (texto)' = VAR a = [Alertas DETER no ano] VAR b = [Alertas DETER no ano anterior] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " sobre o ano anterior")
+		lineageTag: 280efcc1-ab5c-550e-963c-c825dde2ad04
+
+	measure 'Var Alertas DETER (cor)' = VAR a = [Alertas DETER no ano] VAR b = [Alertas DETER no ano anterior] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "#595959", IF(v >= 0, "#9E441D", "#16316F"))
+		lineageTag: 7addae95-933e-5718-acaf-5f19f49ad370
+
+	measure 'Alertas DETER (12 meses)' = VAR u = [Ref DETER] VAR d = MAX('Calendário'[mes_ref]) RETURN IF(d > EDATE(u, -12) && d <= u, [Alertas DETER (mês)])
+		formatString: #,0
+		lineageTag: 91bb09e4-fa93-5db6-983a-16134933152b
+
+	measure 'Área desmatada DETER no ano' = VAR d = [Ref DETER] RETURN CALCULATE([Área desmatada DETER (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0))
+		formatString: #,0.0
+		lineageTag: 91974eeb-a773-5899-abb2-bd5fb934e3f5
+
+	measure 'Área desmatada DETER no ano anterior' = VAR d = [Ref DETER] RETURN CALCULATE([Área desmatada DETER (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(EDATE(d, -12), 0))
+		formatString: #,0.0
+		lineageTag: d59c3f11-de6c-5583-a0be-b4879e58771f
+
+	measure 'Área desmatada DETER no ano (texto)' = VAR v = [Área desmatada DETER no ano] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
+		lineageTag: c0921d39-4dd7-5610-ab5e-edce895ebfba
+
+	measure 'Var Área desmatada DETER (texto)' = VAR a = [Área desmatada DETER no ano] VAR b = [Área desmatada DETER no ano anterior] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " sobre o ano anterior")
+		lineageTag: 50392d2c-6eaa-57d5-85c0-a72a9a498096
+
+	measure 'Var Área desmatada DETER (cor)' = VAR a = [Área desmatada DETER no ano] VAR b = [Área desmatada DETER no ano anterior] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "#595959", IF(v >= 0, "#9E441D", "#16316F"))
+		lineageTag: e14f8cdb-bdc7-5689-a8e4-9afc9c373f8f
+
+	measure 'Área desmatada DETER (12 meses)' = VAR u = [Ref DETER] VAR d = MAX('Calendário'[mes_ref]) RETURN IF(d > EDATE(u, -12) && d <= u, [Área desmatada DETER (mês)])
+		formatString: #,0.0
+		lineageTag: 1d4a9662-6680-521b-9f8d-4bcd0516505c
+
+	measure 'Área em alertas no ano' = VAR d = [Ref DETER] RETURN CALCULATE([Área em alertas (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0))
+		formatString: #,0.0
+		lineageTag: 68d9c8bb-ec96-5bbc-92ed-346f6cfb8bd5
+
+	measure 'Área em alertas no ano anterior' = VAR d = [Ref DETER] RETURN CALCULATE([Área em alertas (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(EDATE(d, -12), 0))
+		formatString: #,0.0
+		lineageTag: 22eaf5e7-2128-5559-8776-7103a3e0d669
+
+	measure 'Área em alertas no ano (texto)' = VAR v = [Área em alertas no ano] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
+		lineageTag: 594e22e5-72e8-5f75-a66e-849fe2c3e35a
+
+	measure 'Var Área em alertas (texto)' = VAR a = [Área em alertas no ano] VAR b = [Área em alertas no ano anterior] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " sobre o ano anterior")
+		lineageTag: fc3755cd-ae9f-5f76-a4d0-d31776a11c1a
+
+	measure 'Var Área em alertas (cor)' = VAR a = [Área em alertas no ano] VAR b = [Área em alertas no ano anterior] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "#595959", IF(v >= 0, "#9E441D", "#16316F"))
+		lineageTag: fbc48efa-1bd0-59a6-8006-993816a853be
+
+	measure 'Área em alertas (12 meses)' = VAR u = [Ref DETER] VAR d = MAX('Calendário'[mes_ref]) RETURN IF(d > EDATE(u, -12) && d <= u, [Área em alertas (mês)])
+		formatString: #,0.0
+		lineageTag: 42f6dfae-5f2e-5655-b43b-8b0e113e976f
+
+	measure 'Área desmatada DETER (média 12 meses)' = VAR d = MAX('Calendário'[mes_ref]) VAR u = [Ref DETER] VAR p = CALCULATE(MIN(DETER[competencia]), REMOVEFILTERS('Calendário')) RETURN IF(ISBLANK(u) || d > u || d < EDATE(DATE(YEAR(p), MONTH(p), 1), 11), BLANK(), DIVIDE(CALCULATE([Área desmatada DETER (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] > EOMONTH(d, -12) && 'Calendário'[data] <= EOMONTH(d, 0)), 12))
+		formatString: #,0.0
+		lineageTag: 77c187ea-56bd-5b42-9c26-b976dd4a4a19
+
+	measure 'Área desmatada DETER por UF' = IF(NOT ISBLANK(SELECTEDVALUE(UF[uf])), [Área desmatada DETER no ano])
+		formatString: #,0.0
+		lineageTag: a98cc333-798b-5b51-a7aa-51cd932f588b
+
+	measure 'Ref PRODES' = CALCULATE(MINX(VALUES(PRODES[bioma]), CALCULATE(MAX(PRODES[data_ref]))), ALLSELECTED())
+		formatString: yyyy
+		lineageTag: 54103ac4-7a2d-5441-9d90-cfb87da1a6d4
+
+	measure 'Desmatamento PRODES (km²)' = SUM(PRODES[area_km2])
+		formatString: #,0
+		lineageTag: cf413af2-6eb6-501a-9f66-af1aefb10c17
+
+	measure 'Desmatamento PRODES no ano' = VAR a = YEAR([Ref PRODES]) RETURN CALCULATE(SUM(PRODES[area_km2]), REMOVEFILTERS('Calendário'), PRODES[ano_prodes] = a)
+		formatString: #,0
+		lineageTag: d2047f75-2a10-54be-b434-cc108de67208
+
+	measure 'Desmatamento PRODES no ano anterior' = VAR a = YEAR([Ref PRODES]) - 1 RETURN CALCULATE(SUM(PRODES[area_km2]), REMOVEFILTERS('Calendário'), PRODES[ano_prodes] = a)
+		formatString: #,0
+		lineageTag: f0c127ab-ac6f-5844-bd3b-7a28e8ec09be
+
+	measure 'Desmatamento PRODES no ano (texto)' = VAR v = [Desmatamento PRODES no ano] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
+		lineageTag: 33ce9bfe-6d3f-59aa-85ee-491bee47e56c
+
+	measure 'Var Desmatamento PRODES (texto)' = VAR a = [Desmatamento PRODES no ano] VAR b = [Desmatamento PRODES no ano anterior] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " sobre o ano PRODES anterior")
+		lineageTag: ae765e16-8f64-5e0f-a9d3-3584b1f8610f
+
+	measure 'Var Desmatamento PRODES (cor)' = VAR a = [Desmatamento PRODES no ano] VAR b = [Desmatamento PRODES no ano anterior] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "#595959", IF(v >= 0, "#9E441D", "#16316F"))
+		lineageTag: bdf4f0b2-1d61-5b85-b1f6-e77d20a0ac4d
+
+	measure 'Ano PRODES (texto)' = VAR a = YEAR([Ref PRODES]) RETURN IF(ISBLANK([Ref PRODES]), "sem dado", "ago/" & (a - 1) & " a jul/" & a)
+		lineageTag: 90b79bc1-6c27-5c61-bfbc-9f5faaabad95
+
+	measure 'Desmatamento PRODES por UF' = IF(NOT ISBLANK(SELECTEDVALUE(UF[uf])), [Desmatamento PRODES no ano])
+		formatString: #,0
+		lineageTag: 8d31d387-4d63-5336-b66e-90c8fd9e8710
+
 	measure 'Subtítulo visão' = "Coleta de " & [Coleta em] & " · " & [Fontes em dia] & IF(LEN([Período]) > 0, " · " & [Período])
 		lineageTag: 735fc2d1-00a7-5949-b721-3b1b57a8c011
 
@@ -1395,6 +1567,12 @@ table Medidas
 
 	measure 'Subtítulo sinaflor' = "Autorizações no Brasil inteiro, por início da validade, até " & FORMAT([Ref Sinaflor], "mmm/yyyy", "pt-BR") & " · " & [Origem sinaflor] & IF(LEN([Período]) > 0, " · " & [Período])
 		lineageTag: 104b1049-cce9-5b86-a5fa-83be2b928615
+
+	measure 'Subtítulo focos' = "Focos de calor no Brasil (satélite de referência do INPE) até " & FORMAT([Ref focos], "mmm/yyyy", "pt-BR") & " · " & [Origem focos] & IF(LEN([Período]) > 0, " · " & [Período])
+		lineageTag: d0007592-e9db-5155-9996-a399461330a3
+
+	measure 'Subtítulo desmatamento' = "PRODES até o ano " & YEAR([Ref PRODES]) & " e alertas DETER até " & FORMAT([Ref DETER], "mmm/yyyy", "pt-BR") & ", Brasil inteiro" & " · " & [Origem deter] & IF(LEN([Período]) > 0, " · " & [Período])
+		lineageTag: 8e3774e3-57f1-5aaf-b6ac-fb36def398ec
 
 	measure 'Subtítulo sobre' = "Como o painel é feito e o que cada número quer dizer" & " · " & "Coleta de " & [Coleta em]
 		lineageTag: a8143450-657e-59ad-a0d6-51d8a45f12a9

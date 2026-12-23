@@ -3,10 +3,10 @@
   "name": "licitacoes_v55",
   "position": {
     "x": 236,
-    "y": 1096,
+    "y": 540,
     "z": 55000,
     "height": 310,
-    "width": 1028,
+    "width": 508,
     "tabOrder": 55000
   },
   "visual": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "UF"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "uf"
+                  "Property": "trimestre_ano"
                 }
               },
-              "queryRef": "UF.uf",
-              "nativeQueryRef": "uf"
+              "queryRef": "Calendário.trimestre_ano",
+              "nativeQueryRef": "trimestre_ano"
             }
           ]
         },
@@ -41,11 +41,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Contratações (período)"
+                  "Property": "% contratação direta (período)"
                 }
               },
-              "queryRef": "Medidas.Contratações (período)",
-              "nativeQueryRef": "Contratações (período)"
+              "queryRef": "Medidas.% contratação direta (período)",
+              "nativeQueryRef": "% contratação direta (período)"
             }
           ]
         }
@@ -54,16 +54,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Medidas"
+                    "Entity": "Calendário"
                   }
                 },
-                "Property": "Contratações (período)"
+                "Property": "trimestre_ano"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ],
         "isDefaultSort": false
@@ -76,7 +76,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -102,31 +102,6 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
-                }
-              }
-            },
-            "enableBackground": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "backgroundColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "backgroundTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
                 }
               }
             }
@@ -196,7 +171,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Contratações (período)"
+            "metadata": "Medidas.% contratação direta (período)"
           }
         }
       ],
@@ -228,7 +203,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Onde se contrata?'"
+                  "Value": "'A contratação direta está caindo?'"
                 }
               }
             },
@@ -273,7 +248,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Contratações publicadas no período, pela UF da unidade compradora'"
+                  "Value": "'Dispensa e inexigibilidade sobre o total, por trimestre'"
                 }
               }
             },

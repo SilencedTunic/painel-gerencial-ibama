@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "contratos_v40",
   "position": {
-    "x": 456,
-    "y": 90,
+    "x": 248,
+    "y": 88,
     "z": 40000,
-    "height": 18,
+    "height": 21,
     "width": 172,
     "tabOrder": 40000
   },
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Valor global vigente",
+                    "value": "Contratos vigentes",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9pt",

@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "orcamento_v60",
   "position": {
-    "x": 1115,
+    "x": 941,
     "y": 106,
     "z": 60000,
     "height": 32,
@@ -134,7 +134,7 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "RAP pagos no ano (texto)"
+                  "Property": "% empenhado (texto)"
                 }
               }
             },

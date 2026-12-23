@@ -3,14 +3,14 @@
   "name": "lai_v59",
   "position": {
     "x": 236,
-    "y": 1506,
+    "y": 540,
     "z": 59000,
-    "height": 326,
-    "width": 508,
+    "height": 310,
+    "width": 1028,
     "tabOrder": 59000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "LAI"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "decisao"
+                  "Property": "ano"
                 }
               },
-              "queryRef": "LAI.decisao",
-              "nativeQueryRef": "decisao"
+              "queryRef": "Calendário.ano",
+              "nativeQueryRef": "ano"
             }
           ]
         },
@@ -41,11 +41,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Pedidos LAI no ano"
+                  "Property": "Pedidos LAI (mês)"
                 }
               },
-              "queryRef": "Medidas.Pedidos LAI no ano",
-              "nativeQueryRef": "Pedidos LAI no ano"
+              "queryRef": "Medidas.Pedidos LAI (mês)",
+              "nativeQueryRef": "Pedidos LAI (mês)"
             }
           ]
         }
@@ -54,16 +54,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Medidas"
+                    "Entity": "Calendário"
                   }
                 },
-                "Property": "Pedidos LAI no ano"
+                "Property": "ano"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ],
         "isDefaultSort": false
@@ -196,7 +196,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Pedidos LAI no ano"
+            "metadata": "Medidas.Pedidos LAI (mês)"
           }
         }
       ],
@@ -210,10 +210,10 @@
                 }
               }
             },
-            "maxMarginFactor": {
+            "axisType": {
               "expr": {
                 "Literal": {
-                  "Value": "50D"
+                  "Value": "'Categorical'"
                 }
               }
             }
@@ -235,7 +235,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Como os pedidos foram decididos?'"
+                  "Value": "'Quantos por ano?'"
                 }
               }
             },
@@ -280,7 +280,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Pedidos do ano por decisão'"
+                  "Value": "'Pedidos registrados em cada ano (2012 a partir de maio, quando a LAI entrou em vigor)'"
                 }
               }
             },

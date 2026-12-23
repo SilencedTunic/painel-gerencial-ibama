@@ -126,3 +126,39 @@ relationship 53e9a4d0-d776-5280-9ca5-9b99f9af8c37
 relationship 4863a7cd-aea4-5312-8885-2f895ad40cfe
 	fromColumn: Sinaflor.area_sigla
 	toColumn: 'Área'.area_sigla
+
+relationship e6af3f60-32ed-5338-aaf0-930cbef3d679
+	fromColumn: Focos.competencia
+	toColumn: 'Calendário'.data
+
+relationship b956342d-a412-586b-9d8b-3b12a1c3706e
+	fromColumn: Focos.uf
+	toColumn: UF.uf
+
+relationship f44f1e56-7150-5923-8e21-e34925f026ae
+	fromColumn: Focos.bioma
+	toColumn: Bioma.bioma
+
+relationship 0d36fd6a-889b-5131-b5dd-98492cba0c09
+	fromColumn: DETER.competencia
+	toColumn: 'Calendário'.data
+
+relationship ef1af819-a3e7-5a6e-86c0-f4763002c4a6
+	fromColumn: DETER.uf
+	toColumn: UF.uf
+
+relationship ac913fed-2e7d-57b9-a409-8bc8c1e6cc61
+	fromColumn: DETER.bioma
+	toColumn: Bioma.bioma
+
+relationship 1941aa72-2fb0-57af-93e5-40b16ec02266
+	fromColumn: PRODES.data_ref
+	toColumn: 'Calendário'.data
+
+relationship c63dab2f-52cd-5bc6-b40c-910a8e232407
+	fromColumn: PRODES.uf
+	toColumn: UF.uf
+
+relationship 630dc8cb-74e9-5373-8c15-b7b11411be73
+	fromColumn: PRODES.bioma
+	toColumn: Bioma.bioma

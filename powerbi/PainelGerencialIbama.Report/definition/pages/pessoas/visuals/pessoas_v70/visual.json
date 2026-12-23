@@ -3,14 +3,14 @@
   "name": "pessoas_v70",
   "position": {
     "x": 236,
-    "y": 2338,
+    "y": 540,
     "z": 70000,
-    "height": 294,
+    "height": 310,
     "width": 508,
     "tabOrder": 70000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Pessoas"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "tempo_servico"
+                  "Property": "mes_ref"
                 }
               },
-              "queryRef": "Pessoas.tempo_servico",
-              "nativeQueryRef": "tempo_servico"
+              "queryRef": "Calendário.mes_ref",
+              "nativeQueryRef": "mes_ref"
             }
           ]
         },
@@ -41,11 +41,27 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Efetivos"
+                  "Property": "Brigadistas (mês)"
                 }
               },
-              "queryRef": "Medidas.Efetivos",
-              "nativeQueryRef": "Efetivos"
+              "queryRef": "Medidas.Brigadistas (mês)",
+              "nativeQueryRef": "Brigadistas (mês)",
+              "displayName": "No mês"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Brigadistas (média 12 meses)"
+                }
+              },
+              "queryRef": "Medidas.Brigadistas (média 12 meses)",
+              "nativeQueryRef": "Brigadistas (média 12 meses)",
+              "displayName": "Média de 12 meses"
             }
           ]
         }
@@ -57,10 +73,10 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Pessoas"
+                    "Entity": "Calendário"
                   }
                 },
-                "Property": "tempo_servico"
+                "Property": "mes_ref"
               }
             },
             "direction": "Ascending"
@@ -76,7 +92,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -104,31 +120,6 @@
                   "Value": "1D"
                 }
               }
-            },
-            "enableBackground": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "backgroundColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "backgroundTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
-                }
-              }
             }
           }
         }
@@ -139,7 +130,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -154,6 +145,13 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
                 }
               }
             }
@@ -188,7 +186,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#16316F'"
+                      "Value": "'#9E441D'"
                     }
                   }
                 }
@@ -196,7 +194,25 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Efetivos"
+            "metadata": "Medidas.Brigadistas (mês)"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#595959'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Brigadistas (média 12 meses)"
           }
         }
       ],
@@ -209,14 +225,48 @@
                   "Value": "9D"
                 }
               }
-            },
-            "maxMarginFactor": {
+            }
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "strokeWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "40D"
+                  "Value": "2D"
+                }
+              }
+            },
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
+          }
+        },
+        {
+          "properties": {
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "lineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dashed'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Brigadistas (média 12 meses)"
           }
         }
       ]
@@ -235,7 +285,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Há quanto tempo no serviço público?'"
+                  "Value": "'Quando a brigada cresce?'"
                 }
               }
             },
@@ -280,7 +330,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Efetivos por tempo de serviço público'"
+                  "Value": "'Brigadistas temporários por mês (sazonalidade do fogo); tracejado: média de 12 meses'"
                 }
               }
             },

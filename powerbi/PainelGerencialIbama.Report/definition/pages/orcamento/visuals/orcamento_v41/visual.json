@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "orcamento_v41",
   "position": {
-    "x": 421,
+    "x": 248,
     "y": 106,
     "z": 41000,
     "height": 32,
@@ -134,7 +134,7 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Empenhado no ano (texto)"
+                  "Property": "Dotação atualizada (texto)"
                 }
               }
             },

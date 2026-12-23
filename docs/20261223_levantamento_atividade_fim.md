@@ -33,8 +33,8 @@ pessoal, sem IA), validação, CSV no branch `dados`, só agregados quando há d
 | Base | Fonte | Ressalva |
 |---|---|---|
 | CTF/APP (universo regulado) | PAMGIA `CTF_APP/ctfapp_inscritos_cadastros/MapServer/2` (4.938.316 inscritos) | Tem nome, CPF e endereço: só agregação no servidor (UF, situação cadastral); retrato mensal |
-| Focos de calor | PAMGIA `sisfogo_focos` (por UF, bioma, TI e UC, só o dia corrente); série no INPE (`dataserver-coids.inpe.br/queimadas`) | Indicador de contexto, não ação do Ibama |
-| Desmatamento (PRODES/DETER) | INPE TerraBrasilis (WFS público) | Contexto; combina com autos de Flora e embargos |
+| Focos de calor | INPE, `dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/` (anual do satélite de referência desde 2003; mensal com todos os satélites). O PAMGIA `sisfogo_focos` só tem o dia corrente | Indicador de contexto, não ação do Ibama. **Implementado em 23/12/2026** (`coletores/focos.py`) |
+| Desmatamento (PRODES/DETER) | INPE TerraBrasilis (WFS público): DETER Amazônia Legal e Cerrado; PRODES nos seis biomas | Contexto; combina com autos de Flora e embargos. **Implementado em 23/12/2026** (`coletores/deter.py`, `coletores/prodes.py`) |
 | Comércio CITES | PAMGIA `pro_especies/Pro_especies_siscites` (agregados) | Carga de 04/2026, sem rotina aparente |
 
 ## Grupo C: sem fonte pública viva
@@ -53,4 +53,5 @@ pessoal, sem IA), validação, CSV no branch `dados`, só agregados quando há d
 
 1. LAI e Sinaflor (este último nacional, com destaque do que o Ibama emitiu): implementados em 23/12/2026.
    Emergências (Siema) adiadas: a camada parou em 10/2025.
-2. Depois: autos de infração e embargos; em seguida CTF, focos e PRODES/DETER.
+2. Focos de calor e desmatamento (PRODES e DETER): implementados em 23/12/2026, fora da ordem, a pedido de Adriano.
+3. Depois: autos de infração e embargos; em seguida CTF.

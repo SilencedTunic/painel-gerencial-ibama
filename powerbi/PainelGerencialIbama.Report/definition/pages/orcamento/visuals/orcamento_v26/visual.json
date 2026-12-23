@@ -3,7 +3,7 @@
   "name": "orcamento_v26",
   "position": {
     "x": 12,
-    "y": 742,
+    "y": 576,
     "z": 26000,
     "height": 54,
     "width": 196,
@@ -20,15 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Área"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "area_sigla"
+                  "Property": "mes_nome"
                 }
               },
-              "queryRef": "Área.area_sigla",
-              "nativeQueryRef": "area_sigla",
-              "displayName": "Área"
+              "queryRef": "Calendário.mes_nome",
+              "nativeQueryRef": "mes_nome",
+              "displayName": "Mês"
             }
           ]
         }
@@ -61,7 +61,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Área'"
+                  "Value": "'Mês'"
                 }
               }
             },
@@ -227,7 +227,7 @@
       ]
     },
     "syncGroup": {
-      "groupName": "global_area_sigla",
+      "groupName": "global_mes_nome",
       "fieldChanges": true,
       "filterChanges": true
     },

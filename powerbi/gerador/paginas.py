@@ -74,14 +74,14 @@ def visao() -> Pagina:
              [("Viagens (mês)", "No mês"), ("Viagens (média 12 meses)", "Média de 12 meses")],
              subtitulo="Viagens a serviço por mês de início; a linha tracejada é a média dos 12 meses até cada mês",
              rotulos=False, cores=[NAVY, CINZA_ESCURO], tracejadas=["Viagens (média 12 meses)"]))
-    y = p.linha(380)   # as 12 fontes sem rolagem
-    p.tabela(X0, y, W, 380,
+    y = p.linha(470)   # as 15 fontes sem rolagem
+    p.tabela(X0, y, W, 470,
              [coluna("Fontes", "fonte_nome", "Fonte"), coluna("Fontes", "situacao", "Situação"),
               coluna("Fontes", "ultima_coleta_ok", "Última coleta com sucesso"),
               coluna("Fontes", "referencia", "Dado de origem até"), coluna("Fontes", "mensagem", "Observação")],
              "As fontes estão em dia?", larguras=[190, 90, 140, 110, 420])
     return p.fechar("Dados públicos (Portal da Transparência, Compras.gov.br, PNCP, Siorg, Banco Central, CGU/Fala.BR, "
-                    "PAMGIA/Ibama). Painel "
+                    "PAMGIA/Ibama, INPE). Painel "
                     "experimental da Assessoria da Presidência do Ibama; não substitui as fontes oficiais. " + LEITURA)
 
 
@@ -158,10 +158,11 @@ def arrecadacao() -> Pagina:
                     "TCFA (12 meses)"),
                    ("Arrecadado sobre o previsto", "% da previsão (texto)", "% da previsão", None)])
     y = p.linha(H_LINHA)
-    p.grafico("stackedAreaChart", X0, y, W, H_LINHA, "Quanto se arrecada em 12 meses, e de quê?", (CAL, "mes_ref"),
-              ["Arrecadado (12 meses móveis)"], serie=("Arrecadação", "grupo"),
-              subtitulo="Cada ponto soma os 12 meses até aquele mês, desde dez/2016. Um lançamento pontual (multa de "
-                        "dez/2024, TCFA de jul/2021) vira um degrau de 12 meses, não um pico", rotulos=False, unidades=MI)
+    # por ano (decisão de Adriano, 23/12/2026): sem os picos mensais e sem o degrau da soma de 12 meses
+    p.grafico("columnChart", X0, y, W, H_LINHA, "Quanto se arrecada por ano, e de quê?", (CAL, "ano"),
+              ["Arrecadado (período)"], serie=("Arrecadação", "grupo"),
+              subtitulo="Total de cada ano por grupo de receita; o ano corrente vai até o último mês publicado",
+              rotulos=False, unidades=MI)
     duas(p, altura_barras(7, 44),
          lambda x, y, w, h: p.grafico(
              "lineChart", x, y, w, h, "O ano está à frente do anterior?", (CAL, "mes_nome"),
@@ -557,6 +558,81 @@ def sinaflor() -> Pagina:
                     "de ha em manejo) contam nas autorizações, mas ficam fora das somas de área. " + LEITURA)
 
 
+def focos() -> Pagina:
+    p = Pagina("focos", "Focos de calor", "Subtítulo focos", [("Bioma", "Bioma", "bioma")])
+    p.indicadores([("Focos no ano", "Focos no ano (texto)", "Focos", "Focos (12 meses)"),
+                   ("Mês com mais focos no ano", "Focos no mês de pico (texto)", None, None)])
+    y = p.linha(H_LINHA)
+    p.grafico("lineChart", X0, y, W, H_LINHA, "Quando há mais fogo?", (CAL, "mes_ref"),
+              [("Focos (mês)", "No mês"), ("Focos (média 12 meses)", "Média de 12 meses")],
+              subtitulo="Focos por mês, desde 2003; a linha tracejada é a média dos 12 meses até cada mês",
+              rotulos=False, cores=[VERDE, CINZA_ESCURO], tracejadas=["Focos (média 12 meses)"])
+    y = p.linha(H_MEIA)
+    p.grafico("columnChart", X0, y, W, H_MEIA, "Quantos por ano, e em que bioma?", (CAL, "ano"), ["Focos (mês)"],
+              serie=("Bioma", "bioma"), subtitulo="Focos em cada ano por bioma; o ano corrente vai até o último mês "
+                                                  "publicado", rotulos=False)
+    duas(p, altura_barras(7, 34),
+         lambda x, y, w, h: p.grafico(
+             "clusteredBarChart", x, y, w, h, "Em que bioma, neste ano?", ("Bioma", "bioma"), ["Focos no ano"],
+             subtitulo="Focos do ano por bioma", ordem="valor", margem=50),
+         lambda x, y, w, h: p.grafico(
+             "lineChart", x, y, w, h, "O ano está acima do anterior?", (CAL, "mes_nome"),
+             [("Focos acumulados (ano de referência)", "Este ano"), ("Focos acumulados (ano anterior)",
+                                                                    "Ano anterior")],
+             subtitulo="Focos acumulados de janeiro a cada mês", rotulos=False, cores=[VERDE, CINZA_ESCURO]))
+    y = p.linha(H_MEIA)
+    p.grafico("clusteredColumnChart", X0, y, W, H_MEIA, "Em que UF?", ("UF", "uf"), ["Focos por UF"],
+              subtitulo="Focos do ano por UF", ordem="valor")
+    return p.fechar("Fonte: INPE, Programa Queimadas (dados abertos). Contexto da atividade-fim, não ação do Ibama: "
+                    "Brasil inteiro. Conta só o satélite de referência (AQUA, passagem da tarde), que o INPE usa para "
+                    "comparar anos; os outros satélites detectam muito mais focos, mas mudam ao longo do tempo. Um "
+                    "foco é um pixel quente na imagem, não um incêndio: um incêndio grande gera vários focos. Datas "
+                    "em horário de Greenwich. A página não responde ao filtro de área. " + LEITURA)
+
+
+def desmatamento() -> Pagina:
+    p = Pagina("desmatamento", "Desmatamento", "Subtítulo desmatamento", [("Bioma", "Bioma", "bioma")])
+    p.indicadores([("Área de alertas de desmatamento no ano (km²)", "Área desmatada DETER no ano (texto)",
+                    "Área desmatada DETER", "Área desmatada DETER (12 meses)"),
+                   ("Alertas DETER no ano", "Alertas DETER no ano (texto)", "Alertas DETER", "Alertas DETER (12 meses)"),
+                   ("Desmatamento PRODES no último ano (km²)", "Desmatamento PRODES no ano (texto)",
+                    "Desmatamento PRODES", None),
+                   ("Ano PRODES", "Ano PRODES (texto)", None, None)])
+    y = p.linha(H_LINHA)
+    p.grafico("columnChart", X0, y, W, H_LINHA, "Quanto o PRODES mapeou por ano?", (CAL, "ano"),
+              ["Desmatamento PRODES (km²)"], serie=("Bioma", "bioma"),
+              subtitulo="Km² de desmatamento mapeado em cada ano PRODES (agosto a julho), por bioma; nos primeiros "
+                        "anos, alguns biomas têm dado só a cada dois anos", rotulos=False)
+    y = p.linha(H_LINHA)
+    p.grafico("lineChart", X0, y, W, H_LINHA, "O que os alertas mostram a cada mês?", (CAL, "mes_ref"),
+              [("Área desmatada DETER (mês)", "No mês"), ("Área desmatada DETER (média 12 meses)",
+                                                          "Média de 12 meses")],
+              subtitulo="Km² em alertas de desmatamento (corte raso e mineração) do DETER por mês da imagem; a linha "
+                        "tracejada é a média dos 12 meses até cada mês", rotulos=False, cores=[VERDE, CINZA_ESCURO],
+              tracejadas=["Área desmatada DETER (média 12 meses)"])
+    duas(p, altura_barras(8, 30),
+         lambda x, y, w, h: p.grafico(
+             "clusteredBarChart", x, y, w, h, "De que tipo?", ("DETER", "classe"), ["Área em alertas no ano"],
+             subtitulo="Km² em alertas do ano por classe", ordem="valor", margem=50),
+         lambda x, y, w, h: p.grafico(
+             "clusteredBarChart", x, y, w, h, "Em que bioma?", ("Bioma", "bioma"),
+             [("Área desmatada DETER no ano", "Alertas DETER no ano"),
+              ("Desmatamento PRODES no ano", "PRODES no último ano")],
+             subtitulo="Km² no ano por bioma (o DETER só cobre a Amazônia Legal e o Cerrado)", ordem="valor"))
+    y = p.linha(H_MEIA)
+    p.grafico("clusteredColumnChart", X0, y, W, H_MEIA, "Em que UF?", ("UF", "uf"),
+              [("Desmatamento PRODES por UF", "PRODES no último ano"),
+               ("Área desmatada DETER por UF", "Alertas DETER no ano")],
+              subtitulo="Km² por UF", ordem="valor", rotulos=False, cores=[VERDE, CINZA_ESCURO])
+    return p.fechar("Fonte: INPE, TerraBrasilis (PRODES e DETER). Contexto da atividade-fim, não ação do Ibama: Brasil "
+                    "inteiro. O PRODES mapeia o desmatamento anual (ano de agosto a julho); a página soma os polígonos "
+                    "mapeados, que diferem da taxa oficial estimada pelo INPE. O DETER é um sistema de alerta para a "
+                    "fiscalização, não uma medição de área: cobre a Amazônia Legal e o Cerrado e conta como "
+                    "desmatamento o corte raso (com solo exposto ou com vegetação) e a mineração. A Amazônia do PRODES "
+                    "e do DETER é a Amazônia Legal; a dos focos de calor é o bioma. A página não responde ao filtro de "
+                    "área. " + LEITURA)
+
+
 SOBRE = [
     ("O que é", "Painel experimental da Assessoria da Presidência do Ibama, feito só com dados públicos. Não substitui "
                 "as fontes oficiais."),
@@ -565,12 +641,13 @@ SOBRE = [
     ("Filtros", "Ano, mês, região, UF, tipo de unidade e área valem para todas as páginas. Sem filtro de período, cada "
                 "indicador usa o dado mais recente; \"no ano\" soma de janeiro até o último mês disponível e a "
                 "variação compara com o mesmo período do ano anterior."),
-    ("Séries no tempo", "Onde há lançamentos pontuais (empenho no início do ano, multa grande num mês só), a linha "
-                        "mostra a soma dos 12 meses até cada mês. Onde só há sazonalidade (viagens, pedidos de LAI, "
-                        "Sinaflor, brigada), a linha tracejada é a média dos 12 meses até cada mês. As duas começam "
-                        "quando a fonte já tem 12 meses de dado."),
+    ("Séries no tempo", "Onde há lançamentos pontuais (liquidação e pagamento, valor de licitações), a linha mostra a "
+                        "soma dos 12 meses até cada mês. Onde só há sazonalidade (viagens, pedidos de LAI, Sinaflor, "
+                        "brigada, focos de calor, alertas DETER), a linha tracejada é a média dos 12 meses até cada "
+                        "mês. As duas começam quando a fonte já tem 12 meses de dado. A arrecadação aparece por ano."),
     ("Recorte", "Só o Ibama, com Sede e Superintendências (CNPJ raiz 03659166; órgão SIAFI e SIASG 20701; órgão SIAPE "
-                "40701; Siorg 1812). Exceção: o Sinaflor mostra o Brasil inteiro, com o que o Ibama emitiu à parte."),
+                "40701; Siorg 1812). Exceções: o Sinaflor mostra o Brasil inteiro, com o que o Ibama emitiu à parte; "
+                "focos de calor e desmatamento são contexto do país inteiro, não ação do Ibama."),
     ("Famílias de páginas", "Gestão (faixa azul) e Atividade-fim (faixa verde), como na navegação."),
     ("Área", "É aproximada. Compras, contratos, execução e viagens só distinguem Sede e Superintendências (as diretorias "
              "não têm unidade gestora própria). Em pessoas, a área sai do nome da unidade no SIAPE (cerca de 3% "
@@ -591,6 +668,10 @@ SOBRE = [
                             "registro, com decisão, assunto e prazo. Sem dados do solicitante nem texto das respostas."),
     ("Sinaflor", "Autorizações de supressão de vegetação, uso alternativo do solo, manejo (PMFS/POA) e floresta "
                  "plantada, pela camada pública do PAMGIA, agregada no servidor, sem nome nem CPF/CNPJ do detentor."),
+    ("Focos e desmatamento", "INPE: focos de calor pelo satélite de referência (AQUA, tarde) desde 2003; alertas do "
+                             "DETER na Amazônia Legal (desde 08/2016) e no Cerrado (desde 05/2018); desmatamento "
+                             "anual mapeado pelo PRODES nos seis biomas. O PRODES soma os polígonos mapeados, que "
+                             "diferem da taxa oficial estimada pelo INPE."),
     ("Dados pessoais", "Nenhum nome ou CPF de servidor é publicado. Fornecedor pessoa física aparece como \"Pessoa "
                        "física\", com CPF mascarado."),
     ("Código e dados", "github.com/SilencedTunic/painel-gerencial-ibama (dados no branch \"dados\")."),
@@ -614,5 +695,5 @@ def sobre() -> Pagina:
 
 def paginas() -> list[Pagina]:
     todas = {p.nome: p for p in (visao(), orcamento(), arrecadacao(), pessoas(), contratos(), licitacoes(), pca(),
-                                 viagens(), estrutura(), lai(), sinaflor(), sobre())}
+                                 viagens(), estrutura(), lai(), sinaflor(), focos(), desmatamento(), sobre())}
     return [todas[n] for n in ORDEM_PAGINAS]   # a ordem do relatório é a da navegação

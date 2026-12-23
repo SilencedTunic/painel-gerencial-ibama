@@ -3,14 +3,14 @@
   "name": "orcamento_v69",
   "position": {
     "x": 756,
-    "y": 1442,
+    "y": 540,
     "z": 69000,
-    "height": 226,
+    "height": 310,
     "width": 508,
     "tabOrder": 69000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
         "Category": {
@@ -23,11 +23,11 @@
                       "Entity": "Calendário"
                     }
                   },
-                  "Property": "ano"
+                  "Property": "mes_nome"
                 }
               },
-              "queryRef": "Calendário.ano",
-              "nativeQueryRef": "ano"
+              "queryRef": "Calendário.mes_nome",
+              "nativeQueryRef": "mes_nome"
             }
           ]
         },
@@ -41,12 +41,27 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "RAP pagos (mês)"
+                  "Property": "Empenhado acumulado (ano de referência)"
                 }
               },
-              "queryRef": "Medidas.RAP pagos (mês)",
-              "nativeQueryRef": "RAP pagos (mês)",
-              "displayName": "Restos a pagar pagos"
+              "queryRef": "Medidas.Empenhado acumulado (ano de referência)",
+              "nativeQueryRef": "Empenhado acumulado (ano de referência)",
+              "displayName": "Este ano"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Empenhado acumulado (ano anterior)"
+                }
+              },
+              "queryRef": "Medidas.Empenhado acumulado (ano anterior)",
+              "nativeQueryRef": "Empenhado acumulado (ano anterior)",
+              "displayName": "Ano anterior"
             }
           ]
         }
@@ -61,7 +76,7 @@
                     "Entity": "Calendário"
                   }
                 },
-                "Property": "ano"
+                "Property": "mes_nome"
               }
             },
             "direction": "Ascending"
@@ -122,7 +137,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -137,6 +152,13 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
                 }
               }
             }
@@ -171,7 +193,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#9E441D'"
+                      "Value": "'#16316F'"
                     }
                   }
                 }
@@ -179,7 +201,25 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.RAP pagos (mês)"
+            "metadata": "Medidas.Empenhado acumulado (ano de referência)"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#595959'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Empenhado acumulado (ano anterior)"
           }
         }
       ],
@@ -192,11 +232,24 @@
                   "Value": "9D"
                 }
               }
-            },
-            "axisType": {
+            }
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "strokeWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "'Categorical'"
+                  "Value": "2D"
+                }
+              }
+            },
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -218,7 +271,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quanto de restos a pagar se pagou?'"
+                  "Value": "'O ano está à frente do anterior?'"
                 }
               }
             },
@@ -263,7 +316,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Restos a pagar pagos em cada ano'"
+                  "Value": "'Empenhado acumulado de janeiro a cada mês'"
                 }
               }
             },

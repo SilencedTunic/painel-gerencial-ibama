@@ -3,14 +3,14 @@
   "name": "pessoas_v71",
   "position": {
     "x": 756,
-    "y": 2338,
+    "y": 540,
     "z": 71000,
-    "height": 294,
+    "height": 310,
     "width": 508,
     "tabOrder": 71000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Pessoas"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "tempo_ibama"
+                  "Property": "mes_ref"
                 }
               },
-              "queryRef": "Pessoas.tempo_ibama",
-              "nativeQueryRef": "tempo_ibama"
+              "queryRef": "Calendário.mes_ref",
+              "nativeQueryRef": "mes_ref"
             }
           ]
         },
@@ -41,11 +41,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Efetivos"
+                  "Property": "Ingressos no mês"
                 }
               },
-              "queryRef": "Medidas.Efetivos",
-              "nativeQueryRef": "Efetivos"
+              "queryRef": "Medidas.Ingressos no mês",
+              "nativeQueryRef": "Ingressos no mês"
             }
           ]
         }
@@ -57,10 +57,10 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Pessoas"
+                    "Entity": "Calendário"
                   }
                 },
-                "Property": "tempo_ibama"
+                "Property": "mes_ref"
               }
             },
             "direction": "Ascending"
@@ -76,7 +76,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -102,31 +102,6 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
-                }
-              }
-            },
-            "enableBackground": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "backgroundColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "backgroundTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
                 }
               }
             }
@@ -196,7 +171,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Efetivos"
+            "metadata": "Medidas.Ingressos no mês"
           }
         }
       ],
@@ -207,13 +182,6 @@
               "expr": {
                 "Literal": {
                   "Value": "9D"
-                }
-              }
-            },
-            "maxMarginFactor": {
-              "expr": {
-                "Literal": {
-                  "Value": "40D"
                 }
               }
             }
@@ -235,7 +203,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Há quanto tempo no Ibama?'"
+                  "Value": "'Quantos entram a cada mês?'"
                 }
               }
             },
@@ -280,7 +248,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Efetivos por tempo no Ibama'"
+                  "Value": "'Ingressos no Ibama por mês, todas as categorias'"
                 }
               }
             },

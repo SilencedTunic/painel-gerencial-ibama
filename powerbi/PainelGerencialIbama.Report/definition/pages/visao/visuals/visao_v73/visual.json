@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "visao_v73",
   "position": {
-    "x": 248,
-    "y": 340,
+    "x": 1028,
+    "y": 224,
     "z": 73000,
     "height": 36,
     "width": 236,
@@ -134,7 +134,7 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Contratos vigentes (texto)"
+                  "Property": "% da previsão (texto)"
                 }
               }
             },
