@@ -135,12 +135,12 @@ Painel público: fornecedor pessoa física sai com CPF mascarado (`***.456.789-*
 - Orçamento: `valExecutado` do endpoint orcamento-despesa sem definição oficial confirmada; o acompanhamento diário só ganha "mesma data do ano anterior" depois de um ano de retratos.
 - DOU: fora do escopo por decisão de Adriano (22/12/2026). Se voltar: a Leitura do Jornal não entrega mais `<script id="params">`; caminho provável é o INLABS.
 - Siorg: a API não expõe histórico nem cargos por unidade; as alterações só são detectadas a partir do 1º retrato publicado (22/12/2026). O endpoint `orgao-entidade/completa` ignora o filtro (devolve todos os órgãos).
+- Viagens: as contagens incluem as de situação "Não realizada" (cerca de 6%), por decisão de Adriano (22/12/2026).
 - Viagens: antecedência medida pela 1ª emissão de passagem ("Sem passagem" ou "Sem data de emissão"); em 2019 o Portal não marca urgência (todas "NÃO") nem data de emissão: publicado como "Sem informação"; o ano anterior só é recoletado até março (carga inicial: desde 2019).
 - Área: aproximada (UASG pelo tipo e UF, sem separar diretorias da Sede; SIAPE por nome abreviado, cerca de 3% "Não identificada" em 11/2026). Cobertura no status de pessoas.
 - Pessoas: abono de permanência e aposentados não estão no arquivo de servidores ativos (há downloads próprios de aposentados e pensionistas); "saídas" só por saldo entre meses (não se guarda id de servidor).
 - Power BI: 2ª versão (modelo em estrela, nove páginas) aberta no Desktop com dados reais em 22/12/2026; números conferidos contra os CSVs (orçamento, pessoas, contratos, licitações, viagens). Falta publicar.
 - Execução mensal: na carga inicial o Portal recusou 6 meses (entre eles janeiro de 2016, 2020, 2022 e 2024, que concentram a maior parte do empenho do ano); até a execução diária recuperá-los, esses anos ficam incompletos na série mensal (a série anual não é afetada).
-- Viagens: as contagens incluem as de situação "Não realizada" (cerca de 6%); decidir com Adriano se saem.
 - Códigos do PCA sem tabela oficial confirmada (categoria, prioridade, status): publicados sem rótulo.
 
 ## Convenções
