@@ -155,6 +155,7 @@ def main():
                             f"{SIORG}/doc/estrutura-organizacional/resumida", {"codigoUnidade": 1812},
                             minimo=100),
         lambda: testar_download(f"Viagens {ano} (download Portal)", f"{PORTAL_DL}/viagens/{ano}"),
+        lambda: testar_download(f"Receitas {ano} (download Portal)", f"{PORTAL_DL}/receitas/{ano}"),
     ]
     for mes in ultimo_mes_servidores():
         testes.append(lambda mes=mes: testar_download(f"Servidores {mes} (download Portal)",

@@ -217,3 +217,27 @@ def test_licitacao_com_valor_estimado_incoerente_e_sinalizada():
     assert alertas(36e9, 6000) == "valor estimado acima de R$ 10 bi; valor estimado mais de 100x o homologado"
     assert alertas(19.5e9, 16e6) == "valor estimado acima de R$ 10 bi; valor estimado mais de 100x o homologado"
     assert alertas(5e6, 0) == "" and alertas(5e6, 4e6) == "" and alertas(None, None) == ""
+
+
+def test_validacao_recusa_coluna_ausente_em_qualquer_linha(tmp_path):
+    s = Saida("x.csv", [{"a": 1, "b": 2}, {"a": 1}], ["a", "b"], minimo_linhas=1)
+    ok, msg = validar(s, tmp_path)
+    assert not ok and "b" in msg
+
+
+def test_licitacoes_mantidas_recebem_alerta(tmp_path, monkeypatch):
+    import csv
+    arq = tmp_path / licitacoes.ARQUIVO
+    arq.parent.mkdir(parents=True)
+    antigas = [{"numero_controle_pncp": f"x-{i}", "codigo_modalidade": "8", "ano": "2024",
+                "data_publicacao": "2024-05-01", "valor_estimado": "36000000000", "valor_homologado": "6000"}
+               for i in range(60)]
+    with arq.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(antigas[0]))
+        w.writeheader(); w.writerows(antigas)
+    monkeypatch.setattr(licitacoes, "anos_a_coletar", lambda carga: [2026])
+    monkeypatch.setattr(licitacoes, "coletar_ano", lambda ano, cnpjs: [])
+    monkeypatch.setattr(licitacoes, "conferir_quedas", lambda *a: None)
+    saida = licitacoes.coletar({"cnpjs": [{"cnpj": "03659166000102"}], "dir_dados": tmp_path})[0]
+    assert all("acima de R$ 10 bi" in l["alerta_qualidade"] for l in saida.linhas)
+    assert "alerta_qualidade" not in validar(saida, tmp_path)[1]

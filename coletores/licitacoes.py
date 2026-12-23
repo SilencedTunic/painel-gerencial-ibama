@@ -139,6 +139,8 @@ def coletar(contexto: dict) -> list[Saida]:
     anteriores = ler_csv(Path(contexto["dir_dados"]) / ARQUIVO)
     conferir_quedas(anteriores, novas, anos)
     mantidas = [l for l in anteriores if l.get("ano") and int(l["ano"]) not in anos]
+    for l in mantidas:  # anos não recoletados também recebem colunas calculadas novas
+        l["alerta_qualidade"] = alertas(l.get("valor_estimado"), l.get("valor_homologado"))
     por_chave = {}
     for l in mantidas + novas:  # a coleta nova prevalece
         por_chave[(l["numero_controle_pncp"], str(l["codigo_modalidade"]))] = l

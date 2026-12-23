@@ -24,7 +24,8 @@ def validar(saida: Saida, dir_dados: Path) -> tuple[bool, str]:
     n = len(saida.linhas)
     if n < saida.minimo_linhas:
         return False, f"{n} linhas, abaixo do mínimo de {saida.minimo_linhas}"
-    faltando = [c for c in saida.colunas if c not in saida.linhas[0]] if n else []
+    # todas as linhas: linhas mantidas de uma versão anterior podem não ter uma coluna nova
+    faltando = sorted({c for linha in saida.linhas for c in saida.colunas if c not in linha})
     if faltando:
         return False, f"colunas ausentes: {faltando}"
     anterior = dir_dados / saida.arquivo
