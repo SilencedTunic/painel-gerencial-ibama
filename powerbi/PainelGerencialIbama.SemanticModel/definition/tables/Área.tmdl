@@ -1,0 +1,50 @@
+table 'Área'
+	lineageTag: 1c7a3a0a-65b6-5824-ab50-0ddc5a5dfe95
+
+	column area_sigla
+		dataType: string
+		isKey
+		lineageTag: d86d2571-641a-5ac8-be51-2b845757fee4
+		summarizeBy: none
+		sourceColumn: area_sigla
+
+		annotation SummarizationSetBy = Automatic
+
+	column area_nome
+		dataType: string
+		lineageTag: f746298a-a959-5a36-9ede-93e98b74284f
+		summarizeBy: none
+		sourceColumn: area_nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_area
+		dataType: string
+		lineageTag: 8ec36d77-d784-520c-962f-74c6406e115c
+		summarizeBy: none
+		sourceColumn: tipo_area
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Área' = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://raw.githubusercontent.com/SilencedTunic/painel-gerencial-ibama/dados/siorg/unidades.csv"), [Delimiter = ",", Encoding = 65001,
+				        QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Nivel1 = Table.SelectRows(Cabecalho, each [nivel] = "0" or [nivel] = "1"),
+				    Colunas = Table.SelectColumns(Nivel1, {"sigla", "nome"}),
+				    Nomes = Table.RenameColumns(Colunas, {{"sigla", "area_sigla"}, {"nome", "area_nome"}}),
+				    Presidencia = Table.ReplaceValue(Nomes, each [area_nome], each if [area_sigla] = "IBAMA" then
+				        "Presidência e unidades ligadas a ela" else [area_nome], Replacer.ReplaceValue, {"area_nome"}),
+				    Tipo = Table.AddColumn(Presidencia, "tipo_area", each if Text.StartsWith([area_sigla], "Supes-") then
+				        "Superintendência" else "Sede e unidades centrais", type text),
+				    Extras = #table(type table [area_sigla = text, area_nome = text, tipo_area = text], {
+				        {"Sede", "Sede (unidades centrais)", "Sede e unidades centrais"}, {"Não identificada", "Não identificada", "Outras"}, {"Unidade antiga (hoje no ICMBio)", "Unidade antiga (hoje no ICMBio)", "Outras"}}),
+				    Juntas = Table.Combine({Tipo, Extras}),
+				    Unicas = Table.Distinct(Juntas, {"area_sigla"})
+				in
+				    Unicas
+
+	annotation PBI_ResultType = Table

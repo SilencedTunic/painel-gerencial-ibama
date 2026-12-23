@@ -1,16 +1,16 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "visao_v19",
   "position": {
-    "x": 24,
-    "y": 400,
+    "x": 12,
+    "y": 560,
     "z": 19000,
-    "width": 1232,
-    "height": 270,
+    "height": 54,
+    "width": 196,
     "tabOrder": 19000
   },
   "visual": {
-    "visualType": "tableEx",
+    "visualType": "slicer",
     "query": {
       "queryState": {
         "Values": {
@@ -20,82 +20,35 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Fontes"
+                      "Entity": "Área"
                     }
                   },
-                  "Property": "fonte"
+                  "Property": "tipo_area"
                 }
               },
-              "queryRef": "Fontes.fonte",
-              "nativeQueryRef": "fonte",
-              "displayName": "Fonte"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Fontes"
-                    }
-                  },
-                  "Property": "situacao"
-                }
-              },
-              "queryRef": "Fontes.situacao",
-              "nativeQueryRef": "situacao",
-              "displayName": "Situação"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Fontes"
-                    }
-                  },
-                  "Property": "ultima_coleta_ok"
-                }
-              },
-              "queryRef": "Fontes.ultima_coleta_ok",
-              "nativeQueryRef": "ultima_coleta_ok",
-              "displayName": "Última coleta com sucesso"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Fontes"
-                    }
-                  },
-                  "Property": "referencia"
-                }
-              },
-              "queryRef": "Fontes.referencia",
-              "nativeQueryRef": "referencia",
-              "displayName": "Dado de origem até"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Fontes"
-                    }
-                  },
-                  "Property": "mensagem"
-                }
-              },
-              "queryRef": "Fontes.mensagem",
-              "nativeQueryRef": "mensagem",
-              "displayName": "Observação"
+              "queryRef": "Área.tipo_area",
+              "nativeQueryRef": "tipo_area",
+              "displayName": "Tipo de unidade"
             }
           ]
         }
       }
     },
-    "visualContainerObjects": {
-      "title": [
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "header": [
         {
           "properties": {
             "show": {
@@ -108,7 +61,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Saúde das fontes'"
+                  "Value": "'Tipo de unidade'"
                 }
               }
             },
@@ -117,7 +70,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#16316F'"
+                      "Value": "'#595959'"
                     }
                   }
                 }
@@ -126,11 +79,55 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "8D"
                 }
               }
             },
-            "bold": {
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "items": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1F1A17'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "selection": [
+        {
+          "properties": {
+            "selectAllCheckboxEnabled": {
               "expr": {
                 "Literal": {
                   "Value": "true"
@@ -140,6 +137,99 @@
           }
         }
       ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "syncGroup": {
+      "groupName": "global_tipo_area",
+      "fieldChanges": true,
+      "filterChanges": true
     },
     "drillFilterOtherVisuals": true
   }

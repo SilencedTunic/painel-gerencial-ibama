@@ -1,0 +1,128 @@
+table Unidade
+	lineageTag: ba726929-1f90-548c-99da-43832cab5fd0
+
+	column codigo_uasg
+		dataType: string
+		isKey
+		lineageTag: 00806796-4035-520d-8539-f90cd62724b5
+		summarizeBy: none
+		sourceColumn: codigo_uasg
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_uasg
+		dataType: string
+		lineageTag: 7bd59a28-c8f8-5d26-a3e3-d6204dbaf2c6
+		summarizeBy: none
+		sourceColumn: nome_uasg
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_unidade
+		dataType: string
+		lineageTag: 68d763ca-6d5b-529f-a305-cac5cd53606d
+		summarizeBy: none
+		sourceColumn: tipo_unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column uf
+		dataType: string
+		lineageTag: d05c63f9-89b4-5198-b2b7-3848188029c3
+		summarizeBy: none
+		sourceColumn: uf
+
+		annotation SummarizationSetBy = Automatic
+
+	column municipio
+		dataType: string
+		lineageTag: 0a36468a-3036-5ff3-b32d-d444b223fe35
+		summarizeBy: none
+		sourceColumn: municipio
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_ibge
+		dataType: string
+		lineageTag: c23be09b-f3c6-5bb1-aec3-87221bf4fb5f
+		summarizeBy: none
+		sourceColumn: codigo_ibge
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_orgao
+		dataType: string
+		lineageTag: f402f923-5705-598f-8b91-766751b967e0
+		summarizeBy: none
+		sourceColumn: codigo_orgao
+
+		annotation SummarizationSetBy = Automatic
+
+	column cnpj_orgao
+		dataType: string
+		lineageTag: 3e92d6db-72b9-505a-8a9a-ea99ea864759
+		summarizeBy: none
+		sourceColumn: cnpj_orgao
+
+		annotation SummarizationSetBy = Automatic
+
+	column cnpj_uasg
+		dataType: string
+		lineageTag: d9f8cf6f-0c6d-5b01-84ce-8a9377621a14
+		summarizeBy: none
+		sourceColumn: cnpj_uasg
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_siorg
+		dataType: string
+		lineageTag: 3541bd09-441a-51ee-a0a1-c3f12fa13a89
+		summarizeBy: none
+		sourceColumn: codigo_siorg
+
+		annotation SummarizationSetBy = Automatic
+
+	column uso_sisg
+		dataType: string
+		lineageTag: 7c282f4f-ff60-5fd2-8f39-2c893cc28af7
+		summarizeBy: none
+		sourceColumn: uso_sisg
+
+		annotation SummarizationSetBy = Automatic
+
+	column ativa
+		dataType: string
+		lineageTag: 0c02991a-ad18-5258-a050-62e459b618db
+		summarizeBy: none
+		sourceColumn: ativa
+
+		annotation SummarizationSetBy = Automatic
+
+	column origem
+		dataType: string
+		lineageTag: f155576b-a120-52af-9c5f-a70611d5b78e
+		summarizeBy: none
+		sourceColumn: origem
+
+		annotation SummarizationSetBy = Automatic
+
+	column area_sigla
+		dataType: string
+		lineageTag: 2202cd6b-239c-5a1a-a4e2-ba02da9ecc9b
+		summarizeBy: none
+		sourceColumn: area_sigla
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Unidade = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://raw.githubusercontent.com/SilencedTunic/painel-gerencial-ibama/dados/cadastro/uasgs.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    SemVazio = Table.TransformColumns(Cabecalho, List.Transform(Table.ColumnNames(Cabecalho), (c) => {c, each if _ = "" then null else _})),
+				    Tipos = Table.TransformColumnTypes(SemVazio, {{"codigo_uasg", type text}, {"nome_uasg", type text}, {"tipo_unidade", type text}, {"uf", type text}, {"municipio", type text}, {"codigo_ibge", type text}, {"codigo_orgao", type text}, {"cnpj_orgao", type text}, {"cnpj_uasg", type text}, {"codigo_siorg", type text}, {"uso_sisg", type text}, {"ativa", type text}, {"origem", type text}, {"area_sigla", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

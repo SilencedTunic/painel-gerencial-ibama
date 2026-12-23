@@ -1,16 +1,18 @@
 {
-  "name": "Ibama",
+  "name": "Ibama executivo",
   "dataColors": [
     "#16316F",
     "#0093DD",
     "#1DA838",
     "#9E441D",
     "#387DC0",
-    "#595959",
-    "#5C7AB8",
+    "#8EA0C8",
     "#7CC4EA",
     "#7FD18F",
-    "#C98A6A"
+    "#C98A6A",
+    "#595959",
+    "#B9C3DC",
+    "#A7D8F3"
   ],
   "background": "#FFFFFF",
   "foreground": "#1F1A17",
@@ -34,12 +36,17 @@
     },
     "label": {
       "fontFace": "Segoe UI",
-      "fontSize": 10,
-      "color": "#1F1A17"
+      "fontSize": 9,
+      "color": "#595959"
     },
     "header": {
       "fontFace": "Segoe UI",
-      "fontSize": 12,
+      "fontSize": 11,
+      "color": "#16316F"
+    },
+    "largeTitle": {
+      "fontFace": "Segoe UI",
+      "fontSize": 18,
       "color": "#16316F"
     }
   },
@@ -53,10 +60,23 @@
               "solid": {
                 "color": "#FFFFFF"
               }
-            }
+            },
+            "transparency": 0
           }
         ],
         "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#E3E8F0"
+              }
+            },
+            "radius": 8,
+            "width": 1
+          }
+        ],
+        "dropShadow": [
           {
             "show": false
           }
@@ -66,18 +86,53 @@
             "show": false
           }
         ],
+        "padding": [
+          {
+            "top": 8,
+            "bottom": 8,
+            "left": 12,
+            "right": 12
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontColor": {
+              "solid": {
+                "color": "#16316F"
+              }
+            },
+            "fontSize": 11,
+            "bold": true,
+            "fontFamily": "Segoe UI",
+            "alignment": "left"
+          }
+        ],
+        "subTitle": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#595959"
+              }
+            },
+            "fontSize": 9,
+            "fontFamily": "Segoe UI"
+          }
+        ],
         "valueAxis": [
           {
             "gridlineColor": {
               "solid": {
-                "color": "#D9D9D9"
+                "color": "#EDF0F5"
               }
             },
             "labelColor": {
               "solid": {
                 "color": "#595959"
               }
-            }
+            },
+            "fontSize": 9,
+            "showAxisTitle": false
           }
         ],
         "categoryAxis": [
@@ -86,7 +141,9 @@
               "solid": {
                 "color": "#595959"
               }
-            }
+            },
+            "fontSize": 9,
+            "showAxisTitle": false
           }
         ],
         "legend": [
@@ -95,7 +152,19 @@
               "solid": {
                 "color": "#595959"
               }
-            }
+            },
+            "fontSize": 9,
+            "position": "Top"
+          }
+        ],
+        "labels": [
+          {
+            "color": {
+              "solid": {
+                "color": "#595959"
+              }
+            },
+            "fontSize": 9
           }
         ]
       }
@@ -106,7 +175,7 @@
           {
             "color": {
               "solid": {
-                "color": "#FFFFFF"
+                "color": "#F4F6FA"
               }
             },
             "transparency": 0
@@ -116,7 +185,7 @@
           {
             "color": {
               "solid": {
-                "color": "#F2F2F2"
+                "color": "#F4F6FA"
               }
             }
           }
@@ -129,15 +198,22 @@
           {
             "fontColor": {
               "solid": {
-                "color": "#FFFFFF"
+                "color": "#16316F"
               }
             },
             "backColor": {
               "solid": {
-                "color": "#16316F"
+                "color": "#FFFFFF"
               }
             },
-            "bold": true
+            "bold": true,
+            "fontSize": 9,
+            "outline": "BottomOnly",
+            "outlineColor": {
+              "solid": {
+                "color": "#16316F"
+              }
+            }
           }
         ],
         "values": [
@@ -159,19 +235,62 @@
             },
             "backColorSecondary": {
               "solid": {
-                "color": "#F2F2F2"
+                "color": "#F7F9FC"
               }
-            }
+            },
+            "fontSize": 9
           }
         ],
         "grid": [
           {
             "gridVertical": false,
+            "gridHorizontal": true,
+            "gridHorizontalColor": {
+              "solid": {
+                "color": "#EDF0F5"
+              }
+            },
             "outlineColor": {
               "solid": {
                 "color": "#D9D9D9"
               }
             }
+          }
+        ]
+      }
+    },
+    "slicer": {
+      "*": {
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "header": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#595959"
+              }
+            },
+            "fontSize": 9,
+            "fontFamily": "Segoe UI"
+          }
+        ],
+        "items": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#1F1A17"
+              }
+            },
+            "fontSize": 9,
+            "fontFamily": "Segoe UI"
           }
         ]
       }

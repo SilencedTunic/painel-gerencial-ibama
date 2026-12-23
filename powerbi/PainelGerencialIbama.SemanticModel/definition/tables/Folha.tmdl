@@ -124,8 +124,8 @@ table Folha
 				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
 				    SemVazio = Table.TransformColumns(Cabecalho, List.Transform(Table.ColumnNames(Cabecalho), (c) => {c, each if _ = "" then null else _})),
 				    Tipos = Table.TransformColumnTypes(SemVazio, {{"mes", Int64.Type}, {"categoria", type text}, {"grupo_cargo", type text}, {"pessoas", Int64.Type}, {"pessoas_com_pagamento", Int64.Type}, {"remuneracao_basica_bruta", type number}, {"gratificacao_natalina", type number}, {"ferias", type number}, {"outras_eventuais", type number}, {"abate_teto", type number}, {"remuneracao_apos_deducoes", type number}, {"verbas_indenizatorias", type number}}, "en-US"),
-				    Competencia = Table.AddColumn(Tipos, "competencia", each #date(Number.IntegerDivide([mes], 100), Number.Mod([mes], 100), 1), type date)
+				    D0 = Table.AddColumn(Tipos, "competencia", each if [mes] = null then null else #date(Number.IntegerDivide([mes], 100), Number.Mod([mes], 100), 1), type date)
 				in
-				    Competencia
+				    D0
 
 	annotation PBI_ResultType = Table

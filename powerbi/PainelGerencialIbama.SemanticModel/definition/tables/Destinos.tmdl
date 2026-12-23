@@ -60,6 +60,15 @@ table Destinos
 
 		annotation SummarizationSetBy = Automatic
 
+	column data_ref
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 9d536ce6-bae5-5ab8-8f52-d78e4116e932
+		summarizeBy: none
+		sourceColumn: data_ref
+
+		annotation SummarizationSetBy = Automatic
+
 	partition Destinos = m
 		mode: import
 		source =
@@ -67,8 +76,9 @@ table Destinos
 				    Fonte = Csv.Document(Web.Contents("https://raw.githubusercontent.com/SilencedTunic/painel-gerencial-ibama/dados/viagens/destinos.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
 				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
 				    SemVazio = Table.TransformColumns(Cabecalho, List.Transform(Table.ColumnNames(Cabecalho), (c) => {c, each if _ = "" then null else _})),
-				    Tipos = Table.TransformColumnTypes(SemVazio, {{"ano", Int64.Type}, {"pais", type text}, {"uf", type text}, {"cidade", type text}, {"ambito", type text}, {"trechos", Int64.Type}, {"viagens", Int64.Type}}, "en-US")
+				    Tipos = Table.TransformColumnTypes(SemVazio, {{"ano", Int64.Type}, {"pais", type text}, {"uf", type text}, {"cidade", type text}, {"ambito", type text}, {"trechos", Int64.Type}, {"viagens", Int64.Type}}, "en-US"),
+				    D0 = Table.AddColumn(Tipos, "data_ref", each if [ano] = null then null else #date([ano], 1, 1), type date)
 				in
-				    Tipos
+				    D0
 
 	annotation PBI_ResultType = Table

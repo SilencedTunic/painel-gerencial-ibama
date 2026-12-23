@@ -35,6 +35,7 @@ PAUSA_DOWNLOADS = 2.0  # o Portal responde 405 depois de rajadas de downloads
 ARQ = "orcamento/execucao_mensal.csv"
 ARQ_SERIE_ANUAL = "orcamento/serie_anual.csv"
 TOLERANCIA_CONFERENCIA = 0.01
+LACUNAS_POR_EXECUCAO = 6      # meses antigos que faltam, tentados a cada execução diária
 
 # (coluna de saída do código, coluna de saída do nome, trechos do código na origem, trechos do nome na origem)
 DIMENSOES = [
@@ -81,6 +82,17 @@ def meses_a_coletar(carga_inicial: bool, ref: date) -> list[str]:
         meses.append(mes)
         mes = proximo_mes(mes)
     return meses
+
+
+def lacunas(meses_presentes: set[str], antes_de: str, limite: int = LACUNAS_POR_EXECUCAO) -> list[str]:
+    """Meses antigos ausentes do arquivo (download recusado numa carga anterior), do mais antigo ao mais novo.
+    A execução diária tenta alguns por vez, até a série ficar completa."""
+    faltam, mes = [], MES_INICIAL
+    while mes < antes_de and len(faltam) < limite:
+        if f"{mes[:4]}-{mes[4:]}" not in meses_presentes:
+            faltam.append(mes)
+        mes = proximo_mes(mes)
+    return faltam
 
 
 def _col(cab: list[str], trechos: tuple[str, ...], excluir: tuple[str, ...] = ()) -> int:
@@ -177,17 +189,23 @@ def coletar(contexto: dict) -> list[Saida]:
     cadastro_ug = {u["codigo_uasg"]: u for u in contexto.get("uasgs", [])}
     meses = meses_a_coletar(carga, ref)
     recentes = set(meses[-2:])  # o mês corrente (e o anterior, no começo do mês) pode ainda não ter arquivo
+    previas = ler_csv(dir_dados / ARQ)
+    retomar = [] if carga else lacunas({l["mes"] for l in previas if l.get("mes")}, meses[0])
+    meses = retomar + meses
     novas, ok, obs = [], set(), []
     with tempfile.TemporaryDirectory() as tmp:
         for mes in meses:
             try:
                 caminho = baixar(mes, Path(tmp))
             except ErroFonte as e:
-                if not carga:
+                if not carga and mes not in retomar:
                     raise
                 obs.append(f"aviso: {mes} não baixou ({e})")  # carga longa: segue e mantém o que havia
                 continue
             if caminho is None:
+                if mes in retomar:
+                    obs.append(f"aviso: {mes} segue sem arquivo no Portal")
+                    continue
                 if mes in recentes:
                     obs.append(f"aviso: arquivo de {mes} ainda não publicado")
                     continue
@@ -203,7 +221,7 @@ def coletar(contexto: dict) -> list[Saida]:
     if not ok:
         raise ErroFonte("nenhum mês de execução foi coletado")
 
-    anteriores = [l for l in ler_csv(dir_dados / ARQ) if l.get("mes") and l["mes"] not in ok]
+    anteriores = [l for l in previas if l.get("mes") and l["mes"] not in ok]
     todas = sorted(anteriores + novas, key=lambda l: (l["mes"], l["codigo_ug"], l["acao_codigo"], l["po_codigo"],
                                                       l["elemento_codigo"], l["modalidade_codigo"],
                                                       l["emenda_codigo"], l["grupo_codigo"], l["codigo_uo"],
@@ -213,5 +231,9 @@ def coletar(contexto: dict) -> list[Saida]:
     if sem_uf:
         obs.append(f"aviso: UGs sem UF no cadastro: {', '.join(sorted(sem_uf))}")
     ultimo = max(ok)
+    faltando = lacunas({l["mes"] for l in todas}, min(meses_a_coletar(False, ref)), limite=1000)
+    if faltando:
+        obs.append(f"aviso: {len(faltando)} meses antigos ainda sem dado ({', '.join(faltando)}); "
+                   "a execução diária tenta de novo")
     obs.insert(0, f"{len(ok)} meses coletados, de {min(ok)} a {ultimo}")
     return [Saida(ARQ, todas, COLUNAS, minimo_linhas=300, referencia=ultimo, observacao="; ".join(obs))]

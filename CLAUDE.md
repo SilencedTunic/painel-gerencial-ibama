@@ -47,23 +47,42 @@ Teste local grava fora do OneDrive (ex.: scratchpad), nunca em `dados/` dentro d
 | `coletores/cadastro.py` | UASGs (ativas e inativas, com área) e CNPJs do Ibama |
 | `coletores/areas.py` | área (unidade de 1º nível do Siorg) de UASGs e de unidades do SIAPE, por regras (brigada → Dipro, UF ou estado no nome → Supes, nome, prefixo de palavras só se a área for única); correções manuais em `config/uorg_area.csv` |
 | `coletores/contratos.py` | contratos vigentes (todos os anos) + retrato mensal em `historico/` e série única `historico/contratos_serie.csv` (por mês e UG; começa em 12/2026) |
-| `coletores/licitacoes.py` | contratações da Lei 14.133 desde 2023 |
+| `coletores/licitacoes.py` | contratações da Lei 14.133 desde 2023; `alerta_qualidade` para valor estimado acima de R$ 10 bi ou de 100x o homologado (o painel deixa esses fora das somas) |
 | `coletores/pca.py` | PCA do ano corrente e dos dois seguintes |
 | `coletores/orcamento.py` | Portal da Transparência (órgão SIAFI 20701, UO 44201): série anual desde 2014 deflacionada pelo IPCA (BCB, série 433), dotação e execução por ação/grupo/elemento, retrato diário em `historico/orcamento_acompanhamento.csv` |
-| `coletores/orcamento_mensal.py` | execução mensal desde 2014 pelo download `despesas-execucao` do Portal (sem chave), órgão subordinado 20701: empenhado, liquidado, pago e restos a pagar por mês, UG, ação, PO, grupo, elemento, modalidade e emenda; soma anual conferida com a série anual (aviso acima de 1%) |
+| `coletores/orcamento_mensal.py` | execução mensal desde 2014 pelo download `despesas-execucao` do Portal (sem chave), órgão subordinado 20701: empenhado, liquidado, pago e restos a pagar por mês, UG, ação, PO, grupo, elemento, modalidade e emenda; soma anual conferida com a série anual (aviso acima de 1%; nos anos completos bate exatamente); mês antigo recusado pelo Portal (HTTP 405) fica de fora e a execução diária tenta de novo até 6 por vez, com aviso dos que faltam |
 | `coletores/siorg.py` | estrutura vigente do Ibama no Siorg (unidade 1812 e subordinadas, com nível, caminho e unidade de 1º nível), alterações detectadas entre retratos e contagem mensal |
 | `coletores/viagens.py` | viagens a serviço (SCDP) pelo zip anual do Portal, órgão solicitante 20701; só agregados (resumo por mês, unidade, urgência, âmbito, grupo de cargo e antecedência da passagem; destinos) |
 | `coletores/pessoas.py` | força de trabalho e folha pelo zip mensal de servidores do Portal (órgão SIAPE **40701**); consolida por pessoa; só agregados; remuneração só nacional por categoria e grupo de cargo; `uf_unidade` (UF pelo nome da unidade: o SIAPE põe brigadas de RO e MS em DF) e área |
-| `powerbi/gerar_pbip.py` | gera o projeto Power BI (PBIP: modelo TMDL, medidas DAX, 8 páginas PBIR, tema da identidade). Não editar os arquivos gerados à mão |
+| `powerbi/gerar_pbip.py` e `powerbi/gerador/` | geram o projeto Power BI (PBIP): modelo em estrela (`modelo.py`), tema (`tema.py`), blocos visuais (`visuais.py`), nove páginas (`paginas.py`). Não editar os arquivos gerados à mão |
+| `powerbi/validar.py` e `powerbi/validar_tmdl.ps1` | validação do PBIP (esquemas oficiais, campos, medidas, relações, DAX; TMDL pela biblioteca do Desktop); `validar.py <pasta>` valida uma cópia de teste |
 | `sonda/sonda.py` | teste de acesso a todas as fontes (workflow "Sonda das fontes") |
 | `tests/` | testes dos contornos, sem rede |
 
 ## Power BI
 
 `python powerbi/gerar_pbip.py --logo <assets/logo_ibama.png da skill ibama-visual-identity>` recria
-`powerbi/PainelGerencialIbama.*`. Cada tabela lê um CSV do branch `dados` por URL literal. Validação antes de
-entregar: JSON contra os esquemas oficiais (github.com/microsoft/json-schemas, pasta fabric/item/report) e TMDL
-com `TmdlSerializer.DeserializeDatabaseFromFolder` da `Microsoft.PowerBI.Tabular.dll` do Power BI Desktop.
+`powerbi/PainelGerencialIbama.*`. Antes de abrir ou entregar: `python powerbi/validar.py` (esquemas oficiais em cache
+em `powerbi/.esquemas/`, campos, medidas, relações e referências DAX) e `powerbi/validar_tmdl.ps1`.
+
+- Modelo em estrela: dimensões Calendário (2014 a 2030), UF (com região), Área (1º nível do Siorg + Sede, Não
+  identificada e Unidade antiga) e Unidade (UASG/UG), todas no Power Query. Cada fato liga no Calendário pela sua data
+  e na Unidade ou direto em UF e Área. Contratos: fim da vigência ativa, início inativa (`USERELATIONSHIP`).
+- Medidas: data de referência por fato = mês mais recente dentro da seleção (`ALLSELECTED`); "no ano" vai de janeiro
+  até ela; "ano anterior" é o mesmo período um ano antes. Variação em texto com seta e cor por medida (navy
+  favorável, terra desfavorável, cinza neutro; verde nunca em texto pequeno, regra da skill).
+- Relatório: coluna lateral fixa (logo, navegação, filtros sincronizados por `syncGroup`, "Limpar filtros"),
+  filtros da página no cabeçalho, indicadores com variação e minigráfico de 12 meses.
+- O Desktop salva sozinho por cima do PBIP quando atualiza; depois de abrir para conferir, restaurar com
+  `git checkout -- powerbi/` (o gerador é a fonte). Ele grava compatibilidade 1600, arquivos de tabela com o nome da
+  tabela e visualContainer 2.7.0: o gerador já usa esse padrão.
+- Para conferir no Desktop sem mexer no repositório: `gerar_pbip.py --destino <scratchpad>`; se uma coluna ou arquivo
+  novo ainda não está no branch `dados`, servir uma cópia local e gerar com `PAINEL_URL_DADOS=http://localhost:<porta>/`
+  (a atualização do Desktop é tudo ou nada: um CSV ou coluna ausente bloqueia todas as consultas).
+- Formas e botões: cor, texto e contorno vão no estado `"selector": {"id": "default"}`, mas o `show` fica numa entrada
+  sem seletor (senão o Desktop desliga o texto do botão). Texto de medida alinhado à esquerda = título dinâmico de uma
+  forma invisível (o cartão clássico só centraliza).
+
 Publicação (Adriano): abrir o .pbip, Atualizar, credencial Anônima e privacidade Pública para
 raw.githubusercontent.com, Publicar; no Service, atualização agendada às 08:00 e Arquivo > Inserir > Publicar na Web.
 
@@ -119,7 +138,9 @@ Painel público: fornecedor pessoa física sai com CPF mascarado (`***.456.789-*
 - Viagens: antecedência medida pela 1ª emissão de passagem ("Sem passagem" ou "Sem data de emissão"); em 2019 o Portal não marca urgência (todas "NÃO") nem data de emissão: publicado como "Sem informação"; o ano anterior só é recoletado até março (carga inicial: desde 2019).
 - Área: aproximada (UASG pelo tipo e UF, sem separar diretorias da Sede; SIAPE por nome abreviado, cerca de 3% "Não identificada" em 11/2026). Cobertura no status de pessoas.
 - Pessoas: abono de permanência e aposentados não estão no arquivo de servidores ativos (há downloads próprios de aposentados e pensionistas); "saídas" só por saldo entre meses (não se guarda id de servidor).
-- Power BI: primeira versão gerada em 22/12/2026; falta abrir no Desktop, conferir números contra as fontes e publicar.
+- Power BI: 2ª versão (modelo em estrela, nove páginas) aberta no Desktop com dados reais em 22/12/2026; números conferidos contra os CSVs (orçamento, pessoas, contratos, licitações, viagens). Falta publicar.
+- Execução mensal: na carga inicial o Portal recusou 6 meses (entre eles janeiro de 2016, 2020, 2022 e 2024, que concentram a maior parte do empenho do ano); até a execução diária recuperá-los, esses anos ficam incompletos na série mensal (a série anual não é afetada).
+- Viagens: as contagens incluem as de situação "Não realizada" (cerca de 6%); decidir com Adriano se saem.
 - Códigos do PCA sem tabela oficial confirmada (categoria, prioridade, status): publicados sem rótulo.
 
 ## Convenções

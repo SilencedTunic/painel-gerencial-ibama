@@ -101,6 +101,7 @@ def test_coletar_recoleta_meses_mantem_antigos_e_tolera_mes_corrente_ausente(tmp
     monkeypatch.setattr(om, "baixar", falso_baixar)
     monkeypatch.setattr(om, "PAUSA_DOWNLOADS", 0)
     monkeypatch.setattr(om, "meses_a_coletar", lambda carga, ref: ["202601", "202602"])
+    monkeypatch.setattr(om, "MES_INICIAL", "202512")
     [saida] = om.coletar({"dir_dados": str(dados), "uasgs": []})
     por_mes = {l["mes"]: l for l in saida.linhas}
     assert sorted(por_mes) == ["2025-12", "2026-01"]
@@ -114,3 +115,31 @@ def test_coletar_mes_antigo_ausente_falha(tmp_path, monkeypatch):
     monkeypatch.setattr(om, "meses_a_coletar", lambda carga, ref: ["202601", "202602", "202603"])
     with pytest.raises(ErroFonte, match="202601"):
         om.coletar({"dir_dados": str(tmp_path), "uasgs": []})
+
+
+def test_lacunas_antigas_sao_retomadas_aos_poucos(tmp_path, monkeypatch):
+    from coletores.comum import gravar_csv
+    dados = tmp_path / "dados"
+    base = {c: "" for c in om.COLUNAS} | {"codigo_ug": "193099", "empenhado": "5"}
+    gravar_csv(dados / om.ARQ, [base | {"mes": m} for m in ("2025-09", "2025-11", "2026-01")], om.COLUNAS)
+    monkeypatch.setattr(om, "MES_INICIAL", "202508")
+    assert om.lacunas({"2025-09", "2025-11"}, "202601", limite=5) == ["202508", "202510", "202512"]
+
+    pedidos = []
+
+    def falso_baixar(mes, pasta):
+        pedidos.append(mes)
+        if mes == "202510":
+            raise ErroFonte("HTTP 405")  # recusado de novo: vira aviso, não derruba a fonte
+        zp = pasta / f"{mes}.zip"
+        montar_zip(zp, [linha("20701", "193099", "214N", "", "7,00", "0,00", mes=f"{mes[:4]}/{mes[4:]}")] * 400)
+        return zp
+
+    monkeypatch.setattr(om, "baixar", falso_baixar)
+    monkeypatch.setattr(om, "PAUSA_DOWNLOADS", 0)
+    monkeypatch.setattr(om, "meses_a_coletar", lambda carga, ref: ["202601"])
+    [saida] = om.coletar({"dir_dados": str(dados), "uasgs": []})
+    assert pedidos == ["202508", "202510", "202512", "202601"]
+    meses = {l["mes"] for l in saida.linhas}
+    assert {"2025-08", "2025-12"} <= meses and "2025-10" not in meses
+    assert "202510 não baixou" in saida.observacao and "1 meses antigos ainda sem dado (202510)" in saida.observacao

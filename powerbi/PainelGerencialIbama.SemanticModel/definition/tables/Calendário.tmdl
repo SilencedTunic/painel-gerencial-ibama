@@ -1,0 +1,110 @@
+table 'Calendário'
+	lineageTag: c7c4162e-1fc9-584f-903a-717e17b19079
+	dataCategory: Time
+
+	column data
+		dataType: dateTime
+		isKey
+		formatString: dd/mm/yyyy
+		lineageTag: e9ca1f44-65d6-5777-8ae1-5beebb62e3d3
+		summarizeBy: none
+		sourceColumn: data
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 8e64687b-492c-5fa3-8f2c-38f960feb208
+		summarizeBy: none
+		sourceColumn: ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes
+		dataType: int64
+		formatString: 0
+		lineageTag: 6949c15e-c1f8-5883-ba69-8d8d1903a37d
+		summarizeBy: none
+		sourceColumn: mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes_nome
+		dataType: string
+		lineageTag: 1745a029-d729-56c4-ac12-90026fafaf71
+		summarizeBy: none
+		sourceColumn: mes_nome
+		sortByColumn: mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes_ref
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 63eee4a8-3707-5f3e-a7da-fa4f666a5189
+		summarizeBy: none
+		sourceColumn: mes_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes_ano
+		dataType: string
+		lineageTag: 09a950e0-e1bc-5e3e-bb65-ca38655ddbc2
+		summarizeBy: none
+		sourceColumn: mes_ano
+		sortByColumn: ordem_mes_ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordem_mes_ano
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 42c2d8a0-ddee-50f0-a567-0ad9b4957787
+		summarizeBy: none
+		sourceColumn: ordem_mes_ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column trimestre_ano
+		dataType: string
+		lineageTag: c6039e01-6710-5c85-bdba-c0fb88d4d894
+		summarizeBy: none
+		sourceColumn: trimestre_ano
+		sortByColumn: ordem_trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordem_trimestre
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: baa1d1ad-1f9f-582d-88e7-c11af7f0550c
+		summarizeBy: none
+		sourceColumn: ordem_trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Calendário' = m
+		mode: import
+		source =
+				let
+				    Inicio = #date(2014, 1, 1),
+				    Dias = Duration.Days(#date(2030, 12, 31) - Inicio) + 1,
+				    Lista = List.Dates(Inicio, Dias, #duration(1, 0, 0, 0)),
+				    Base = Table.FromList(Lista, Splitter.SplitByNothing(), {"data"}),
+				    Tipada = Table.TransformColumnTypes(Base, {{"data", type date}}),
+				    Ano = Table.AddColumn(Tipada, "ano", each Date.Year([data]), Int64.Type),
+				    Mes = Table.AddColumn(Ano, "mes", each Date.Month([data]), Int64.Type),
+				    MesNome = Table.AddColumn(Mes, "mes_nome", each Date.ToText([data], "MMM", "pt-BR"), type text),
+				    MesRef = Table.AddColumn(MesNome, "mes_ref", each Date.StartOfMonth([data]), type date),
+				    MesAno = Table.AddColumn(MesRef, "mes_ano", each Date.ToText([data], "MMM/yy", "pt-BR"), type text),
+				    Ordem = Table.AddColumn(MesAno, "ordem_mes_ano", each [ano] * 100 + [mes], Int64.Type),
+				    Tri = Table.AddColumn(Ordem, "trimestre_ano", each Text.From([ano]) & " T" & Text.From(Date.QuarterOfYear([data])),
+				        type text),
+				    OrdemTri = Table.AddColumn(Tri, "ordem_trimestre", each [ano] * 10 + Date.QuarterOfYear([data]), Int64.Type)
+				in
+				    OrdemTri
+
+	annotation PBI_ResultType = Table

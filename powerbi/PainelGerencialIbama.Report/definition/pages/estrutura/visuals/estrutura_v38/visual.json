@@ -1,0 +1,192 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "estrutura_v38",
+  "position": {
+    "x": 756,
+    "y": 444,
+    "z": 38000,
+    "height": 242,
+    "width": 508,
+    "tabOrder": 38000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Alterações na estrutura"
+                    }
+                  },
+                  "Property": "data_deteccao"
+                }
+              },
+              "queryRef": "Alterações na estrutura.data_deteccao",
+              "nativeQueryRef": "data_deteccao",
+              "displayName": "Detectada em"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Alterações na estrutura"
+                    }
+                  },
+                  "Property": "sigla"
+                }
+              },
+              "queryRef": "Alterações na estrutura.sigla",
+              "nativeQueryRef": "sigla",
+              "displayName": "Sigla"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Alterações na estrutura"
+                    }
+                  },
+                  "Property": "alteracao"
+                }
+              },
+              "queryRef": "Alterações na estrutura.alteracao",
+              "nativeQueryRef": "alteracao",
+              "displayName": "Alteração"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Alterações na estrutura"
+                    }
+                  },
+                  "Property": "antes"
+                }
+              },
+              "queryRef": "Alterações na estrutura.antes",
+              "nativeQueryRef": "antes",
+              "displayName": "Antes"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Alterações na estrutura"
+                    }
+                  },
+                  "Property": "depois"
+                }
+              },
+              "queryRef": "Alterações na estrutura.depois",
+              "nativeQueryRef": "depois",
+              "displayName": "Depois"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Alterações na estrutura"
+                  }
+                },
+                "Property": "data_deteccao"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "objects": {
+      "values": [
+        {
+          "properties": {
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'O que mudou na estrutura?'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#16316F'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

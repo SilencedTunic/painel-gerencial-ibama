@@ -1,0 +1,108 @@
+relationship e0719814-72b6-55b4-9b2d-7475d2bdff75
+	fromColumn: Unidade.uf
+	toColumn: UF.uf
+
+relationship 9f19e2ca-7a7f-570d-88a1-3b701a160fba
+	fromColumn: Unidade.area_sigla
+	toColumn: 'Área'.area_sigla
+
+relationship e24deb86-ea0c-5267-bbb8-c5eae08a3bfb
+	fromColumn: 'Orçamento anual'.data_ref
+	toColumn: 'Calendário'.data
+
+relationship 9a4562c4-b563-5117-a86f-23ba491c2607
+	fromColumn: 'Orçamento por ação'.data_ref
+	toColumn: 'Calendário'.data
+
+relationship 8ce38337-0fb3-5caf-b378-52c97a6852c4
+	fromColumn: 'Execução'.competencia
+	toColumn: 'Calendário'.data
+
+relationship e3ed42c0-d2e8-51be-a9e8-2c08dd5117d2
+	fromColumn: 'Execução'.codigo_ug
+	toColumn: Unidade.codigo_uasg
+
+relationship 9f07c921-7ce4-59a4-bdb7-9af98154623a
+	fromColumn: Contratos.vigencia_fim
+	toColumn: 'Calendário'.data
+
+relationship da6389c6-14aa-52c7-8cd2-e124c673ce3c
+	isActive: false
+	fromColumn: Contratos.vigencia_inicio
+	toColumn: 'Calendário'.data
+
+relationship 1cc185c2-f4f3-5862-a371-14863d5f80c7
+	fromColumn: Contratos.codigo_ug
+	toColumn: Unidade.codigo_uasg
+
+relationship d0d933b8-f4b3-53ff-a1de-73771d315d2c
+	fromColumn: 'Contratos (série)'.competencia
+	toColumn: 'Calendário'.data
+
+relationship 356463c7-1a63-5de7-98c5-7e6be00ebbfa
+	fromColumn: 'Contratos (série)'.codigo_ug
+	toColumn: Unidade.codigo_uasg
+
+relationship 0243aea7-8ecf-5297-84c6-e5bfa4d534b4
+	fromColumn: 'Licitações'.data_publicacao
+	toColumn: 'Calendário'.data
+
+relationship a06aa982-1c76-5a16-8422-ee943c883a9e
+	fromColumn: 'Licitações'.codigo_uasg
+	toColumn: Unidade.codigo_uasg
+
+relationship 486deddf-31d0-55a1-b60b-e144583dd7d4
+	fromColumn: PCA.data_prevista_formalizacao
+	toColumn: 'Calendário'.data
+
+relationship a9225606-fbfe-5c05-a4a3-4497bc7a9c0a
+	fromColumn: PCA.codigo_uasg
+	toColumn: Unidade.codigo_uasg
+
+relationship 85d6416a-410b-5d5c-8c2b-13672088c2e0
+	fromColumn: Pessoas.competencia
+	toColumn: 'Calendário'.data
+
+relationship d3831531-b3df-523b-8835-a1b4fcafcc84
+	fromColumn: Pessoas.uf_unidade
+	toColumn: UF.uf
+
+relationship 53b4ddf9-cd8b-55bd-91d4-285662492e66
+	fromColumn: Pessoas.area_sigla
+	toColumn: 'Área'.area_sigla
+
+relationship 1f16b759-ac36-5711-ab93-c9ffdbb6651c
+	fromColumn: 'Pessoas mensal'.competencia
+	toColumn: 'Calendário'.data
+
+relationship cd7415fa-0094-5df5-9d43-369876db42be
+	fromColumn: Folha.competencia
+	toColumn: 'Calendário'.data
+
+relationship 026cc625-a0eb-54cd-8093-c9f559e9afd6
+	fromColumn: Estrutura.uf
+	toColumn: UF.uf
+
+relationship 9c4a1126-2d27-5168-b682-8c0a86e3f61e
+	fromColumn: Estrutura.sigla_nivel1
+	toColumn: 'Área'.area_sigla
+
+relationship e69038fb-5ebf-5f88-8148-32ad0df11fa2
+	fromColumn: 'Alterações na estrutura'.data_deteccao
+	toColumn: 'Calendário'.data
+
+relationship 6bdc9fd0-46d2-5846-b1a7-4175b66463aa
+	fromColumn: 'Alterações na estrutura'.sigla_nivel1
+	toColumn: 'Área'.area_sigla
+
+relationship 0889e602-590e-5777-930a-7ab9194dbe74
+	fromColumn: Viagens.data_ref
+	toColumn: 'Calendário'.data
+
+relationship 58bedbdc-7776-5333-be27-8db3f0384917
+	fromColumn: Viagens.codigo_ug
+	toColumn: Unidade.codigo_uasg
+
+relationship 0e40fe50-d3ac-51d2-b222-6b50b7ece57c
+	fromColumn: Destinos.data_ref
+	toColumn: 'Calendário'.data

@@ -210,3 +210,10 @@ def test_serie_de_contratos_substitui_o_mes_corrente():
     serie = serie_mensal(linhas, date(2026, 12, 22), anteriores)
     assert [l["mes_referencia"] for l in serie] == ["2026-11", "2026-12"]
     assert serie[-1]["qtde_contratos"] == 2 and serie[-1]["valor_global"] == 15.0
+
+
+def test_licitacao_com_valor_estimado_incoerente_e_sinalizada():
+    from coletores.licitacoes import alertas
+    assert alertas(36e9, 6000) == "valor estimado acima de R$ 10 bi; valor estimado mais de 100x o homologado"
+    assert alertas(19.5e9, 16e6) == "valor estimado acima de R$ 10 bi; valor estimado mais de 100x o homologado"
+    assert alertas(5e6, 0) == "" and alertas(5e6, 4e6) == "" and alertas(None, None) == ""

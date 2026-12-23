@@ -1,0 +1,257 @@
+table 'Execução'
+	lineageTag: b7ac5111-8275-50f9-978a-0da0ae125bb2
+
+	column mes
+		dataType: string
+		lineageTag: d76ff389-31b9-568d-bd6d-a786110fc11e
+		summarizeBy: none
+		sourceColumn: mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column uf_ug
+		dataType: string
+		lineageTag: 72f846d1-5f16-5559-8737-7ecc863e00b7
+		summarizeBy: none
+		sourceColumn: uf_ug
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_ug
+		dataType: string
+		lineageTag: 5b36694e-cd38-52e9-a2c9-4a56cced5504
+		summarizeBy: none
+		sourceColumn: codigo_ug
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_ug
+		dataType: string
+		lineageTag: 76588c58-25cd-5fcd-b5c3-22f7c87c1fb9
+		summarizeBy: none
+		sourceColumn: nome_ug
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_uo
+		dataType: string
+		lineageTag: 15ee137d-7650-5546-9964-9d5c01e5a4e6
+		summarizeBy: none
+		sourceColumn: codigo_uo
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_uo
+		dataType: string
+		lineageTag: 676fd5e7-9190-5091-80bd-63f95b507299
+		summarizeBy: none
+		sourceColumn: nome_uo
+
+		annotation SummarizationSetBy = Automatic
+
+	column programa_codigo
+		dataType: string
+		lineageTag: 3b7237ce-72c7-5119-a5b0-61a83748bf1d
+		summarizeBy: none
+		sourceColumn: programa_codigo
+
+		annotation SummarizationSetBy = Automatic
+
+	column programa_nome
+		dataType: string
+		lineageTag: 75fd4120-bb42-5d1b-80cf-423f9ef70d10
+		summarizeBy: none
+		sourceColumn: programa_nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column acao_codigo
+		dataType: string
+		lineageTag: 0e719d81-78e8-5a04-bbb5-7620513d0b8d
+		summarizeBy: none
+		sourceColumn: acao_codigo
+
+		annotation SummarizationSetBy = Automatic
+
+	column acao_nome
+		dataType: string
+		lineageTag: 556ee320-10b8-5ea9-b1b1-2f1e24c936ed
+		summarizeBy: none
+		sourceColumn: acao_nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column po_codigo
+		dataType: string
+		lineageTag: af7b41d0-df58-5ab3-8b58-54312c1c1832
+		summarizeBy: none
+		sourceColumn: po_codigo
+
+		annotation SummarizationSetBy = Automatic
+
+	column po_nome
+		dataType: string
+		lineageTag: f2afa2ad-7f01-5360-a234-6708cb995268
+		summarizeBy: none
+		sourceColumn: po_nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column grupo_codigo
+		dataType: string
+		lineageTag: 9d5e43f0-258b-5831-b459-bbc2171045a2
+		summarizeBy: none
+		sourceColumn: grupo_codigo
+
+		annotation SummarizationSetBy = Automatic
+
+	column grupo_nome
+		dataType: string
+		lineageTag: bbbbffe7-460c-5c06-bda6-d078b6fac5ab
+		summarizeBy: none
+		sourceColumn: grupo_nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column elemento_codigo
+		dataType: string
+		lineageTag: 1dc69f1d-c402-508d-9b58-f14ce0d428df
+		summarizeBy: none
+		sourceColumn: elemento_codigo
+
+		annotation SummarizationSetBy = Automatic
+
+	column elemento_nome
+		dataType: string
+		lineageTag: 73e4b716-41f0-5c91-a268-4b8beecc6b6f
+		summarizeBy: none
+		sourceColumn: elemento_nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column modalidade_codigo
+		dataType: string
+		lineageTag: 75d2f96a-92c8-5dcb-8321-d94ec3f6393c
+		summarizeBy: none
+		sourceColumn: modalidade_codigo
+
+		annotation SummarizationSetBy = Automatic
+
+	column modalidade_nome
+		dataType: string
+		lineageTag: 3bfd447c-403e-5160-8e79-9bc03861b3f7
+		summarizeBy: none
+		sourceColumn: modalidade_nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column emenda_codigo
+		dataType: string
+		lineageTag: 244ec769-6fd5-559f-a348-7a78d0f22596
+		summarizeBy: none
+		sourceColumn: emenda_codigo
+
+		annotation SummarizationSetBy = Automatic
+
+	column emenda_autor
+		dataType: string
+		lineageTag: 5bb7c529-4e6b-5132-92a7-ccacbc87810d
+		summarizeBy: none
+		sourceColumn: emenda_autor
+
+		annotation SummarizationSetBy = Automatic
+
+	column empenhado
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 8d9de7d0-a65c-5b42-9f67-b14ffe00b9b9
+		summarizeBy: sum
+		sourceColumn: empenhado
+
+		annotation SummarizationSetBy = Automatic
+
+	column liquidado
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 0fa5a649-cb8d-5b21-83f1-0e2b4e1b7970
+		summarizeBy: sum
+		sourceColumn: liquidado
+
+		annotation SummarizationSetBy = Automatic
+
+	column pago
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 8a02d0cd-9be8-5dff-91a1-a4438a96ef54
+		summarizeBy: sum
+		sourceColumn: pago
+
+		annotation SummarizationSetBy = Automatic
+
+	column rap_inscritos
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f76e767d-4d3e-521b-949f-c1145914977e
+		summarizeBy: sum
+		sourceColumn: rap_inscritos
+
+		annotation SummarizationSetBy = Automatic
+
+	column rap_cancelados
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c5145854-d590-56a8-b355-126626c124f4
+		summarizeBy: sum
+		sourceColumn: rap_cancelados
+
+		annotation SummarizationSetBy = Automatic
+
+	column rap_pagos
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 7a788f1d-3eb6-510b-8ae8-7d2161efbc3f
+		summarizeBy: sum
+		sourceColumn: rap_pagos
+
+		annotation SummarizationSetBy = Automatic
+
+	column competencia
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 139f1fa9-d511-5289-8b48-eadc81b17e3c
+		summarizeBy: none
+		sourceColumn: competencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column acao
+		dataType: string
+		lineageTag: 745e6f08-6779-53d7-a169-a85fc64e0a56
+		summarizeBy: none
+		sourceColumn: acao
+
+		annotation SummarizationSetBy = Automatic
+
+	column emenda
+		dataType: string
+		lineageTag: f257a418-de64-52c1-b9eb-322f87014493
+		summarizeBy: none
+		sourceColumn: emenda
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Execução' = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://raw.githubusercontent.com/SilencedTunic/painel-gerencial-ibama/dados/orcamento/execucao_mensal.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    SemVazio = Table.TransformColumns(Cabecalho, List.Transform(Table.ColumnNames(Cabecalho), (c) => {c, each if _ = "" then null else _})),
+				    Tipos = Table.TransformColumnTypes(SemVazio, {{"mes", type text}, {"uf_ug", type text}, {"codigo_ug", type text}, {"nome_ug", type text}, {"codigo_uo", type text}, {"nome_uo", type text}, {"programa_codigo", type text}, {"programa_nome", type text}, {"acao_codigo", type text}, {"acao_nome", type text}, {"po_codigo", type text}, {"po_nome", type text}, {"grupo_codigo", type text}, {"grupo_nome", type text}, {"elemento_codigo", type text}, {"elemento_nome", type text}, {"modalidade_codigo", type text}, {"modalidade_nome", type text}, {"emenda_codigo", type text}, {"emenda_autor", type text}, {"empenhado", type number}, {"liquidado", type number}, {"pago", type number}, {"rap_inscritos", type number}, {"rap_cancelados", type number}, {"rap_pagos", type number}}, "en-US"),
+				    D0 = Table.AddColumn(Tipos, "competencia", each if [mes] = null then null else #date(Number.From(Text.Start([mes], 4)), Number.From(Text.End([mes], 2)), 1), type date),
+				    D1 = Table.AddColumn(D0, "acao", each [acao_codigo] & " " & [acao_nome], type text),
+				    D2 = Table.AddColumn(D1, "emenda", each if [emenda_codigo] = null then "Sem emenda" else "Emenda parlamentar", type text)
+				in
+				    D2
+
+	annotation PBI_ResultType = Table

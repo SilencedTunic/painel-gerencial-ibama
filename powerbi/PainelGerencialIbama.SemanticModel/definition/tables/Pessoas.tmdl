@@ -50,6 +50,22 @@ table Pessoas
 
 		annotation SummarizationSetBy = Automatic
 
+	column uf_unidade
+		dataType: string
+		lineageTag: 07190eaf-f348-55e0-baac-ab30fbeb1101
+		summarizeBy: none
+		sourceColumn: uf_unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column area_sigla
+		dataType: string
+		lineageTag: 8420c864-6f01-5f28-aab8-3ec8b212e08b
+		summarizeBy: none
+		sourceColumn: area_sigla
+
+		annotation SummarizationSetBy = Automatic
+
 	column tipo_funcao
 		dataType: string
 		lineageTag: c7737de2-59cb-59ca-a6ab-3136be953148
@@ -107,9 +123,9 @@ table Pessoas
 				    Fonte = Csv.Document(Web.Contents("https://raw.githubusercontent.com/SilencedTunic/painel-gerencial-ibama/dados/pessoas/forca_trabalho.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
 				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
 				    SemVazio = Table.TransformColumns(Cabecalho, List.Transform(Table.ColumnNames(Cabecalho), (c) => {c, each if _ = "" then null else _})),
-				    Tipos = Table.TransformColumnTypes(SemVazio, {{"mes", Int64.Type}, {"categoria", type text}, {"em_exercicio_no_ibama", type text}, {"situacao_vinculo", type text}, {"grupo_cargo", type text}, {"uf_exercicio", type text}, {"tipo_funcao", type text}, {"nivel_funcao", type text}, {"faixa_tempo_ibama", type text}, {"faixa_tempo_servico_publico", type text}, {"pessoas", Int64.Type}}, "en-US"),
-				    Competencia = Table.AddColumn(Tipos, "competencia", each #date(Number.IntegerDivide([mes], 100), Number.Mod([mes], 100), 1), type date)
+				    Tipos = Table.TransformColumnTypes(SemVazio, {{"mes", Int64.Type}, {"categoria", type text}, {"em_exercicio_no_ibama", type text}, {"situacao_vinculo", type text}, {"grupo_cargo", type text}, {"uf_exercicio", type text}, {"uf_unidade", type text}, {"area_sigla", type text}, {"tipo_funcao", type text}, {"nivel_funcao", type text}, {"faixa_tempo_ibama", type text}, {"faixa_tempo_servico_publico", type text}, {"pessoas", Int64.Type}}, "en-US"),
+				    D0 = Table.AddColumn(Tipos, "competencia", each if [mes] = null then null else #date(Number.IntegerDivide([mes], 100), Number.Mod([mes], 100), 1), type date)
 				in
-				    Competencia
+				    D0
 
 	annotation PBI_ResultType = Table

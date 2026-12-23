@@ -38,8 +38,21 @@ COLUNAS = [
     "codigo_modalidade", "modalidade", "contratacao_direta", "modo_disputa", "amparo_legal", "srp",
     "numero_compra", "processo", "objeto", "situacao", "existe_resultado", "orcamento_sigiloso",
     "data_publicacao", "data_abertura_propostas", "data_encerramento_propostas", "data_atualizacao",
-    "valor_estimado", "valor_homologado",
+    "valor_estimado", "valor_homologado", "alerta_qualidade",
 ]
+LIMITE_ESTIMADO = 10e9   # acima disso é erro de digitação: o orçamento anual inteiro do Ibama não passa de R$ 3 bi
+
+
+def alertas(estimado, homologado) -> str:
+    """Sinaliza valores incoerentes sem alterar o dado de origem (defeito 9: R$ 36 bi estimados numa
+    inexigibilidade homologada por R$ 6 mil). O painel deixa os sinalizados fora das somas de valor estimado."""
+    e, h = float(estimado or 0), float(homologado or 0)
+    a = []
+    if e > LIMITE_ESTIMADO:
+        a.append("valor estimado acima de R$ 10 bi")
+    if h > 0 and e > 100 * h:
+        a.append("valor estimado mais de 100x o homologado")
+    return "; ".join(a)
 
 
 def transformar(x: dict, cod_modalidade: int) -> dict:
@@ -70,6 +83,7 @@ def transformar(x: dict, cod_modalidade: int) -> dict:
         "data_atualizacao": data_iso(x.get("dataAtualizacaoPncp")),
         "valor_estimado": x.get("valorTotalEstimado"),
         "valor_homologado": x.get("valorTotalHomologado"),
+        "alerta_qualidade": alertas(x.get("valorTotalEstimado"), x.get("valorTotalHomologado")),
     }
 
 

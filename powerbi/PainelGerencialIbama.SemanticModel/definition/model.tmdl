@@ -8,17 +8,24 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
+annotation PBI_QueryOrder = ["Calendário", "UF", "Área", "Unidade", "Fontes", "Orçamento anual", "Orçamento por ação", "Execução", "Contratos", "Contratos (série)", "Licitações", "PCA", "Pessoas", "Pessoas mensal", "Folha", "Estrutura", "Alterações na estrutura", "Viagens", "Destinos"]
+
+ref table 'Calendário'
+ref table UF
+ref table 'Área'
+ref table Unidade
 ref table Fontes
 ref table 'Orçamento anual'
 ref table 'Orçamento por ação'
-ref table 'Orçamento diário'
+ref table 'Execução'
 ref table Contratos
+ref table 'Contratos (série)'
 ref table 'Licitações'
 ref table PCA
 ref table Pessoas
 ref table 'Pessoas mensal'
 ref table Folha
-ref table Unidades
+ref table Estrutura
 ref table 'Alterações na estrutura'
 ref table Viagens
 ref table Destinos

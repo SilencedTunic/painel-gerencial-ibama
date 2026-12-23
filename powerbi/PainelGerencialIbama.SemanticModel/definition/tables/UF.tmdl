@@ -1,0 +1,65 @@
+table UF
+	lineageTag: adc66ddf-bae8-5b3b-bb0f-5f68d5f1f8b1
+
+	column uf
+		dataType: string
+		isKey
+		lineageTag: 9c53d3b2-0a85-55be-aecb-ea78b405a857
+		summarizeBy: none
+		sourceColumn: uf
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_uf
+		dataType: string
+		lineageTag: ab00cfba-968a-5b31-a9b9-a8515b4f7e72
+		summarizeBy: none
+		sourceColumn: nome_uf
+
+		annotation SummarizationSetBy = Automatic
+
+	column regiao
+		dataType: string
+		lineageTag: 4c6722fd-0388-51c6-a112-6d6fe6639bc8
+		summarizeBy: none
+		sourceColumn: regiao
+
+		annotation SummarizationSetBy = Automatic
+
+	partition UF = m
+		mode: import
+		source =
+				let
+				    Fonte = #table(type table [uf = text, nome_uf = text, regiao = text], {
+				        {"AC", "Acre", "Norte"},
+				        {"AL", "Alagoas", "Nordeste"},
+				        {"AM", "Amazonas", "Norte"},
+				        {"AP", "Amapá", "Norte"},
+				        {"BA", "Bahia", "Nordeste"},
+				        {"CE", "Ceará", "Nordeste"},
+				        {"DF", "Distrito Federal", "Centro-Oeste"},
+				        {"ES", "Espírito Santo", "Sudeste"},
+				        {"GO", "Goiás", "Centro-Oeste"},
+				        {"MA", "Maranhão", "Nordeste"},
+				        {"MG", "Minas Gerais", "Sudeste"},
+				        {"MS", "Mato Grosso do Sul", "Centro-Oeste"},
+				        {"MT", "Mato Grosso", "Centro-Oeste"},
+				        {"PA", "Pará", "Norte"},
+				        {"PB", "Paraíba", "Nordeste"},
+				        {"PE", "Pernambuco", "Nordeste"},
+				        {"PI", "Piauí", "Nordeste"},
+				        {"PR", "Paraná", "Sul"},
+				        {"RJ", "Rio de Janeiro", "Sudeste"},
+				        {"RN", "Rio Grande do Norte", "Nordeste"},
+				        {"RO", "Rondônia", "Norte"},
+				        {"RR", "Roraima", "Norte"},
+				        {"RS", "Rio Grande do Sul", "Sul"},
+				        {"SC", "Santa Catarina", "Sul"},
+				        {"SE", "Sergipe", "Nordeste"},
+				        {"SP", "São Paulo", "Sudeste"},
+				        {"TO", "Tocantins", "Norte"}
+				    })
+				in
+				    Fonte
+
+	annotation PBI_ResultType = Table

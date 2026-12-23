@@ -1,0 +1,231 @@
+table 'Orçamento por ação'
+	lineageTag: 5a6d0e4a-58b2-525b-b387-12609c89064c
+
+	column id
+		dataType: string
+		lineageTag: 5038f60d-da43-5dc8-b431-6b0324e80f8d
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 0dd590f5-2b96-50e2-96d5-1b157f31dd63
+		summarizeBy: none
+		sourceColumn: ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column orgao_codigo
+		dataType: string
+		lineageTag: 394c310e-a008-5f48-bf9f-28fbb04e5a52
+		summarizeBy: none
+		sourceColumn: orgao_codigo
+
+		annotation SummarizationSetBy = Automatic
+
+	column orgao_nome
+		dataType: string
+		lineageTag: a5f93245-41bd-5636-bc51-e4aaf3b005c2
+		summarizeBy: none
+		sourceColumn: orgao_nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column uo_codigo
+		dataType: string
+		lineageTag: 88ae69d9-e794-5c4a-897a-20457e6171aa
+		summarizeBy: none
+		sourceColumn: uo_codigo
+
+		annotation SummarizationSetBy = Automatic
+
+	column uo_nome
+		dataType: string
+		lineageTag: b37a4e6a-aa3d-57cf-bd9a-9532517d3d96
+		summarizeBy: none
+		sourceColumn: uo_nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column funcao_codigo
+		dataType: string
+		lineageTag: 996b8429-c68b-56dd-83da-f811e1ccd933
+		summarizeBy: none
+		sourceColumn: funcao_codigo
+
+		annotation SummarizationSetBy = Automatic
+
+	column funcao_nome
+		dataType: string
+		lineageTag: 12e66072-a995-5810-853b-3218b59b8f0e
+		summarizeBy: none
+		sourceColumn: funcao_nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column subfuncao_codigo
+		dataType: string
+		lineageTag: ee775ca6-c6e8-56c1-ba81-ac3eb70dc2c7
+		summarizeBy: none
+		sourceColumn: subfuncao_codigo
+
+		annotation SummarizationSetBy = Automatic
+
+	column subfuncao_nome
+		dataType: string
+		lineageTag: 0897adcb-1755-5158-ba2e-fe58df3f6d49
+		summarizeBy: none
+		sourceColumn: subfuncao_nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column programa_codigo
+		dataType: string
+		lineageTag: 52423390-8d22-51b8-92f2-2fffda32d2f4
+		summarizeBy: none
+		sourceColumn: programa_codigo
+
+		annotation SummarizationSetBy = Automatic
+
+	column programa_nome
+		dataType: string
+		lineageTag: edc7dbce-36da-5be4-a310-84d6f0fb2fe5
+		summarizeBy: none
+		sourceColumn: programa_nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column acao_codigo
+		dataType: string
+		lineageTag: a707ca53-61ec-58ab-95f3-9760ba2b3859
+		summarizeBy: none
+		sourceColumn: acao_codigo
+
+		annotation SummarizationSetBy = Automatic
+
+	column acao_nome
+		dataType: string
+		lineageTag: 8a40e761-815d-5fd1-84cc-aa2c6eddb7fc
+		summarizeBy: none
+		sourceColumn: acao_nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column categoria_economica_codigo
+		dataType: string
+		lineageTag: fd37a1ae-5bb0-518b-96a3-66d4c8e4853c
+		summarizeBy: none
+		sourceColumn: categoria_economica_codigo
+
+		annotation SummarizationSetBy = Automatic
+
+	column categoria_economica_nome
+		dataType: string
+		lineageTag: 53d5bc1b-2a84-56d0-a2f4-b173a163ce2b
+		summarizeBy: none
+		sourceColumn: categoria_economica_nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column grupo_despesa_codigo
+		dataType: string
+		lineageTag: a9c43687-7ef4-5bc4-8438-704fd6d19b66
+		summarizeBy: none
+		sourceColumn: grupo_despesa_codigo
+
+		annotation SummarizationSetBy = Automatic
+
+	column grupo_despesa_nome
+		dataType: string
+		lineageTag: 7c30675e-0a0f-552d-bfdf-f9ebfc714450
+		summarizeBy: none
+		sourceColumn: grupo_despesa_nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column elemento_despesa_codigo
+		dataType: string
+		lineageTag: b19691d8-439c-5c9a-ad9e-3a5c7c1a4bf6
+		summarizeBy: none
+		sourceColumn: elemento_despesa_codigo
+
+		annotation SummarizationSetBy = Automatic
+
+	column elemento_despesa_nome
+		dataType: string
+		lineageTag: 32d867e0-7e99-56dc-bb0a-df375ed3143c
+		summarizeBy: none
+		sourceColumn: elemento_despesa_nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column dotacao_inicial
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f14e6120-b803-59e3-9d3c-84d8f6b53ad6
+		summarizeBy: sum
+		sourceColumn: dotacao_inicial
+
+		annotation SummarizationSetBy = Automatic
+
+	column dotacao_atualizada
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 72fba4c7-a1f9-5685-9010-5c743f926a35
+		summarizeBy: sum
+		sourceColumn: dotacao_atualizada
+
+		annotation SummarizationSetBy = Automatic
+
+	column empenhado
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 801faec1-6607-55fe-98f1-52ad2807585f
+		summarizeBy: sum
+		sourceColumn: empenhado
+
+		annotation SummarizationSetBy = Automatic
+
+	column executado
+		dataType: double
+		formatString: #,0.00
+		lineageTag: dca1f84d-11cc-5708-bcc6-6d24c8add6e9
+		summarizeBy: sum
+		sourceColumn: executado
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_ref
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: ff192c9d-37f8-50f3-a87b-b50fd1a0152e
+		summarizeBy: none
+		sourceColumn: data_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column acao
+		dataType: string
+		lineageTag: 6477dcdb-b7ac-5e1b-be0f-9bb556d2faf1
+		summarizeBy: none
+		sourceColumn: acao
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Orçamento por ação' = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://raw.githubusercontent.com/SilencedTunic/painel-gerencial-ibama/dados/orcamento/orcamento_despesa.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    SemVazio = Table.TransformColumns(Cabecalho, List.Transform(Table.ColumnNames(Cabecalho), (c) => {c, each if _ = "" then null else _})),
+				    Tipos = Table.TransformColumnTypes(SemVazio, {{"id", type text}, {"ano", Int64.Type}, {"orgao_codigo", type text}, {"orgao_nome", type text}, {"uo_codigo", type text}, {"uo_nome", type text}, {"funcao_codigo", type text}, {"funcao_nome", type text}, {"subfuncao_codigo", type text}, {"subfuncao_nome", type text}, {"programa_codigo", type text}, {"programa_nome", type text}, {"acao_codigo", type text}, {"acao_nome", type text}, {"categoria_economica_codigo", type text}, {"categoria_economica_nome", type text}, {"grupo_despesa_codigo", type text}, {"grupo_despesa_nome", type text}, {"elemento_despesa_codigo", type text}, {"elemento_despesa_nome", type text}, {"dotacao_inicial", type number}, {"dotacao_atualizada", type number}, {"empenhado", type number}, {"executado", type number}}, "en-US"),
+				    D0 = Table.AddColumn(Tipos, "data_ref", each if [ano] = null then null else #date([ano], 1, 1), type date),
+				    D1 = Table.AddColumn(D0, "acao", each [acao_codigo] & " " & [acao_nome], type text)
+				in
+				    D1
+
+	annotation PBI_ResultType = Table

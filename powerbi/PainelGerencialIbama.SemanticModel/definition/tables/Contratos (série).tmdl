@@ -1,0 +1,83 @@
+table 'Contratos (série)'
+	lineageTag: 212d8fbc-29d3-5c08-9e8b-4c917834be4d
+
+	column mes_referencia
+		dataType: string
+		lineageTag: e63b930f-9c45-51a8-9811-6b55b944f617
+		summarizeBy: none
+		sourceColumn: mes_referencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_ug
+		dataType: string
+		lineageTag: 67ef0d77-fd9c-5820-9032-a20489d43e13
+		summarizeBy: none
+		sourceColumn: codigo_ug
+
+		annotation SummarizationSetBy = Automatic
+
+	column uf
+		dataType: string
+		lineageTag: 26949990-f7e6-5b6e-895d-a5a4ca229669
+		summarizeBy: none
+		sourceColumn: uf
+
+		annotation SummarizationSetBy = Automatic
+
+	column categoria
+		dataType: string
+		lineageTag: 5d813fd4-cd4b-5627-b82f-5f305634b436
+		summarizeBy: none
+		sourceColumn: categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column eh_empenho
+		dataType: boolean
+		lineageTag: 609fa0c4-599e-5a84-9db9-b541fb450cb6
+		summarizeBy: none
+		sourceColumn: eh_empenho
+
+		annotation SummarizationSetBy = Automatic
+
+	column qtde_contratos
+		dataType: int64
+		formatString: #,0
+		lineageTag: e4bec77c-79a4-5102-9e48-0909cba05824
+		summarizeBy: sum
+		sourceColumn: qtde_contratos
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_global
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 17ab70e6-0aaf-536a-b482-836709b29271
+		summarizeBy: sum
+		sourceColumn: valor_global
+
+		annotation SummarizationSetBy = Automatic
+
+	column competencia
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 18b5646a-c758-5ae0-b87e-5c3f4acce803
+		summarizeBy: none
+		sourceColumn: competencia
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Contratos (série)' = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://raw.githubusercontent.com/SilencedTunic/painel-gerencial-ibama/dados/historico/contratos_serie.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    SemVazio = Table.TransformColumns(Cabecalho, List.Transform(Table.ColumnNames(Cabecalho), (c) => {c, each if _ = "" then null else _})),
+				    Tipos = Table.TransformColumnTypes(SemVazio, {{"mes_referencia", type text}, {"codigo_ug", type text}, {"uf", type text}, {"categoria", type text}, {"eh_empenho", type logical}, {"qtde_contratos", Int64.Type}, {"valor_global", type number}}, "en-US"),
+				    D0 = Table.AddColumn(Tipos, "competencia", each if [mes_referencia] = null then null else #date(Number.From(Text.Start([mes_referencia], 4)), Number.From(Text.End([mes_referencia], 2)), 1), type date)
+				in
+				    D0
+
+	annotation PBI_ResultType = Table

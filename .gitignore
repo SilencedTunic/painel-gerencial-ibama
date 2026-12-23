@@ -8,3 +8,5 @@ brutos/
 .pbi/
 dados/
 .pytest_cache/
+
+.esquemas/
