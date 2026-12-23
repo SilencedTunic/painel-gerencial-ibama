@@ -1,6 +1,6 @@
 """Blocos visuais em PBIR: página com coluna lateral fixa, indicadores, gráficos, tabelas e filtros.
 
-Grade da página (1280 x 720):
+Grade da página (1280 de largura; a altura cresce com o conteúdo, mínimo 720, e o relatório rola na vertical):
 - régua de cinco cores no topo (6 px);
 - coluna lateral de 220 px: logo, navegação entre páginas, filtros sincronizados e "Limpar filtros";
 - área de conteúdo de x = 236 a 1264: cabeçalho (título, subtítulo dinâmico, filtros da página),
@@ -13,13 +13,16 @@ from .base import (AGUA, BORDA, BRANCO, CINZA_ESCURO, FONTE, NAVY, NAVY_CLARO, P
                    coluna, cor, cor_medida, lit, medida, texto_medida)
 from .modelo import CALENDARIO
 
-LARGURA, ALTURA = 1280, 720
+LARGURA, ALTURA = 1280, 740   # ALTURA: mínima (a coluna lateral vai até 726); a página cresce com o conteúdo
+Y_CONTEUDO = 82               # primeira linha abaixo do cabeçalho
 TRILHO = 220                # coluna lateral
 X0, X1 = 236, 1264          # área de conteúdo
 VAO = 12
+PASSO_FILTRO = 198          # filtro da página no cabeçalho (190 de largura: o rótulo cabe inteiro)
 
 # páginas na ordem da navegação: (nome interno, rótulo do botão)
-NAVEGACAO = [("visao", "Visão geral"), ("orcamento", "Orçamento"), ("pessoas", "Pessoas"),
+NAVEGACAO = [("visao", "Visão geral"), ("orcamento", "Orçamento"), ("arrecadacao", "Arrecadação"),
+             ("pessoas", "Pessoas"),
              ("contratos", "Contratos"), ("licitacoes", "Licitações"), ("pca", "PCA"), ("viagens", "Viagens"),
              ("estrutura", "Estrutura"), ("sobre", "Sobre os dados")]
 
@@ -63,8 +66,27 @@ def paragrafos(linhas: list[tuple[str, dict]]) -> list[dict]:
 class Pagina:
     def __init__(self, nome: str, exibicao: str, subtitulo_medida: str, filtros_pagina=()):
         self.nome, self.exibicao, self.visuais = nome, exibicao, []
+        self.y, self.altura = Y_CONTEUDO, ALTURA
         self.trilho()
         self.cabecalho(exibicao, subtitulo_medida, filtros_pagina)
+
+    # ------------------------------------------------------------------------------- layout em fluxo
+    def linha(self, h) -> float:
+        """Reserva uma faixa de altura h no cursor e devolve o y dela."""
+        y = self.y
+        self.y += h + VAO
+        return y
+
+    def fechar(self, nota: str | None = None):
+        """Nota no pé, altura final da página e coluna lateral até o fim."""
+        if nota:   # cerca de 190 caracteres por linha em 8 pt na largura útil
+            h = 10 + 15 * (len(nota) // 180 + 1)
+            self.caixa_texto(X0, self.y, X1 - X0, h, [(nota, {"tamanho": 8, "cor": CINZA_ESCURO})])
+            self.y += h
+        self.altura = max(ALTURA, round(self.y + 16))
+        for v in self._altura_total:
+            v["position"]["height"] = self.altura
+        return self
 
     # ------------------------------------------------------------------------------- base
     def add(self, tipo: str, x, y, w, h, query=None, objetos=None, container=None, ordenar=None, sync=None):
@@ -137,14 +159,15 @@ class Pagina:
 
     # ------------------------------------------------------------------------------- moldura da página
     def trilho(self):
-        self.add("shape", 0, 0, TRILHO, ALTURA, objetos={
+        fundo = self.add("shape", 0, 0, TRILHO, ALTURA, objetos={
             "shape": [{"properties": {"tileShape": lit("rectangle")}}],
             "fill": [{"properties": {"show": lit(True), "fillColor": cor(BRANCO), "transparency": lit(0)}}],
             "outline": [{"properties": {"show": lit(False)}}]}, container=SEM_MOLDURA)
-        self.add("shape", TRILHO, 0, 1, ALTURA, objetos={
+        borda = self.add("shape", TRILHO, 0, 1, ALTURA, objetos={
             "shape": [{"properties": {"tileShape": lit("rectangle")}}],
             "fill": [{"properties": {"show": lit(True), "fillColor": cor(BORDA), "transparency": lit(0)}}],
             "outline": [{"properties": {"show": lit(False)}}]}, container=SEM_MOLDURA)
+        self._altura_total = [fundo, borda]
         self.add("image", 0, 0, LARGURA, 6, objetos={
             "general": [{"properties": {"imageUrl": imagem("regua_ibama.png")}}],
             "imageScaling": [{"properties": {"imageScalingType": lit("Fill")}}]}, container=SEM_MOLDURA)
@@ -186,14 +209,14 @@ class Pagina:
 
     def cabecalho(self, texto: str, subtitulo_medida: str, filtros_pagina):
         filtros_pagina = list(filtros_pagina)
-        limite = X1 - 168 * len(filtros_pagina) - 12   # o subtítulo não invade os filtros da página
+        limite = X1 - PASSO_FILTRO * len(filtros_pagina) - 12   # o subtítulo não invade os filtros da página
         self.caixa_texto(X0, 8, limite - X0, 36, [(texto, {"tamanho": 18, "cor": NAVY, "negrito": True})])
-        self.texto_medida_esquerda(X0, 44, limite - X0, 28, subtitulo_medida, tamanho=9, quebra=True)
+        self.texto_medida_esquerda(X0, 44, limite - X0, 32, subtitulo_medida, tamanho=9, quebra=True)
         # filtros da página, alinhados à direita do cabeçalho
         x = X1
         for rotulo, tabela, campo in reversed(filtros_pagina):
-            x -= 168
-            self.filtro(x, 12, 160, 52, tabela, campo, rotulo, fundo=True)
+            x -= PASSO_FILTRO
+            self.filtro(x, 12, PASSO_FILTRO - 8, 52, tabela, campo, rotulo, fundo=True)
 
     # ------------------------------------------------------------------------------- componentes
     def filtro(self, x, y, w, h, tabela, campo, rotulo, sync=None, fundo=False):
@@ -222,11 +245,11 @@ class Pagina:
         largo = w >= 220
         cor_valor = TERRA if destaque else NAVY
         if largo:
-            self.texto_medida_esquerda(x + 12, y + 26, (w * 0.64 if serie else w) - 12, 36, valor, tamanho=20,
+            self.texto_medida_esquerda(x + 12, y + 26, (w * 0.74 if serie else w) - 12, 36, valor, tamanho=19,
                                        cor_texto=cor_valor, negrito=True)
-            caixa_serie = (x + w * 0.65, y + 28, w * 0.35 - 10, h - 62)
+            caixa_serie = (x + w * 0.75, y + 28, w * 0.25 - 10, h - 62)
         else:
-            self.texto_medida_esquerda(x + 12, y + 24, w - 24, 32, valor, tamanho=17, cor_texto=cor_valor,
+            self.texto_medida_esquerda(x + 12, y + 24, w - 24, 32, valor, tamanho=16, cor_texto=cor_valor,
                                        negrito=True)
             caixa_serie = (x + 10, y + 52, w - 20, h - 88)
         if variacao:
@@ -243,14 +266,16 @@ class Pagina:
                          "lineStyles": [{"properties": {"strokeWidth": lit(2), "showMarker": lit(False)}}]},
                      container=SEM_MOLDURA, ordenar=(coluna(CALENDARIO, "mes_ref"), "Ascending"))
 
-    def indicadores(self, specs: list[tuple], y, h=104, x0=X0, x1=X1):
-        """specs: (rótulo, medida de valor, variação ou None, série ou None[, destaque])."""
+    def indicadores(self, specs: list[tuple], y=None, h=104, x0=X0, x1=X1):
+        """specs: (rótulo, medida de valor, variação ou None, série ou None[, destaque]). Sem y: próxima linha."""
+        if y is None:
+            y = self.linha(h)
         passo = (x1 - x0 - VAO * (len(specs) - 1)) / len(specs)
         for i, s in enumerate(specs):
             self.indicador(x0 + i * (passo + VAO), y, passo, h, *s)
 
     def grafico(self, tipo, x, y, w, h, texto, categoria, medidas, serie=None, subtitulo=None, ordem=None,
-                rotulos=True, unidades=None, cores=None, legenda=None, empilhar_series=False):
+                rotulos=True, unidades=None, cores=None, legenda=None, empilhar_series=False, margem=40):
         """categoria: (tabela, coluna); medidas: lista de nomes; serie: (tabela, coluna) opcional."""
         rotulos_medidas = {}
         if any(isinstance(mm, tuple) for mm in medidas):   # (medida, rótulo na legenda)
@@ -260,24 +285,30 @@ class Pagina:
         if serie:
             query["Series"] = [coluna(*serie)]
         rot = {"show": lit(rotulos), "color": cor(CINZA_ESCURO), "fontSize": lit(8)}
-        if unidades:
-            rot["labelDisplayUnits"] = lit(unidades)
-            rot["labelPrecision"] = lit(1 if unidades >= 1e6 else 0)
+        # contagem e percentual sem unidade automática (o Power BI escreveria "5 Mil" para 5.743)
+        rot["labelDisplayUnits"] = lit(unidades or 1)
         if tipo in ("clusteredBarChart", "clusteredColumnChart") and rotulos:
-            rot["labelPosition"] = lit("OutsideEnd")
+            # rótulo dentro da barra longa ficaria cinza sobre navy: fundo branco o deixa legível dentro e fora
+            rot.update({"enableBackground": lit(True), "backgroundColor": cor(BRANCO),
+                        "backgroundTransparency": lit(15)})
+        if unidades:
+            rot["labelPrecision"] = lit(1 if unidades >= 1e6 else 0)
         objetos = {"labels": [{"properties": rot}],
                    "legend": [{"properties": {"show": lit(bool(serie) or len(medidas) > 1 if legenda is None
                                                        else legenda), "position": lit("Top")}}]}
-        if unidades:
-            objetos["valueAxis"] = [{"properties": {"labelDisplayUnits": lit(unidades)}}]
+        objetos["valueAxis"] = [{"properties": {"labelDisplayUnits": lit(unidades or 1), "fontSize": lit(8)}}]
         if not serie:
             paleta = cores or ([NAVY] if len(medidas) == 1 else [NAVY, AGUA, NAVY_CLARO, TERRA])
             objetos["dataPoint"] = [{"properties": {"fill": cor(c)}, "selector": {"metadata": f"Medidas.{mm}"}}
                                     for mm, c in zip(medidas, paleta)]
-        if tipo == "clusteredBarChart":   # rótulos das categorias com mais espaço (nomes de ação, fornecedor)
-            objetos["categoryAxis"] = [{"properties": {"maxMarginFactor": lit(40)}}]
-        if categoria[1] == "ano":   # ano é número: sem isto o eixo vira contínuo (2010 a 2030)
-            objetos["categoryAxis"] = [{"properties": {"axisType": lit("Categorical")}}]
+        eixo = {"fontSize": lit(9)}
+        if tipo == "clusteredBarChart":   # rótulos das categorias com espaço para o nome inteiro
+            eixo["maxMarginFactor"] = lit(margem)
+        if categoria[1] in ("ano", "ano_pca", "nivel"):   # número: sem isto o eixo vira contínuo (2010 a 2030)
+            eixo["axisType"] = lit("Categorical")
+        objetos["categoryAxis"] = [{"properties": eixo}]
+        if serie or len(medidas) > 1:
+            objetos["legend"][0]["properties"]["fontSize"] = lit(9)
         if tipo == "lineChart":
             objetos["lineStyles"] = [{"properties": {"strokeWidth": lit(2), "showMarker": lit(False)}}]
         if ordem == "valor":
@@ -293,9 +324,10 @@ class Pagina:
                                  "legend": [{"properties": {"show": lit(False)}}]},
                         container=titulo(texto, subtitulo), ordenar=(medida(valor), "Descending"))
 
-    def tabela(self, x, y, w, h, campos: list[dict], texto, ordenar=None, subtitulo=None, larguras=None):
-        """larguras: largura de cada coluna em px (None = automática); texto longo é cortado na célula."""
-        objetos = {"values": [{"properties": {"wordWrap": lit(False)}}],
+    def tabela(self, x, y, w, h, campos: list[dict], texto, ordenar=None, subtitulo=None, larguras=None, quebra=True):
+        """larguras: largura de cada coluna em px (None = automática); com quebra, texto longo vai para a linha
+        de baixo em vez de ser cortado."""
+        objetos = {"values": [{"properties": {"wordWrap": lit(quebra), "fontSize": lit(9)}}],
                    "columnHeaders": [{"properties": {"wordWrap": lit(True)}}]}
         if larguras:
             objetos["columnWidth"] = [{"properties": {"value": lit(lg)}, "selector": {"metadata": c["queryRef"]}}
@@ -303,12 +335,15 @@ class Pagina:
         return self.add("tableEx", x, y, w, h, query={"Values": campos}, objetos=objetos,
                         container=titulo(texto, subtitulo), ordenar=ordenar)
 
-    def nota(self, texto: str, y=694):
-        self.caixa_texto(X0, y, X1 - X0, 22, [(texto, {"tamanho": 8, "cor": CINZA_ESCURO})])
 
     def aviso_vazio(self, x, y, w, h, nome_medida):
         """Mensagem dentro de um visual que pode vir vazio (ex.: tabela sem alterações)."""
         return self.texto_dinamico(x, y, w, h, nome_medida, tamanho=9, cor_texto=CINZA_ESCURO)
+
+
+def altura_barras(n: int, por_item: int = 22) -> int:
+    """Altura de um gráfico de barras horizontais que mostra todas as n categorias, sem rolagem."""
+    return 86 + n * por_item
 
 
 def colunas_grade(n: int, i: int, span: int = 1, x0=X0, x1=X1) -> tuple[float, float]:

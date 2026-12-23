@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "viagens_v51",
   "position": {
-    "x": 756,
-    "y": 444,
+    "x": 236,
+    "y": 862,
     "z": 51000,
-    "height": 242,
-    "width": 248,
+    "height": 310,
+    "width": 1028,
     "tabOrder": 51000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "hundredPercentStackedColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -41,11 +41,29 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "% urgentes (período)"
+                  "Property": "Viagens (mês)"
                 }
               },
-              "queryRef": "Medidas.% urgentes (período)",
-              "nativeQueryRef": "% urgentes (período)"
+              "queryRef": "Medidas.Viagens (mês)",
+              "nativeQueryRef": "Viagens (mês)"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Viagens"
+                    }
+                  },
+                  "Property": "antecedencia"
+                }
+              },
+              "queryRef": "Viagens.antecedencia",
+              "nativeQueryRef": "antecedencia"
             }
           ]
         }
@@ -76,7 +94,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -98,10 +116,10 @@
                 }
               }
             },
-            "labelPosition": {
+            "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "'OutsideEnd'"
+                  "Value": "1D"
                 }
               }
             }
@@ -114,7 +132,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -124,33 +142,47 @@
                   "Value": "'Top'"
                 }
               }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
             }
           }
         }
       ],
-      "dataPoint": [
+      "valueAxis": [
         {
           "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#9E441D'"
-                    }
-                  }
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "Medidas.% urgentes (período)"
           }
         }
       ],
       "categoryAxis": [
         {
           "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
             "axisType": {
               "expr": {
                 "Literal": {
@@ -176,7 +208,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'A urgência está caindo?'"
+                  "Value": "'Com quanta antecedência se compra?'"
                 }
               }
             },
@@ -221,7 +253,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Viagens urgentes sobre o total (2019 sem informação)'"
+                  "Value": "'Viagens por antecedência da 1ª emissão de passagem'"
                 }
               }
             },

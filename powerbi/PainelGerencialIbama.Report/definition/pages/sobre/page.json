@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
   "name": "sobre",
   "displayName": "Sobre os dados",
-  "displayOption": "FitToPage",
-  "height": 720,
+  "displayOption": "FitToWidth",
+  "height": 740,
   "width": 1280,
   "objects": {
     "background": [

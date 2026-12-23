@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "contratos_v25",
   "position": {
-    "x": 928,
+    "x": 1066,
     "y": 12,
     "z": 25000,
     "height": 52,
-    "width": 160,
+    "width": 190,
     "tabOrder": 25000
   },
   "visual": {
@@ -23,12 +23,12 @@
                       "Entity": "Contratos"
                     }
                   },
-                  "Property": "faixa_vencimento"
+                  "Property": "modalidade_compra"
                 }
               },
-              "queryRef": "Contratos.faixa_vencimento",
-              "nativeQueryRef": "faixa_vencimento",
-              "displayName": "Prazo de vencimento"
+              "queryRef": "Contratos.modalidade_compra",
+              "nativeQueryRef": "modalidade_compra",
+              "displayName": "Modalidade"
             }
           ]
         }
@@ -61,7 +61,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Prazo de vencimento'"
+                  "Value": "'Modalidade'"
                 }
               }
             },

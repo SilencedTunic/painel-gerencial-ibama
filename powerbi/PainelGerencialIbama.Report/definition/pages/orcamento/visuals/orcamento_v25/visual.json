@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "orcamento_v25",
   "position": {
-    "x": 928,
+    "x": 1066,
     "y": 12,
     "z": 25000,
     "height": 52,
-    "width": 160,
+    "width": 190,
     "tabOrder": 25000
   },
   "visual": {
@@ -23,12 +23,12 @@
                       "Entity": "Execução"
                     }
                   },
-                  "Property": "grupo_nome"
+                  "Property": "emenda"
                 }
               },
-              "queryRef": "Execução.grupo_nome",
-              "nativeQueryRef": "grupo_nome",
-              "displayName": "Grupo de despesa"
+              "queryRef": "Execução.emenda",
+              "nativeQueryRef": "emenda",
+              "displayName": "Emenda"
             }
           ]
         }
@@ -61,7 +61,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Grupo de despesa'"
+                  "Value": "'Emenda'"
                 }
               }
             },

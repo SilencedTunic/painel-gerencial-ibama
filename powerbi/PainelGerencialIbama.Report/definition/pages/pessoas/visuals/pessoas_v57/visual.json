@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "pessoas_v57",
   "position": {
-    "x": 236,
-    "y": 190,
+    "x": 1113,
+    "y": 134,
     "z": 57000,
-    "height": 242,
-    "width": 595,
+    "height": 16,
+    "width": 141,
     "tabOrder": 57000
   },
   "visual": {
-    "visualType": "columnChart",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
         "Category": {
@@ -41,29 +41,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Pessoas no Ibama (mês)"
+                  "Property": "Com função (12 meses)"
                 }
               },
-              "queryRef": "Medidas.Pessoas no Ibama (mês)",
-              "nativeQueryRef": "Pessoas no Ibama (mês)"
-            }
-          ]
-        },
-        "Series": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Pessoas"
-                    }
-                  },
-                  "Property": "categoria"
-                }
-              },
-              "queryRef": "Pessoas.categoria",
-              "nativeQueryRef": "categoria"
+              "queryRef": "Medidas.Com função (12 meses)",
+              "nativeQueryRef": "Com função (12 meses)"
             }
           ]
         }
@@ -88,7 +70,20 @@
       }
     },
     "objects": {
-      "labels": [
+      "categoryAxis": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
         {
           "properties": {
             "show": {
@@ -98,21 +93,10 @@
                 }
               }
             },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#595959'"
-                    }
-                  }
-                }
-              }
-            },
-            "fontSize": {
+            "gridlineShow": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "false"
                 }
               }
             }
@@ -125,14 +109,44 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0093DD'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
                 }
               }
             },
-            "position": {
+            "showMarker": {
               "expr": {
                 "Literal": {
-                  "Value": "'Top'"
+                  "Value": "false"
                 }
               }
             }
@@ -141,83 +155,86 @@
       ]
     },
     "visualContainerObjects": {
-      "title": [
+      "background": [
         {
           "properties": {
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Como se compõe a força de trabalho, mês a mês?'"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#16316F'"
-                    }
-                  }
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "11D"
-                }
-              }
-            },
-            "bold": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }
           }
         }
       ],
-      "subTitle": [
+      "border": [
         {
           "properties": {
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
-            },
-            "text": {
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
               "expr": {
                 "Literal": {
-                  "Value": "'Pessoas em exercício por categoria'"
+                  "Value": "0D"
                 }
               }
             },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#595959'"
-                    }
-                  }
-                }
-              }
-            },
-            "fontSize": {
+            "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

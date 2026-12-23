@@ -3,14 +3,14 @@
   "name": "contratos_v45",
   "position": {
     "x": 236,
-    "y": 444,
+    "y": 520,
     "z": 45000,
-    "height": 242,
-    "width": 248,
+    "height": 310,
+    "width": 508,
     "tabOrder": 45000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Contratos"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "categoria"
+                  "Property": "ano"
                 }
               },
-              "queryRef": "Contratos.categoria",
-              "nativeQueryRef": "categoria"
+              "queryRef": "Calendário.ano",
+              "nativeQueryRef": "ano"
             }
           ]
         },
@@ -41,11 +41,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Valor global vigente"
+                  "Property": "Contratos por ano de início"
                 }
               },
-              "queryRef": "Medidas.Valor global vigente",
-              "nativeQueryRef": "Valor global vigente"
+              "queryRef": "Medidas.Contratos por ano de início",
+              "nativeQueryRef": "Contratos por ano de início"
             }
           ]
         }
@@ -54,16 +54,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Medidas"
+                    "Entity": "Calendário"
                   }
                 },
-                "Property": "Valor global vigente"
+                "Property": "ano"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ],
         "isDefaultSort": false
@@ -101,21 +101,32 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000.0D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
                   "Value": "1D"
                 }
               }
             },
-            "labelPosition": {
+            "enableBackground": {
               "expr": {
                 "Literal": {
-                  "Value": "'OutsideEnd'"
+                  "Value": "true"
+                }
+              }
+            },
+            "backgroundColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backgroundTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
                 }
               }
             }
@@ -148,7 +159,14 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000.0D"
+                  "Value": "1D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
                 }
               }
             }
@@ -171,17 +189,24 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Valor global vigente"
+            "metadata": "Medidas.Contratos por ano de início"
           }
         }
       ],
       "categoryAxis": [
         {
           "properties": {
-            "maxMarginFactor": {
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "40D"
+                  "Value": "9D"
+                }
+              }
+            },
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Categorical'"
                 }
               }
             }
@@ -203,7 +228,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Em que se gasta?'"
+                  "Value": "'Desde quando estão em vigor?'"
                 }
               }
             },
@@ -248,7 +273,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Valor global por categoria'"
+                  "Value": "'Contratos vigentes hoje, pelo ano de início da vigência'"
                 }
               }
             },

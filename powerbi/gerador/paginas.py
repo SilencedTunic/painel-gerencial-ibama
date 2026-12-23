@@ -1,20 +1,36 @@
-"""As nove páginas do painel: indicadores com variação e minigráfico, linhas do tempo e recortes."""
+"""As dez páginas do painel, em layout de fluxo: cada linha ocupa a largura toda ou a divide em colunas, e a
+página cresce para baixo até caber tudo sem cortar texto (o relatório rola na vertical).
+
+Regras de leitura: gráfico de barras com altura para todas as categorias (`altura_barras`), linha do tempo longa
+em largura inteira, tabela com quebra de linha, contagem sem "Mil".
+"""
 
 from __future__ import annotations
 
 from .base import CINZA_ESCURO, NAVY, TERRA, coluna, medida
 from .modelo import CALENDARIO as CAL
-from .visuais import X0, X1, Pagina, colunas_grade
+from .visuais import VAO, X0, X1, Pagina, altura_barras, colunas_grade
 
-# faixas verticais da área de conteúdo
-Y_IND, H_IND = 74, 104
-Y_MEIO, H_MEIO = 190, 242
-Y_BAIXO, H_BAIXO = 444, 242
 MI, BI = 1e6, 1e9
+W = X1 - X0          # largura útil
+H_LINHA = 330        # linha do tempo de largura inteira
+H_MEIA = 310         # gráficos lado a lado
+LEITURA = ("Sem filtro de ano ou mês, cada indicador usa o mês mais recente da fonte; \"no ano\" soma de janeiro "
+           "até ele e a variação compara com o mesmo período do ano anterior.")
+POR_UG = (" O filtro de área aqui só separa Sede e Superintendências: diretorias (Dipro, Dilic etc.) não têm unidade "
+          "gestora própria e deixam a página vazia.")
 
 
 def g(n, i, span=1):
     return colunas_grade(n, i, span)
+
+
+def duas(p: Pagina, h, esquerda, direita):
+    """Dois blocos lado a lado na mesma altura: cada função recebe (x, y, w, h)."""
+    y = p.linha(h)
+    for i, f in enumerate((esquerda, direita)):
+        x, w = g(2, i)
+        f(x, y, w, h)
 
 
 def visao() -> Pagina:
@@ -23,134 +39,239 @@ def visao() -> Pagina:
                    ("Pago no ano", "Pago no ano (texto)", "Pago", "Pago (12 meses)"),
                    ("Pessoas em exercício", "Pessoas no Ibama (texto)", "Pessoas no Ibama",
                     "Pessoas no Ibama (12 meses)"),
-                   ("Brigadistas", "Brigadistas (texto)", "Brigadistas", "Brigadistas (12 meses)")], Y_IND, 100)
+                   ("Brigadistas", "Brigadistas (texto)", "Brigadistas", "Brigadistas (12 meses)")])
+    p.indicadores([("Arrecadado no ano", "Arrecadado no ano (texto)", "Arrecadado no ano", "Arrecadado (12 meses)"),
+                   ("Multas arrecadadas no ano", "Multas arrecadado no ano (texto)", "Multas arrecadado no ano",
+                    "Multas (12 meses)"),
+                   ("TCFA arrecadada no ano", "TCFA arrecadado no ano (texto)", "TCFA arrecadado no ano",
+                    "TCFA (12 meses)"),
+                   ("Arrecadado sobre o previsto", "% da previsão (texto)", "% da previsão", None)])
     p.indicadores([("Contratos vigentes", "Contratos vigentes (texto)", "Contratos vigentes", None),
                    ("Contratos que vencem em 90 dias", "Vencem em 90 dias (texto)", None, None, True),
                    ("Contratações no ano", "Contratações no ano (texto)", "Contratações no ano",
                     "Contratações (12 meses)"),
-                   ("Viagens no ano", "Viagens no ano (texto)", "Viagens", "Viagens (12 meses)")], 186, 100)
-    x, w = g(2, 0)
-    p.grafico("lineChart", x, 298, w, 214, "A execução deste ano está à frente da do ano passado?",
-              (CAL, "mes_nome"), ["Empenhado acumulado (ano de referência)", "Empenhado acumulado (ano anterior)"],
-              subtitulo="Empenhado acumulado de janeiro a cada mês", rotulos=False, unidades=MI,
-              cores=[NAVY, CINZA_ESCURO])
-    x, w = g(2, 1)
-    p.grafico("lineChart", x, 298, w, 214, "Como evolui a força de trabalho?", (CAL, "mes_ref"),
-              ["Pessoas no Ibama (mês)", "Brigadistas (mês)"], subtitulo="Pessoas em exercício e brigadistas, por mês",
-              rotulos=False)
-    p.tabela(X0, 524, X1 - X0, 162,
-             [coluna("Fontes", "fonte", "Fonte"), coluna("Fontes", "situacao", "Situação"),
+                   ("Viagens no ano", "Viagens no ano (texto)", "Viagens", "Viagens (12 meses)")])
+    duas(p, H_MEIA,
+         lambda x, y, w, h: p.grafico(
+             "lineChart", x, y, w, h, "A execução deste ano está à frente da do ano passado?", (CAL, "mes_nome"),
+             [("Empenhado acumulado (ano de referência)", "Este ano"), ("Empenhado acumulado (ano anterior)",
+                                                                       "Ano anterior")],
+             subtitulo="Empenhado acumulado de janeiro a cada mês", rotulos=False, unidades=MI,
+             cores=[NAVY, CINZA_ESCURO]),
+         lambda x, y, w, h: p.grafico(
+             "lineChart", x, y, w, h, "E a arrecadação?", (CAL, "mes_nome"),
+             [("Arrecadado acumulado (ano de referência)", "Este ano"), ("Arrecadado acumulado (ano anterior)",
+                                                                        "Ano anterior")],
+             subtitulo="Receitas próprias acumuladas de janeiro a cada mês (só a Matriz)", rotulos=False,
+             unidades=MI, cores=[NAVY, CINZA_ESCURO]))
+    duas(p, H_MEIA,
+         lambda x, y, w, h: p.grafico(
+             "lineChart", x, y, w, h, "Como evolui a força de trabalho?", (CAL, "mes_ref"),
+             [("Pessoas no Ibama (mês)", "Em exercício"), ("Brigadistas (mês)", "Brigadistas")],
+             subtitulo="Pessoas em exercício e brigadistas, por mês", rotulos=False),
+         lambda x, y, w, h: p.grafico(
+             "lineChart", x, y, w, h, "Quanto se viaja?", (CAL, "mes_ref"), ["Viagens (mês)"],
+             subtitulo="Viagens a serviço por mês de início", rotulos=False))
+    y = p.linha(300)
+    p.tabela(X0, y, W, 300,
+             [coluna("Fontes", "fonte_nome", "Fonte"), coluna("Fontes", "situacao", "Situação"),
               coluna("Fontes", "ultima_coleta_ok", "Última coleta com sucesso"),
               coluna("Fontes", "referencia", "Dado de origem até"), coluna("Fontes", "mensagem", "Observação")],
-             "As fontes estão em dia?", larguras=[80, 70, 120, 100, 620])
-    p.nota("Dados públicos (Portal da Transparência, Compras.gov.br, PNCP, Siorg, Banco Central). Painel experimental "
-           "da Assessoria da Presidência do Ibama; não substitui as fontes oficiais.")
-    return p
+             "As fontes estão em dia?", larguras=[190, 90, 140, 110, 420])
+    return p.fechar("Dados públicos (Portal da Transparência, Compras.gov.br, PNCP, Siorg, Banco Central). Painel "
+                    "experimental da Assessoria da Presidência do Ibama; não substitui as fontes oficiais. " + LEITURA)
 
 
 def orcamento() -> Pagina:
     p = Pagina("orcamento", "Orçamento", "Subtítulo orçamento",
-               [("Ação", "Execução", "acao"), ("Grupo de despesa", "Execução", "grupo_nome"),
+               [("Ação", "Execução", "acao_rotulo"), ("Grupo de despesa", "Execução", "grupo_nome"),
                 ("Emenda", "Execução", "emenda")])
     p.indicadores([("Dotação atualizada", "Dotação atualizada (texto)", "Dotação atualizada", None),
                    ("Empenhado no ano", "Empenhado no ano (texto)", "Empenhado", "Empenhado (12 meses)"),
                    ("Liquidado no ano", "Liquidado no ano (texto)", "Liquidado", "Liquidado (12 meses)"),
                    ("Pago no ano", "Pago no ano (texto)", "Pago", "Pago (12 meses)"),
                    ("Empenhado / dotação", "% empenhado (texto)", "% empenhado", None),
-                   ("Restos a pagar pagos", "RAP pagos no ano (texto)", "RAP pagos", "RAP pagos (12 meses)")],
-                  Y_IND, H_IND)
-    x, w = g(12, 0, 7)
-    p.grafico("lineChart", x, Y_MEIO, w, H_MEIO, "Quanto foi empenhado, liquidado e pago a cada mês?",
-              (CAL, "mes_ref"), ["Empenhado (mês)", "Liquidado (mês)", "Pago (mês)"],
-              subtitulo="Lançamentos do mês, desde 2014 (anulações entram com sinal negativo)", rotulos=False,
+                   ("Restos a pagar pagos", "RAP pagos no ano (texto)", "RAP pagos", "RAP pagos (12 meses)")])
+    y = p.linha(H_LINHA)
+    p.grafico("lineChart", X0, y, W, H_LINHA, "Quanto foi empenhado, liquidado e pago a cada mês?", (CAL, "mes_ref"),
+              [("Empenhado (mês)", "Empenhado"), ("Liquidado (mês)", "Liquidado"), ("Pago (mês)", "Pago")],
+              subtitulo="Lançamentos do mês, desde 2014 (anulações entram com sinal negativo; o empenho se concentra "
+                        "no início de cada exercício)", rotulos=False, unidades=MI)
+    duas(p, H_MEIA,
+         lambda x, y, w, h: p.grafico(
+             "clusteredColumnChart", x, y, w, h, "Quanto se executou em cada ano?", (CAL, "ano"),
+             [("Empenhado (mês)", "Empenhado"), ("Liquidado (mês)", "Liquidado"), ("Pago (mês)", "Pago")],
+             subtitulo="Soma dos lançamentos do ano, em valores correntes", rotulos=False, unidades=BI),
+         lambda x, y, w, h: p.grafico(
+             "lineChart", x, y, w, h, "O ano está à frente do anterior?", (CAL, "mes_nome"),
+             [("Empenhado acumulado (ano de referência)", "Este ano"), ("Empenhado acumulado (ano anterior)",
+                                                                       "Ano anterior")],
+             subtitulo="Empenhado acumulado de janeiro a cada mês", rotulos=False, unidades=MI,
+             cores=[NAVY, CINZA_ESCURO]))
+    y = p.linha(H_LINHA)
+    p.grafico("clusteredColumnChart", X0, y, W, H_LINHA, "Quanto se pagou por ano, a preços de hoje?",
+              ("Orçamento anual", "ano"), [("Pago (a preços de hoje)", "Pago a preços de hoje")],
+              subtitulo="Pago de cada ano corrigido pelo IPCA até hoje", unidades=BI)
+    # Área (28 itens) à esquerda; à direita, grupo de despesa, restos a pagar e emendas empilhados
+    h_area = altura_barras(28)
+    y = p.linha(h_area)
+    x, w = g(2, 0)
+    p.grafico("clusteredBarChart", x, y, w, h_area, "Onde se empenha?", ("Área", "area_sigla"), ["Empenhado no ano"],
+              subtitulo="Empenhado no ano por Sede e Superintendência (pela unidade gestora)", ordem="valor",
               unidades=MI)
-    x, w = g(12, 7, 5)
-    p.grafico("lineChart", x, Y_MEIO, w, H_MEIO, "O ano está à frente do anterior?", (CAL, "mes_nome"),
-              ["Empenhado acumulado (ano de referência)", "Empenhado acumulado (ano anterior)"],
-              subtitulo="Empenhado acumulado de janeiro a cada mês", rotulos=False, unidades=MI,
-              cores=[NAVY, CINZA_ESCURO])
-    x, w = g(3, 0)
-    p.grafico("clusteredBarChart", x, Y_BAIXO, w, H_BAIXO, "Onde se empenha?", ("Área", "area_sigla"),
-              ["Empenhado no ano"], subtitulo="Empenhado no ano por Sede e Superintendência", ordem="valor",
-              unidades=MI)
-    x, w = g(3, 1)
-    p.grafico("clusteredBarChart", x, Y_BAIXO, w, H_BAIXO, "Quais ações concentram o empenho?", ("Execução", "acao"),
-              ["Empenhado no ano"], subtitulo="Empenhado no ano por ação orçamentária", ordem="valor", unidades=MI)
-    x, w = g(3, 2)
-    p.grafico("clusteredColumnChart", x, Y_BAIXO, w, H_BAIXO, "Quanto se pagou por ano, a preços de hoje?",
-              ("Orçamento anual", "ano"), ["Pago (a preços de hoje)"],
-              subtitulo="Valores de cada ano corrigidos pelo IPCA", unidades=BI)
-    p.nota("Fonte: Portal da Transparência (execução da despesa por mês e orçamento da despesa) e IPCA do Banco Central. "
-           "Dotação e percentuais são do Ibama inteiro; os valores executados respondem aos filtros de UF e área.")
-    return p
+    x, w = g(2, 1)
+    h3 = (h_area - 2 * VAO) / 3
+    p.grafico("clusteredBarChart", x, y, w, h3, "Em que grupo de despesa?", ("Execução", "grupo_nome"),
+              ["Empenhado no ano"], subtitulo="Empenhado no ano por grupo de despesa", ordem="valor", unidades=MI,
+              margem=50)
+    p.grafico("clusteredColumnChart", x, y + h3 + VAO, w, h3, "Quanto de restos a pagar se pagou?", (CAL, "ano"),
+              [("RAP pagos (mês)", "Restos a pagar pagos")], subtitulo="Restos a pagar pagos em cada ano",
+              rotulos=False, unidades=MI, cores=[TERRA])
+    p.grafico("clusteredBarChart", x, y + 2 * (h3 + VAO), w, h3, "Quanto vem de emenda parlamentar?",
+              ("Execução", "emenda"), ["Empenhado no ano"], subtitulo="Empenhado no ano, com e sem emenda",
+              ordem="valor", unidades=MI, margem=45)
+    h_acoes = 470
+    y = p.linha(h_acoes)
+    p.tabela(X0, y, W, h_acoes,
+             [coluna("Execução", "acao_rotulo", "Ação orçamentária"), medida("Empenhado no ano", "Empenhado no ano"),
+              medida("Liquidado no ano", "Liquidado no ano"), medida("Pago no ano", "Pago no ano")],
+             "Quais ações concentram o empenho?", ordenar=(medida("Empenhado no ano"), "Descending"),
+             subtitulo="Execução no ano por ação, da maior para a menor", larguras=[560, 140, 140, 140])
+    return p.fechar("Fonte: Portal da Transparência (execução da despesa por mês e orçamento da despesa) e IPCA do Banco "
+                    "Central. Dotação e percentuais são do Ibama inteiro; os valores executados respondem aos filtros "
+                    "de UF e área pela unidade gestora (a Sede paga despesas de todo o país). " + LEITURA + POR_UG)
+
+
+def arrecadacao() -> Pagina:
+    p = Pagina("arrecadacao", "Arrecadação", "Subtítulo arrecadação",
+               [("Grupo de receita", "Arrecadação", "grupo"), ("Parcela", "Arrecadação", "parcela")])
+    p.indicadores([("Arrecadado no ano", "Arrecadado no ano (texto)", "Arrecadado no ano", "Arrecadado (12 meses)"),
+                   ("Multas arrecadadas no ano", "Multas arrecadado no ano (texto)", "Multas arrecadado no ano",
+                    "Multas (12 meses)"),
+                   ("TCFA arrecadada no ano", "TCFA arrecadado no ano (texto)", "TCFA arrecadado no ano",
+                    "TCFA (12 meses)"),
+                   ("Arrecadado sobre o previsto", "% da previsão (texto)", "% da previsão", None)])
+    y = p.linha(H_LINHA)
+    p.grafico("columnChart", X0, y, W, H_LINHA, "Quanto se arrecada a cada mês, e de quê?", (CAL, "mes_ref"),
+              ["Arrecadado (mês, desde 2016)"], serie=("Arrecadação", "grupo"),
+              subtitulo="Receitas realizadas por mês do lançamento, desde 2016", rotulos=False, unidades=MI)
+    duas(p, altura_barras(7, 44),
+         lambda x, y, w, h: p.grafico(
+             "lineChart", x, y, w, h, "O ano está à frente do anterior?", (CAL, "mes_nome"),
+             [("Arrecadado acumulado (ano de referência)", "Este ano"), ("Arrecadado acumulado (ano anterior)",
+                                                                        "Ano anterior")],
+             subtitulo="Arrecadado acumulado de janeiro a cada mês", rotulos=False, unidades=MI,
+             cores=[NAVY, CINZA_ESCURO]),
+         lambda x, y, w, h: p.grafico(
+             "clusteredBarChart", x, y, w, h, "Quanto se previu e quanto entrou?", ("Arrecadação", "grupo"),
+             [("Arrecadado no ano", "Arrecadado no ano"), ("Previsto no ano", "Previsto no ano")],
+             subtitulo="Por grupo de receita, no ano de referência", ordem="valor", unidades=MI, margem=45,
+             cores=[NAVY, "#8EA0C8"]))
+    y = p.linha(H_LINHA)
+    p.grafico("clusteredColumnChart", X0, y, W, H_LINHA, "Quanto se arrecadou por ano, a preços de hoje?",
+              (CAL, "ano"), [("Arrecadado (a preços de hoje)", "Arrecadado a preços de hoje")],
+              subtitulo="Receitas realizadas em cada ano, corrigidas pelo IPCA", unidades=MI)
+    h_tab = 1000
+    y = p.linha(h_tab)
+    p.tabela(X0, y, W, h_tab,
+             [coluna("Arrecadação", "grupo", "Grupo"), coluna("Arrecadação", "detalhamento_legivel", "Receita"),
+              coluna("Arrecadação", "parcela", "Parcela"), medida("Arrecadado no ano", "Arrecadado no ano"),
+              medida("Arrecadado no ano (ano anterior)", "Mesmo período do ano anterior"),
+              medida("Previsto no ano", "Previsto no ano")],
+             "De onde vem cada real?", ordenar=(medida("Arrecadado no ano"), "Descending"),
+             subtitulo="Receitas do ano por detalhamento, como o Portal as publica",
+             larguras=[150, 330, 100, 120, 120, 120])
+    return p.fechar("Fonte: Portal da Transparência (receitas). Toda a arrecadação é lançada na unidade Matriz: esta "
+                    "página não responde aos filtros de UF e área. De 2013 a 2015 o Portal lança o ano inteiro em "
+                    "dezembro, por isso a série mensal começa em 2016. Multas = multas por danos ambientais e de "
+                    "legislação específica, inclusive dívida ativa. TCFA = Taxa de Controle e Fiscalização Ambiental. "
+                    + LEITURA)
 
 
 def pessoas() -> Pagina:
     p = Pagina("pessoas", "Pessoas", "Subtítulo pessoas",
                [("Categoria", "Pessoas", "categoria"), ("Cargo", "Pessoas", "grupo_cargo"),
-                ("Função", "Pessoas", "tipo_funcao")])
+                ("Função", "Pessoas", "funcao")])
     p.indicadores([(rot, f"{nome} (texto)", nome, f"{nome} (12 meses)") for rot, nome in (
         ("Em exercício no Ibama", "Pessoas no Ibama"), ("Efetivos", "Efetivos"), ("Brigadistas", "Brigadistas"),
-        ("Requisitados", "Requisitados"), ("Cedidos a outros órgãos", "Cedidos"), ("Com função", "Com função"))],
-        Y_IND, H_IND)
-    x, w = g(12, 0, 7)
-    p.grafico("columnChart", x, Y_MEIO, w, H_MEIO, "Como se compõe a força de trabalho, mês a mês?", (CAL, "mes_ref"),
+        ("Requisitados", "Requisitados"), ("Cedidos a outros órgãos", "Cedidos"), ("Com função", "Com função"))])
+    y = p.linha(H_LINHA)
+    p.grafico("columnChart", X0, y, W, H_LINHA, "Como se compõe a força de trabalho, mês a mês?", (CAL, "mes_ref"),
               ["Pessoas no Ibama (mês)"], serie=("Pessoas", "categoria"), subtitulo="Pessoas em exercício por categoria",
               rotulos=False)
-    x, w = g(12, 7, 5)
-    p.grafico("lineChart", x, Y_MEIO, w, H_MEIO, "Quando a brigada cresce?", (CAL, "mes_ref"), ["Brigadistas (mês)"],
-              subtitulo="Brigadistas temporários por mês (sazonalidade do fogo)", rotulos=False, cores=[TERRA])
-    x, w = g(4, 0)
-    p.grafico("clusteredBarChart", x, Y_BAIXO, w, H_BAIXO, "Onde estão?", ("UF", "uf"), ["Pessoas no Ibama"],
+    duas(p, H_MEIA,
+         lambda x, y, w, h: p.grafico(
+             "lineChart", x, y, w, h, "Quando a brigada cresce?", (CAL, "mes_ref"), ["Brigadistas (mês)"],
+             subtitulo="Brigadistas temporários por mês (sazonalidade do fogo)", rotulos=False, cores=[TERRA]),
+         lambda x, y, w, h: p.grafico(
+             "clusteredColumnChart", x, y, w, h, "Quantos entram a cada mês?", (CAL, "mes_ref"), ["Ingressos no mês"],
+             subtitulo="Ingressos no Ibama por mês, todas as categorias", rotulos=False))
+    y = p.linha(H_MEIA)
+    p.grafico("clusteredColumnChart", X0, y, W, H_MEIA, "Onde estão?", ("UF", "uf"), ["Pessoas no Ibama"],
               subtitulo="Em exercício por UF da unidade", ordem="valor")
-    x, w = g(4, 1)
-    p.grafico("clusteredBarChart", x, Y_BAIXO, w, H_BAIXO, "Em que área?", ("Área", "area_sigla"), ["Pessoas no Ibama"],
-              subtitulo="Por unidade de 1º nível (aproximada)", ordem="valor")
-    x, w = g(4, 2)
-    p.grafico("clusteredBarChart", x, Y_BAIXO, w, H_BAIXO, "Há quanto tempo no serviço?",
-              ("Pessoas", "faixa_tempo_servico_publico"), ["Efetivos"], subtitulo="Efetivos por faixa de tempo")
-    x, w = g(4, 3)
-    p.grafico("clusteredBarChart", x, Y_BAIXO, w, H_BAIXO, "Quanto custa a folha do mês?", ("Folha", "categoria"),
+    y = p.linha(380)
+    p.grafico("clusteredColumnChart", X0, y, W, 380, "Em que área?", ("Área", "area_sigla"), ["Pessoas no Ibama"],
+              subtitulo="Em exercício por unidade de 1º nível (aproximada, pelo nome da unidade no SIAPE)",
+              ordem="valor")
+    duas(p, altura_barras(8, 26),
+         lambda x, y, w, h: p.grafico(
+             "clusteredBarChart", x, y, w, h, "Há quanto tempo no serviço público?", ("Pessoas", "tempo_servico"),
+             ["Efetivos"], subtitulo="Efetivos por tempo de serviço público"),
+         lambda x, y, w, h: p.grafico(
+             "clusteredBarChart", x, y, w, h, "Há quanto tempo no Ibama?", ("Pessoas", "tempo_ibama"), ["Efetivos"],
+             subtitulo="Efetivos por tempo no Ibama"))
+    duas(p, altura_barras(10, 26),
+         lambda x, y, w, h: p.grafico(
+             "clusteredBarChart", x, y, w, h, "Que cargos?", ("Pessoas", "grupo_cargo"), ["Pessoas no Ibama"],
+             subtitulo="Em exercício por grupo de cargo", ordem="valor", margem=45),
+         lambda x, y, w, h: p.grafico(
+             "clusteredBarChart", x, y, w, h, "Quem tem função?", ("Pessoas", "funcao"), ["Com função"],
+             subtitulo="Em exercício com função, por tipo de função (sigla do SIAPE)", ordem="valor"))
+    y = p.linha(altura_barras(6, 30))
+    p.grafico("clusteredBarChart", X0, y, W, altura_barras(6, 30), "Quanto custa a folha do mês?", ("Folha", "categoria"),
               ["Folha do mês"], subtitulo="Remuneração básica bruta por categoria, Ibama inteiro", ordem="valor",
-              unidades=MI)
-    p.nota("Fonte: Portal da Transparência, servidores do Executivo Federal (SIAPE). Só dados agregados; sem nome, CPF "
-           "ou remuneração individual. A folha não responde a UF e área.")
-    return p
+              unidades=MI, margem=35)
+    return p.fechar("Fonte: Portal da Transparência, servidores do Executivo Federal (SIAPE). Só dados agregados; sem "
+                    "nome, CPF ou remuneração individual. A folha e os ingressos por mês não respondem a UF e área. " + LEITURA)
 
 
 def contratos() -> Pagina:
     p = Pagina("contratos", "Contratos", "Subtítulo contratos",
-               [("Categoria", "Contratos", "categoria"), ("Prazo de vencimento", "Contratos", "faixa_vencimento"),
+               [("Categoria", "Contratos", "categoria"), ("Vencimento", "Contratos", "prazo_vencimento"),
                 ("Modalidade", "Contratos", "modalidade_compra")])
     p.indicadores([("Contratos vigentes", "Contratos vigentes (texto)", "Contratos vigentes", None),
                    ("Valor global vigente", "Valor global vigente (texto)", None, None),
                    ("Vencem em 30 dias", "Vencem em 30 dias (texto)", None, None, True),
                    ("Vencem em 90 dias", "Vencem em 90 dias (texto)", None, None),
-                   ("Valor nos 10 maiores", "% do valor nos 10 maiores (texto)", None, None)],
-                  Y_IND, H_IND)
-    x, w = g(12, 0, 7)
-    p.grafico("clusteredColumnChart", x, Y_MEIO, w, H_MEIO, "Quantos contratos vencem em cada mês?", (CAL, "mes_ano"),
+                   ("Valor nos 10 maiores", "% do valor nos 10 maiores (texto)", None, None)])
+    y = p.linha(H_MEIA)
+    p.grafico("clusteredColumnChart", X0, y, W, H_MEIA, "Quantos contratos vencem em cada mês?", (CAL, "mes_ano"),
               ["Contratos a vencer"], subtitulo="Próximos 24 meses, pela data de fim da vigência")
-    x, w = g(12, 7, 5)
-    p.grafico("clusteredColumnChart", x, Y_MEIO, w, H_MEIO, "Desde quando estão em vigor?", (CAL, "ano"),
-              ["Contratos por ano de início"], subtitulo="Contratos vigentes hoje, pelo ano de início da vigência")
-    x, w = g(12, 0, 3)
-    p.grafico("clusteredBarChart", x, Y_BAIXO, w, H_BAIXO, "Em que se gasta?", ("Contratos", "categoria"),
-              ["Valor global vigente"], subtitulo="Valor global por categoria", ordem="valor", unidades=MI)
-    x, w = g(12, 3, 4)
-    p.grafico("clusteredBarChart", x, Y_BAIXO, w, H_BAIXO, "Quem são os maiores fornecedores?",
-              ("Contratos", "fornecedor_nome"), ["Valor dos 10 maiores fornecedores"],
-              subtitulo="10 maiores por valor global vigente", ordem="valor", unidades=MI)
-    x, w = g(12, 7, 5)
-    p.tabela(x, Y_BAIXO, w, H_BAIXO,
-             [coluna("Contratos", "vigencia_fim", "Fim"), coluna("Contratos", "uf", "UF"),
-              coluna("Contratos", "fornecedor_nome", "Fornecedor"), coluna("Contratos", "objeto", "Objeto"),
+    duas(p, H_MEIA,
+         lambda x, y, w, h: p.grafico(
+             "clusteredColumnChart", x, y, w, h, "Desde quando estão em vigor?", (CAL, "ano"),
+             ["Contratos por ano de início"], subtitulo="Contratos vigentes hoje, pelo ano de início da vigência"),
+         lambda x, y, w, h: p.grafico(
+             "clusteredColumnChart", x, y, w, h, "Quanto falta para vencer?", ("Contratos", "prazo_vencimento"),
+             ["Contratos vigentes"], subtitulo="Contratos vigentes por prazo até o fim da vigência"))
+    h = altura_barras(10, 26)
+    y = p.linha(h)
+    p.grafico("clusteredBarChart", X0, y, W, h, "Quem são os maiores fornecedores?", ("Contratos", "fornecedor_nome"),
+              ["Valor dos 10 maiores fornecedores"], subtitulo="10 maiores por valor global vigente", ordem="valor",
+              unidades=MI, margem=60)
+    y = p.linha(h)
+    p.grafico("clusteredBarChart", X0, y, W, h, "Em que se gasta?", ("Contratos", "categoria"), ["Valor global vigente"],
+              subtitulo="Valor global vigente por categoria", ordem="valor", unidades=MI, margem=30)
+    y = p.linha(520)
+    p.tabela(X0, y, W, 520,
+             [coluna("Contratos", "vigencia_fim", "Fim da vigência"), coluna("Contratos", "uf", "UF"),
+              coluna("Contratos", "fornecedor_nome", "Fornecedor"), coluna("Contratos", "objeto_resumo", "Objeto"),
               coluna("Contratos", "valor_global", "Valor global")],
              "O que vence primeiro?", ordenar=(coluna("Contratos", "vigencia_fim"), "Ascending"),
-             larguras=[72, 24, 100, 100, 90])
-    p.nota("Fonte: Compras.gov.br (módulo contratos), sem empenhos com força de contrato. Fornecedor pessoa física com "
-           "nome e CPF ocultos. A série mensal de vigentes começa em dezembro de 2026.")
-    return p
+             larguras=[90, 40, 230, 460, 130])
+    return p.fechar("Fonte: Compras.gov.br (módulo contratos), sem empenhos com força de contrato. Fornecedor pessoa "
+                    "física com nome e CPF ocultos. Os contratos vigentes são um retrato de hoje: o filtro de período "
+                    "não os altera. A série mensal de vigentes começa em dezembro de 2026." + POR_UG)
 
 
 def licitacoes() -> Pagina:
@@ -160,65 +281,77 @@ def licitacoes() -> Pagina:
                     "Contratações (12 meses)"),
                    ("Valor estimado no ano", "Valor estimado no ano (texto)", "Valor estimado no ano", None),
                    ("Valor homologado no ano", "Valor homologado no ano (texto)", None, None),
-                   ("Contratação direta", "% contratação direta (texto)", "% contratação direta", None)],
-                  Y_IND, H_IND)
-    x, w = g(12, 0, 7)
-    p.grafico("columnChart", x, Y_MEIO, w, H_MEIO, "Quanto se publica a cada mês, e por qual modalidade?",
+                   ("Contratação direta", "% contratação direta (texto)", "% contratação direta", None)])
+    y = p.linha(H_LINHA)
+    p.grafico("columnChart", X0, y, W, H_LINHA, "Quanto se publica a cada mês, e por qual modalidade?",
               (CAL, "mes_ref"), ["Contratações (período)"], serie=("Licitações", "modalidade"),
               subtitulo="Contratações publicadas por mês desde 2023", rotulos=False)
-    x, w = g(12, 7, 5)
-    p.grafico("clusteredColumnChart", x, Y_MEIO, w, H_MEIO, "A contratação direta está caindo?",
-              (CAL, "trimestre_ano"), ["% contratação direta (período)"],
-              subtitulo="Dispensa e inexigibilidade sobre o total, por trimestre", rotulos=False)
-    x, w = g(12, 0, 4)
-    p.grafico("lineChart", x, Y_BAIXO, w, H_BAIXO, "Quanto se estima e quanto se homologa?", (CAL, "mes_ref"),
-              ["Valor estimado (período)", "Valor homologado (período)"], subtitulo="Por mês de publicação",
-              rotulos=False, unidades=MI)
-    x, w = g(12, 4, 8)
-    p.tabela(x, Y_BAIXO, w, H_BAIXO,
+    duas(p, H_MEIA,
+         lambda x, y, w, h: p.grafico(
+             "clusteredColumnChart", x, y, w, h, "A contratação direta está caindo?", (CAL, "trimestre_ano"),
+             ["% contratação direta (período)"], subtitulo="Dispensa e inexigibilidade sobre o total, por trimestre",
+             rotulos=False),
+         lambda x, y, w, h: p.grafico(
+             "lineChart", x, y, w, h, "Quanto se estima e quanto se homologa?", (CAL, "mes_ref"),
+             [("Valor estimado (período)", "Estimado"), ("Valor homologado (período)", "Homologado")],
+             subtitulo="Por mês de publicação", rotulos=False, unidades=MI))
+    h = altura_barras(4, 34)
+    duas(p, h,
+         lambda x, y, w, h: p.grafico(
+             "clusteredBarChart", x, y, w, h, "Por qual modalidade?", ("Licitações", "modalidade"),
+             ["Contratações (período)"], subtitulo="Contratações publicadas no período", ordem="valor", margem=45),
+         lambda x, y, w, h: p.grafico(
+             "clusteredBarChart", x, y, w, h, "Em que situação estão?", ("Licitações", "situacao"),
+             ["Contratações (período)"], subtitulo="Contratações publicadas no período", ordem="valor", margem=45))
+    y = p.linha(H_MEIA)
+    p.grafico("clusteredColumnChart", X0, y, W, H_MEIA, "Onde se contrata?", ("UF", "uf"), ["Contratações (período)"],
+              subtitulo="Contratações publicadas no período, pela UF da unidade compradora", ordem="valor")
+    y = p.linha(560)
+    p.tabela(X0, y, W, 560,
              [coluna("Licitações", "data_publicacao", "Publicação"), coluna("Licitações", "uf", "UF"),
-              coluna("Licitações", "modalidade", "Modalidade"), coluna("Licitações", "objeto", "Objeto"),
+              coluna("Licitações", "modalidade", "Modalidade"), coluna("Licitações", "objeto_resumo", "Objeto"),
               coluna("Licitações", "situacao", "Situação"), coluna("Licitações", "valor_estimado", "Estimado"),
               coluna("Licitações", "valor_homologado", "Homologado")],
              "O que foi publicado por último?", ordenar=(coluna("Licitações", "data_publicacao"), "Descending"),
-             larguras=[72, 24, 100, 210, 78, 76, 76])
-    p.nota("Fonte: Compras.gov.br (Lei 14.133). Homologado e situação mudam meses depois da publicação; valor estimado "
-           "incoerente na origem (acima de R$ 10 bi ou de 100x o homologado) fica fora das somas.")
-    return p
+             larguras=[85, 35, 140, 380, 120, 95, 95])
+    return p.fechar("Fonte: Compras.gov.br (Lei 14.133). Homologado e situação mudam meses depois da publicação; valor "
+                    "estimado incoerente na origem (acima de R$ 10 bi ou de 100 vezes o homologado) fica fora das "
+                    "somas. " + LEITURA + POR_UG)
 
 
 def pca() -> Pagina:
     p = Pagina("pca", "PCA", "Subtítulo pca", [("Tipo de item", "PCA", "tipo_item"), ("Unidade", "PCA", "nome_uasg")])
+    y = p.linha(104)
     x, w = g(3, 0)
-    p.indicador(x, Y_IND, w, H_IND, "Itens planejados", "Itens do PCA (texto)", None, None)
+    p.indicador(x, y, w, 104, "Itens planejados", "Itens do PCA (texto)", None, None)
     x, w = g(3, 1)
-    p.indicador(x, Y_IND, w, H_IND, "Valor planejado", "Valor planejado (texto)", "Valor planejado", None)
+    p.indicador(x, y, w, 104, "Valor planejado", "Valor planejado (texto)", "Valor planejado", None)
     x, w = g(3, 2)
-    p.caixa_texto(x, Y_IND, w, H_IND, [
+    p.caixa_texto(x, y, w, 104, [
         ("Como ler", {"tamanho": 9, "cor": NAVY, "negrito": True}),
         ("Sem filtro de ano, mostra o PCA do ano corrente. Escolha o ano no filtro ao lado para ver o PCA "
          "seguinte (o painel coleta o ano corrente e os dois próximos).", {"tamanho": 9, "cor": CINZA_ESCURO})],
         fundo=True)
-    x, w = g(12, 0, 7)
-    p.grafico("clusteredColumnChart", x, Y_MEIO, w, H_MEIO, "Quando as contratações devem sair?", (CAL, "mes_ano"),
+    y = p.linha(H_MEIA)
+    p.grafico("clusteredColumnChart", X0, y, W, H_MEIA, "Quando as contratações devem sair?", (CAL, "mes_ano"),
               ["Valor planejado (período)"], subtitulo="Valor planejado por mês previsto de formalização",
               unidades=MI)
-    x, w = g(12, 7, 5)
-    p.grafico("clusteredColumnChart", x, Y_MEIO, w, H_MEIO, "Quanto se planeja por ano?", ("PCA", "ano_pca"),
-              ["Valor planejado (todos os anos)"], subtitulo="Valor total de cada PCA", unidades=MI)
-    x, w = g(12, 0, 4)
-    p.grafico("clusteredBarChart", x, Y_BAIXO, w, H_BAIXO, "Bens ou serviços?", ("PCA", "tipo_item"),
-              ["Valor planejado (período)"], subtitulo="Valor planejado por tipo de item", ordem="valor", unidades=MI)
-    x, w = g(12, 4, 8)
-    p.tabela(x, Y_BAIXO, w, H_BAIXO,
+    duas(p, H_MEIA,
+         lambda x, y, w, h: p.grafico(
+             "clusteredColumnChart", x, y, w, h, "Quanto se planeja por ano?", ("PCA", "ano_pca"),
+             ["Valor planejado (todos os anos)"], subtitulo="Valor total de cada PCA", unidades=MI),
+         lambda x, y, w, h: p.grafico(
+             "clusteredBarChart", x, y, w, h, "Bens ou serviços?", ("PCA", "tipo_item"),
+             ["Valor planejado (período)"], subtitulo="Valor planejado por tipo de item", ordem="valor", unidades=MI))
+    y = p.linha(560)
+    p.tabela(X0, y, W, 560,
              [coluna("PCA", "data_prevista_formalizacao", "Previsão"), coluna("PCA", "nome_uasg", "Unidade"),
-              coluna("PCA", "tipo_item", "Tipo"), coluna("PCA", "descricao_objeto_dfd", "Objeto"),
+              coluna("PCA", "tipo_item", "Tipo"), coluna("PCA", "objeto_resumo", "Objeto"),
               medida("Valor planejado (período)", "Valor")],
              "Quais são os maiores itens?", ordenar=(medida("Valor planejado (período)"), "Descending"),
-             larguras=[72, 130, 55, 300, 90])
-    p.nota("Fonte: Compras.gov.br (Plano de Contratações Anual, PGC). Códigos de categoria, prioridade e status "
-           "sem tabela oficial de rótulos.")
-    return p
+             larguras=[85, 240, 70, 430, 120])
+    return p.fechar("Fonte: Compras.gov.br (Plano de Contratações Anual, PGC). Códigos de categoria, prioridade e "
+                    "status sem tabela oficial de rótulos." + POR_UG)
 
 
 def viagens() -> Pagina:
@@ -230,31 +363,40 @@ def viagens() -> Pagina:
                     "Gasto com viagens (12 meses)"),
                    ("Viagens urgentes", "% urgentes (texto)", "% urgentes", "% urgentes (12 meses)", True),
                    ("Passagem comprada até 10 dias antes", "% passagem até 10 dias (texto)", "% passagem até 10 dias",
-                    "% passagem até 10 dias (12 meses)")], Y_IND, H_IND)
-    x, w = g(2, 0)
-    p.grafico("lineChart", x, Y_MEIO, w, H_MEIO, "Como evoluem as viagens?", (CAL, "mes_ref"), ["Viagens (mês)"],
+                    "% passagem até 10 dias (12 meses)")])
+    y = p.linha(H_LINHA)
+    p.grafico("lineChart", X0, y, W, H_LINHA, "Como evoluem as viagens?", (CAL, "mes_ref"), ["Viagens (mês)"],
               subtitulo="Viagens por mês de início, desde 2019", rotulos=False)
-    x, w = g(2, 1)
-    p.grafico("lineChart", x, Y_MEIO, w, H_MEIO, "Em que meses se viaja mais?", (CAL, "mes_nome"), ["Viagens (mês)"],
-              serie=(CAL, "ano"), subtitulo="Uma linha por ano", rotulos=False)
-    x, w = g(4, 0)
-    p.grafico("columnChart", x, Y_BAIXO, w, H_BAIXO, "Com o que se gasta?", (CAL, "ano"),
-              [("Diárias (mês)", "Diárias"), ("Passagens (mês)", "Passagens")], subtitulo="Diárias e passagens por ano", rotulos=False,
-              unidades=MI)
-    x, w = g(4, 1)
-    p.grafico("hundredPercentStackedColumnChart", x, Y_BAIXO, w, H_BAIXO, "Com quanta antecedência se compra?",
-              (CAL, "ano"), ["Viagens (mês)"], serie=("Viagens", "antecedencia_passagem"),
-              subtitulo="Viagens por antecedência da 1ª passagem", rotulos=False)
-    x, w = g(4, 2)
-    p.grafico("clusteredColumnChart", x, Y_BAIXO, w, H_BAIXO, "A urgência está caindo?", (CAL, "ano"),
-              ["% urgentes (período)"], subtitulo="Viagens urgentes sobre o total (2019 sem informação)",
-              cores=[TERRA])
-    x, w = g(4, 3)
-    p.grafico("clusteredBarChart", x, Y_BAIXO, w, H_BAIXO, "Para onde se vai?", ("Destinos", "cidade"),
-              ["Viagens ao destino"], subtitulo="Destinos mais frequentes no ano", ordem="valor")
-    p.nota("Fonte: Portal da Transparência, viagens a serviço (SCDP), órgão solicitante Ibama. Antecedência pela 1ª "
-           "emissão de passagem. Destinos não respondem a UF e área.")
-    return p
+    duas(p, H_MEIA,
+         lambda x, y, w, h: p.grafico(
+             "lineChart", x, y, w, h, "Em que meses se viaja mais?", (CAL, "mes_nome"), ["Viagens (mês)"],
+             serie=(CAL, "ano"), subtitulo="Uma linha por ano", rotulos=False),
+         lambda x, y, w, h: p.grafico(
+             "columnChart", x, y, w, h, "Com o que se gasta?", (CAL, "ano"),
+             [("Diárias (mês)", "Diárias"), ("Passagens (mês)", "Passagens")], subtitulo="Diárias e passagens por ano",
+             rotulos=False, unidades=MI))
+    y = p.linha(H_MEIA)
+    p.grafico("hundredPercentStackedColumnChart", X0, y, W, H_MEIA, "Com quanta antecedência se compra?",
+              (CAL, "ano"), ["Viagens (mês)"], serie=("Viagens", "antecedencia"),
+              subtitulo="Viagens por antecedência da 1ª emissão de passagem", rotulos=False)
+    duas(p, altura_barras(10, 26),
+         lambda x, y, w, h: p.grafico(
+             "clusteredColumnChart", x, y, w, h, "A urgência está caindo?", (CAL, "ano"), ["% urgentes (período)"],
+             subtitulo="Viagens urgentes sobre o total (2019 sem informação)", cores=[TERRA]),
+         lambda x, y, w, h: p.grafico(
+             "clusteredBarChart", x, y, w, h, "Para onde se vai?", ("Destinos", "cidade"),
+             ["Viagens ao destino (10 maiores)"], subtitulo="10 destinos mais frequentes no ano", ordem="valor",
+             margem=40))
+    h = altura_barras(8, 26)
+    y = p.linha(h)
+    p.grafico("clusteredBarChart", X0, y, W, h, "Quem viaja?", ("Viagens", "grupo_cargo"), ["Viagens no ano"],
+              subtitulo="Viagens no ano por grupo de cargo", ordem="valor", margem=40)
+    y = p.linha(H_MEIA)
+    p.grafico("clusteredColumnChart", X0, y, W, H_MEIA, "De onde se viaja?", ("UF", "uf"), ["Viagens no ano"],
+              subtitulo="Viagens no ano pela UF da unidade solicitante; \"(Em branco)\" = unidade protegida por sigilo",
+              ordem="valor")
+    return p.fechar("Fonte: Portal da Transparência, viagens a serviço (SCDP), órgão solicitante Ibama. Antecedência "
+                    "pela 1ª emissão de passagem. Destinos não respondem a UF e área. " + LEITURA + POR_UG)
 
 
 def estrutura() -> Pagina:
@@ -262,24 +404,30 @@ def estrutura() -> Pagina:
     p.indicadores([("Unidades", "Unidades (texto)", None, None),
                    ("Unidades de 1º nível", "Unidades de 1º nível (texto)", None, None),
                    ("Superintendências", "Superintendências (texto)", None, None),
-                   ("Alterações detectadas", "Alterações detectadas (texto)", None, None)], Y_IND, H_IND)
-    x, w = g(2, 0)
-    p.treemap(x, Y_MEIO, w, H_MEIO + H_BAIXO + 12, "Como as unidades se distribuem?", ("Estrutura", "sigla_nivel1"),
-              "Unidades", subtitulo="Unidades por unidade de 1º nível")
-    x, w = g(2, 1)
-    p.grafico("clusteredBarChart", x, Y_MEIO, w, H_MEIO, "De que tipo são?", ("Estrutura", "categoria"), ["Unidades"],
-              subtitulo="Unidades por categoria no Siorg", ordem="valor")
-    p.tabela(x, Y_BAIXO, w, H_BAIXO,
+                   ("Alterações detectadas", "Alterações detectadas (texto)", None, None)])
+    h = altura_barras(48, 19)   # 48 unidades de 1º nível: em colunas não cabem sem rolagem
+    y = p.linha(h)
+    p.grafico("clusteredBarChart", X0, y, W, h, "Como as unidades se distribuem?", ("Estrutura", "sigla_nivel1"),
+              ["Unidades"], subtitulo="Unidades por unidade de 1º nível", ordem="valor", margem=15)
+    duas(p, altura_barras(6, 30),
+         lambda x, y, w, h: p.grafico(
+             "clusteredBarChart", x, y, w, h, "De que tipo são?", ("Estrutura", "categoria"), ["Unidades"],
+             subtitulo="Unidades por categoria no Siorg", ordem="valor", margem=45),
+         lambda x, y, w, h: p.grafico(
+             "clusteredColumnChart", x, y, w, h, "Em que nível?", ("Estrutura", "nivel"), ["Unidades"],
+             subtitulo="Unidades por nível hierárquico (0 = Ibama, 1 = abaixo da Presidência)"))
+    y = p.linha(240)
+    p.tabela(X0, y, W, 240,
              [coluna("Alterações na estrutura", "data_deteccao", "Detectada em"),
               coluna("Alterações na estrutura", "sigla", "Sigla"),
               coluna("Alterações na estrutura", "alteracao", "Alteração"),
               coluna("Alterações na estrutura", "antes", "Antes"), coluna("Alterações na estrutura", "depois", "Depois")],
              "O que mudou na estrutura?",
-             ordenar=(coluna("Alterações na estrutura", "data_deteccao"), "Descending"))
-    p.aviso_vazio(x + 16, Y_BAIXO + 70, w - 32, 60, "Sem alterações")
-    p.nota("Fonte: Siorg (estruturaorganizacional.dados.gov.br). Alterações detectadas pela comparação diária dos "
-           "retratos, desde 22/12/2026.")
-    return p
+             ordenar=(coluna("Alterações na estrutura", "data_deteccao"), "Descending"),
+             larguras=[100, 110, 140, 320, 320])
+    p.aviso_vazio(X0 + 16, y + 80, W - 32, 60, "Sem alterações")
+    return p.fechar("Fonte: Siorg (estruturaorganizacional.dados.gov.br). Alterações detectadas pela comparação diária "
+                    "dos retratos, desde 22/12/2026.")
 
 
 SOBRE = [
@@ -287,9 +435,9 @@ SOBRE = [
                 "as fontes oficiais."),
     ("Atualização", "Todo dia às 5h (horário de Brasília), por scripts em Python no GitHub Actions, sem interpretação "
                     "humana ou de inteligência artificial. Cada página mostra até quando vai o dado de origem."),
-    ("Filtros", "Ano, mês, região, UF, Sede ou Superintendência e área valem para todas as páginas. Sem filtro de "
-                "período, cada indicador usa o dado mais recente; \"no ano\" soma de janeiro até o último mês "
-                "disponível e a variação compara com o mesmo período do ano anterior."),
+    ("Filtros", "Ano, mês, região, UF, tipo de unidade e área valem para todas as páginas. Sem filtro de período, cada "
+                "indicador usa o dado mais recente; \"no ano\" soma de janeiro até o último mês disponível e a "
+                "variação compara com o mesmo período do ano anterior."),
     ("Recorte", "Só o Ibama, com Sede e Superintendências (CNPJ raiz 03659166; órgão SIAFI e SIASG 20701; órgão SIAPE "
                 "40701; Siorg 1812)."),
     ("Área", "É aproximada. Compras, contratos, execução e viagens só distinguem Sede e Superintendências (as diretorias "
@@ -297,12 +445,16 @@ SOBRE = [
              "\"Não identificada\"); brigadas contam na Dipro, por causa do Prevfogo."),
     ("Orçamento", "Execução mensal desde 2014 (empenhado, liquidado, pago e restos a pagar) pelo Portal da "
                   "Transparência. Dotação e percentuais são do Ibama inteiro. Valores a preços de hoje pelo IPCA."),
+    ("Arrecadação", "Receitas próprias do Ibama desde 2013 pelo Portal da Transparência: TCFA, multas, serviços, "
+                    "compensação mineral e outras, por mês do lançamento. Tudo é lançado na unidade Matriz, por isso "
+                    "não há recorte por UF ou área."),
     ("Pessoas", "Arquivo mensal de servidores (SIAPE). Cada pessoa conta uma vez. A UF é a da unidade (o SIAPE põe "
                 "brigadas de outros estados no DF). Remuneração só somada por categoria, sem UF nem unidade."),
     ("Contratos, licitações e PCA", "Contratos com vigência até hoje ou depois, sem empenhos com força de contrato; "
                                     "contratações publicadas no PNCP pela Lei 14.133 desde 2023; itens do PCA do ano "
                                     "corrente e dos dois seguintes."),
-    ("Viagens", "Viagens a serviço (SCDP) com o Ibama como órgão solicitante. Em 2019 a origem não informa urgência."),
+    ("Viagens", "Viagens a serviço (SCDP) com o Ibama como órgão solicitante, inclusive as não realizadas. Em 2019 a "
+                "origem não informa urgência."),
     ("Dados pessoais", "Nenhum nome ou CPF de servidor é publicado. Fornecedor pessoa física aparece como \"Pessoa "
                        "física\", com CPF mascarado."),
     ("Código e dados", "github.com/SilencedTunic/painel-gerencial-ibama (dados no branch \"dados\")."),
@@ -312,15 +464,18 @@ SOBRE = [
 def sobre() -> Pagina:
     p = Pagina("sobre", "Sobre os dados", "Subtítulo sobre")
     metade = (len(SOBRE) + 1) // 2
+    h = 590
+    y = p.linha(h)
     for i, bloco in enumerate((SOBRE[:metade], SOBRE[metade:])):
         x, w = g(2, i)
         linhas = []
         for tit, txt in bloco:
             linhas += [(tit, {"tamanho": 10, "cor": NAVY, "negrito": True}), (txt, {"tamanho": 9.5, "cor": CINZA_ESCURO}),
                        (" ", {"tamanho": 5})]
-        p.caixa_texto(x, Y_IND, w, 610, linhas, fundo=True)
-    return p
+        p.caixa_texto(x, y, w, h, linhas, fundo=True)
+    return p.fechar()
 
 
 def paginas() -> list[Pagina]:
-    return [visao(), orcamento(), pessoas(), contratos(), licitacoes(), pca(), viagens(), estrutura(), sobre()]
+    return [visao(), orcamento(), arrecadacao(), pessoas(), contratos(), licitacoes(), pca(), viagens(), estrutura(),
+            sobre()]

@@ -3,14 +3,14 @@
   "name": "pca_v36",
   "position": {
     "x": 236,
-    "y": 444,
+    "y": 520,
     "z": 36000,
-    "height": 242,
-    "width": 335,
+    "height": 310,
+    "width": 508,
     "tabOrder": 36000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -23,11 +23,11 @@
                       "Entity": "PCA"
                     }
                   },
-                  "Property": "tipo_item"
+                  "Property": "ano_pca"
                 }
               },
-              "queryRef": "PCA.tipo_item",
-              "nativeQueryRef": "tipo_item"
+              "queryRef": "PCA.ano_pca",
+              "nativeQueryRef": "ano_pca"
             }
           ]
         },
@@ -41,11 +41,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Valor planejado (período)"
+                  "Property": "Valor planejado (todos os anos)"
                 }
               },
-              "queryRef": "Medidas.Valor planejado (período)",
-              "nativeQueryRef": "Valor planejado (período)"
+              "queryRef": "Medidas.Valor planejado (todos os anos)",
+              "nativeQueryRef": "Valor planejado (todos os anos)"
             }
           ]
         }
@@ -54,16 +54,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Medidas"
+                    "Entity": "PCA"
                   }
                 },
-                "Property": "Valor planejado (período)"
+                "Property": "ano_pca"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ],
         "isDefaultSort": false
@@ -105,17 +105,35 @@
                 }
               }
             },
+            "enableBackground": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "backgroundColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backgroundTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
+                }
+              }
+            },
             "labelPrecision": {
               "expr": {
                 "Literal": {
                   "Value": "1D"
-                }
-              }
-            },
-            "labelPosition": {
-              "expr": {
-                "Literal": {
-                  "Value": "'OutsideEnd'"
                 }
               }
             }
@@ -151,6 +169,13 @@
                   "Value": "1000000.0D"
                 }
               }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
             }
           }
         }
@@ -171,17 +196,24 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Valor planejado (período)"
+            "metadata": "Medidas.Valor planejado (todos os anos)"
           }
         }
       ],
       "categoryAxis": [
         {
           "properties": {
-            "maxMarginFactor": {
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "40D"
+                  "Value": "9D"
+                }
+              }
+            },
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Categorical'"
                 }
               }
             }
@@ -203,7 +235,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bens ou serviços?'"
+                  "Value": "'Quanto se planeja por ano?'"
                 }
               }
             },
@@ -248,7 +280,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Valor planejado por tipo de item'"
+                  "Value": "'Valor total de cada PCA'"
                 }
               }
             },

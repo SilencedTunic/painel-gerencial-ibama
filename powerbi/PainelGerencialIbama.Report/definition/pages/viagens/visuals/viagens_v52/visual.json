@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "viagens_v52",
   "position": {
-    "x": 1016,
-    "y": 444,
+    "x": 236,
+    "y": 1184,
     "z": 52000,
-    "height": 242,
-    "width": 248,
+    "height": 346,
+    "width": 508,
     "tabOrder": 52000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Destinos"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "cidade"
+                  "Property": "ano"
                 }
               },
-              "queryRef": "Destinos.cidade",
-              "nativeQueryRef": "cidade"
+              "queryRef": "Calendário.ano",
+              "nativeQueryRef": "ano"
             }
           ]
         },
@@ -41,11 +41,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Viagens ao destino"
+                  "Property": "% urgentes (período)"
                 }
               },
-              "queryRef": "Medidas.Viagens ao destino",
-              "nativeQueryRef": "Viagens ao destino"
+              "queryRef": "Medidas.% urgentes (período)",
+              "nativeQueryRef": "% urgentes (período)"
             }
           ]
         }
@@ -54,16 +54,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Medidas"
+                    "Entity": "Calendário"
                   }
                 },
-                "Property": "Viagens ao destino"
+                "Property": "ano"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ],
         "isDefaultSort": false
@@ -98,10 +98,35 @@
                 }
               }
             },
-            "labelPosition": {
+            "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "'OutsideEnd'"
+                  "Value": "1D"
+                }
+              }
+            },
+            "enableBackground": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "backgroundColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backgroundTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
                 }
               }
             }
@@ -128,6 +153,26 @@
           }
         }
       ],
+      "valueAxis": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
       "dataPoint": [
         {
           "properties": {
@@ -136,7 +181,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#16316F'"
+                      "Value": "'#9E441D'"
                     }
                   }
                 }
@@ -144,17 +189,24 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Viagens ao destino"
+            "metadata": "Medidas.% urgentes (período)"
           }
         }
       ],
       "categoryAxis": [
         {
           "properties": {
-            "maxMarginFactor": {
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "40D"
+                  "Value": "9D"
+                }
+              }
+            },
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Categorical'"
                 }
               }
             }
@@ -176,7 +228,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Para onde se vai?'"
+                  "Value": "'A urgência está caindo?'"
                 }
               }
             },
@@ -221,7 +273,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Destinos mais frequentes no ano'"
+                  "Value": "'Viagens urgentes sobre o total (2019 sem informação)'"
                 }
               }
             },

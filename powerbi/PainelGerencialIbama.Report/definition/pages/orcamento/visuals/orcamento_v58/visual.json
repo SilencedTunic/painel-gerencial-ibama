@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "orcamento_v58",
   "position": {
-    "x": 583,
-    "y": 444,
+    "x": 756,
+    "y": 540,
     "z": 58000,
-    "height": 242,
-    "width": 335,
+    "height": 310,
+    "width": 508,
     "tabOrder": 58000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Execução"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "acao"
+                  "Property": "mes_nome"
                 }
               },
-              "queryRef": "Execução.acao",
-              "nativeQueryRef": "acao"
+              "queryRef": "Calendário.mes_nome",
+              "nativeQueryRef": "mes_nome"
             }
           ]
         },
@@ -41,11 +41,27 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Empenhado no ano"
+                  "Property": "Empenhado acumulado (ano de referência)"
                 }
               },
-              "queryRef": "Medidas.Empenhado no ano",
-              "nativeQueryRef": "Empenhado no ano"
+              "queryRef": "Medidas.Empenhado acumulado (ano de referência)",
+              "nativeQueryRef": "Empenhado acumulado (ano de referência)",
+              "displayName": "Este ano"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Empenhado acumulado (ano anterior)"
+                }
+              },
+              "queryRef": "Medidas.Empenhado acumulado (ano anterior)",
+              "nativeQueryRef": "Empenhado acumulado (ano anterior)",
+              "displayName": "Ano anterior"
             }
           ]
         }
@@ -54,16 +70,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Medidas"
+                    "Entity": "Calendário"
                   }
                 },
-                "Property": "Empenhado no ano"
+                "Property": "mes_nome"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ],
         "isDefaultSort": false
@@ -76,7 +92,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -111,13 +127,6 @@
                   "Value": "1D"
                 }
               }
-            },
-            "labelPosition": {
-              "expr": {
-                "Literal": {
-                  "Value": "'OutsideEnd'"
-                }
-              }
             }
           }
         }
@@ -128,7 +137,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -136,6 +145,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'Top'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
                 }
               }
             }
@@ -149,6 +165,13 @@
               "expr": {
                 "Literal": {
                   "Value": "1000000.0D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
                 }
               }
             }
@@ -171,17 +194,55 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Empenhado no ano"
+            "metadata": "Medidas.Empenhado acumulado (ano de referência)"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#595959'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Empenhado acumulado (ano anterior)"
           }
         }
       ],
       "categoryAxis": [
         {
           "properties": {
-            "maxMarginFactor": {
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "40D"
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -203,7 +264,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quais ações concentram o empenho?'"
+                  "Value": "'O ano está à frente do anterior?'"
                 }
               }
             },
@@ -248,7 +309,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Empenhado no ano por ação orçamentária'"
+                  "Value": "'Empenhado acumulado de janeiro a cada mês'"
                 }
               }
             },

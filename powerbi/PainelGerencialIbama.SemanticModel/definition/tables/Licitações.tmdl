@@ -209,6 +209,14 @@ table 'Licitações'
 
 		annotation SummarizationSetBy = Automatic
 
+	column objeto_resumo
+		dataType: string
+		lineageTag: 2e009d93-be6a-597c-823e-e480f155eeea
+		summarizeBy: none
+		sourceColumn: objeto_resumo
+
+		annotation SummarizationSetBy = Automatic
+
 	partition 'Licitações' = m
 		mode: import
 		source =
@@ -216,8 +224,9 @@ table 'Licitações'
 				    Fonte = Csv.Document(Web.Contents("https://raw.githubusercontent.com/SilencedTunic/painel-gerencial-ibama/dados/licitacoes/contratacoes_14133.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
 				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
 				    SemVazio = Table.TransformColumns(Cabecalho, List.Transform(Table.ColumnNames(Cabecalho), (c) => {c, each if _ = "" then null else _})),
-				    Tipos = Table.TransformColumnTypes(SemVazio, {{"numero_controle_pncp", type text}, {"ano", Int64.Type}, {"cnpj", type text}, {"codigo_uasg", type text}, {"nome_uasg", type text}, {"uf", type text}, {"municipio", type text}, {"codigo_modalidade", Int64.Type}, {"modalidade", type text}, {"contratacao_direta", type logical}, {"modo_disputa", type text}, {"amparo_legal", type text}, {"srp", type logical}, {"numero_compra", type text}, {"processo", type text}, {"objeto", type text}, {"situacao", type text}, {"existe_resultado", type logical}, {"orcamento_sigiloso", type text}, {"data_publicacao", type date}, {"data_abertura_propostas", type date}, {"data_encerramento_propostas", type date}, {"data_atualizacao", type date}, {"valor_estimado", type number}, {"valor_homologado", type number}}, "en-US")
+				    Tipos = Table.TransformColumnTypes(SemVazio, {{"numero_controle_pncp", type text}, {"ano", Int64.Type}, {"cnpj", type text}, {"codigo_uasg", type text}, {"nome_uasg", type text}, {"uf", type text}, {"municipio", type text}, {"codigo_modalidade", Int64.Type}, {"modalidade", type text}, {"contratacao_direta", type logical}, {"modo_disputa", type text}, {"amparo_legal", type text}, {"srp", type logical}, {"numero_compra", type text}, {"processo", type text}, {"objeto", type text}, {"situacao", type text}, {"existe_resultado", type logical}, {"orcamento_sigiloso", type text}, {"data_publicacao", type date}, {"data_abertura_propostas", type date}, {"data_encerramento_propostas", type date}, {"data_atualizacao", type date}, {"valor_estimado", type number}, {"valor_homologado", type number}}, "en-US"),
+				    D0 = Table.AddColumn(Tipos, "objeto_resumo", each if [objeto] = null then null else if Text.Length([objeto]) <= 240 then [objeto] else Text.BeforeDelimiter(Text.Start([objeto], 240), " ", {0, RelativePosition.FromEnd}) & "…", type text)
 				in
-				    Tipos
+				    D0
 
 	annotation PBI_ResultType = Table

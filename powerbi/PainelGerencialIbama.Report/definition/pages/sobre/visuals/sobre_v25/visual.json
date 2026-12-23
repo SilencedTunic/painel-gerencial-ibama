@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "sobre_v25",
   "position": {
-    "x": 756,
-    "y": 74,
+    "x": 236,
+    "y": 82,
     "z": 25000,
-    "height": 610,
+    "height": 590,
     "width": 508,
     "tabOrder": 25000
   },
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Pessoas",
+                    "value": "O que é",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",
@@ -32,7 +32,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Arquivo mensal de servidores (SIAPE). Cada pessoa conta uma vez. A UF é a da unidade (o SIAPE põe brigadas de outros estados no DF). Remuneração só somada por categoria, sem UF nem unidade.",
+                    "value": "Painel experimental da Assessoria da Presidência do Ibama, feito só com dados públicos. Não substitui as fontes oficiais.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9.5pt",
@@ -56,7 +56,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Contratos, licitações e PCA",
+                    "value": "Atualização",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",
@@ -69,7 +69,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Contratos com vigência até hoje ou depois, sem empenhos com força de contrato; contratações publicadas no PNCP pela Lei 14.133 desde 2023; itens do PCA do ano corrente e dos dois seguintes.",
+                    "value": "Todo dia às 5h (horário de Brasília), por scripts em Python no GitHub Actions, sem interpretação humana ou de inteligência artificial. Cada página mostra até quando vai o dado de origem.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9.5pt",
@@ -93,7 +93,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Viagens",
+                    "value": "Filtros",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",
@@ -106,7 +106,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Viagens a serviço (SCDP) com o Ibama como órgão solicitante. Em 2019 a origem não informa urgência.",
+                    "value": "Ano, mês, região, UF, tipo de unidade e área valem para todas as páginas. Sem filtro de período, cada indicador usa o dado mais recente; \"no ano\" soma de janeiro até o último mês disponível e a variação compara com o mesmo período do ano anterior.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9.5pt",
@@ -130,7 +130,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Dados pessoais",
+                    "value": "Recorte",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",
@@ -143,7 +143,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Nenhum nome ou CPF de servidor é publicado. Fornecedor pessoa física aparece como \"Pessoa física\", com CPF mascarado.",
+                    "value": "Só o Ibama, com Sede e Superintendências (CNPJ raiz 03659166; órgão SIAFI e SIASG 20701; órgão SIAPE 40701; Siorg 1812).",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9.5pt",
@@ -167,7 +167,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Código e dados",
+                    "value": "Área",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",
@@ -180,7 +180,44 @@
               {
                 "textRuns": [
                   {
-                    "value": "github.com/SilencedTunic/painel-gerencial-ibama (dados no branch \"dados\").",
+                    "value": "É aproximada. Compras, contratos, execução e viagens só distinguem Sede e Superintendências (as diretorias não têm unidade gestora própria). Em pessoas, a área sai do nome da unidade no SIAPE (cerca de 3% \"Não identificada\"); brigadas contam na Dipro, por causa do Prevfogo.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "9.5pt",
+                      "color": "#595959"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "5pt",
+                      "color": "#1F1A17"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Orçamento",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10pt",
+                      "color": "#16316F",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Execução mensal desde 2014 (empenhado, liquidado, pago e restos a pagar) pelo Portal da Transparência. Dotação e percentuais são do Ibama inteiro. Valores a preços de hoje pelo IPCA.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9.5pt",

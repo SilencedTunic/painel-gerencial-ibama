@@ -3,14 +3,14 @@
   "name": "pessoas_v59",
   "position": {
     "x": 236,
-    "y": 444,
+    "y": 540,
     "z": 59000,
-    "height": 242,
-    "width": 248,
+    "height": 310,
+    "width": 508,
     "tabOrder": 59000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "UF"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "uf"
+                  "Property": "mes_ref"
                 }
               },
-              "queryRef": "UF.uf",
-              "nativeQueryRef": "uf"
+              "queryRef": "Calendário.mes_ref",
+              "nativeQueryRef": "mes_ref"
             }
           ]
         },
@@ -41,11 +41,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Pessoas no Ibama"
+                  "Property": "Brigadistas (mês)"
                 }
               },
-              "queryRef": "Medidas.Pessoas no Ibama",
-              "nativeQueryRef": "Pessoas no Ibama"
+              "queryRef": "Medidas.Brigadistas (mês)",
+              "nativeQueryRef": "Brigadistas (mês)"
             }
           ]
         }
@@ -54,16 +54,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Medidas"
+                    "Entity": "Calendário"
                   }
                 },
-                "Property": "Pessoas no Ibama"
+                "Property": "mes_ref"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ],
         "isDefaultSort": false
@@ -76,7 +76,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -98,10 +98,10 @@
                 }
               }
             },
-            "labelPosition": {
+            "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "'OutsideEnd'"
+                  "Value": "1D"
                 }
               }
             }
@@ -128,6 +128,26 @@
           }
         }
       ],
+      "valueAxis": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
       "dataPoint": [
         {
           "properties": {
@@ -136,7 +156,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#16316F'"
+                      "Value": "'#9E441D'"
                     }
                   }
                 }
@@ -144,17 +164,37 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Pessoas no Ibama"
+            "metadata": "Medidas.Brigadistas (mês)"
           }
         }
       ],
       "categoryAxis": [
         {
           "properties": {
-            "maxMarginFactor": {
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "40D"
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -176,7 +216,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Onde estão?'"
+                  "Value": "'Quando a brigada cresce?'"
                 }
               }
             },
@@ -221,7 +261,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Em exercício por UF da unidade'"
+                  "Value": "'Brigadistas temporários por mês (sazonalidade do fogo)'"
                 }
               }
             },

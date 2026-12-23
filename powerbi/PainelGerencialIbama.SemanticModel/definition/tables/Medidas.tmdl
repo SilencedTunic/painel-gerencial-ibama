@@ -7,7 +7,7 @@ table Medidas
 	measure 'Fontes em dia' = FORMAT(CALCULATE(COUNTROWS(Fontes), Fontes[situacao] = "atualizado"), "0") & " de " & FORMAT(COUNTROWS(Fontes), "0") & " fontes atualizadas"
 		lineageTag: dbb5d067-0a26-55f2-adf7-e109eb4916f5
 
-	measure 'Período' = IF(ISFILTERED('Calendário'[ano]) || ISFILTERED('Calendário'[mes_nome]), "Período filtrado: " & CONCATENATEX(VALUES('Calendário'[ano]), 'Calendário'[ano], ", ", 'Calendário'[ano], ASC), "Sem filtro de período: dados mais recentes")
+	measure 'Período' = IF(ISFILTERED('Calendário'[ano]) || ISFILTERED('Calendário'[mes_nome]), "Período filtrado: " & CONCATENATEX(VALUES('Calendário'[ano]), 'Calendário'[ano], ", ", 'Calendário'[ano], ASC), BLANK())
 		lineageTag: f706d9e0-7c85-5488-8492-fd40d2a16c43
 
 	measure 'Origem orcamento' = "Dado de origem até " & CALCULATE(MAX(Fontes[referencia]), Fontes[fonte] = "orcamento")
@@ -33,6 +33,9 @@ table Medidas
 
 	measure 'Origem siorg' = "Dado de origem até " & CALCULATE(MAX(Fontes[referencia]), Fontes[fonte] = "siorg")
 		lineageTag: 03a94f6b-523d-56c6-83ea-2cb51a28bdf4
+
+	measure 'Origem receitas' = "Dado de origem até " & CALCULATE(MAX(Fontes[referencia]), Fontes[fonte] = "receitas")
+		lineageTag: 2252129e-27a5-57ba-9198-9d9a94d2ecb5
 
 	measure 'Ref execução' = CALCULATE(MAX('Execução'[competencia]), ALLSELECTED())
 		formatString: mmm/yyyy
@@ -236,7 +239,7 @@ table Medidas
 		formatString: #,0
 		lineageTag: e1b87b8d-76fc-53ec-9ecc-b65ad822aaf5
 
-	measure 'Pessoas no Ibama (mês)' = CALCULATE([Pessoas (soma)], Pessoas[em_exercicio_no_ibama] = "Sim")
+	measure 'Pessoas no Ibama (mês)' = CALCULATE([Pessoas (soma)], KEEPFILTERS(Pessoas[em_exercicio_no_ibama] = "Sim"))
 		formatString: #,0
 		lineageTag: 1e73b197-e0a9-5d57-a4f0-c65be7bff755
 
@@ -261,7 +264,7 @@ table Medidas
 		formatString: #,0
 		lineageTag: 32d15be1-238a-590e-9db3-bedda1ebbc57
 
-	measure 'Efetivos (mês)' = CALCULATE([Pessoas (soma)], Pessoas[categoria] = "Efetivo")
+	measure 'Efetivos (mês)' = CALCULATE([Pessoas (soma)], KEEPFILTERS(Pessoas[categoria] = "Efetivo"))
 		formatString: #,0
 		lineageTag: 6e1641a3-8656-587f-a02a-eddafa08bd33
 
@@ -286,7 +289,7 @@ table Medidas
 		formatString: #,0
 		lineageTag: d4f428a9-6a87-50b7-a593-81037bc7d139
 
-	measure 'Brigadistas (mês)' = CALCULATE([Pessoas (soma)], Pessoas[categoria] = "Temporário: brigadista")
+	measure 'Brigadistas (mês)' = CALCULATE([Pessoas (soma)], KEEPFILTERS(Pessoas[categoria] = "Temporário: brigadista"))
 		formatString: #,0
 		lineageTag: 15a8043b-468f-518d-9de5-880722a5f1de
 
@@ -311,7 +314,7 @@ table Medidas
 		formatString: #,0
 		lineageTag: 9adb0604-41ac-5fb6-a169-442b193e6ce9
 
-	measure 'Requisitados (mês)' = CALCULATE([Pessoas (soma)], Pessoas[categoria] = "Requisitado ou em exercício vindo de outro órgão")
+	measure 'Requisitados (mês)' = CALCULATE([Pessoas (soma)], KEEPFILTERS(Pessoas[categoria] = "Requisitado ou em exercício vindo de outro órgão"))
 		formatString: #,0
 		lineageTag: 9ef7c38c-327e-52c9-8a2a-6c104289ebbb
 
@@ -336,7 +339,7 @@ table Medidas
 		formatString: #,0
 		lineageTag: 58b071d9-e5b3-5e07-99cb-faa60acbf708
 
-	measure 'Cedidos (mês)' = CALCULATE([Pessoas (soma)], Pessoas[categoria] = "Cedido a outro órgão")
+	measure 'Cedidos (mês)' = CALCULATE([Pessoas (soma)], KEEPFILTERS(Pessoas[categoria] = "Cedido a outro órgão"))
 		formatString: #,0
 		lineageTag: 3924bb07-addf-5616-bbb3-ce92f56436e5
 
@@ -361,7 +364,7 @@ table Medidas
 		formatString: #,0
 		lineageTag: 5274bc94-5e21-5321-88ac-98bffc79b21d
 
-	measure 'Com função (mês)' = CALCULATE([Pessoas (soma)], Pessoas[em_exercicio_no_ibama] = "Sim", Pessoas[tipo_funcao] <> "Sem função")
+	measure 'Com função (mês)' = CALCULATE([Pessoas (soma)], KEEPFILTERS(Pessoas[em_exercicio_no_ibama] = "Sim"), KEEPFILTERS(Pessoas[tipo_funcao] <> "Sem função"))
 		formatString: #,0
 		lineageTag: 912a5a2b-d7ff-5960-9e47-311f05dd4dac
 
@@ -472,7 +475,7 @@ table Medidas
 		formatString: "R$" #,0
 		lineageTag: ed18c43a-3d0d-50f5-a328-853308ccecdf
 
-	measure 'Contratos por ano de início' = CALCULATE(COUNTROWS(Contratos), USERELATIONSHIP(Contratos[vigencia_inicio], 'Calendário'[data]), Contratos[eh_empenho] = FALSE())
+	measure 'Contratos por ano de início' = IF(NOT ISBLANK(SELECTEDVALUE('Calendário'[ano])), CALCULATE(COUNTROWS(Contratos), USERELATIONSHIP(Contratos[vigencia_inicio], 'Calendário'[data]), Contratos[eh_empenho] = FALSE()))
 		formatString: #,0
 		lineageTag: e4fcf47a-40a5-5a55-948a-8752356569d1
 
@@ -495,7 +498,7 @@ table Medidas
 		formatString: #,0
 		lineageTag: e0b02264-ac54-5382-9711-c2ff693e21c5
 
-	measure 'Contratações diretas (período)' = CALCULATE(COUNTROWS('Licitações'), 'Licitações'[contratacao_direta] = TRUE())
+	measure 'Contratações diretas (período)' = CALCULATE(COUNTROWS('Licitações'), KEEPFILTERS('Licitações'[contratacao_direta] = TRUE()))
 		formatString: #,0
 		lineageTag: 4f450b9c-e789-5e59-8fea-8d9de640e21a
 
@@ -720,11 +723,11 @@ table Medidas
 	measure 'Var Gasto com viagens (cor)' = VAR a = [Gasto com viagens no ano] VAR b = [Gasto com viagens no ano anterior] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "#595959", IF(v >= 0, "#9E441D", "#16316F"))
 		lineageTag: 85f2c25a-6489-5050-aaf1-bffaab98156c
 
-	measure '% urgentes (período)' = DIVIDE(CALCULATE([Viagens (mês)], Viagens[urgente] = "Sim"), CALCULATE([Viagens (mês)], Viagens[urgente] IN {"Sim", "Não"}))
+	measure '% urgentes (período)' = DIVIDE(CALCULATE([Viagens (mês)], KEEPFILTERS(Viagens[urgente] = "Sim")), CALCULATE([Viagens (mês)], KEEPFILTERS(Viagens[urgente] IN {"Sim", "Não"})))
 		formatString: 0.0%
 		lineageTag: a93d4bbf-b257-5a52-8828-df7219b934fc
 
-	measure '% passagem até 10 dias (período)' = DIVIDE(CALCULATE([Viagens (mês)], Viagens[antecedencia_passagem] IN {"1. até 5 dias", "2. 6 a 10 dias"}), CALCULATE([Viagens (mês)], Viagens[antecedencia_passagem] IN {"1. até 5 dias", "2. 6 a 10 dias", "3. 11 a 20 dias", "4. 21 a 30 dias", "5. mais de 30 dias"}))
+	measure '% passagem até 10 dias (período)' = DIVIDE(CALCULATE([Viagens (mês)], KEEPFILTERS(Viagens[antecedencia_passagem] IN {"1. até 5 dias", "2. 6 a 10 dias"})), CALCULATE([Viagens (mês)], KEEPFILTERS(Viagens[antecedencia_passagem] IN {"1. até 5 dias", "2. 6 a 10 dias", "3. 11 a 20 dias", "4. 21 a 30 dias", "5. mais de 30 dias"})))
 		formatString: 0.0%
 		lineageTag: f2c35169-3ae2-596a-900b-02902db96760
 
@@ -774,6 +777,10 @@ table Medidas
 		formatString: #,0
 		lineageTag: 67c8e263-5d8f-56db-a899-abc66f4d00f4
 
+	measure 'Viagens ao destino (10 maiores)' = IF(RANKX(ALLSELECTED(Destinos[cidade]), [Viagens ao destino]) <= 10, [Viagens ao destino])
+		formatString: #,0
+		lineageTag: 9bd0d124-915a-5530-a8d9-56a5e3d18058
+
 	measure Unidades = COUNTROWS(Estrutura)
 		formatString: #,0
 		lineageTag: 74c2e758-031e-55ac-b840-02efa9863534
@@ -805,25 +812,152 @@ table Medidas
 	measure 'Sem alterações' = IF(COUNTROWS('Alterações na estrutura') = 0, "Nenhuma alteração detectada desde o primeiro retrato (22/12/2026). As mudanças aparecem aqui quando o Siorg muda.", "")
 		lineageTag: bb679637-b399-5642-825c-335fa5c6c6fa
 
-	measure 'Subtítulo visão' = "Coleta de " & [Coleta em] & " · " & [Fontes em dia] & " · " & [Período]
+	measure 'Ref arrecadação' = CALCULATE(MAX('Arrecadação'[competencia]), ALLSELECTED())
+		formatString: mmm/yyyy
+		lineageTag: ca0c84eb-b81d-5f0c-86aa-3dbfb8515396
+
+	measure 'Arrecadado (mês)' = CALCULATE(SUM('Arrecadação'[realizado]))
+		formatString: "R$" #,0
+		lineageTag: e4cfd707-ef2c-581a-9be2-937531f9ec8b
+
+	measure 'Arrecadado no ano' = VAR d = [Ref arrecadação] RETURN CALCULATE([Arrecadado (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0))
+		formatString: "R$" #,0
+		lineageTag: a7535d0b-e830-5a1c-9f4b-efd97f4b5ff4
+
+	measure 'Multas (mês)' = CALCULATE(SUM('Arrecadação'[realizado]), KEEPFILTERS('Arrecadação'[grupo] IN {"Multas ambientais", "Multas (legislação específica)"}))
+		formatString: "R$" #,0
+		lineageTag: 5875bd63-32d2-5e1b-a00d-69dee5cca67e
+
+	measure 'Multas arrecadado no ano' = VAR d = [Ref arrecadação] RETURN CALCULATE([Multas (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0))
+		formatString: "R$" #,0
+		lineageTag: 48d4f1ff-1032-5d75-a306-219519d8ed83
+
+	measure 'TCFA (mês)' = CALCULATE(SUM('Arrecadação'[realizado]), KEEPFILTERS('Arrecadação'[grupo] = "TCFA"))
+		formatString: "R$" #,0
+		lineageTag: 95157820-0d83-58e5-8065-ee32cb0c5e77
+
+	measure 'TCFA arrecadado no ano' = VAR d = [Ref arrecadação] RETURN CALCULATE([TCFA (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0))
+		formatString: "R$" #,0
+		lineageTag: 4d394daa-e359-5757-9cc2-deea1fcc1ebf
+
+	measure 'Arrecadado no ano (ano anterior)' = VAR d = [Ref arrecadação] RETURN CALCULATE([Arrecadado (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(EDATE(d, -12), 0))
+		formatString: "R$" #,0
+		lineageTag: 29147979-e64a-5fd7-94f0-7d026c41c921
+
+	measure 'Arrecadado no ano (texto)' = VAR v = [Arrecadado no ano] RETURN IF(ISBLANK(v), "sem dado", "R$ " & IF(ABS(v) >= 1E9, FORMAT(v / 1E9, "#,0.00", "pt-BR") & " bi", IF(ABS(v) >= 1E6, FORMAT(v / 1E6, "#,0.0", "pt-BR") & " mi", IF(ABS(v) >= 1E3, FORMAT(v / 1E3, "#,0.0", "pt-BR") & " mil", FORMAT(v, "#,0", "pt-BR")))))
+		lineageTag: da89d5b0-edbf-51ac-aa1b-97df706fea6d
+
+	measure 'Var Arrecadado no ano (texto)' = VAR a = [Arrecadado no ano] VAR b = [Arrecadado no ano (ano anterior)] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " sobre o ano anterior")
+		lineageTag: fa3523be-0927-5329-9c89-9f73a8ede4ec
+
+	measure 'Var Arrecadado no ano (cor)' = VAR a = [Arrecadado no ano] VAR b = [Arrecadado no ano (ano anterior)] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "#595959", IF(v >= 0, "#595959", "#595959"))
+		lineageTag: 305f7f98-c34f-5bb7-a0e5-ac612a348813
+
+	measure 'Arrecadado (12 meses)' = VAR u = [Ref arrecadação] VAR d = MAX('Calendário'[mes_ref]) RETURN IF(d > EDATE(u, -12) && d <= u, [Arrecadado (mês)])
+		formatString: "R$" #,0
+		lineageTag: 4c7f1c4c-32df-5c49-bc1d-15de0bef5bd4
+
+	measure 'Multas arrecadado no ano (ano anterior)' = VAR d = [Ref arrecadação] RETURN CALCULATE([Multas (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(EDATE(d, -12), 0))
+		formatString: "R$" #,0
+		lineageTag: 0497a69b-f226-5248-aaea-5808cdb9b292
+
+	measure 'Multas arrecadado no ano (texto)' = VAR v = [Multas arrecadado no ano] RETURN IF(ISBLANK(v), "sem dado", "R$ " & IF(ABS(v) >= 1E9, FORMAT(v / 1E9, "#,0.00", "pt-BR") & " bi", IF(ABS(v) >= 1E6, FORMAT(v / 1E6, "#,0.0", "pt-BR") & " mi", IF(ABS(v) >= 1E3, FORMAT(v / 1E3, "#,0.0", "pt-BR") & " mil", FORMAT(v, "#,0", "pt-BR")))))
+		lineageTag: d3041e20-8329-5b0b-8e92-a6478aa57fc4
+
+	measure 'Var Multas arrecadado no ano (texto)' = VAR a = [Multas arrecadado no ano] VAR b = [Multas arrecadado no ano (ano anterior)] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " sobre o ano anterior")
+		lineageTag: 191473b6-f6d6-5f1b-86e2-78fc7919f6fc
+
+	measure 'Var Multas arrecadado no ano (cor)' = VAR a = [Multas arrecadado no ano] VAR b = [Multas arrecadado no ano (ano anterior)] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "#595959", IF(v >= 0, "#595959", "#595959"))
+		lineageTag: 519c2676-5c1f-5949-b40c-ad3381d489c7
+
+	measure 'Multas (12 meses)' = VAR u = [Ref arrecadação] VAR d = MAX('Calendário'[mes_ref]) RETURN IF(d > EDATE(u, -12) && d <= u, [Multas (mês)])
+		formatString: "R$" #,0
+		lineageTag: f0cf1dcb-76b1-5a2c-b92a-19e8ebce4591
+
+	measure 'TCFA arrecadado no ano (ano anterior)' = VAR d = [Ref arrecadação] RETURN CALCULATE([TCFA (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(EDATE(d, -12), 0))
+		formatString: "R$" #,0
+		lineageTag: 86a35181-8b88-5b11-a9d7-50dbdf538d52
+
+	measure 'TCFA arrecadado no ano (texto)' = VAR v = [TCFA arrecadado no ano] RETURN IF(ISBLANK(v), "sem dado", "R$ " & IF(ABS(v) >= 1E9, FORMAT(v / 1E9, "#,0.00", "pt-BR") & " bi", IF(ABS(v) >= 1E6, FORMAT(v / 1E6, "#,0.0", "pt-BR") & " mi", IF(ABS(v) >= 1E3, FORMAT(v / 1E3, "#,0.0", "pt-BR") & " mil", FORMAT(v, "#,0", "pt-BR")))))
+		lineageTag: 364e6eef-408d-5aec-b6fb-d0d84fcc9916
+
+	measure 'Var TCFA arrecadado no ano (texto)' = VAR a = [TCFA arrecadado no ano] VAR b = [TCFA arrecadado no ano (ano anterior)] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " sobre o ano anterior")
+		lineageTag: f7eaf9e6-b1c9-519e-88bf-794c834e8039
+
+	measure 'Var TCFA arrecadado no ano (cor)' = VAR a = [TCFA arrecadado no ano] VAR b = [TCFA arrecadado no ano (ano anterior)] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "#595959", IF(v >= 0, "#595959", "#595959"))
+		lineageTag: 5e48ca71-637f-56c0-86ba-d9fa24693fdf
+
+	measure 'TCFA (12 meses)' = VAR u = [Ref arrecadação] VAR d = MAX('Calendário'[mes_ref]) RETURN IF(d > EDATE(u, -12) && d <= u, [TCFA (mês)])
+		formatString: "R$" #,0
+		lineageTag: 31c95585-5705-581d-828e-fc1573aaa2f5
+
+	measure 'Arrecadado (mês, desde 2016)' = IF(MAX('Calendário'[ano]) >= 2016, [Arrecadado (mês)])
+		formatString: "R$" #,0
+		lineageTag: f38bc518-3306-5618-93ce-67e656865c0d
+
+	measure 'Previsto no ano' = VAR a = YEAR([Ref arrecadação]) RETURN CALCULATE(SUM('Arrecadação'[previsto]), REMOVEFILTERS('Calendário'), 'Arrecadação'[ano] = a)
+		formatString: "R$" #,0
+		lineageTag: 3ce40ac9-3c83-5b7f-b38e-9aa07a3189e2
+
+	measure 'Previsto (período)' = SUM('Arrecadação'[previsto])
+		formatString: "R$" #,0
+		lineageTag: 3467451e-6e4b-5a34-91d6-7a101ab178f7
+
+	measure 'Arrecadado (período)' = SUM('Arrecadação'[realizado])
+		formatString: "R$" #,0
+		lineageTag: 3530a6ec-2b72-59cc-a90a-3317c40ce256
+
+	measure 'Arrecadado (a preços de hoje)' = SUM('Arrecadação'[realizado_real])
+		formatString: "R$" #,0
+		lineageTag: 4a4b96d2-7686-5c20-9598-eb91dcd27d6d
+
+	measure '% da previsão' = DIVIDE([Arrecadado no ano], [Previsto no ano])
+		formatString: 0.0%
+		lineageTag: adaeacc3-70eb-52d3-bfbf-0c43ae9158eb
+
+	measure '% da previsão (ano anterior)' = VAR a = YEAR([Ref arrecadação]) - 1 RETURN DIVIDE([Arrecadado no ano (ano anterior)], CALCULATE(SUM('Arrecadação'[previsto]), REMOVEFILTERS('Calendário'), 'Arrecadação'[ano] = a))
+		formatString: 0.0%
+		lineageTag: b1eb2968-1513-519e-a7a3-71a9bb6419ef
+
+	measure '% da previsão (texto)' = VAR v = [% da previsão] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "0.0%", "pt-BR"))
+		lineageTag: f2dd2969-4727-5c56-a9c4-bd4e5c7bee77
+
+	measure 'Var % da previsão (texto)' = VAR a = [% da previsão] VAR b = [% da previsão (ano anterior)] VAR v = a - b RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v) * 100, "0.0", "pt-BR") & " p.p." & " sobre o ano anterior")
+		lineageTag: 42866da3-7c15-5700-8fc5-714e9aa61476
+
+	measure 'Var % da previsão (cor)' = VAR a = [% da previsão] VAR b = [% da previsão (ano anterior)] VAR v = a - b RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "#595959", IF(v >= 0, "#16316F", "#9E441D"))
+		lineageTag: 8dcf3024-65b3-54e1-99ec-0e72a9712e60
+
+	measure 'Arrecadado acumulado (ano de referência)' = VAR u = [Ref arrecadação] VAR a = YEAR(u) - 0 VAR mm = MAX('Calendário'[mes]) RETURN IF(a = YEAR(u) && mm > MONTH(u), BLANK(), CALCULATE([Arrecadado (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[ano] = a, 'Calendário'[mes] <= mm))
+		formatString: "R$" #,0
+		lineageTag: 24d08b22-fdf6-5b1d-9638-f702e25edb00
+
+	measure 'Arrecadado acumulado (ano anterior)' = VAR u = [Ref arrecadação] VAR a = YEAR(u) - 1 VAR mm = MAX('Calendário'[mes]) RETURN (CALCULATE([Arrecadado (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[ano] = a, 'Calendário'[mes] <= mm))
+		formatString: "R$" #,0
+		lineageTag: efd241a0-c560-553e-81e1-875bdc2fa31e
+
+	measure 'Subtítulo visão' = "Coleta de " & [Coleta em] & " · " & [Fontes em dia] & IF(LEN([Período]) > 0, " · " & [Período])
 		lineageTag: 735fc2d1-00a7-5949-b721-3b1b57a8c011
 
-	measure 'Subtítulo orçamento' = "Execução de " & FORMAT([Ref execução], "mmm/yyyy", "pt-BR") & " (órgão 20701)" & " · " & [Origem orcamento_mensal] & " · " & [Período]
+	measure 'Subtítulo arrecadação' = "Receitas próprias do Ibama até " & FORMAT([Ref arrecadação], "mmm/yyyy", "pt-BR") & " · " & [Origem receitas] & IF(LEN([Período]) > 0, " · " & [Período])
+		lineageTag: 96ba0946-ae6a-540b-be9d-c56e7211b8d9
+
+	measure 'Subtítulo orçamento' = "Execução de " & FORMAT([Ref execução], "mmm/yyyy", "pt-BR") & " (órgão 20701)" & " · " & [Origem orcamento_mensal] & IF(LEN([Período]) > 0, " · " & [Período])
 		lineageTag: 21a4fe8d-eef9-51fd-88ae-632e66d7fff2
 
-	measure 'Subtítulo pessoas' = "Mês de referência " & FORMAT([Ref pessoas], "mmm/yyyy", "pt-BR") & " (SIAPE, órgão 40701)" & " · " & [Período]
+	measure 'Subtítulo pessoas' = "Mês de referência " & FORMAT([Ref pessoas], "mmm/yyyy", "pt-BR") & " (SIAPE, órgão 40701)" & IF(LEN([Período]) > 0, " · " & [Período])
 		lineageTag: 9f2367e4-50a4-569a-a7cc-f79d6efd0b67
 
 	measure 'Subtítulo contratos' = "Contratos vigentes hoje, Sede e Superintendências" & " · " & [Origem contratos]
 		lineageTag: 1989daa1-7b7d-5c5e-a856-cd23d9d9652d
 
-	measure 'Subtítulo licitações' = "Contratações da Lei 14.133 publicadas no PNCP" & " · " & [Origem licitacoes] & " · " & [Período]
+	measure 'Subtítulo licitações' = "Contratações da Lei 14.133 publicadas no PNCP" & " · " & [Origem licitacoes] & IF(LEN([Período]) > 0, " · " & [Período])
 		lineageTag: 414d4cd6-25c0-5315-8284-bb2e2fd00f34
 
 	measure 'Subtítulo pca' = "Plano de Contratações Anual de " & [Ano do PCA] & " · " & [Origem pca]
 		lineageTag: cc4376f4-c8c0-5889-9325-51d0daef7ecb
 
-	measure 'Subtítulo viagens' = "Viagens a serviço (SCDP) até " & FORMAT([Ref viagens], "mmm/yyyy", "pt-BR") & " · " & [Origem viagens] & " · " & [Período]
+	measure 'Subtítulo viagens' = "Viagens a serviço (SCDP) até " & FORMAT([Ref viagens], "mmm/yyyy", "pt-BR") & " · " & [Origem viagens] & IF(LEN([Período]) > 0, " · " & [Período])
 		lineageTag: fdaaff8b-f23b-5052-8df5-f20aa33eff95
 
 	measure 'Subtítulo estrutura' = "Estrutura vigente no Siorg (unidade 1812)" & " · " & [Origem siorg]

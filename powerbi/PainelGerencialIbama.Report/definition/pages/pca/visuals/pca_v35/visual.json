@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "pca_v35",
   "position": {
-    "x": 843,
-    "y": 190,
+    "x": 236,
+    "y": 198,
     "z": 35000,
-    "height": 242,
-    "width": 421,
+    "height": 310,
+    "width": 1028,
     "tabOrder": 35000
   },
   "visual": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "PCA"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "ano_pca"
+                  "Property": "mes_ano"
                 }
               },
-              "queryRef": "PCA.ano_pca",
-              "nativeQueryRef": "ano_pca"
+              "queryRef": "Calendário.mes_ano",
+              "nativeQueryRef": "mes_ano"
             }
           ]
         },
@@ -41,11 +41,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Valor planejado (todos os anos)"
+                  "Property": "Valor planejado (período)"
                 }
               },
-              "queryRef": "Medidas.Valor planejado (todos os anos)",
-              "nativeQueryRef": "Valor planejado (todos os anos)"
+              "queryRef": "Medidas.Valor planejado (período)",
+              "nativeQueryRef": "Valor planejado (período)"
             }
           ]
         }
@@ -57,10 +57,10 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "PCA"
+                    "Entity": "Calendário"
                   }
                 },
-                "Property": "ano_pca"
+                "Property": "mes_ano"
               }
             },
             "direction": "Ascending"
@@ -105,17 +105,35 @@
                 }
               }
             },
+            "enableBackground": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "backgroundColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backgroundTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
+                }
+              }
+            },
             "labelPrecision": {
               "expr": {
                 "Literal": {
                   "Value": "1D"
-                }
-              }
-            },
-            "labelPosition": {
-              "expr": {
-                "Literal": {
-                  "Value": "'OutsideEnd'"
                 }
               }
             }
@@ -151,6 +169,13 @@
                   "Value": "1000000.0D"
                 }
               }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
             }
           }
         }
@@ -171,7 +196,20 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Valor planejado (todos os anos)"
+            "metadata": "Medidas.Valor planejado (período)"
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
           }
         }
       ]
@@ -190,7 +228,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quanto se planeja por ano?'"
+                  "Value": "'Quando as contratações devem sair?'"
                 }
               }
             },
@@ -235,7 +273,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Valor total de cada PCA'"
+                  "Value": "'Valor planejado por mês previsto de formalização'"
                 }
               }
             },

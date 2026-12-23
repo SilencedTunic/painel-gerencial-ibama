@@ -7,7 +7,7 @@
 2. Todo campo e toda medida citados nos visuais existem no modelo.
 3. Toda relação liga colunas que existem; o lado "um" é a chave da dimensão.
 4. Toda referência DAX das medidas ([Medida], 'Tabela'[coluna]) existe.
-5. Nenhum visual sai da página (1280 x 720) e não há medidas com nome repetido.
+5. Nenhum visual sai da página (1280 de largura, altura do page.json) e não há medidas com nome repetido.
 
 O TMDL é conferido à parte por powerbi/validar_tmdl.ps1 (biblioteca do próprio Power BI Desktop).
 """
@@ -92,7 +92,9 @@ def validar_referencias(pasta: Path) -> list[str]:
             if tipo == "coluna" and prop not in colunas.get(ent, set()):
                 erros.append(f"{v.parent.name}: coluna inexistente {ent}[{prop}]")
         pos = doc["position"]
-        if pos["x"] < 0 or pos["y"] < 0 or pos["x"] + pos["width"] > 1280 or pos["y"] + pos["height"] > 720:
+        pagina = json.loads((v.parent.parent.parent / "page.json").read_text(encoding="utf-8"))
+        if (pos["x"] < 0 or pos["y"] < 0 or pos["x"] + pos["width"] > pagina["width"]
+                or pos["y"] + pos["height"] > pagina["height"]):
             erros.append(f"{v.parent.name}: fora da página {pos}")
     for de, cde, para, cpara, _ in RELACOES:
         for t, c in ((de, cde), (para, cpara)):

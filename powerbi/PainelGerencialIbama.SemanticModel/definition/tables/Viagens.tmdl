@@ -155,6 +155,15 @@ table Viagens
 
 		annotation SummarizationSetBy = Automatic
 
+	column antecedencia
+		dataType: string
+		lineageTag: 66e51935-4ff7-541d-bd58-6aa209ac16d6
+		summarizeBy: none
+		sourceColumn: antecedencia
+		sortByColumn: antecedencia_passagem
+
+		annotation SummarizationSetBy = Automatic
+
 	partition Viagens = m
 		mode: import
 		source =
@@ -163,8 +172,9 @@ table Viagens
 				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
 				    SemVazio = Table.TransformColumns(Cabecalho, List.Transform(Table.ColumnNames(Cabecalho), (c) => {c, each if _ = "" then null else _})),
 				    Tipos = Table.TransformColumnTypes(SemVazio, {{"ano", Int64.Type}, {"mes", Int64.Type}, {"codigo_ug", type text}, {"nome_ug", type text}, {"uf_unidade", type text}, {"situacao", type text}, {"urgente", type text}, {"ambito", type text}, {"grupo_cargo", type text}, {"antecedencia_passagem", type text}, {"viagens", Int64.Type}, {"qtde_diarias", type number}, {"valor_diarias", type number}, {"valor_passagens", type number}, {"valor_outros", type number}, {"valor_devolucao", type number}, {"valor_total", type number}}, "en-US"),
-				    D0 = Table.AddColumn(Tipos, "data_ref", each if [ano] = null or [mes] = null then null else #date([ano], [mes], 1), type date)
+				    D0 = Table.AddColumn(Tipos, "data_ref", each if [ano] = null or [mes] = null then null else #date([ano], [mes], 1), type date),
+				    D1 = Table.AddColumn(D0, "antecedencia", each if [antecedencia_passagem] = null then null else if Text.Contains([antecedencia_passagem], ". ") then Text.AfterDelimiter([antecedencia_passagem], ". ") else [antecedencia_passagem], type text)
 				in
-				    D0
+				    D1
 
 	annotation PBI_ResultType = Table

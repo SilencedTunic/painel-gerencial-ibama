@@ -8,7 +8,7 @@ O que sai:
 - PainelGerencialIbama.pbip: atalho que o Power BI Desktop abre;
 - PainelGerencialIbama.SemanticModel/: modelo em estrela em TMDL. Cada tabela lê um CSV do branch `dados` por URL
   literal (fonte de nuvem anônima: o Power BI Service agenda a atualização sem gateway);
-- PainelGerencialIbama.Report/: nove páginas em PBIR, com coluna lateral de navegação e filtros sincronizados.
+- PainelGerencialIbama.Report/: dez páginas em PBIR, com coluna lateral de navegação e filtros sincronizados.
 
 Não edite os arquivos gerados à mão: mude o gerador e gere de novo. Se o Desktop salvar por cima, traga o ajuste
 para o gerador. Sem IA no ciclo: isto só roda quando o painel muda, nunca na atualização diária.

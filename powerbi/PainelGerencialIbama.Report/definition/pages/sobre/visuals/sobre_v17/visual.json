@@ -3,7 +3,7 @@
   "name": "sobre_v17",
   "position": {
     "x": 12,
-    "y": 448,
+    "y": 418,
     "z": 17000,
     "height": 54,
     "width": 196,
@@ -20,15 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "UF"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "regiao"
+                  "Property": "mes_nome"
                 }
               },
-              "queryRef": "UF.regiao",
-              "nativeQueryRef": "regiao",
-              "displayName": "Região"
+              "queryRef": "Calendário.mes_nome",
+              "nativeQueryRef": "mes_nome",
+              "displayName": "Mês"
             }
           ]
         }
@@ -61,7 +61,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Região'"
+                  "Value": "'Mês'"
                 }
               }
             },
@@ -227,7 +227,7 @@
       ]
     },
     "syncGroup": {
-      "groupName": "global_regiao",
+      "groupName": "global_mes_nome",
       "fieldChanges": true,
       "filterChanges": true
     },

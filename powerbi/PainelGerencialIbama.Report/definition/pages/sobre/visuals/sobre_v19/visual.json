@@ -3,7 +3,7 @@
   "name": "sobre_v19",
   "position": {
     "x": 12,
-    "y": 560,
+    "y": 530,
     "z": 19000,
     "height": 54,
     "width": 196,
@@ -20,15 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Área"
+                      "Entity": "UF"
                     }
                   },
-                  "Property": "tipo_area"
+                  "Property": "uf"
                 }
               },
-              "queryRef": "Área.tipo_area",
-              "nativeQueryRef": "tipo_area",
-              "displayName": "Tipo de unidade"
+              "queryRef": "UF.uf",
+              "nativeQueryRef": "uf",
+              "displayName": "UF"
             }
           ]
         }
@@ -61,7 +61,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tipo de unidade'"
+                  "Value": "'UF'"
                 }
               }
             },
@@ -227,7 +227,7 @@
       ]
     },
     "syncGroup": {
-      "groupName": "global_tipo_area",
+      "groupName": "global_uf",
       "fieldChanges": true,
       "filterChanges": true
     },

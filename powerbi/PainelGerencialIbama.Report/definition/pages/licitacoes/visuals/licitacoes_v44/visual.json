@@ -3,14 +3,14 @@
   "name": "licitacoes_v44",
   "position": {
     "x": 236,
-    "y": 444,
+    "y": 540,
     "z": 44000,
-    "height": 242,
-    "width": 335,
+    "height": 310,
+    "width": 508,
     "tabOrder": 44000
   },
   "visual": {
-    "visualType": "lineChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -23,11 +23,11 @@
                       "Entity": "Calendário"
                     }
                   },
-                  "Property": "mes_ref"
+                  "Property": "trimestre_ano"
                 }
               },
-              "queryRef": "Calendário.mes_ref",
-              "nativeQueryRef": "mes_ref"
+              "queryRef": "Calendário.trimestre_ano",
+              "nativeQueryRef": "trimestre_ano"
             }
           ]
         },
@@ -41,25 +41,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Valor estimado (período)"
+                  "Property": "% contratação direta (período)"
                 }
               },
-              "queryRef": "Medidas.Valor estimado (período)",
-              "nativeQueryRef": "Valor estimado (período)"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Valor homologado (período)"
-                }
-              },
-              "queryRef": "Medidas.Valor homologado (período)",
-              "nativeQueryRef": "Valor homologado (período)"
+              "queryRef": "Medidas.% contratação direta (período)",
+              "nativeQueryRef": "% contratação direta (período)"
             }
           ]
         }
@@ -74,7 +60,7 @@
                     "Entity": "Calendário"
                   }
                 },
-                "Property": "mes_ref"
+                "Property": "trimestre_ano"
               }
             },
             "direction": "Ascending"
@@ -115,13 +101,6 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000.0D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
                   "Value": "1D"
                 }
               }
@@ -135,7 +114,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -155,7 +134,14 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000.0D"
+                  "Value": "1D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
                 }
               }
             }
@@ -178,42 +164,17 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Valor estimado (período)"
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#0093DD'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Valor homologado (período)"
+            "metadata": "Medidas.% contratação direta (período)"
           }
         }
       ],
-      "lineStyles": [
+      "categoryAxis": [
         {
           "properties": {
-            "strokeWidth": {
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "2D"
-                }
-              }
-            },
-            "showMarker": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
+                  "Value": "9D"
                 }
               }
             }
@@ -235,7 +196,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quanto se estima e quanto se homologa?'"
+                  "Value": "'A contratação direta está caindo?'"
                 }
               }
             },
@@ -280,7 +241,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Por mês de publicação'"
+                  "Value": "'Dispensa e inexigibilidade sobre o total, por trimestre'"
                 }
               }
             },

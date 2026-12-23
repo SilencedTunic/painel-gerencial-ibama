@@ -3,7 +3,7 @@
   "name": "pessoas_v16",
   "position": {
     "x": 12,
-    "y": 392,
+    "y": 362,
     "z": 16000,
     "height": 54,
     "width": 196,
@@ -23,12 +23,12 @@
                       "Entity": "Calendário"
                     }
                   },
-                  "Property": "mes_nome"
+                  "Property": "ano"
                 }
               },
-              "queryRef": "Calendário.mes_nome",
-              "nativeQueryRef": "mes_nome",
-              "displayName": "Mês"
+              "queryRef": "Calendário.ano",
+              "nativeQueryRef": "ano",
+              "displayName": "Ano"
             }
           ]
         }
@@ -61,7 +61,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Mês'"
+                  "Value": "'Ano'"
                 }
               }
             },
@@ -227,7 +227,7 @@
       ]
     },
     "syncGroup": {
-      "groupName": "global_mes_nome",
+      "groupName": "global_ano",
       "fieldChanges": true,
       "filterChanges": true
     },

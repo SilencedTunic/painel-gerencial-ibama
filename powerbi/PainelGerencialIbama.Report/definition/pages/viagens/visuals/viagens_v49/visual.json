@@ -3,17 +3,53 @@
   "name": "viagens_v49",
   "position": {
     "x": 236,
-    "y": 444,
+    "y": 540,
     "z": 49000,
-    "height": 242,
-    "width": 248,
+    "height": 310,
+    "width": 508,
     "tabOrder": 49000
   },
   "visual": {
-    "visualType": "columnChart",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
         "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Calendário"
+                    }
+                  },
+                  "Property": "mes_nome"
+                }
+              },
+              "queryRef": "Calendário.mes_nome",
+              "nativeQueryRef": "mes_nome"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Viagens (mês)"
+                }
+              },
+              "queryRef": "Medidas.Viagens (mês)",
+              "nativeQueryRef": "Viagens (mês)"
+            }
+          ]
+        },
+        "Series": {
           "projections": [
             {
               "field": {
@@ -30,40 +66,6 @@
               "nativeQueryRef": "ano"
             }
           ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Diárias (mês)"
-                }
-              },
-              "queryRef": "Medidas.Diárias (mês)",
-              "nativeQueryRef": "Diárias (mês)",
-              "displayName": "Diárias"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Passagens (mês)"
-                }
-              },
-              "queryRef": "Medidas.Passagens (mês)",
-              "nativeQueryRef": "Passagens (mês)",
-              "displayName": "Passagens"
-            }
-          ]
         }
       },
       "sortDefinition": {
@@ -76,7 +78,7 @@
                     "Entity": "Calendário"
                   }
                 },
-                "Property": "ano"
+                "Property": "mes_nome"
               }
             },
             "direction": "Ascending"
@@ -117,13 +119,6 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000.0D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
                   "Value": "1D"
                 }
               }
@@ -147,6 +142,13 @@
                   "Value": "'Top'"
                 }
               }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
             }
           }
         }
@@ -157,58 +159,47 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000.0D"
+                  "Value": "1D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
                 }
               }
             }
-          }
-        }
-      ],
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#16316F'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Diárias (mês)"
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#0093DD'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Passagens (mês)"
           }
         }
       ],
       "categoryAxis": [
         {
           "properties": {
-            "axisType": {
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "'Categorical'"
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -230,7 +221,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Com o que se gasta?'"
+                  "Value": "'Em que meses se viaja mais?'"
                 }
               }
             },
@@ -275,7 +266,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Diárias e passagens por ano'"
+                  "Value": "'Uma linha por ano'"
                 }
               }
             },

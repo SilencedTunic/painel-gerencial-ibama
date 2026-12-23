@@ -106,3 +106,7 @@ relationship 58bedbdc-7776-5333-be27-8db3f0384917
 relationship 0e40fe50-d3ac-51d2-b222-6b50b7ece57c
 	fromColumn: Destinos.data_ref
 	toColumn: 'Calendário'.data
+
+relationship 087ecea8-ac42-53f3-b25f-17d2ba901cf5
+	fromColumn: 'Arrecadação'.competencia
+	toColumn: 'Calendário'.data

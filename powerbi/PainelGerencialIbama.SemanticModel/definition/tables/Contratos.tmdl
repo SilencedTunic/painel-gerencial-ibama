@@ -242,6 +242,23 @@ table Contratos
 
 		annotation SummarizationSetBy = Automatic
 
+	column prazo_vencimento
+		dataType: string
+		lineageTag: e1d36b7e-7928-5a09-be19-15795d8abbd4
+		summarizeBy: none
+		sourceColumn: prazo_vencimento
+		sortByColumn: faixa_vencimento
+
+		annotation SummarizationSetBy = Automatic
+
+	column objeto_resumo
+		dataType: string
+		lineageTag: a64fedf3-5d57-5961-bee0-e0ab4dcdae3f
+		summarizeBy: none
+		sourceColumn: objeto_resumo
+
+		annotation SummarizationSetBy = Automatic
+
 	partition Contratos = m
 		mode: import
 		source =
@@ -249,8 +266,10 @@ table Contratos
 				    Fonte = Csv.Document(Web.Contents("https://raw.githubusercontent.com/SilencedTunic/painel-gerencial-ibama/dados/contratos/contratos_vigentes.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
 				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
 				    SemVazio = Table.TransformColumns(Cabecalho, List.Transform(Table.ColumnNames(Cabecalho), (c) => {c, each if _ = "" then null else _})),
-				    Tipos = Table.TransformColumnTypes(SemVazio, {{"id_contrato", type text}, {"codigo_ug", type text}, {"nome_ug", type text}, {"uf", type text}, {"numero_contrato", type text}, {"tipo", type text}, {"eh_empenho", type logical}, {"categoria", type text}, {"subcategoria", type text}, {"modalidade_compra", type text}, {"numero_compra", type text}, {"receita_despesa", type text}, {"fornecedor_ni", type text}, {"fornecedor_nome", type text}, {"fornecedor_pf", type logical}, {"processo", type text}, {"objeto", type text}, {"vigencia_inicio", type date}, {"vigencia_fim", type date}, {"ano_assinatura", Int64.Type}, {"dias_para_vencer", Int64.Type}, {"faixa_vencimento", type text}, {"valor_global", type number}, {"numero_parcelas", Int64.Type}, {"valor_parcela", type number}, {"valor_acumulado", type number}, {"numero_controle_pncp", type text}, {"data_inclusao", type date}, {"alerta_qualidade", type text}}, "en-US")
+				    Tipos = Table.TransformColumnTypes(SemVazio, {{"id_contrato", type text}, {"codigo_ug", type text}, {"nome_ug", type text}, {"uf", type text}, {"numero_contrato", type text}, {"tipo", type text}, {"eh_empenho", type logical}, {"categoria", type text}, {"subcategoria", type text}, {"modalidade_compra", type text}, {"numero_compra", type text}, {"receita_despesa", type text}, {"fornecedor_ni", type text}, {"fornecedor_nome", type text}, {"fornecedor_pf", type logical}, {"processo", type text}, {"objeto", type text}, {"vigencia_inicio", type date}, {"vigencia_fim", type date}, {"ano_assinatura", Int64.Type}, {"dias_para_vencer", Int64.Type}, {"faixa_vencimento", type text}, {"valor_global", type number}, {"numero_parcelas", Int64.Type}, {"valor_parcela", type number}, {"valor_acumulado", type number}, {"numero_controle_pncp", type text}, {"data_inclusao", type date}, {"alerta_qualidade", type text}}, "en-US"),
+				    D0 = Table.AddColumn(Tipos, "prazo_vencimento", each if [faixa_vencimento] = null then null else if Text.Contains([faixa_vencimento], ". ") then Text.AfterDelimiter([faixa_vencimento], ". ") else [faixa_vencimento], type text),
+				    D1 = Table.AddColumn(D0, "objeto_resumo", each if [objeto] = null then null else if Text.Length([objeto]) <= 240 then [objeto] else Text.BeforeDelimiter(Text.Start([objeto], 240), " ", {0, RelativePosition.FromEnd}) & "…", type text)
 				in
-				    Tipos
+				    D1
 
 	annotation PBI_ResultType = Table

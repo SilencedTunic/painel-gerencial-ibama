@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "viagens_v50",
   "position": {
-    "x": 496,
-    "y": 444,
+    "x": 756,
+    "y": 540,
     "z": 50000,
-    "height": 242,
-    "width": 248,
+    "height": 310,
+    "width": 508,
     "tabOrder": 50000
   },
   "visual": {
-    "visualType": "hundredPercentStackedColumnChart",
+    "visualType": "columnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -41,29 +41,27 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Viagens (mês)"
+                  "Property": "Diárias (mês)"
                 }
               },
-              "queryRef": "Medidas.Viagens (mês)",
-              "nativeQueryRef": "Viagens (mês)"
-            }
-          ]
-        },
-        "Series": {
-          "projections": [
+              "queryRef": "Medidas.Diárias (mês)",
+              "nativeQueryRef": "Diárias (mês)",
+              "displayName": "Diárias"
+            },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Viagens"
+                      "Entity": "Medidas"
                     }
                   },
-                  "Property": "antecedencia_passagem"
+                  "Property": "Passagens (mês)"
                 }
               },
-              "queryRef": "Viagens.antecedencia_passagem",
-              "nativeQueryRef": "antecedencia_passagem"
+              "queryRef": "Medidas.Passagens (mês)",
+              "nativeQueryRef": "Passagens (mês)",
+              "displayName": "Passagens"
             }
           ]
         }
@@ -115,6 +113,20 @@
                   "Value": "8D"
                 }
               }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000000.0D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
             }
           }
         }
@@ -135,13 +147,85 @@
                   "Value": "'Top'"
                 }
               }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
             }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000000.0D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#16316F'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Diárias (mês)"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0093DD'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Passagens (mês)"
           }
         }
       ],
       "categoryAxis": [
         {
           "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
             "axisType": {
               "expr": {
                 "Literal": {
@@ -167,7 +251,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Com quanta antecedência se compra?'"
+                  "Value": "'Com o que se gasta?'"
                 }
               }
             },
@@ -212,7 +296,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Viagens por antecedência da 1ª passagem'"
+                  "Value": "'Diárias e passagens por ano'"
                 }
               }
             },

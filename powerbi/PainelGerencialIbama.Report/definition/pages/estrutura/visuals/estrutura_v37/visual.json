@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "estrutura_v37",
   "position": {
-    "x": 756,
-    "y": 190,
+    "x": 236,
+    "y": 198,
     "z": 37000,
-    "height": 242,
-    "width": 508,
+    "height": 998,
+    "width": 1028,
     "tabOrder": 37000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "Estrutura"
                     }
                   },
-                  "Property": "categoria"
+                  "Property": "sigla_nivel1"
                 }
               },
-              "queryRef": "Estrutura.categoria",
-              "nativeQueryRef": "categoria"
+              "queryRef": "Estrutura.sigla_nivel1",
+              "nativeQueryRef": "sigla_nivel1"
             }
           ]
         },
@@ -98,10 +98,35 @@
                 }
               }
             },
-            "labelPosition": {
+            "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "'OutsideEnd'"
+                  "Value": "1D"
+                }
+              }
+            },
+            "enableBackground": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "backgroundColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backgroundTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
                 }
               }
             }
@@ -122,6 +147,26 @@
               "expr": {
                 "Literal": {
                   "Value": "'Top'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
                 }
               }
             }
@@ -151,10 +196,17 @@
       "categoryAxis": [
         {
           "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
             "maxMarginFactor": {
               "expr": {
                 "Literal": {
-                  "Value": "40D"
+                  "Value": "15D"
                 }
               }
             }
@@ -176,7 +228,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'De que tipo são?'"
+                  "Value": "'Como as unidades se distribuem?'"
                 }
               }
             },
@@ -221,7 +273,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Unidades por categoria no Siorg'"
+                  "Value": "'Unidades por unidade de 1º nível'"
                 }
               }
             },

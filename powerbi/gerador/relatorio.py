@@ -53,7 +53,7 @@ def gerar_relatorio(destino: Path, logo: Path | None) -> list[Path]:
     for p in ps:
         gravar(defs / "pages" / p.nome / "page.json", {
             "$schema": f"{SCHEMA}item/report/definition/page/{V_PAGE}/schema.json",
-            "name": p.nome, "displayName": p.exibicao, "displayOption": "FitToPage", "height": 720, "width": 1280,
+            "name": p.nome, "displayName": p.exibicao, "displayOption": "FitToWidth", "height": p.altura, "width": 1280,
             "objects": {"background": [{"properties": {"color": cor(FUNDO), "transparency": lit(0)}}],
                         "outspace": [{"properties": {"color": cor(FUNDO)}}]}})
         for v in p.visuais:

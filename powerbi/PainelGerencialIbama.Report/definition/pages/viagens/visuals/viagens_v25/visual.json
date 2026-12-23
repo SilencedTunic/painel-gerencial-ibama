@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "viagens_v25",
   "position": {
-    "x": 928,
+    "x": 1066,
     "y": 12,
     "z": 25000,
     "height": 52,
-    "width": 160,
+    "width": 190,
     "tabOrder": 25000
   },
   "visual": {
@@ -23,12 +23,12 @@
                       "Entity": "Viagens"
                     }
                   },
-                  "Property": "ambito"
+                  "Property": "grupo_cargo"
                 }
               },
-              "queryRef": "Viagens.ambito",
-              "nativeQueryRef": "ambito",
-              "displayName": "Âmbito"
+              "queryRef": "Viagens.grupo_cargo",
+              "nativeQueryRef": "grupo_cargo",
+              "displayName": "Cargo"
             }
           ]
         }
@@ -61,7 +61,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Âmbito'"
+                  "Value": "'Cargo'"
                 }
               }
             },

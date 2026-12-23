@@ -116,6 +116,32 @@ table Pessoas
 
 		annotation SummarizationSetBy = Automatic
 
+	column tempo_servico
+		dataType: string
+		lineageTag: e063900e-f078-5c10-b994-d12d6810518b
+		summarizeBy: none
+		sourceColumn: tempo_servico
+		sortByColumn: faixa_tempo_servico_publico
+
+		annotation SummarizationSetBy = Automatic
+
+	column tempo_ibama
+		dataType: string
+		lineageTag: 2269fa46-04ba-5028-812c-687f7be9ad15
+		summarizeBy: none
+		sourceColumn: tempo_ibama
+		sortByColumn: faixa_tempo_ibama
+
+		annotation SummarizationSetBy = Automatic
+
+	column funcao
+		dataType: string
+		lineageTag: 2c79c5a2-a2bd-5151-ae29-f43a1c8fdac4
+		summarizeBy: none
+		sourceColumn: funcao
+
+		annotation SummarizationSetBy = Automatic
+
 	partition Pessoas = m
 		mode: import
 		source =
@@ -124,8 +150,11 @@ table Pessoas
 				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
 				    SemVazio = Table.TransformColumns(Cabecalho, List.Transform(Table.ColumnNames(Cabecalho), (c) => {c, each if _ = "" then null else _})),
 				    Tipos = Table.TransformColumnTypes(SemVazio, {{"mes", Int64.Type}, {"categoria", type text}, {"em_exercicio_no_ibama", type text}, {"situacao_vinculo", type text}, {"grupo_cargo", type text}, {"uf_exercicio", type text}, {"uf_unidade", type text}, {"area_sigla", type text}, {"tipo_funcao", type text}, {"nivel_funcao", type text}, {"faixa_tempo_ibama", type text}, {"faixa_tempo_servico_publico", type text}, {"pessoas", Int64.Type}}, "en-US"),
-				    D0 = Table.AddColumn(Tipos, "competencia", each if [mes] = null then null else #date(Number.IntegerDivide([mes], 100), Number.Mod([mes], 100), 1), type date)
+				    D0 = Table.AddColumn(Tipos, "competencia", each if [mes] = null then null else #date(Number.IntegerDivide([mes], 100), Number.Mod([mes], 100), 1), type date),
+				    D1 = Table.AddColumn(D0, "tempo_servico", each if [faixa_tempo_servico_publico] = null then null else if Text.Contains([faixa_tempo_servico_publico], ". ") then Text.AfterDelimiter([faixa_tempo_servico_publico], ". ") else [faixa_tempo_servico_publico], type text),
+				    D2 = Table.AddColumn(D1, "tempo_ibama", each if [faixa_tempo_ibama] = null then null else if Text.Contains([faixa_tempo_ibama], ". ") then Text.AfterDelimiter([faixa_tempo_ibama], ". ") else [faixa_tempo_ibama], type text),
+				    D3 = Table.AddColumn(D2, "funcao", each if [tipo_funcao] = "-11" or [tipo_funcao] = null then "Sem informação" else [tipo_funcao], type text)
 				in
-				    D0
+				    D3
 
 	annotation PBI_ResultType = Table

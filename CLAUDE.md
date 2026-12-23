@@ -54,7 +54,8 @@ Teste local grava fora do OneDrive (ex.: scratchpad), nunca em `dados/` dentro d
 | `coletores/siorg.py` | estrutura vigente do Ibama no Siorg (unidade 1812 e subordinadas, com nível, caminho e unidade de 1º nível), alterações detectadas entre retratos e contagem mensal |
 | `coletores/viagens.py` | viagens a serviço (SCDP) pelo zip anual do Portal, órgão solicitante 20701; só agregados (resumo por mês, unidade, urgência, âmbito, grupo de cargo e antecedência da passagem; destinos) |
 | `coletores/pessoas.py` | força de trabalho e folha pelo zip mensal de servidores do Portal (órgão SIAPE **40701**); consolida por pessoa; só agregados; remuneração só nacional por categoria e grupo de cargo; `uf_unidade` (UF pelo nome da unidade: o SIAPE põe brigadas de RO e MS em DF) e área |
-| `powerbi/gerar_pbip.py` e `powerbi/gerador/` | geram o projeto Power BI (PBIP): modelo em estrela (`modelo.py`), tema (`tema.py`), blocos visuais (`visuais.py`), nove páginas (`paginas.py`). Não editar os arquivos gerados à mão |
+| `coletores/receitas.py` | arrecadação (receitas próprias) pelo download `receitas` do Portal (sem chave), órgão 20701, desde 2013: previsto, lançado e realizado por mês do lançamento e detalhamento, com `grupo` (TCFA, multas ambientais, multas de legislação específica, bens perdidos, CFEM, serviços administrativos, outras) e `parcela` (principal, multas e juros, dívida ativa); tudo lançado na UG Matriz (sem UF nem área); de 2013 a 2015 o Portal lança o ano em dezembro; total anual conferido com a API (só com a chave) |
+| `powerbi/gerar_pbip.py` e `powerbi/gerador/` | geram o projeto Power BI (PBIP): modelo em estrela (`modelo.py`), tema (`tema.py`), blocos visuais (`visuais.py`), dez páginas (`paginas.py`). Não editar os arquivos gerados à mão |
 | `powerbi/validar.py` e `powerbi/validar_tmdl.ps1` | validação do PBIP (esquemas oficiais, campos, medidas, relações, DAX; TMDL pela biblioteca do Desktop); `validar.py <pasta>` valida uma cópia de teste |
 | `sonda/sonda.py` | teste de acesso a todas as fontes (workflow "Sonda das fontes") |
 | `tests/` | testes dos contornos, sem rede |
@@ -65,7 +66,7 @@ Teste local grava fora do OneDrive (ex.: scratchpad), nunca em `dados/` dentro d
 `powerbi/PainelGerencialIbama.*`. Antes de abrir ou entregar: `python powerbi/validar.py` (esquemas oficiais em cache
 em `powerbi/.esquemas/`, campos, medidas, relações e referências DAX) e `powerbi/validar_tmdl.ps1`.
 
-- Modelo em estrela: dimensões Calendário (2014 a 2030), UF (com região), Área (1º nível do Siorg + Sede, Não
+- Modelo em estrela: dimensões Calendário (2013 a 2030), UF (com região), Área (1º nível do Siorg + Sede, Não
   identificada e Unidade antiga) e Unidade (UASG/UG), todas no Power Query. Cada fato liga no Calendário pela sua data
   e na Unidade ou direto em UF e Área. Contratos: fim da vigência ativa, início inativa (`USERELATIONSHIP`).
 - Medidas: data de referência por fato = mês mais recente dentro da seleção (`ALLSELECTED`); "no ano" vai de janeiro
@@ -73,6 +74,11 @@ em `powerbi/.esquemas/`, campos, medidas, relações e referências DAX) e `powe
   favorável, terra desfavorável, cinza neutro; verde nunca em texto pequeno, regra da skill).
 - Relatório: coluna lateral fixa (logo, navegação, filtros sincronizados por `syncGroup`, "Limpar filtros"),
   filtros da página no cabeçalho, indicadores com variação e minigráfico de 12 meses.
+- Layout em fluxo (`Pagina.linha`/`fechar`): largura fixa de 1280, altura que cresce com o conteúdo e
+  `displayOption` "FitToWidth" (o relatório rola na vertical). Regras contra texto cortado: barras com altura para todas
+  as categorias (`altura_barras`), categoria longa em gráfico de largura inteira, contagem sem "Mil", faixas sem o
+  prefixo de ordenação, objeto de contrato/licitação/PCA resumido em cerca de 240 caracteres (`resumo`), rótulo de
+  barra com fundo branco. Filtro booleano de medida que um gráfico pode fatiar vai em `KEEPFILTERS` (`kf`).
 - O Desktop salva sozinho por cima do PBIP quando atualiza; depois de abrir para conferir, restaurar com
   `git checkout -- powerbi/` (o gerador é a fonte). Ele grava compatibilidade 1600, arquivos de tabela com o nome da
   tabela e visualContainer 2.7.0: o gerador já usa esse padrão.
@@ -139,8 +145,10 @@ Painel público: fornecedor pessoa física sai com CPF mascarado (`***.456.789-*
 - Viagens: antecedência medida pela 1ª emissão de passagem ("Sem passagem" ou "Sem data de emissão"); em 2019 o Portal não marca urgência (todas "NÃO") nem data de emissão: publicado como "Sem informação"; o ano anterior só é recoletado até março (carga inicial: desde 2019).
 - Área: aproximada (UASG pelo tipo e UF, sem separar diretorias da Sede; SIAPE por nome abreviado, cerca de 3% "Não identificada" em 11/2026). Cobertura no status de pessoas.
 - Pessoas: abono de permanência e aposentados não estão no arquivo de servidores ativos (há downloads próprios de aposentados e pensionistas); "saídas" só por saldo entre meses (não se guarda id de servidor).
-- Power BI: 2ª versão (modelo em estrela, nove páginas) aberta no Desktop com dados reais em 22/12/2026; números conferidos contra os CSVs (orçamento, pessoas, contratos, licitações, viagens). Publicada no "Meu workspace" de Adriano em 23/12/2026; faltam no Service a credencial Anônima, a atualização agendada e o "Publicar na Web".
-- Execução mensal: na carga inicial o Portal recusou 6 meses (entre eles janeiro de 2016, 2020, 2022 e 2024, que concentram a maior parte do empenho do ano); até a execução diária recuperá-los, esses anos ficam incompletos na série mensal (a série anual não é afetada).
+- Power BI: 2ª versão (modelo em estrela, nove páginas) aberta no Desktop com dados reais em 22/12/2026; números conferidos contra os CSVs (orçamento, pessoas, contratos, licitações, viagens). Publicada no "Meu workspace" de Adriano em 23/12/2026 e compartilhada por link com o Ibama; 3ª versão (dez páginas, com Arrecadação, layout em fluxo e auditoria) republicada por cima em 23/12/2026. "Publicar na Web" aguarda autorização da TI.
+- Execução mensal: os 6 meses recusados na carga inicial foram recuperados pela execução diária; série completa de 01/2014 a 12/2026 (23/12/2026).
+- Filtro de área: orçamento, contratos, licitações, PCA e viagens só distinguem Sede e Superintendências (diretorias não têm unidade gestora); escolher uma diretoria deixa essas páginas vazias, como as notas das páginas avisam. Arrecadação, folha e ingressos não respondem a UF e área.
+- Auditoria da 3ª rodada (23/12/2026): `docs/20261223_auditoria_painel.md`.
 - Códigos do PCA sem tabela oficial confirmada (categoria, prioridade, status): publicados sem rótulo.
 
 ## Convenções

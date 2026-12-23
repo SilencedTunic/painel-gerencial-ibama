@@ -3,10 +3,10 @@
   "name": "licitacoes_v29",
   "position": {
     "x": 248,
-    "y": 148,
+    "y": 108,
     "z": 29000,
-    "height": 28,
-    "width": 224,
+    "height": 36,
+    "width": 172,
     "tabOrder": 29000
   },
   "visual": {
@@ -134,7 +134,7 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Var Contratações no ano (texto)"
+                  "Property": "Contratações no ano (texto)"
                 }
               }
             },
@@ -142,13 +142,8 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Medidas"
-                        }
-                      },
-                      "Property": "Var Contratações no ano (cor)"
+                    "Literal": {
+                      "Value": "'#16316F'"
                     }
                   }
                 }
@@ -157,7 +152,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "19D"
                 }
               }
             },
@@ -171,7 +166,7 @@
             "bold": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -185,7 +180,7 @@
             "titleWrap": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }

@@ -1,0 +1,161 @@
+table 'Arrecadação'
+	lineageTag: c25f6e55-9a3e-5f1e-8d1f-d828d1a33205
+
+	column mes
+		dataType: string
+		lineageTag: 81d9063d-8ae4-59b7-9a05-ac5a963e3be1
+		summarizeBy: none
+		sourceColumn: mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 668e02ca-8528-5dea-9d8b-c681f1f424cf
+		summarizeBy: none
+		sourceColumn: ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_ug
+		dataType: string
+		lineageTag: 1ed589a6-6c2e-5265-8fe9-5138ff1171a3
+		summarizeBy: none
+		sourceColumn: codigo_ug
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_ug
+		dataType: string
+		lineageTag: 6c94540b-fc5e-5956-bcea-01c2bf09ab7c
+		summarizeBy: none
+		sourceColumn: nome_ug
+
+		annotation SummarizationSetBy = Automatic
+
+	column categoria
+		dataType: string
+		lineageTag: ac574ca8-cd1d-5dbe-83dc-57aa00b295cc
+		summarizeBy: none
+		sourceColumn: categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column origem
+		dataType: string
+		lineageTag: 0024d87a-6c6d-5216-a22b-1e3f40ca2758
+		summarizeBy: none
+		sourceColumn: origem
+
+		annotation SummarizationSetBy = Automatic
+
+	column especie
+		dataType: string
+		lineageTag: b3b68f8a-56ad-5a4f-93cc-ac2d4c425981
+		summarizeBy: none
+		sourceColumn: especie
+
+		annotation SummarizationSetBy = Automatic
+
+	column detalhamento
+		dataType: string
+		lineageTag: 17678b85-f8d0-5702-aaa3-a53033ace72b
+		summarizeBy: none
+		sourceColumn: detalhamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column grupo
+		dataType: string
+		lineageTag: e4621145-0276-5ad2-9c20-6ccea9a0d246
+		summarizeBy: none
+		sourceColumn: grupo
+
+		annotation SummarizationSetBy = Automatic
+
+	column parcela
+		dataType: string
+		lineageTag: 795b047e-97d4-5024-bf19-d58f43185a76
+		summarizeBy: none
+		sourceColumn: parcela
+
+		annotation SummarizationSetBy = Automatic
+
+	column previsto
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e72b45be-6e81-5e61-b8e5-40cf43738f8d
+		summarizeBy: sum
+		sourceColumn: previsto
+
+		annotation SummarizationSetBy = Automatic
+
+	column lancado
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a5dd7b7c-fe8d-57a3-a6fa-0a405eb75d20
+		summarizeBy: sum
+		sourceColumn: lancado
+
+		annotation SummarizationSetBy = Automatic
+
+	column realizado
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c9c6c4a1-1397-5311-a5da-571744298056
+		summarizeBy: sum
+		sourceColumn: realizado
+
+		annotation SummarizationSetBy = Automatic
+
+	column ipca_fator
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e5a321e8-6c4b-5fd2-b02f-aa99a61e9ad5
+		summarizeBy: sum
+		sourceColumn: ipca_fator
+
+		annotation SummarizationSetBy = Automatic
+
+	column competencia
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 4c7828c8-925d-58b4-9161-5550f59f1295
+		summarizeBy: none
+		sourceColumn: competencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column realizado_real
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 273a6559-b700-547d-9449-4203b86838e2
+		summarizeBy: sum
+		sourceColumn: realizado_real
+
+		annotation SummarizationSetBy = Automatic
+
+	column detalhamento_legivel
+		dataType: string
+		lineageTag: 35c3ab4a-6c59-5693-92d3-84bb9c0bcaa1
+		summarizeBy: none
+		sourceColumn: detalhamento_legivel
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Arrecadação' = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://raw.githubusercontent.com/SilencedTunic/painel-gerencial-ibama/dados/receitas/arrecadacao_mensal.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    SemVazio = Table.TransformColumns(Cabecalho, List.Transform(Table.ColumnNames(Cabecalho), (c) => {c, each if _ = "" then null else _})),
+				    Tipos = Table.TransformColumnTypes(SemVazio, {{"mes", type text}, {"ano", Int64.Type}, {"codigo_ug", type text}, {"nome_ug", type text}, {"categoria", type text}, {"origem", type text}, {"especie", type text}, {"detalhamento", type text}, {"grupo", type text}, {"parcela", type text}, {"previsto", type number}, {"lancado", type number}, {"realizado", type number}, {"ipca_fator", type number}}, "en-US"),
+				    D0 = Table.AddColumn(Tipos, "competencia", each if [mes] = null then null else #date(Number.From(Text.Start([mes], 4)), Number.From(Text.End([mes], 2)), 1), type date),
+				    D1 = Table.AddColumn(D0, "realizado_real", each if [ipca_fator] = null or [realizado] = null then null else [realizado] * [ipca_fator], type number),
+				    D2 = Table.AddColumn(D1, "detalhamento_legivel", each if [detalhamento] = null then null else Text.Upper(Text.Start([detalhamento], 1)) & Text.Lower(Text.Middle([detalhamento], 1)), type text)
+				in
+				    D2
+
+	annotation PBI_ResultType = Table

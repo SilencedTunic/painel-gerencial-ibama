@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "pessoas_v62",
   "position": {
-    "x": 1016,
-    "y": 444,
+    "x": 236,
+    "y": 1184,
     "z": 62000,
-    "height": 242,
-    "width": 248,
+    "height": 380,
+    "width": 1028,
     "tabOrder": 62000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Folha"
+                      "Entity": "Área"
                     }
                   },
-                  "Property": "categoria"
+                  "Property": "area_sigla"
                 }
               },
-              "queryRef": "Folha.categoria",
-              "nativeQueryRef": "categoria"
+              "queryRef": "Área.area_sigla",
+              "nativeQueryRef": "area_sigla"
             }
           ]
         },
@@ -41,11 +41,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Folha do mês"
+                  "Property": "Pessoas no Ibama"
                 }
               },
-              "queryRef": "Medidas.Folha do mês",
-              "nativeQueryRef": "Folha do mês"
+              "queryRef": "Medidas.Pessoas no Ibama",
+              "nativeQueryRef": "Pessoas no Ibama"
             }
           ]
         }
@@ -60,7 +60,7 @@
                     "Entity": "Medidas"
                   }
                 },
-                "Property": "Folha do mês"
+                "Property": "Pessoas no Ibama"
               }
             },
             "direction": "Descending"
@@ -101,21 +101,32 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000.0D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
                   "Value": "1D"
                 }
               }
             },
-            "labelPosition": {
+            "enableBackground": {
               "expr": {
                 "Literal": {
-                  "Value": "'OutsideEnd'"
+                  "Value": "true"
+                }
+              }
+            },
+            "backgroundColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backgroundTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
                 }
               }
             }
@@ -148,7 +159,14 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000.0D"
+                  "Value": "1D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
                 }
               }
             }
@@ -171,17 +189,17 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Folha do mês"
+            "metadata": "Medidas.Pessoas no Ibama"
           }
         }
       ],
       "categoryAxis": [
         {
           "properties": {
-            "maxMarginFactor": {
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "40D"
+                  "Value": "9D"
                 }
               }
             }
@@ -203,7 +221,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quanto custa a folha do mês?'"
+                  "Value": "'Em que área?'"
                 }
               }
             },
@@ -248,7 +266,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Remuneração básica bruta por categoria, Ibama inteiro'"
+                  "Value": "'Em exercício por unidade de 1º nível (aproximada, pelo nome da unidade no SIAPE)'"
                 }
               }
             },

@@ -42,7 +42,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Pessoas'"
+                  "Value": "'Arrecadação'"
                 }
               }
             },
@@ -266,7 +266,7 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'pessoas'"
+                  "Value": "'arrecadacao'"
                 }
               }
             }

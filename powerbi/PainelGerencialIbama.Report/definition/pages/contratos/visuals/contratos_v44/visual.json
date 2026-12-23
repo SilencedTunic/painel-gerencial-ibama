@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "contratos_v44",
   "position": {
-    "x": 843,
-    "y": 190,
+    "x": 236,
+    "y": 198,
     "z": 44000,
-    "height": 242,
-    "width": 421,
+    "height": 310,
+    "width": 1028,
     "tabOrder": 44000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "Calendário"
                     }
                   },
-                  "Property": "ano"
+                  "Property": "mes_ano"
                 }
               },
-              "queryRef": "Calendário.ano",
-              "nativeQueryRef": "ano"
+              "queryRef": "Calendário.mes_ano",
+              "nativeQueryRef": "mes_ano"
             }
           ]
         },
@@ -41,11 +41,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Contratos por ano de início"
+                  "Property": "Contratos a vencer"
                 }
               },
-              "queryRef": "Medidas.Contratos por ano de início",
-              "nativeQueryRef": "Contratos por ano de início"
+              "queryRef": "Medidas.Contratos a vencer",
+              "nativeQueryRef": "Contratos a vencer"
             }
           ]
         }
@@ -60,7 +60,7 @@
                     "Entity": "Calendário"
                   }
                 },
-                "Property": "ano"
+                "Property": "mes_ano"
               }
             },
             "direction": "Ascending"
@@ -98,10 +98,35 @@
                 }
               }
             },
-            "labelPosition": {
+            "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "'OutsideEnd'"
+                  "Value": "1D"
+                }
+              }
+            },
+            "enableBackground": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "backgroundColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backgroundTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
                 }
               }
             }
@@ -128,6 +153,26 @@
           }
         }
       ],
+      "valueAxis": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
       "dataPoint": [
         {
           "properties": {
@@ -144,17 +189,17 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Contratos por ano de início"
+            "metadata": "Medidas.Contratos a vencer"
           }
         }
       ],
       "categoryAxis": [
         {
           "properties": {
-            "axisType": {
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "'Categorical'"
+                  "Value": "9D"
                 }
               }
             }
@@ -176,7 +221,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Desde quando estão em vigor?'"
+                  "Value": "'Quantos contratos vencem em cada mês?'"
                 }
               }
             },
@@ -221,7 +266,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Contratos vigentes hoje, pelo ano de início da vigência'"
+                  "Value": "'Próximos 24 meses, pela data de fim da vigência'"
                 }
               }
             },

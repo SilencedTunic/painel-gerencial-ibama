@@ -3,7 +3,7 @@
   "name": "viagens_v20",
   "position": {
     "x": 12,
-    "y": 616,
+    "y": 586,
     "z": 20000,
     "height": 54,
     "width": 196,
@@ -23,12 +23,12 @@
                       "Entity": "Área"
                     }
                   },
-                  "Property": "area_sigla"
+                  "Property": "tipo_area"
                 }
               },
-              "queryRef": "Área.area_sigla",
-              "nativeQueryRef": "area_sigla",
-              "displayName": "Área"
+              "queryRef": "Área.tipo_area",
+              "nativeQueryRef": "tipo_area",
+              "displayName": "Tipo de unidade"
             }
           ]
         }
@@ -61,7 +61,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Área'"
+                  "Value": "'Tipo de unidade'"
                 }
               }
             },
@@ -227,7 +227,7 @@
       ]
     },
     "syncGroup": {
-      "groupName": "global_area_sigla",
+      "groupName": "global_tipo_area",
       "fieldChanges": true,
       "filterChanges": true
     },

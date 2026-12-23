@@ -226,6 +226,14 @@ table PCA
 
 		annotation SummarizationSetBy = Automatic
 
+	column objeto_resumo
+		dataType: string
+		lineageTag: 06bf9a63-a2b0-5a6c-adbb-be21919d0724
+		summarizeBy: none
+		sourceColumn: objeto_resumo
+
+		annotation SummarizationSetBy = Automatic
+
 	partition PCA = m
 		mode: import
 		source =
@@ -233,8 +241,9 @@ table PCA
 				    Fonte = Csv.Document(Web.Contents("https://raw.githubusercontent.com/SilencedTunic/painel-gerencial-ibama/dados/pca/pca_itens.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
 				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
 				    SemVazio = Table.TransformColumns(Cabecalho, List.Transform(Table.ColumnNames(Cabecalho), (c) => {c, each if _ = "" then null else _})),
-				    Tipos = Table.TransformColumnTypes(SemVazio, {{"ano_pca", Int64.Type}, {"cnpj", type text}, {"codigo_uasg", type text}, {"nome_uasg", type text}, {"uf", type text}, {"numero_artefato", type text}, {"titulo_projeto", type text}, {"descricao_projeto", type text}, {"descricao_objeto_dfd", type text}, {"tipo_item", type text}, {"codigo_categoria_artefato", type text}, {"codigo_item_catalogo", type text}, {"item_catalogo", type text}, {"grupo", type text}, {"classe", type text}, {"quantidade", type number}, {"valor_unitario", type number}, {"valor_total", type number}, {"codigo_prioridade", type text}, {"data_prevista_formalizacao", type date}, {"data_inicio_processo", type date}, {"data_fim_processo", type date}, {"duracao_processo_dias", type number}, {"codigo_status_execucao", type text}, {"item_sustentavel", type text}, {"data_publicacao_pncp", type date}, {"chave", type text}}, "en-US")
+				    Tipos = Table.TransformColumnTypes(SemVazio, {{"ano_pca", Int64.Type}, {"cnpj", type text}, {"codigo_uasg", type text}, {"nome_uasg", type text}, {"uf", type text}, {"numero_artefato", type text}, {"titulo_projeto", type text}, {"descricao_projeto", type text}, {"descricao_objeto_dfd", type text}, {"tipo_item", type text}, {"codigo_categoria_artefato", type text}, {"codigo_item_catalogo", type text}, {"item_catalogo", type text}, {"grupo", type text}, {"classe", type text}, {"quantidade", type number}, {"valor_unitario", type number}, {"valor_total", type number}, {"codigo_prioridade", type text}, {"data_prevista_formalizacao", type date}, {"data_inicio_processo", type date}, {"data_fim_processo", type date}, {"duracao_processo_dias", type number}, {"codigo_status_execucao", type text}, {"item_sustentavel", type text}, {"data_publicacao_pncp", type date}, {"chave", type text}}, "en-US"),
+				    D0 = Table.AddColumn(Tipos, "objeto_resumo", each if [descricao_objeto_dfd] = null then null else if Text.Length([descricao_objeto_dfd]) <= 240 then [descricao_objeto_dfd] else Text.BeforeDelimiter(Text.Start([descricao_objeto_dfd], 240), " ", {0, RelativePosition.FromEnd}) & "…", type text)
 				in
-				    Tipos
+				    D0
 
 	annotation PBI_ResultType = Table

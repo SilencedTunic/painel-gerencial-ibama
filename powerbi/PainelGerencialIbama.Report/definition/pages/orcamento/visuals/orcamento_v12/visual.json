@@ -42,7 +42,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Estrutura'"
+                  "Value": "'Viagens'"
                 }
               }
             },
@@ -266,7 +266,7 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'estrutura'"
+                  "Value": "'viagens'"
                 }
               }
             }

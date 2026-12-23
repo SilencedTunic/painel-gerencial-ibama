@@ -3,7 +3,7 @@
   "name": "viagens_v18",
   "position": {
     "x": 12,
-    "y": 504,
+    "y": 474,
     "z": 18000,
     "height": 54,
     "width": 196,
@@ -23,12 +23,12 @@
                       "Entity": "UF"
                     }
                   },
-                  "Property": "uf"
+                  "Property": "regiao"
                 }
               },
-              "queryRef": "UF.uf",
-              "nativeQueryRef": "uf",
-              "displayName": "UF"
+              "queryRef": "UF.regiao",
+              "nativeQueryRef": "regiao",
+              "displayName": "Região"
             }
           ]
         }
@@ -61,7 +61,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'UF'"
+                  "Value": "'Região'"
                 }
               }
             },
@@ -227,7 +227,7 @@
       ]
     },
     "syncGroup": {
-      "groupName": "global_uf",
+      "groupName": "global_regiao",
       "fieldChanges": true,
       "filterChanges": true
     },

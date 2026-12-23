@@ -2,49 +2,19 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "contratos_v47",
   "position": {
-    "x": 843,
-    "y": 444,
+    "x": 236,
+    "y": 842,
     "z": 47000,
-    "height": 242,
-    "width": 421,
+    "height": 346,
+    "width": 1028,
     "tabOrder": 47000
   },
   "visual": {
-    "visualType": "tableEx",
+    "visualType": "clusteredBarChart",
     "query": {
       "queryState": {
-        "Values": {
+        "Category": {
           "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Contratos"
-                    }
-                  },
-                  "Property": "vigencia_fim"
-                }
-              },
-              "queryRef": "Contratos.vigencia_fim",
-              "nativeQueryRef": "vigencia_fim",
-              "displayName": "Fim"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Contratos"
-                    }
-                  },
-                  "Property": "uf"
-                }
-              },
-              "queryRef": "Contratos.uf",
-              "nativeQueryRef": "uf",
-              "displayName": "UF"
-            },
             {
               "field": {
                 "Column": {
@@ -57,38 +27,25 @@
                 }
               },
               "queryRef": "Contratos.fornecedor_nome",
-              "nativeQueryRef": "fornecedor_nome",
-              "displayName": "Fornecedor"
-            },
+              "nativeQueryRef": "fornecedor_nome"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Contratos"
+                      "Entity": "Medidas"
                     }
                   },
-                  "Property": "objeto"
+                  "Property": "Valor dos 10 maiores fornecedores"
                 }
               },
-              "queryRef": "Contratos.objeto",
-              "nativeQueryRef": "objeto",
-              "displayName": "Objeto"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Contratos"
-                    }
-                  },
-                  "Property": "valor_global"
-                }
-              },
-              "queryRef": "Contratos.valor_global",
-              "nativeQueryRef": "valor_global",
-              "displayName": "Valor global"
+              "queryRef": "Medidas.Valor dos 10 maiores fornecedores",
+              "nativeQueryRef": "Valor dos 10 maiores fornecedores"
             }
           ]
         }
@@ -97,117 +54,169 @@
         "sort": [
           {
             "field": {
-              "Column": {
+              "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Contratos"
+                    "Entity": "Medidas"
                   }
                 },
-                "Property": "vigencia_fim"
+                "Property": "Valor dos 10 maiores fornecedores"
               }
             },
-            "direction": "Ascending"
+            "direction": "Descending"
           }
         ],
         "isDefaultSort": false
       }
     },
     "objects": {
-      "values": [
+      "labels": [
         {
           "properties": {
-            "wordWrap": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "columnHeaders": [
-        {
-          "properties": {
-            "wordWrap": {
+            "show": {
               "expr": {
                 "Literal": {
                   "Value": "true"
                 }
               }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#595959'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000000.0D"
+                }
+              }
+            },
+            "enableBackground": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "backgroundColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backgroundTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
             }
           }
         }
       ],
-      "columnWidth": [
+      "legend": [
         {
           "properties": {
-            "value": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "72D"
+                  "Value": "false"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "Contratos.vigencia_fim"
           }
-        },
+        }
+      ],
+      "valueAxis": [
         {
           "properties": {
-            "value": {
+            "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "24D"
+                  "Value": "1000000.0D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "Contratos.uf"
           }
-        },
+        }
+      ],
+      "dataPoint": [
         {
           "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "100D"
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#16316F'"
+                    }
+                  }
                 }
               }
             }
           },
           "selector": {
-            "metadata": "Contratos.fornecedor_nome"
+            "metadata": "Medidas.Valor dos 10 maiores fornecedores"
           }
-        },
+        }
+      ],
+      "categoryAxis": [
         {
           "properties": {
-            "value": {
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "100D"
+                  "Value": "9D"
+                }
+              }
+            },
+            "maxMarginFactor": {
+              "expr": {
+                "Literal": {
+                  "Value": "60D"
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "Contratos.objeto"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "90D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Contratos.valor_global"
           }
         }
       ]
@@ -226,7 +235,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'O que vence primeiro?'"
+                  "Value": "'Quem são os maiores fornecedores?'"
                 }
               }
             },
@@ -252,6 +261,44 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'10 maiores por valor global vigente'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#595959'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
                 }
               }
             }

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "orcamento_v56",
   "position": {
-    "x": 843,
-    "y": 190,
+    "x": 236,
+    "y": 198,
     "z": 56000,
-    "height": 242,
-    "width": 421,
+    "height": 330,
+    "width": 1028,
     "tabOrder": 56000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "Calendário"
                     }
                   },
-                  "Property": "mes_nome"
+                  "Property": "mes_ref"
                 }
               },
-              "queryRef": "Calendário.mes_nome",
-              "nativeQueryRef": "mes_nome"
+              "queryRef": "Calendário.mes_ref",
+              "nativeQueryRef": "mes_ref"
             }
           ]
         },
@@ -41,11 +41,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Empenhado acumulado (ano de referência)"
+                  "Property": "Empenhado (mês)"
                 }
               },
-              "queryRef": "Medidas.Empenhado acumulado (ano de referência)",
-              "nativeQueryRef": "Empenhado acumulado (ano de referência)"
+              "queryRef": "Medidas.Empenhado (mês)",
+              "nativeQueryRef": "Empenhado (mês)",
+              "displayName": "Empenhado"
             },
             {
               "field": {
@@ -55,11 +56,27 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Empenhado acumulado (ano anterior)"
+                  "Property": "Liquidado (mês)"
                 }
               },
-              "queryRef": "Medidas.Empenhado acumulado (ano anterior)",
-              "nativeQueryRef": "Empenhado acumulado (ano anterior)"
+              "queryRef": "Medidas.Liquidado (mês)",
+              "nativeQueryRef": "Liquidado (mês)",
+              "displayName": "Liquidado"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Pago (mês)"
+                }
+              },
+              "queryRef": "Medidas.Pago (mês)",
+              "nativeQueryRef": "Pago (mês)",
+              "displayName": "Pago"
             }
           ]
         }
@@ -74,7 +91,7 @@
                     "Entity": "Calendário"
                   }
                 },
-                "Property": "mes_nome"
+                "Property": "mes_ref"
               }
             },
             "direction": "Ascending"
@@ -145,6 +162,13 @@
                   "Value": "'Top'"
                 }
               }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
             }
           }
         }
@@ -156,6 +180,13 @@
               "expr": {
                 "Literal": {
                   "Value": "1000000.0D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
                 }
               }
             }
@@ -178,7 +209,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Empenhado acumulado (ano de referência)"
+            "metadata": "Medidas.Empenhado (mês)"
           }
         },
         {
@@ -188,7 +219,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#595959'"
+                      "Value": "'#0093DD'"
                     }
                   }
                 }
@@ -196,7 +227,38 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Empenhado acumulado (ano anterior)"
+            "metadata": "Medidas.Liquidado (mês)"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#8EA0C8'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Pago (mês)"
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
           }
         }
       ],
@@ -235,7 +297,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'O ano está à frente do anterior?'"
+                  "Value": "'Quanto foi empenhado, liquidado e pago a cada mês?'"
                 }
               }
             },
@@ -280,7 +342,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Empenhado acumulado de janeiro a cada mês'"
+                  "Value": "'Lançamentos do mês, desde 2014 (anulações entram com sinal negativo; o empenho se concentra no início de cada exercício)'"
                 }
               }
             },

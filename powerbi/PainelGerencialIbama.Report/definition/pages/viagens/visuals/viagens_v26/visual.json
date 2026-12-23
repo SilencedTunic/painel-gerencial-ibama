@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "viagens_v26",
   "position": {
-    "x": 760,
+    "x": 868,
     "y": 12,
     "z": 26000,
     "height": 52,
-    "width": 160,
+    "width": 190,
     "tabOrder": 26000
   },
   "visual": {
@@ -23,12 +23,12 @@
                       "Entity": "Viagens"
                     }
                   },
-                  "Property": "urgente"
+                  "Property": "ambito"
                 }
               },
-              "queryRef": "Viagens.urgente",
-              "nativeQueryRef": "urgente",
-              "displayName": "Urgência"
+              "queryRef": "Viagens.ambito",
+              "nativeQueryRef": "ambito",
+              "displayName": "Âmbito"
             }
           ]
         }
@@ -61,7 +61,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Urgência'"
+                  "Value": "'Âmbito'"
                 }
               }
             },

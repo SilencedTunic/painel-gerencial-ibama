@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "pca_v25",
   "position": {
-    "x": 928,
+    "x": 1066,
     "y": 12,
     "z": 25000,
     "height": 52,
-    "width": 160,
+    "width": 190,
     "tabOrder": 25000
   },
   "visual": {
@@ -23,12 +23,12 @@
                       "Entity": "PCA"
                     }
                   },
-                  "Property": "tipo_item"
+                  "Property": "nome_uasg"
                 }
               },
-              "queryRef": "PCA.tipo_item",
-              "nativeQueryRef": "tipo_item",
-              "displayName": "Tipo de item"
+              "queryRef": "PCA.nome_uasg",
+              "nativeQueryRef": "nome_uasg",
+              "displayName": "Unidade"
             }
           ]
         }
@@ -61,7 +61,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tipo de item'"
+                  "Value": "'Unidade'"
                 }
               }
             },

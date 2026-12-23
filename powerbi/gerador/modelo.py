@@ -1,7 +1,7 @@
 """Modelo semântico em estrela (TMDL): tabelas, dimensões, relações e medidas DAX.
 
 Dimensões (todas montadas no Power Query, sem tabela calculada):
-- Calendário: dias de 2014 a 2030, com ano, mês, mês/ano e trimestre; marcado como tabela de datas.
+- Calendário: dias de 2013 a 2030, com ano, mês, mês/ano e trimestre; marcado como tabela de datas.
 - UF: as 27 UFs com a região.
 - Área: unidades de 1º nível do Siorg (diretorias, Superintendências etc.), mais "Sede" (unidades centrais
   de compras e pagamento, sem separar diretorias), "Não identificada" e "Unidade antiga (hoje no ICMBio)".
@@ -55,13 +55,39 @@ def competencia_texto(col: str) -> tuple[str, str, str]:
                                    f"Number.From(Text.End([{col}], 2)), 1)")
 
 
+def nome_legivel(col: str, nova: str) -> tuple[str, str, str]:
+    """'CONTROLE E FISCALIZACAO AMBIENTAL' -> 'Controle e fiscalizacao ambiental' (só a 1ª letra maiúscula).
+    A origem vem sem acento; o texto fica como está, só sem a caixa alta que alarga o rótulo."""
+    return (nova, "txt", f"each if [{col}] = null then null else Text.Upper(Text.Start([{col}], 1)) & "
+                         f"Text.Lower(Text.Middle([{col}], 1))")
+
+
+def faixa_sem_prefixo(col: str, nova: str) -> tuple[str, str, str]:
+    """'3. 11 a 15 anos' -> '11 a 15 anos' (o número só serve para ordenar; a ordem vem da coluna original)."""
+    return (nova, "txt", f'each if [{col}] = null then null else if Text.Contains([{col}], ". ") then '
+                         f'Text.AfterDelimiter([{col}], ". ") else [{col}]')
+
+
+def resumo(col: str, nova: str, limite: int = 240) -> tuple[str, str, str]:
+    """Texto longo (objeto de contrato, licitação, PCA) cortado no fim de uma palavra perto de `limite` caracteres,
+    com reticências: a tabela mostra o essencial sem linhas de 30 linhas; o texto inteiro segue na coluna original."""
+    return (nova, "txt", f"each if [{col}] = null then null else if Text.Length([{col}]) <= {limite} then [{col}] "
+                         f"else Text.BeforeDelimiter(Text.Start([{col}], {limite}), \" \", {{0, RelativePosition.FromEnd}}) "
+                         f"& \"…\"")
+
+
 def primeiro_de_janeiro(col: str = "ano") -> tuple[str, str, str]:
     return ("data_ref", "data", f"each if [{col}] = null then null else #date([{col}], 1, 1)")
 
 
+NOMES = {"cadastro": "Cadastro de unidades", "contratos": "Contratos", "licitacoes": "Licitações", "pca": "PCA",
+         "orcamento": "Orçamento (série anual e dotação)", "orcamento_mensal": "Execução mensal",
+         "receitas": "Arrecadação", "siorg": "Estrutura (Siorg)", "viagens": "Viagens", "pessoas": "Pessoas"}
+NOMES_FONTES = ("Record.FieldOrDefault([" + ", ".join(f'{k} = "{v}"' for k, v in NOMES.items()) + "], [fonte], [fonte])")
+
 # ------------------------------------------------------------------------------------------------ dimensões
 M_CALENDARIO = f"""let
-    Inicio = #date(2014, 1, 1),
+    Inicio = #date(2013, 1, 1),
     Dias = Duration.Days(#date({ANO_FIM_CALENDARIO}, 12, 31) - Inicio) + 1,
     Lista = List.Dates(Inicio, Dias, #duration(1, 0, 0, 0)),
     Base = Table.FromList(Lista, Splitter.SplitByNothing(), {{"data"}}),
@@ -125,7 +151,8 @@ TABELAS: list[Tabela] = [
     # ---------------------------------------------------------------------------------------------- fatos
     Tabela("Fontes", "_status.csv",
            ["fonte", "situacao", "ultima_tentativa:dh", "ultima_coleta_ok:dh", "referencia", "tabelas:int",
-            "linhas:int", "segundos:int", "mensagem"]),
+            "linhas:int", "segundos:int", "mensagem"],
+           derivadas=[("fonte_nome", "txt", "each " + NOMES_FONTES)]),
     Tabela("Orçamento anual", "orcamento/serie_anual.csv",
            ["ano:int", "empenhado:num", "liquidado:num", "pago:num", "ipca_fator:num", "base_precos",
             "empenhado_real:num", "liquidado_real:num", "pago_real:num", "ano_parcial"],
@@ -146,6 +173,8 @@ TABELAS: list[Tabela] = [
             "rap_pagos:num"],
            derivadas=[competencia_texto("mes"),
                       ("acao", "txt", 'each [acao_codigo] & " " & [acao_nome]'),
+                      nome_legivel("acao_nome", "acao_nome_legivel"),
+                      ("acao_rotulo", "txt", 'each [acao_codigo] & " · " & [acao_nome_legivel]'),
                       ("emenda", "txt", 'each if [emenda_codigo] = null then "Sem emenda" else "Emenda parlamentar"')]),
     Tabela("Contratos", "contratos/contratos_vigentes.csv",
            ["id_contrato", "codigo_ug", "nome_ug", "uf", "numero_contrato", "tipo", "eh_empenho:bool", "categoria",
@@ -153,7 +182,9 @@ TABELAS: list[Tabela] = [
             "fornecedor_nome", "fornecedor_pf:bool", "processo", "objeto", "vigencia_inicio:data",
             "vigencia_fim:data", "ano_assinatura:int", "dias_para_vencer:int", "faixa_vencimento", "valor_global:num",
             "numero_parcelas:int", "valor_parcela:num", "valor_acumulado:num", "numero_controle_pncp",
-            "data_inclusao:data", "alerta_qualidade"]),
+            "data_inclusao:data", "alerta_qualidade"],
+           derivadas=[faixa_sem_prefixo("faixa_vencimento", "prazo_vencimento"), resumo("objeto", "objeto_resumo")],
+           ordenar={"prazo_vencimento": "faixa_vencimento"}),
     Tabela("Contratos (série)", "historico/contratos_serie.csv",
            ["mes_referencia", "codigo_ug", "uf", "categoria", "eh_empenho:bool", "qtde_contratos:int",
             "valor_global:num"], derivadas=[competencia_texto("mes_referencia")]),
@@ -163,18 +194,23 @@ TABELAS: list[Tabela] = [
             "srp:bool", "numero_compra", "processo", "objeto", "situacao", "existe_resultado:bool",
             "orcamento_sigiloso", "data_publicacao:data", "data_abertura_propostas:data",
             "data_encerramento_propostas:data", "data_atualizacao:data", "valor_estimado:num",
-            "valor_homologado:num"]),
+            "valor_homologado:num"], derivadas=[resumo("objeto", "objeto_resumo")]),
     Tabela("PCA", "pca/pca_itens.csv",
            ["ano_pca:int", "cnpj", "codigo_uasg", "nome_uasg", "uf", "numero_artefato", "titulo_projeto",
             "descricao_projeto", "descricao_objeto_dfd", "tipo_item", "codigo_categoria_artefato",
             "codigo_item_catalogo", "item_catalogo", "grupo", "classe", "quantidade:num", "valor_unitario:num",
             "valor_total:num", "codigo_prioridade", "data_prevista_formalizacao:data", "data_inicio_processo:data",
             "data_fim_processo:data", "duracao_processo_dias:num", "codigo_status_execucao", "item_sustentavel",
-            "data_publicacao_pncp:data", "chave"]),
+            "data_publicacao_pncp:data", "chave"], derivadas=[resumo("descricao_objeto_dfd", "objeto_resumo")]),
     Tabela("Pessoas", "pessoas/forca_trabalho.csv",
            ["mes:int", "categoria", "em_exercicio_no_ibama", "situacao_vinculo", "grupo_cargo", "uf_exercicio",
             "uf_unidade", "area_sigla", "tipo_funcao", "nivel_funcao", "faixa_tempo_ibama",
-            "faixa_tempo_servico_publico", "pessoas:int"], derivadas=[competencia_aaaamm("mes")]),
+            "faixa_tempo_servico_publico", "pessoas:int"],
+           derivadas=[competencia_aaaamm("mes"), faixa_sem_prefixo("faixa_tempo_servico_publico", "tempo_servico"),
+                      faixa_sem_prefixo("faixa_tempo_ibama", "tempo_ibama"),
+                      ("funcao", "txt", 'each if [tipo_funcao] = "-11" or [tipo_funcao] = null then "Sem informação" '
+                                        'else [tipo_funcao]')],
+           ordenar={"tempo_servico": "faixa_tempo_servico_publico", "tempo_ibama": "faixa_tempo_ibama"}),
     Tabela("Pessoas mensal", "historico/pessoas_serie.csv",
            ["mes:int", "categoria", "pessoas:int", "ingressos_no_mes:int", "remuneracao_basica_bruta:num"],
            derivadas=[competencia_aaaamm("mes")]),
@@ -193,9 +229,18 @@ TABELAS: list[Tabela] = [
            ["ano:int", "mes:int", "codigo_ug", "nome_ug", "uf_unidade", "situacao", "urgente", "ambito",
             "grupo_cargo", "antecedencia_passagem", "viagens:int", "qtde_diarias:num", "valor_diarias:num",
             "valor_passagens:num", "valor_outros:num", "valor_devolucao:num", "valor_total:num"],
-           derivadas=[("data_ref", "data", "each if [ano] = null or [mes] = null then null else #date([ano], [mes], 1)")]),
+           derivadas=[("data_ref", "data", "each if [ano] = null or [mes] = null then null else #date([ano], [mes], 1)"),
+                      faixa_sem_prefixo("antecedencia_passagem", "antecedencia")],
+           ordenar={"antecedencia": "antecedencia_passagem"}),
     Tabela("Destinos", "viagens/destinos.csv", ["ano:int", "pais", "uf", "cidade", "ambito", "trechos:int",
                                                "viagens:int"], derivadas=[primeiro_de_janeiro()]),
+    Tabela("Arrecadação", "receitas/arrecadacao_mensal.csv",
+           ["mes", "ano:int", "codigo_ug", "nome_ug", "categoria", "origem", "especie", "detalhamento", "grupo",
+            "parcela", "previsto:num", "lancado:num", "realizado:num", "ipca_fator:num"],
+           derivadas=[competencia_texto("mes"),
+                      ("realizado_real", "num", "each if [ipca_fator] = null or [realizado] = null then null "
+                                                "else [realizado] * [ipca_fator]"),
+                      nome_legivel("detalhamento", "detalhamento_legivel")]),
 ]
 POR_NOME = {t.nome: t for t in TABELAS}
 
@@ -228,6 +273,7 @@ RELACOES = [
     ("Viagens", "data_ref", CALENDARIO, "data", True),
     ("Viagens", "codigo_ug", "Unidade", "codigo_uasg", True),
     ("Destinos", "data_ref", CALENDARIO, "data", True),
+    ("Arrecadação", "competencia", CALENDARIO, "data", True),   # sem UF e área: tudo cai na Matriz
 ]
 
 # ------------------------------------------------------------------------------------------------ medidas
@@ -300,6 +346,21 @@ def variacao(nome: str, atual: str, anterior: str, sentido: str, pontos: bool = 
     return t, c
 
 
+def kf(filtros: str) -> str:
+    """Filtros booleanos de CALCULATE dentro de KEEPFILTERS: sem isso, um gráfico ou filtro que fatie a mesma coluna
+    é sobrescrito (ex.: "Com função" por tipo de função repetia o total em todas as barras)."""
+    partes, nivel, atual = [], 0, ""
+    for ch in filtros:   # separa só nas vírgulas de fora de {...} e (...)
+        nivel += ch in "{(" and 1 or (-1 if ch in "})" else 0)
+        if ch == "," and nivel == 0:
+            partes.append(atual)
+            atual = ""
+        else:
+            atual += ch
+    partes.append(atual)
+    return ", ".join(f"KEEPFILTERS({f.strip()})" for f in partes if f.strip())
+
+
 def montar_medidas() -> None:
     MEDIDAS.clear()
     # ---- fontes e cabeçalho
@@ -308,8 +369,9 @@ def montar_medidas() -> None:
                        'FORMAT(COUNTROWS(Fontes), "0") & " fontes atualizadas"')
     m("Período", f'IF(ISFILTERED({CAL}[ano]) || ISFILTERED({CAL}[mes_nome]), "Período filtrado: " & '
                  f'CONCATENATEX(VALUES({CAL}[ano]), {CAL}[ano], ", ", {CAL}[ano], ASC), '
-                 f'"Sem filtro de período: dados mais recentes")')
-    for fonte in ("orcamento", "orcamento_mensal", "pessoas", "contratos", "licitacoes", "pca", "viagens", "siorg"):
+                 f'BLANK())')
+    for fonte in ("orcamento", "orcamento_mensal", "pessoas", "contratos", "licitacoes", "pca", "viagens", "siorg",
+                  "receitas"):
         m(f"Origem {fonte}", f'"Dado de origem até " & CALCULATE(MAX(Fontes[referencia]), Fontes[fonte] = "{fonte}")')
 
     # ---- orçamento: execução mensal (responde a UF e área) e orçamento da despesa (nacional)
@@ -361,7 +423,7 @@ def montar_medidas() -> None:
         "Com função": 'Pessoas[em_exercicio_no_ibama] = "Sim", Pessoas[tipo_funcao] <> "Sem função"',
     }
     for nome, filtro in grupos.items():
-        m(f"{nome} (mês)", f"CALCULATE([Pessoas (soma)], {filtro})", INTEIRO)
+        m(f"{nome} (mês)", f"CALCULATE([Pessoas (soma)], {kf(filtro)})", INTEIRO)
         m(nome, no_mes(f"{nome} (mês)", "Ref pessoas"), INTEIRO)
         m(f"{nome} há 12 meses", no_mes(f"{nome} (mês)", "Ref pessoas", 12), INTEIRO)
         texto(nome, "inteiro")
@@ -394,8 +456,9 @@ def montar_medidas() -> None:
     janela = f"VAR i = MIN({CAL}[data]) RETURN IF(i >= {hoje_mes} && i < EDATE({hoje_mes}, 24), "
     m("Contratos a vencer", f"{janela}CALCULATE(COUNTROWS(Contratos), Contratos[eh_empenho] = FALSE()))", INTEIRO)
     m("Valor a vencer", f"{janela}CALCULATE(SUM(Contratos[valor_global]), Contratos[eh_empenho] = FALSE()))", MOEDA)
-    m("Contratos por ano de início", "CALCULATE(COUNTROWS(Contratos), USERELATIONSHIP(Contratos[vigencia_inicio], "
-                                     f"{CAL}[data]), Contratos[eh_empenho] = FALSE())", INTEIRO)
+    m("Contratos por ano de início", f"IF(NOT ISBLANK(SELECTEDVALUE({CAL}[ano])), CALCULATE(COUNTROWS(Contratos), "
+                                     f"USERELATIONSHIP(Contratos[vigencia_inicio], {CAL}[data]), "
+                                     "Contratos[eh_empenho] = FALSE()))", INTEIRO)
     m("Valor dos 10 maiores fornecedores", "IF(RANKX(ALLSELECTED(Contratos[fornecedor_nome]), "
                                            "[Valor global vigente]) <= 10, [Valor global vigente])", MOEDA)
     m("% do valor nos 10 maiores", "DIVIDE(SUMX(TOPN(10, VALUES(Contratos[fornecedor_nome]), "
@@ -405,7 +468,8 @@ def montar_medidas() -> None:
     # ---- licitações
     m("Ref licitações", ref("Licitações", "data_publicacao"), "dd/mm/yyyy")
     m("Contratações (período)", "COUNTROWS('Licitações')", INTEIRO)
-    m("Contratações diretas (período)", "CALCULATE(COUNTROWS('Licitações'), 'Licitações'[contratacao_direta] = TRUE())",
+    m("Contratações diretas (período)", "CALCULATE(COUNTROWS('Licitações'), "
+                                        "KEEPFILTERS('Licitações'[contratacao_direta] = TRUE()))",
       INTEIRO)
     # valor estimado incoerente (mesma regra de coletores/licitacoes.py, alerta_qualidade) fica fora da soma
     m("Valor estimado (período)", "SUMX(FILTER('Licitações', NOT('Licitações'[valor_estimado] > 10000000000 || "
@@ -459,10 +523,11 @@ def montar_medidas() -> None:
     urg, com_info = 'Viagens[urgente] = "Sim"', 'Viagens[urgente] IN {"Sim", "Não"}'
     faixas_ate10 = '{"1. até 5 dias", "2. 6 a 10 dias"}'
     faixas_com = '{"1. até 5 dias", "2. 6 a 10 dias", "3. 11 a 20 dias", "4. 21 a 30 dias", "5. mais de 30 dias"}'
-    m("% urgentes (período)", f"DIVIDE(CALCULATE([Viagens (mês)], {urg}), CALCULATE([Viagens (mês)], {com_info}))", PCT)
-    m("% passagem até 10 dias (período)", f"DIVIDE(CALCULATE([Viagens (mês)], Viagens[antecedencia_passagem] IN "
-                                          f"{faixas_ate10}), CALCULATE([Viagens (mês)], Viagens[antecedencia_passagem] "
-                                          f"IN {faixas_com}))", PCT)
+    m("% urgentes (período)", f"DIVIDE(CALCULATE([Viagens (mês)], {kf(urg)}), CALCULATE([Viagens (mês)], "
+                              f"{kf(com_info)}))", PCT)
+    m("% passagem até 10 dias (período)", f"DIVIDE(CALCULATE([Viagens (mês)], KEEPFILTERS(Viagens[antecedencia_passagem] "
+                                          f"IN {faixas_ate10})), CALCULATE([Viagens (mês)], KEEPFILTERS("
+                                          f"Viagens[antecedencia_passagem] IN {faixas_com})))", PCT)
     for base, rot in (("% urgentes (período)", "% urgentes"), ("% passagem até 10 dias (período)",
                                                                "% passagem até 10 dias")):
         m(rot, no_ano(base, "Ref viagens"), PCT)
@@ -472,6 +537,9 @@ def montar_medidas() -> None:
         m(f"{rot} (12 meses)", ultimos_12(base, "Ref viagens"), PCT)
     m("Viagens ao destino", f"VAR a = YEAR([Ref viagens]) RETURN CALCULATE(SUM(Destinos[viagens]), "
                             f"REMOVEFILTERS({CAL}), Destinos[ano] = a)", INTEIRO)
+
+    m("Viagens ao destino (10 maiores)", "IF(RANKX(ALLSELECTED(Destinos[cidade]), [Viagens ao destino]) <= 10, "
+                                         "[Viagens ao destino])", INTEIRO)
 
     # ---- estrutura
     m("Unidades", "COUNTROWS(Estrutura)", INTEIRO)
@@ -483,11 +551,45 @@ def montar_medidas() -> None:
     m("Sem alterações", "IF(COUNTROWS('Alterações na estrutura') = 0, \"Nenhuma alteração detectada desde o "
                         "primeiro retrato (22/12/2026). As mudanças aparecem aqui quando o Siorg muda.\", \"\")")
 
+    # ---- arrecadação (receitas próprias; só a Matriz, não responde a UF e área)
+    m("Ref arrecadação", ref("Arrecadação", "competencia"), "mmm/yyyy")
+    grupos_rec = {"Arrecadado": "", "Multas": ", KEEPFILTERS('Arrecadação'[grupo] IN {\"Multas ambientais\", "
+                                              "\"Multas (legislação específica)\"})",
+                  "TCFA": ", KEEPFILTERS('Arrecadação'[grupo] = \"TCFA\")"}
+    for rot, filtro in grupos_rec.items():
+        m(f"{rot} (mês)", f"CALCULATE(SUM('Arrecadação'[realizado]){filtro})", MOEDA)
+        m(f"{rot} arrecadado no ano" if rot != "Arrecadado" else "Arrecadado no ano",
+          no_ano(f"{rot} (mês)", "Ref arrecadação"), MOEDA)
+    for rot in ("Arrecadado", "Multas", "TCFA"):
+        nome = "Arrecadado no ano" if rot == "Arrecadado" else f"{rot} arrecadado no ano"
+        m(f"{nome} (ano anterior)", ano_anterior(f"{rot} (mês)", "Ref arrecadação"), MOEDA)
+        texto(nome, "moeda")
+        variacao(nome, nome, f"{nome} (ano anterior)", "0")
+        m(f"{rot} (12 meses)", ultimos_12(f"{rot} (mês)", "Ref arrecadação"), MOEDA)
+    m("Arrecadado (mês, desde 2016)", f"IF(MAX({CAL}[ano]) >= 2016, [Arrecadado (mês)])", MOEDA)
+    m("Previsto no ano", f"VAR a = YEAR([Ref arrecadação]) RETURN CALCULATE(SUM('Arrecadação'[previsto]), "
+                         f"REMOVEFILTERS({CAL}), 'Arrecadação'[ano] = a)", MOEDA)
+    m("Previsto (período)", "SUM('Arrecadação'[previsto])", MOEDA)
+    m("Arrecadado (período)", "SUM('Arrecadação'[realizado])", MOEDA)
+    m("Arrecadado (a preços de hoje)", "SUM('Arrecadação'[realizado_real])", MOEDA)
+    m("% da previsão", "DIVIDE([Arrecadado no ano], [Previsto no ano])", PCT)
+    m("% da previsão (ano anterior)", f"VAR a = YEAR([Ref arrecadação]) - 1 RETURN DIVIDE([Arrecadado no ano "
+                                      f"(ano anterior)], CALCULATE(SUM('Arrecadação'[previsto]), REMOVEFILTERS({CAL}), "
+                                      f"'Arrecadação'[ano] = a))", PCT)
+    texto("% da previsão", "pct")
+    variacao("% da previsão", "% da previsão", "% da previsão (ano anterior)", "+", pontos=True)
+    for rot, delta in (("ano de referência", 0), ("ano anterior", 1)):
+        corte = ("IF(a = YEAR(u) && mm > MONTH(u), BLANK(), " if delta == 0 else "(")
+        m(f"Arrecadado acumulado ({rot})",
+          f"VAR u = [Ref arrecadação] VAR a = YEAR(u) - {delta} VAR mm = MAX({CAL}[mes]) RETURN {corte}"
+          f"CALCULATE([Arrecadado (mês)], REMOVEFILTERS({CAL}), {CAL}[ano] = a, {CAL}[mes] <= mm))", MOEDA)
 
     # ---- subtítulos dinâmicos das páginas
     sep = ' & " · " & '
     subt = {
         "visão": ['"Coleta de " & [Coleta em]', "[Fontes em dia]", "[Período]"],
+        "arrecadação": ['"Receitas próprias do Ibama até " & FORMAT([Ref arrecadação], "mmm/yyyy", "pt-BR")',
+                        "[Origem receitas]", "[Período]"],
         "orçamento": ['"Execução de " & FORMAT([Ref execução], "mmm/yyyy", "pt-BR") & " (órgão 20701)"',
                       "[Origem orcamento_mensal]", "[Período]"],
         "pessoas": ['"Mês de referência " & FORMAT([Ref pessoas], "mmm/yyyy", "pt-BR") & " (SIAPE, órgão 40701)"',
@@ -501,7 +603,10 @@ def montar_medidas() -> None:
         "sobre": ['"Como o painel é feito e o que cada número quer dizer"', '"Coleta de " & [Coleta em]'],
     }
     for pagina, partes in subt.items():
-        m(f"Subtítulo {pagina}", sep.join(partes))
+        # o período só aparece quando há filtro de ano ou mês (vazio não deixa separador sobrando)
+        fixas = [x for x in partes if x != "[Período]"]
+        extra = ' & IF(LEN([Período]) > 0, " · " & [Período])' if "[Período]" in partes else ""
+        m(f"Subtítulo {pagina}", sep.join(fixas) + extra)
 
 
 # ------------------------------------------------------------------------------------------------ TMDL
