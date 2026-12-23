@@ -250,7 +250,7 @@ TABELAS: list[Tabela] = [
     Tabela("Sinaflor", "atividade_fim/sinaflor.csv",
            ["ano:int", "mes:int", "mes_ref", "uf", "orgao_emissor", "tipo_atividade", "situacao", "bioma",
             "em_terra_indigena", "em_uc_federal", "em_uc_estadual", "emissor_ibama", "uf_emissor_ibama",
-            "area_sigla", "autorizacoes:int", "area_ha:num"],
+            "area_sigla", "autorizacoes:int", "area_ha:num", "alerta_qualidade"],
            derivadas=[competencia_texto("mes_ref")]),
 ]
 POR_NOME = {t.nome: t for t in TABELAS}
@@ -635,14 +635,16 @@ def montar_medidas() -> None:
     # ---- Sinaflor: país inteiro (exceção ao recorte), com o que o Ibama emitiu à parte
     m("Ref Sinaflor", ref("Sinaflor", "competencia"), "mmm/yyyy")
     ibama = "KEEPFILTERS(Sinaflor[emissor_ibama] = \"Sim\")"
-    sem_manejo = "KEEPFILTERS(Sinaflor[tipo_atividade] <> \"PMFS/POA\")"
-    manejo = "KEEPFILTERS(Sinaflor[tipo_atividade] = \"PMFS/POA\")"
+    # área implausível na origem (coletores/sinaflor.py, alerta_qualidade) fica fora das somas de área
+    area_ok = "KEEPFILTERS(Sinaflor[alerta_qualidade] = BLANK())"
+    sem_manejo = f"KEEPFILTERS(Sinaflor[tipo_atividade] <> \"PMFS/POA\"), {area_ok}"
+    manejo = f"KEEPFILTERS(Sinaflor[tipo_atividade] = \"PMFS/POA\"), {area_ok}"
     series_sf = {
         "Autorizações": ("SUM(Sinaflor[autorizacoes])", INTEIRO, "inteiro"),
         "Área autorizada": (f"CALCULATE(SUM(Sinaflor[area_ha]), {sem_manejo})", "#,0", "ha"),
         "Área de manejo": (f"CALCULATE(SUM(Sinaflor[area_ha]), {manejo})", "#,0", "ha"),
         "Autorizações do Ibama": (f"CALCULATE(SUM(Sinaflor[autorizacoes]), {ibama})", INTEIRO, "inteiro"),
-        "Área autorizada pelo Ibama": (f"CALCULATE(SUM(Sinaflor[area_ha]), {ibama})", "#,0", "ha"),
+        "Área autorizada pelo Ibama": (f"CALCULATE(SUM(Sinaflor[area_ha]), {ibama}, {area_ok})", "#,0", "ha"),
         "Em terra indígena": ("CALCULATE(SUM(Sinaflor[autorizacoes]), "
                               "KEEPFILTERS(Sinaflor[em_terra_indigena] = \"Sim\"))", INTEIRO, "inteiro"),
         "Em UC federal": ("CALCULATE(SUM(Sinaflor[autorizacoes]), KEEPFILTERS(Sinaflor[em_uc_federal] = \"Sim\"))",

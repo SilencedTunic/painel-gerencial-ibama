@@ -1104,7 +1104,7 @@ table Medidas
 		formatString: #,0
 		lineageTag: 3f813605-fc34-5ce8-a1d2-900853f1d21c
 
-	measure 'Área autorizada (mês)' = CALCULATE(SUM(Sinaflor[area_ha]), KEEPFILTERS(Sinaflor[tipo_atividade] <> "PMFS/POA"))
+	measure 'Área autorizada (mês)' = CALCULATE(SUM(Sinaflor[area_ha]), KEEPFILTERS(Sinaflor[tipo_atividade] <> "PMFS/POA"), KEEPFILTERS(Sinaflor[alerta_qualidade] = BLANK()))
 		formatString: #,0
 		lineageTag: 9e534249-561c-594d-8389-350c95947480
 
@@ -1129,7 +1129,7 @@ table Medidas
 		formatString: #,0
 		lineageTag: 9e1b6415-bb61-5cad-a2a3-53d9e4a2e465
 
-	measure 'Área de manejo (mês)' = CALCULATE(SUM(Sinaflor[area_ha]), KEEPFILTERS(Sinaflor[tipo_atividade] = "PMFS/POA"))
+	measure 'Área de manejo (mês)' = CALCULATE(SUM(Sinaflor[area_ha]), KEEPFILTERS(Sinaflor[tipo_atividade] = "PMFS/POA"), KEEPFILTERS(Sinaflor[alerta_qualidade] = BLANK()))
 		formatString: #,0
 		lineageTag: 8a245219-a81e-58e0-930d-51b0671d16ba
 
@@ -1179,7 +1179,7 @@ table Medidas
 		formatString: #,0
 		lineageTag: c50a9ef9-08d0-56ce-9974-d9635c0121dc
 
-	measure 'Área autorizada pelo Ibama (mês)' = CALCULATE(SUM(Sinaflor[area_ha]), KEEPFILTERS(Sinaflor[emissor_ibama] = "Sim"))
+	measure 'Área autorizada pelo Ibama (mês)' = CALCULATE(SUM(Sinaflor[area_ha]), KEEPFILTERS(Sinaflor[emissor_ibama] = "Sim"), KEEPFILTERS(Sinaflor[alerta_qualidade] = BLANK()))
 		formatString: #,0
 		lineageTag: 1e3d6ec3-d418-5706-b977-4df69ba7da1e
 

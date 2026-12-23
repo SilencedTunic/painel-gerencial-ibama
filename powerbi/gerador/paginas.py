@@ -534,7 +534,8 @@ def sinaflor() -> Pagina:
                     "autorizações são de órgãos estaduais e municipais; a página mostra o Brasil inteiro e separa o "
                     "que o Ibama emitiu. O filtro de UF segue o empreendimento; o de área só alcança as autorizações "
                     "do Ibama. Data: início da validade (a camada não traz a data de emissão). Área calculada pelo "
-                    "PAMGIA sobre o polígono. " + LEITURA)
+                    "PAMGIA sobre o polígono; autorizações com área implausível na origem (acima de 100 mil ha, ou de 1 milhão "
+                    "de ha em manejo) contam nas autorizações, mas ficam fora das somas de área. " + LEITURA)
 
 
 SOBRE = [

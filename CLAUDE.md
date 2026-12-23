@@ -169,6 +169,8 @@ Painel público: fornecedor pessoa física sai com CPF mascarado (`***.456.789-*
   `01_Publicacoes/emergencias_ambientais` não recebe registros desde 10/2025. Próximas: autos de infração e embargos
   (PAMGIA). Licenciamento federal sem fonte pública viva (SISLIC parado em 2021 no CKAN desativado).
 - Sinaflor: a camada não tem data de emissão (usa início da validade); área de PMFS/POA é de manejo, não de supressão.
+  Área implausível na origem (polígonos de milhões de ha, 23/12/2026) vai em `alerta_qualidade` e fica fora das somas de
+  área (acima de 100 mil ha em supressão, uso alternativo ou floresta plantada; de 1 milhão de ha em manejo).
 - LAI: o arquivo do Fala.BR é por ano de registro e é regerado todo dia; a execução diária recoleta o ano corrente e o
   anterior. "No prazo" compara a resposta com `PrazoAtendimento` (já com a prorrogação).
 

@@ -133,6 +133,14 @@ table Sinaflor
 
 		annotation SummarizationSetBy = Automatic
 
+	column alerta_qualidade
+		dataType: string
+		lineageTag: 6e81889e-7382-5e6a-a5fd-2827524a302d
+		summarizeBy: none
+		sourceColumn: alerta_qualidade
+
+		annotation SummarizationSetBy = Automatic
+
 	column competencia
 		dataType: dateTime
 		formatString: dd/mm/yyyy
@@ -149,7 +157,7 @@ table Sinaflor
 				    Fonte = Csv.Document(Web.Contents("https://raw.githubusercontent.com/SilencedTunic/painel-gerencial-ibama/dados/atividade_fim/sinaflor.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
 				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
 				    SemVazio = Table.TransformColumns(Cabecalho, List.Transform(Table.ColumnNames(Cabecalho), (c) => {c, each if _ = "" then null else _})),
-				    Tipos = Table.TransformColumnTypes(SemVazio, {{"ano", Int64.Type}, {"mes", Int64.Type}, {"mes_ref", type text}, {"uf", type text}, {"orgao_emissor", type text}, {"tipo_atividade", type text}, {"situacao", type text}, {"bioma", type text}, {"em_terra_indigena", type text}, {"em_uc_federal", type text}, {"em_uc_estadual", type text}, {"emissor_ibama", type text}, {"uf_emissor_ibama", type text}, {"area_sigla", type text}, {"autorizacoes", Int64.Type}, {"area_ha", type number}}, "en-US"),
+				    Tipos = Table.TransformColumnTypes(SemVazio, {{"ano", Int64.Type}, {"mes", Int64.Type}, {"mes_ref", type text}, {"uf", type text}, {"orgao_emissor", type text}, {"tipo_atividade", type text}, {"situacao", type text}, {"bioma", type text}, {"em_terra_indigena", type text}, {"em_uc_federal", type text}, {"em_uc_estadual", type text}, {"emissor_ibama", type text}, {"uf_emissor_ibama", type text}, {"area_sigla", type text}, {"autorizacoes", Int64.Type}, {"area_ha", type number}, {"alerta_qualidade", type text}}, "en-US"),
 				    D0 = Table.AddColumn(Tipos, "competencia", each if [mes_ref] = null then null else #date(Number.From(Text.Start([mes_ref], 4)), Number.From(Text.End([mes_ref], 2)), 1), type date)
 				in
 				    D0
