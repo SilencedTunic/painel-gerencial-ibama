@@ -103,7 +103,7 @@ table Viagens
 
 	column valor_diarias
 		dataType: double
-		formatString: #,0.00
+		formatString: "R$" #,0.00
 		lineageTag: b44e5226-f4d3-5682-bc97-03b7a4ebc38f
 		summarizeBy: sum
 		sourceColumn: valor_diarias
@@ -112,7 +112,7 @@ table Viagens
 
 	column valor_passagens
 		dataType: double
-		formatString: #,0.00
+		formatString: "R$" #,0.00
 		lineageTag: de6a6d05-fd69-5551-9279-fd6f90078b42
 		summarizeBy: sum
 		sourceColumn: valor_passagens
@@ -121,7 +121,7 @@ table Viagens
 
 	column valor_outros
 		dataType: double
-		formatString: #,0.00
+		formatString: "R$" #,0.00
 		lineageTag: bfeabe2d-d3f0-5f0f-9c2b-de6076079b53
 		summarizeBy: sum
 		sourceColumn: valor_outros
@@ -130,7 +130,7 @@ table Viagens
 
 	column valor_devolucao
 		dataType: double
-		formatString: #,0.00
+		formatString: "R$" #,0.00
 		lineageTag: afcd9e99-d808-574f-92b0-b51cb9bf6260
 		summarizeBy: sum
 		sourceColumn: valor_devolucao
@@ -139,7 +139,7 @@ table Viagens
 
 	column valor_total
 		dataType: double
-		formatString: #,0.00
+		formatString: "R$" #,0.00
 		lineageTag: c4126c96-d84b-5173-ab19-a204c7a36945
 		summarizeBy: sum
 		sourceColumn: valor_total

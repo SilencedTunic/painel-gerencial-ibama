@@ -59,7 +59,7 @@ republicar a 3ª versão.
 - Folha e ingressos por mês: não respondem a UF e área.
 - Viagens: 3.739 viagens de unidades protegidas por sigilo aparecem como UF "(Em branco)".
 - Pessoas: 9 pessoas sem UF no último mês (cedidas ou requisitadas).
-- O filtro de ano mostra "(Em branco)" para registros com data fora do calendário (2013 a 2030), como vigências que
+- O filtro de ano mostra "(Em branco)" para registros com data fora do calendário (hoje 2012 a 2030), como vigências que
   terminam depois de 2030.
 
 ## Dados reais que podem parecer erro, mas não são
@@ -69,3 +69,58 @@ republicar a 3ª versão.
 - A arrecadação de 2026 está 30,7% abaixo do mesmo período de 2025 (R$ 627,7 mi contra R$ 905,2 mi no ano inteiro de
   2025).
 - 7 licitações e 91 contratos têm `alerta_qualidade`. Esses valores de licitações ficam fora das somas.
+
+## 4ª rodada (23/12/2026): painel de filtros, séries com pico e revisão de texto cortado
+
+Pedido de Adriano: tirar o painel "Filtros" que aparecia para todos, suavizar as séries mensais com picos e revisar
+texto cortado. Conferido no Power BI Desktop com os dados reais, página por página, com rolagem e captura de tela.
+
+### Picos medidos nos CSVs (maior mês dividido pela mediana)
+
+- Empenho: 35 vezes, com meses negativos por anulação (até -R$ 589 mi).
+- Licitações (valor por mês de publicação): 77 vezes.
+- Arrecadação: 6,8 vezes (multa de R$ 280 mi em 12/2024; TCFA de R$ 212 mi em 07/2021).
+- Viagens, LAI e Sinaflor: no máximo 2 vezes (só sazonalidade).
+
+### O que mudou
+
+- Painel "Filtros" nativo oculto para o leitor no Service e no "Publicar na Web". Os filtros seguem na coluna lateral.
+- Orçamento: "Quanto se liquida e paga em 12 meses?" (soma móvel). O empenho saiu desse gráfico: mesmo em 12 meses, um
+  empenho grande que cai em janeiro num ano e em fevereiro no outro cria degrau falso; ele segue nos gráficos por ano e
+  no acumulado.
+- Arrecadação: área empilhada por grupo em soma de 12 meses, desde 2016; o subtítulo explica que a multa de 12/2024
+  vira um degrau de 12 meses, não um pico.
+- Licitações: estimado e homologado em soma de 12 meses.
+- Viagens (página e Visão geral), LAI, Sinaflor e brigadistas: série mensal com a média de 12 meses tracejada.
+- Texto cortado e leitura:
+  - legenda sem o título do campo;
+  - "Onde estão?" (pessoas) e "De onde se viaja?" sem a barra "(Em branco)" (pessoas sem UF e unidades sob sigilo),
+    com aviso no subtítulo;
+  - "Em que área?" (pessoas) e Estrutura com barras de largura inteira e altura para todos os nomes;
+  - percentuais de urgência (viagens) e de resposta no prazo (LAI) com eixo até 100%, sem rótulo cortado no topo;
+  - antecedência da passagem só com viagens que têm passagem (a maioria, 74% em 2025, viaja sem passagem);
+  - LAI: "Quantos por ano?" e "Responde-se a tempo?" em largura inteira (todos os anos legíveis); calendário passa a
+    começar em 2012, porque a LAI tem pedidos desde maio de 2012;
+  - Sinaflor: "Quanto o Ibama emite?" e a tabela "Emitido pelo Ibama" em largura inteira, sem rolagem e com hectares
+    inteiros;
+  - tabela de ações do orçamento e tabela de fontes (Visão geral) sem rolagem interna;
+  - valores de contratos e licitações nas tabelas com "R$".
+- "Sobre os dados": item novo "Séries no tempo".
+
+### Números conferidos (DAX no Desktop igual ao script)
+
+- Arrecadado em 12 meses até 12/2024: R$ 1.067.101.777 (até 11/2024: R$ 815.268.478).
+- Média de viagens nos 12 meses até o último mês: 1.824,25.
+- Média de pedidos LAI: 198,83 (primeiro ponto em 04/2013, 12 meses depois do início da série).
+- Média de autorizações do Sinaflor: 1.033,92.
+- Brigadistas: a média começa em 11/2025, porque a série de pessoas começa em 12/2024.
+
+### Achados que dependem da fonte ou de decisão (não corrigidos)
+
+- Nomes de ações orçamentárias sem acento: as duas fontes do Portal (execução e orçamento) publicam assim. Restaurar
+  exigiria um dicionário de palavras.
+- Um contrato com fornecedor em branco na origem.
+- "Para onde se vai?" pode mostrar 11 cidades quando há empate na 10ª posição.
+- Datas da página "Origem" em formato ISO.
+- Siglas de função (FEX, CCX) sem legenda na página de Pessoas.
+- O painel "Filtros" oculto só se confirma no Service: no Desktop o autor o vê no modo de edição.

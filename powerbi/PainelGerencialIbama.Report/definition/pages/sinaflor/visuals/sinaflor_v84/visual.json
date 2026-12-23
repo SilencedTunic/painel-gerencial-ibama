@@ -6,7 +6,7 @@
     "y": 1788,
     "z": 84000,
     "height": 310,
-    "width": 508,
+    "width": 1028,
     "tabOrder": 84000
   },
   "visual": {
@@ -147,6 +147,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'Top'"
+                }
+              }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

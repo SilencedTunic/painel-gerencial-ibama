@@ -41,11 +41,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Valor estimado (período)"
+                  "Property": "Valor estimado (12 meses móveis)"
                 }
               },
-              "queryRef": "Medidas.Valor estimado (período)",
-              "nativeQueryRef": "Valor estimado (período)",
+              "queryRef": "Medidas.Valor estimado (12 meses móveis)",
+              "nativeQueryRef": "Valor estimado (12 meses móveis)",
               "displayName": "Estimado"
             },
             {
@@ -56,11 +56,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Valor homologado (período)"
+                  "Property": "Valor homologado (12 meses móveis)"
                 }
               },
-              "queryRef": "Medidas.Valor homologado (período)",
-              "nativeQueryRef": "Valor homologado (período)",
+              "queryRef": "Medidas.Valor homologado (12 meses móveis)",
+              "nativeQueryRef": "Valor homologado (12 meses móveis)",
               "displayName": "Homologado"
             }
           ]
@@ -148,6 +148,13 @@
                 }
               }
             },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
             "fontSize": {
               "expr": {
                 "Literal": {
@@ -194,7 +201,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Valor estimado (período)"
+            "metadata": "Medidas.Valor estimado (12 meses móveis)"
           }
         },
         {
@@ -212,7 +219,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Valor homologado (período)"
+            "metadata": "Medidas.Valor homologado (12 meses móveis)"
           }
         }
       ],
@@ -309,7 +316,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Por mês de publicação'"
+                  "Value": "'Soma dos 12 meses até cada mês de publicação'"
                 }
               }
             },

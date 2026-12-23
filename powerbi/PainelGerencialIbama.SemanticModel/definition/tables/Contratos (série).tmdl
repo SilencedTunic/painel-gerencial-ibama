@@ -52,7 +52,7 @@ table 'Contratos (série)'
 
 	column valor_global
 		dataType: double
-		formatString: #,0.00
+		formatString: "R$" #,0.00
 		lineageTag: 17ab70e6-0aaf-536a-b482-836709b29271
 		summarizeBy: sum
 		sourceColumn: valor_global

@@ -3,7 +3,7 @@
   "name": "pessoas_v71",
   "position": {
     "x": 756,
-    "y": 1576,
+    "y": 2338,
     "z": 71000,
     "height": 294,
     "width": 508,
@@ -147,6 +147,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'Top'"
+                }
+              }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

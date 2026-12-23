@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "lai_v56",
   "position": {
-    "x": 756,
-    "y": 540,
+    "x": 236,
+    "y": 862,
     "z": 56000,
     "height": 310,
-    "width": 508,
+    "width": 1028,
     "tabOrder": 56000
   },
   "visual": {
-    "visualType": "hundredPercentStackedColumnChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -41,29 +41,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Pedidos LAI (mês)"
+                  "Property": "% no prazo (período)"
                 }
               },
-              "queryRef": "Medidas.Pedidos LAI (mês)",
-              "nativeQueryRef": "Pedidos LAI (mês)"
-            }
-          ]
-        },
-        "Series": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "LAI"
-                    }
-                  },
-                  "Property": "decisao"
-                }
-              },
-              "queryRef": "LAI.decisao",
-              "nativeQueryRef": "decisao"
+              "queryRef": "Medidas.% no prazo (período)",
+              "nativeQueryRef": "% no prazo (período)"
             }
           ]
         }
@@ -94,7 +76,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -122,6 +104,31 @@
                   "Value": "1D"
                 }
               }
+            },
+            "enableBackground": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "backgroundColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backgroundTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
+                }
+              }
             }
           }
         }
@@ -132,7 +139,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -143,10 +150,10 @@
                 }
               }
             },
-            "fontSize": {
+            "showTitle": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "false"
                 }
               }
             }
@@ -169,7 +176,41 @@
                   "Value": "8D"
                 }
               }
+            },
+            "start": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "end": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
             }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#16316F'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.% no prazo (período)"
           }
         }
       ],
@@ -208,7 +249,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'O que se decide?'"
+                  "Value": "'Responde-se a tempo?'"
                 }
               }
             },
@@ -253,7 +294,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Pedidos por decisão, em cada ano'"
+                  "Value": "'Pedidos respondidos até o prazo de atendimento, sobre os respondidos'"
                 }
               }
             },

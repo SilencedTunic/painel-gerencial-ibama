@@ -3,7 +3,7 @@
   "name": "lai_v59",
   "position": {
     "x": 236,
-    "y": 1184,
+    "y": 1506,
     "z": 59000,
     "height": 326,
     "width": 508,
@@ -147,6 +147,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'Top'"
+                }
+              }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

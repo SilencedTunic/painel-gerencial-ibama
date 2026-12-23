@@ -3,14 +3,14 @@
   "name": "lai_v57",
   "position": {
     "x": 236,
-    "y": 862,
+    "y": 1184,
     "z": 57000,
     "height": 310,
     "width": 508,
     "tabOrder": 57000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "hundredPercentStackedColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -41,11 +41,29 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "% no prazo (período)"
+                  "Property": "Pedidos LAI (mês)"
                 }
               },
-              "queryRef": "Medidas.% no prazo (período)",
-              "nativeQueryRef": "% no prazo (período)"
+              "queryRef": "Medidas.Pedidos LAI (mês)",
+              "nativeQueryRef": "Pedidos LAI (mês)"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "LAI"
+                    }
+                  },
+                  "Property": "decisao"
+                }
+              },
+              "queryRef": "LAI.decisao",
+              "nativeQueryRef": "decisao"
             }
           ]
         }
@@ -76,7 +94,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -104,31 +122,6 @@
                   "Value": "1D"
                 }
               }
-            },
-            "enableBackground": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "backgroundColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "backgroundTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
-                }
-              }
             }
           }
         }
@@ -139,7 +132,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -147,6 +140,20 @@
               "expr": {
                 "Literal": {
                   "Value": "'Top'"
+                }
+              }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
                 }
               }
             }
@@ -170,26 +177,6 @@
                 }
               }
             }
-          }
-        }
-      ],
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#16316F'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.% no prazo (período)"
           }
         }
       ],
@@ -228,7 +215,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Responde-se a tempo?'"
+                  "Value": "'O que se decide?'"
                 }
               }
             },
@@ -273,7 +260,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Pedidos respondidos até o prazo de atendimento, sobre os respondidos'"
+                  "Value": "'Pedidos por decisão, em cada ano'"
                 }
               }
             },

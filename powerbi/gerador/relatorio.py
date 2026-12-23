@@ -44,6 +44,8 @@ def gerar_relatorio(destino: Path, logo: Path | None) -> list[Path]:
                                             "reportVersionAtImport": {"visual": V_VISUAL, "page": V_PAGE,
                                                                       "report": V_REPORT}}},
         "resourcePackages": [{"name": "RegisteredResources", "type": "RegisteredResources", "items": itens}],
+        # painel "Filtros" nativo oculto para o leitor: os filtros ficam na coluna lateral de cada página
+        "objects": {"outspacePane": [{"properties": {"visible": lit(False), "expanded": lit(False)}}]},
         "settings": {"useStylableVisualContainerHeader": True, "defaultDrillFilterOtherVisuals": True,
                      "allowChangeFilterTypes": True, "useEnhancedTooltips": True},
     })

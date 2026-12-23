@@ -3,7 +3,7 @@
   "name": "estrutura_v46",
   "position": {
     "x": 756,
-    "y": 1208,
+    "y": 1352,
     "z": 46000,
     "height": 266,
     "width": 508,
@@ -147,6 +147,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'Top'"
+                }
+              }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

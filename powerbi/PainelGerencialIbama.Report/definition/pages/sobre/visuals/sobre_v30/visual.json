@@ -130,6 +130,43 @@
               {
                 "textRuns": [
                   {
+                    "value": "Séries no tempo",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10pt",
+                      "color": "#16316F",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Onde há lançamentos pontuais (empenho no início do ano, multa grande num mês só), a linha mostra a soma dos 12 meses até cada mês. Onde só há sazonalidade (viagens, pedidos de LAI, Sinaflor, brigada), a linha tracejada é a média dos 12 meses até cada mês. As duas começam quando a fonte já tem 12 meses de dado.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "9.5pt",
+                      "color": "#595959"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "5pt",
+                      "color": "#1F1A17"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
                     "value": "Recorte",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
@@ -255,43 +292,6 @@
                 "textRuns": [
                   {
                     "value": "Execução mensal desde 2014 (empenhado, liquidado, pago e restos a pagar) pelo Portal da Transparência. Dotação e percentuais são do Ibama inteiro. Valores a preços de hoje pelo IPCA.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "9.5pt",
-                      "color": "#595959"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": " ",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "5pt",
-                      "color": "#1F1A17"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Arrecadação",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
-                      "color": "#16316F",
-                      "fontWeight": "bold"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Receitas próprias do Ibama desde 2013 pelo Portal da Transparência: TCFA, multas, serviços, compensação mineral e outras, por mês do lançamento. Tudo é lançado na unidade Matriz, por isso não há recorte por UF ou área.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9.5pt",

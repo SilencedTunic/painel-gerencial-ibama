@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Fonte: Portal da Transparência, viagens a serviço (SCDP), órgão solicitante Ibama. Antecedência pela 1ª emissão de passagem. Destinos não respondem a UF e área. Sem filtro de ano ou mês, cada indicador usa o mês mais recente da fonte; \"no ano\" soma de janeiro até ele e a variação compara com o mesmo período do ano anterior. O filtro de área aqui só separa Sede e Superintendências: diretorias (Dipro, Dilic etc.) não têm unidade gestora própria e deixam a página vazia.",
+                    "value": "Fonte: Portal da Transparência, viagens a serviço (SCDP), órgão solicitante Ibama. Antecedência pela 1ª emissão de passagem. Destinos não respondem a UF e área. O mês corrente fica incompleto até o fechamento do mês no Portal. Sem filtro de ano ou mês, cada indicador usa o mês mais recente da fonte; \"no ano\" soma de janeiro até ele e a variação compara com o mesmo período do ano anterior. O filtro de área aqui só separa Sede e Superintendências: diretorias (Dipro, Dilic etc.) não têm unidade gestora própria e deixam a página vazia.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "8pt",

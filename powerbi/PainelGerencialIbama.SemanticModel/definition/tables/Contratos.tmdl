@@ -183,7 +183,7 @@ table Contratos
 
 	column valor_global
 		dataType: double
-		formatString: #,0.00
+		formatString: "R$" #,0.00
 		lineageTag: 03dc7183-83c4-5673-9ebb-274f9d062d6b
 		summarizeBy: sum
 		sourceColumn: valor_global
@@ -201,7 +201,7 @@ table Contratos
 
 	column valor_parcela
 		dataType: double
-		formatString: #,0.00
+		formatString: "R$" #,0.00
 		lineageTag: 8bae4254-2098-57fb-8978-784c85cfe306
 		summarizeBy: sum
 		sourceColumn: valor_parcela
@@ -210,7 +210,7 @@ table Contratos
 
 	column valor_acumulado
 		dataType: double
-		formatString: #,0.00
+		formatString: "R$" #,0.00
 		lineageTag: 4ca4451d-4b8b-5989-bf1c-0032c6b3603e
 		summarizeBy: sum
 		sourceColumn: valor_acumulado

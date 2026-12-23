@@ -10,7 +10,7 @@
     "tabOrder": 53000
   },
   "visual": {
-    "visualType": "columnChart",
+    "visualType": "stackedAreaChart",
     "query": {
       "queryState": {
         "Category": {
@@ -41,11 +41,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Arrecadado (mês, desde 2016)"
+                  "Property": "Arrecadado (12 meses móveis)"
                 }
               },
-              "queryRef": "Medidas.Arrecadado (mês, desde 2016)",
-              "nativeQueryRef": "Arrecadado (mês, desde 2016)"
+              "queryRef": "Medidas.Arrecadado (12 meses móveis)",
+              "nativeQueryRef": "Arrecadado (12 meses móveis)"
             }
           ]
         },
@@ -150,6 +150,13 @@
                 }
               }
             },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
             "fontSize": {
               "expr": {
                 "Literal": {
@@ -192,6 +199,26 @@
             }
           }
         }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -208,7 +235,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quanto se arrecada a cada mês, e de quê?'"
+                  "Value": "'Quanto se arrecada em 12 meses, e de quê?'"
                 }
               }
             },
@@ -253,7 +280,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Receitas realizadas por mês do lançamento, desde 2016'"
+                  "Value": "'Cada ponto soma os 12 meses até aquele mês, desde dez/2016. Um lançamento pontual (multa de dez/2024, TCFA de jul/2021) vira um degrau de 12 meses, não um pico'"
                 }
               }
             },

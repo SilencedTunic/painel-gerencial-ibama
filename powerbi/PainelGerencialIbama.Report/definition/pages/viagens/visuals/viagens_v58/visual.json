@@ -41,11 +41,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Viagens (mês)"
+                  "Property": "Viagens com passagem (mês)"
                 }
               },
-              "queryRef": "Medidas.Viagens (mês)",
-              "nativeQueryRef": "Viagens (mês)"
+              "queryRef": "Medidas.Viagens com passagem (mês)",
+              "nativeQueryRef": "Viagens com passagem (mês)"
             }
           ]
         },
@@ -140,6 +140,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'Top'"
+                }
+              }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             },
@@ -253,7 +260,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Viagens por antecedência da 1ª emissão de passagem'"
+                  "Value": "'Só viagens com passagem emitida (a maioria viaja sem passagem), pela antecedência da 1ª emissão; em 2019 o Portal não traz a data de emissão'"
                 }
               }
             },

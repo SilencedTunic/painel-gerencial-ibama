@@ -312,8 +312,10 @@ class Pagina:
             self.indicador(x0 + i * (passo + VAO), y, passo, h, *s)
 
     def grafico(self, tipo, x, y, w, h, texto, categoria, medidas, serie=None, subtitulo=None, ordem=None,
-                rotulos=True, unidades=None, cores=None, legenda=None, empilhar_series=False, margem=40):
-        """categoria: (tabela, coluna); medidas: lista de nomes; serie: (tabela, coluna) opcional."""
+                rotulos=True, unidades=None, cores=None, legenda=None, empilhar_series=False, margem=40,
+                tracejadas=(), eixo_max=None):
+        """categoria: (tabela, coluna); medidas: lista de nomes; serie: (tabela, coluna) opcional;
+        tracejadas: medidas de linha em traço fino (média de 12 meses sobre a série mensal)."""
         rotulos_medidas = {}
         if any(isinstance(mm, tuple) for mm in medidas):   # (medida, rótulo na legenda)
             rotulos_medidas = {mm[0]: mm[1] for mm in medidas if isinstance(mm, tuple)}
@@ -332,8 +334,11 @@ class Pagina:
             rot["labelPrecision"] = lit(1 if unidades >= 1e6 else 0)
         objetos = {"labels": [{"properties": rot}],
                    "legend": [{"properties": {"show": lit(bool(serie) or len(medidas) > 1 if legenda is None
-                                                       else legenda), "position": lit("Top")}}]}
+                                                       else legenda), "position": lit("Top"),
+                                         "showTitle": lit(False)}}]}   # sem o nome do campo ("grupo") na legenda
         objetos["valueAxis"] = [{"properties": {"labelDisplayUnits": lit(unidades or 1), "fontSize": lit(8)}}]
+        if eixo_max is not None:   # percentual perto do topo: sem teto fixo, o rótulo da barra alta some
+            objetos["valueAxis"][0]["properties"].update({"start": lit(0), "end": lit(eixo_max)})
         if not serie:
             if self.familia == "fim":
                 paleta = cores or ([VERDE] if len(medidas) == 1 else [VERDE, NAVY, AGUA, TERRA])
@@ -349,8 +354,10 @@ class Pagina:
         objetos["categoryAxis"] = [{"properties": eixo}]
         if serie or len(medidas) > 1:
             objetos["legend"][0]["properties"]["fontSize"] = lit(9)
-        if tipo == "lineChart":
+        if tipo in ("lineChart", "stackedAreaChart"):
             objetos["lineStyles"] = [{"properties": {"strokeWidth": lit(2), "showMarker": lit(False)}}]
+            objetos["lineStyles"] += [{"properties": {"strokeWidth": lit(2), "lineStyle": lit("dashed")},
+                                       "selector": {"metadata": f"Medidas.{mm}"}} for mm in tracejadas]
         if ordem == "valor":
             ordenar = (medida(medidas[0]), "Descending")
         else:

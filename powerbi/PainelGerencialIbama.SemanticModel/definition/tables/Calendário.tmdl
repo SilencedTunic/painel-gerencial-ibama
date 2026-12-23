@@ -90,7 +90,7 @@ table 'Calendário'
 		mode: import
 		source =
 				let
-				    Inicio = #date(2013, 1, 1),
+				    Inicio = #date(2012, 1, 1),   // LAI desde 2012
 				    Dias = Duration.Days(#date(2030, 12, 31) - Inicio) + 1,
 				    Lista = List.Dates(Inicio, Dias, #duration(1, 0, 0, 0)),
 				    Base = Table.FromList(Lista, Splitter.SplitByNothing(), {"data"}),

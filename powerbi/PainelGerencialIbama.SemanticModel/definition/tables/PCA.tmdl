@@ -133,7 +133,7 @@ table PCA
 
 	column valor_unitario
 		dataType: double
-		formatString: #,0.00
+		formatString: "R$" #,0.00
 		lineageTag: c79d021a-04f0-516e-b904-ffd19696821f
 		summarizeBy: sum
 		sourceColumn: valor_unitario
@@ -142,7 +142,7 @@ table PCA
 
 	column valor_total
 		dataType: double
-		formatString: #,0.00
+		formatString: "R$" #,0.00
 		lineageTag: 7c360e36-4f59-553f-984b-af94e0a59ec4
 		summarizeBy: sum
 		sourceColumn: valor_total

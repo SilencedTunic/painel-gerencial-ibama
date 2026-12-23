@@ -41,26 +41,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Empenhado (mês)"
+                  "Property": "Liquidado (12 meses móveis)"
                 }
               },
-              "queryRef": "Medidas.Empenhado (mês)",
-              "nativeQueryRef": "Empenhado (mês)",
-              "displayName": "Empenhado"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Liquidado (mês)"
-                }
-              },
-              "queryRef": "Medidas.Liquidado (mês)",
-              "nativeQueryRef": "Liquidado (mês)",
+              "queryRef": "Medidas.Liquidado (12 meses móveis)",
+              "nativeQueryRef": "Liquidado (12 meses móveis)",
               "displayName": "Liquidado"
             },
             {
@@ -71,11 +56,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Pago (mês)"
+                  "Property": "Pago (12 meses móveis)"
                 }
               },
-              "queryRef": "Medidas.Pago (mês)",
-              "nativeQueryRef": "Pago (mês)",
+              "queryRef": "Medidas.Pago (12 meses móveis)",
+              "nativeQueryRef": "Pago (12 meses móveis)",
               "displayName": "Pago"
             }
           ]
@@ -163,6 +148,13 @@
                 }
               }
             },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
             "fontSize": {
               "expr": {
                 "Literal": {
@@ -209,7 +201,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Empenhado (mês)"
+            "metadata": "Medidas.Liquidado (12 meses móveis)"
           }
         },
         {
@@ -227,25 +219,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Liquidado (mês)"
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#8EA0C8'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Pago (mês)"
+            "metadata": "Medidas.Pago (12 meses móveis)"
           }
         }
       ],
@@ -297,7 +271,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quanto foi empenhado, liquidado e pago a cada mês?'"
+                  "Value": "'Quanto se liquida e paga em 12 meses?'"
                 }
               }
             },
@@ -342,7 +316,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Lançamentos do mês, desde 2014 (anulações entram com sinal negativo; o empenho se concentra no início de cada exercício)'"
+                  "Value": "'Cada ponto soma os 12 meses até aquele mês, desde dez/2014. O empenho, concentrado no início do exercício, está nos gráficos por ano e no acumulado'"
                 }
               }
             },

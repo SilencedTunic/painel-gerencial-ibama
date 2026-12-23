@@ -41,11 +41,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Pessoas no Ibama"
+                  "Property": "Pessoas por UF"
                 }
               },
-              "queryRef": "Medidas.Pessoas no Ibama",
-              "nativeQueryRef": "Pessoas no Ibama"
+              "queryRef": "Medidas.Pessoas por UF",
+              "nativeQueryRef": "Pessoas por UF"
             }
           ]
         }
@@ -60,7 +60,7 @@
                     "Entity": "Medidas"
                   }
                 },
-                "Property": "Pessoas no Ibama"
+                "Property": "Pessoas por UF"
               }
             },
             "direction": "Descending"
@@ -149,6 +149,13 @@
                   "Value": "'Top'"
                 }
               }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
             }
           }
         }
@@ -189,7 +196,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Pessoas no Ibama"
+            "metadata": "Medidas.Pessoas por UF"
           }
         }
       ],
@@ -266,7 +273,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Em exercício por UF da unidade'"
+                  "Value": "'Em exercício por UF da unidade (sem as poucas pessoas sem UF no SIAPE)'"
                 }
               }
             },

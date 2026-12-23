@@ -49,3 +49,16 @@ def test_coluna_lateral_cabe_na_pagina():
     for p in _paginas():
         fim = max(v["position"]["y"] + v["position"]["height"] for v in p.visuais if v["position"]["x"] < 220)
         assert fim <= p.altura, p.nome
+
+
+def test_painel_de_filtros_oculto(tmp_path):
+    """O painel "Filtros" nativo aparece para todo leitor (Service e Publicar na Web): fica oculto, porque os
+    filtros do painel estão na coluna lateral."""
+    import json
+    pytest.importorskip("PIL")
+    sys.path.insert(0, str(RAIZ))
+    from gerador import gerar_pbip
+    gerar_pbip(tmp_path, None)
+    rel = json.loads((tmp_path / "PainelGerencialIbama.Report" / "definition" / "report.json").read_text(encoding="utf-8"))
+    props = rel["objects"]["outspacePane"][0]["properties"]
+    assert props["visible"]["expr"]["Literal"]["Value"] == "false"

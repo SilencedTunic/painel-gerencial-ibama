@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "sinaflor_v85",
   "position": {
-    "x": 756,
-    "y": 1788,
+    "x": 236,
+    "y": 2110,
     "z": 85000,
-    "height": 310,
-    "width": 508,
+    "height": 744,
+    "width": 1028,
     "tabOrder": 85000
   },
   "visual": {
@@ -43,7 +43,7 @@
               },
               "queryRef": "Sinaflor.tipo_atividade",
               "nativeQueryRef": "tipo_atividade",
-              "displayName": "Tipo"
+              "displayName": "Tipo de atividade"
             },
             {
               "field": {
@@ -137,7 +137,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "220D"
+                  "Value": "420D"
                 }
               }
             }
@@ -151,7 +151,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "110D"
+                  "Value": "300D"
                 }
               }
             }
@@ -165,7 +165,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "80D"
+                  "Value": "120D"
                 }
               }
             }
@@ -179,7 +179,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "80D"
+                  "Value": "140D"
                 }
               }
             }

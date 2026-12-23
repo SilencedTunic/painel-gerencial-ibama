@@ -70,7 +70,7 @@ Teste local grava fora do OneDrive (ex.: scratchpad), nunca em `dados/` dentro d
 `powerbi/PainelGerencialIbama.*`. Antes de abrir ou entregar: `python powerbi/validar.py` (esquemas oficiais em cache
 em `powerbi/.esquemas/`, campos, medidas, relações e referências DAX) e `powerbi/validar_tmdl.ps1`.
 
-- Modelo em estrela: dimensões Calendário (2013 a 2030), UF (com região), Área (1º nível do Siorg + Sede, Não
+- Modelo em estrela: dimensões Calendário (2012 a 2030, por causa da LAI), UF (com região), Área (1º nível do Siorg + Sede, Não
   identificada e Unidade antiga) e Unidade (UASG/UG), todas no Power Query. Cada fato liga no Calendário pela sua data
   e na Unidade ou direto em UF e Área. Contratos: fim da vigência ativa, início inativa (`USERELATIONSHIP`).
 - Medidas: data de referência por fato = mês mais recente dentro da seleção (`ALLSELECTED`); "no ano" vai de janeiro
@@ -78,6 +78,14 @@ em `powerbi/.esquemas/`, campos, medidas, relações e referências DAX) e `powe
   favorável, terra desfavorável, cinza neutro; verde nunca em texto pequeno, regra da skill).
 - Relatório: coluna lateral fixa (logo, navegação, filtros sincronizados por `syncGroup`, "Limpar filtros"),
   filtros da página no cabeçalho, indicadores com variação e minigráfico de 12 meses.
+- Painel "Filtros" nativo oculto para o leitor (`outspacePane` visível = falso em `report.json`); no Desktop o autor
+  continua vendo o painel no modo de edição. Legenda sem o título do campo.
+- Séries no tempo (decisão de Adriano, 23/12/2026): onde há lançamento pontual (liquidado e pago, arrecadação, valor de
+  licitações), o gráfico mostra a **soma de 12 meses móveis**; onde só há sazonalidade (viagens, LAI, Sinaflor,
+  brigadistas), a série mensal ganha a **média de 12 meses tracejada** (`tracejadas` em `Pagina.grafico`). As duas
+  (`movel_12` em `modelo.py`) ficam em branco depois do mês de referência e nos 11 primeiros meses da série (janela
+  incompleta); arrecadação começa em 2016. O empenho fica fora da soma móvel: empenhos grandes que mudam entre janeiro
+  e fevereiro criariam degraus falsos. Gráficos de percentual com `eixo_max=1`; colunas `valor_*` com formato R$.
 - Layout em fluxo (`Pagina.linha`/`fechar`): largura fixa de 1280, altura que cresce com o conteúdo e
   `displayOption` "FitToWidth" (o relatório rola na vertical). Regras contra texto cortado: barras com altura para todas
   as categorias (`altura_barras`), categoria longa em gráfico de largura inteira, contagem sem "Mil", faixas sem o

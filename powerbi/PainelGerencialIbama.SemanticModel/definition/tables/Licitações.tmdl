@@ -193,7 +193,7 @@ table 'Licitações'
 
 	column valor_estimado
 		dataType: double
-		formatString: #,0.00
+		formatString: "R$" #,0.00
 		lineageTag: a4389b76-e4cb-5bcb-89e3-91c3f4bb8203
 		summarizeBy: sum
 		sourceColumn: valor_estimado
@@ -202,7 +202,7 @@ table 'Licitações'
 
 	column valor_homologado
 		dataType: double
-		formatString: #,0.00
+		formatString: "R$" #,0.00
 		lineageTag: afe49ae1-afda-57f6-bfa3-106560b45279
 		summarizeBy: sum
 		sourceColumn: valor_homologado

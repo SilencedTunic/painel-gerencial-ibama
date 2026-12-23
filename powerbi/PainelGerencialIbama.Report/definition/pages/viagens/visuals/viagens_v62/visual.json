@@ -41,11 +41,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Viagens no ano"
+                  "Property": "Viagens por UF"
                 }
               },
-              "queryRef": "Medidas.Viagens no ano",
-              "nativeQueryRef": "Viagens no ano"
+              "queryRef": "Medidas.Viagens por UF",
+              "nativeQueryRef": "Viagens por UF"
             }
           ]
         }
@@ -60,7 +60,7 @@
                     "Entity": "Medidas"
                   }
                 },
-                "Property": "Viagens no ano"
+                "Property": "Viagens por UF"
               }
             },
             "direction": "Descending"
@@ -149,6 +149,13 @@
                   "Value": "'Top'"
                 }
               }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
             }
           }
         }
@@ -189,7 +196,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Viagens no ano"
+            "metadata": "Medidas.Viagens por UF"
           }
         }
       ],
@@ -266,7 +273,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Viagens no ano pela UF da unidade solicitante; \"(Em branco)\" = unidade protegida por sigilo'"
+                  "Value": "'Viagens no ano pela UF da unidade solicitante; as de unidades protegidas por sigilo, sem UF, ficam fora'"
                 }
               }
             },

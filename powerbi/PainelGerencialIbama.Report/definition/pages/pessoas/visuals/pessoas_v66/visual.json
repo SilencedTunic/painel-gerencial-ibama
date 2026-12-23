@@ -45,7 +45,23 @@
                 }
               },
               "queryRef": "Medidas.Brigadistas (mês)",
-              "nativeQueryRef": "Brigadistas (mês)"
+              "nativeQueryRef": "Brigadistas (mês)",
+              "displayName": "No mês"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Brigadistas (média 12 meses)"
+                }
+              },
+              "queryRef": "Medidas.Brigadistas (média 12 meses)",
+              "nativeQueryRef": "Brigadistas (média 12 meses)",
+              "displayName": "Média de 12 meses"
             }
           ]
         }
@@ -114,7 +130,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -122,6 +138,20 @@
               "expr": {
                 "Literal": {
                   "Value": "'Top'"
+                }
+              }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
                 }
               }
             }
@@ -166,6 +196,24 @@
           "selector": {
             "metadata": "Medidas.Brigadistas (mês)"
           }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#595959'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Brigadistas (média 12 meses)"
+          }
         }
       ],
       "categoryAxis": [
@@ -198,6 +246,27 @@
                 }
               }
             }
+          }
+        },
+        {
+          "properties": {
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "lineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dashed'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Brigadistas (média 12 meses)"
           }
         }
       ]
@@ -261,7 +330,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Brigadistas temporários por mês (sazonalidade do fogo)'"
+                  "Value": "'Brigadistas temporários por mês (sazonalidade do fogo); tracejado: média de 12 meses'"
                 }
               }
             },

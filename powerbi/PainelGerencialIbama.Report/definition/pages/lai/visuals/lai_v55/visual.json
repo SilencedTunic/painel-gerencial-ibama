@@ -6,7 +6,7 @@
     "y": 540,
     "z": 55000,
     "height": 310,
-    "width": 508,
+    "width": 1028,
     "tabOrder": 55000
   },
   "visual": {
@@ -149,6 +149,13 @@
                   "Value": "'Top'"
                 }
               }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
             }
           }
         }
@@ -273,7 +280,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Pedidos registrados em cada ano'"
+                  "Value": "'Pedidos registrados em cada ano (2012 a partir de maio, quando a LAI entrou em vigor)'"
                 }
               }
             },

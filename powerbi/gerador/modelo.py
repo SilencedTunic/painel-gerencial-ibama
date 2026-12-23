@@ -1,7 +1,7 @@
 """Modelo semântico em estrela (TMDL): tabelas, dimensões, relações e medidas DAX.
 
 Dimensões (todas montadas no Power Query, sem tabela calculada):
-- Calendário: dias de 2013 a 2030, com ano, mês, mês/ano e trimestre; marcado como tabela de datas.
+- Calendário: dias de 2012 a 2030, com ano, mês, mês/ano e trimestre; marcado como tabela de datas.
 - UF: as 27 UFs com a região.
 - Área: unidades de 1º nível do Siorg (diretorias, Superintendências etc.), mais "Sede" (unidades centrais
   de compras e pagamento, sem separar diretorias), "Não identificada" e "Unidade antiga (hoje no ICMBio)".
@@ -88,7 +88,7 @@ NOMES_FONTES = ("Record.FieldOrDefault([" + ", ".join(f'{k} = "{v}"' for k, v in
 
 # ------------------------------------------------------------------------------------------------ dimensões
 M_CALENDARIO = f"""let
-    Inicio = #date(2013, 1, 1),
+    Inicio = #date(2012, 1, 1),   // LAI desde 2012
     Dias = Duration.Days(#date({ANO_FIM_CALENDARIO}, 12, 31) - Inicio) + 1,
     Lista = List.Dates(Inicio, Dias, #duration(1, 0, 0, 0)),
     Base = Table.FromList(Lista, Splitter.SplitByNothing(), {{"data"}}),
@@ -328,6 +328,21 @@ def ultimos_12(serie: str, data_ref: str) -> str:
             f"IF(d > EDATE(u, -12) && d <= u, [{serie}])")
 
 
+def movel_12(base: str, data_ref: str, fato: str, col: str, media: bool = False, inicio: str | None = None) -> str:
+    """Soma (ou média mensal) dos 12 meses que terminam no mês do eixo. Contra picos de lançamentos pontuais
+    (empenho em janeiro, multa grande num mês só) e para a tendência das séries sazonais. Em branco depois do último
+    mês com dado e nos 11 primeiros meses da série (janela incompleta pareceria queda). inicio: data DAX mínima."""
+    p = f"CALCULATE(MIN({q(fato)}[{col}]), REMOVEFILTERS({CAL}))"
+    if inicio:
+        p = f"MAX({p}, {inicio})"
+    valor = (f"CALCULATE([{base}], REMOVEFILTERS({CAL}), {CAL}[data] > EOMONTH(d, -12) && "
+             f"{CAL}[data] <= EOMONTH(d, 0))")
+    if media:
+        valor = f"DIVIDE({valor}, 12)"
+    return (f"VAR d = MAX({CAL}[mes_ref]) VAR u = [{data_ref}] VAR p = {p} "
+            f"RETURN IF(ISBLANK(u) || d > u || d < EDATE(DATE(YEAR(p), MONTH(p), 1), 11), BLANK(), {valor})")
+
+
 def texto(nome_medida: str, tipo: str) -> str:
     """Valor formatado para cartão: "R$ 2,66 bi", "5.743", "92,1%" (sem cortar nem arredondar demais)."""
     v = f"[{nome_medida}]"
@@ -400,6 +415,9 @@ def montar_medidas() -> None:
         texto(f"{rot} no ano", "moeda")
         variacao(rot, f"{rot} no ano", f"{rot} no ano anterior", "+")
         m(f"{rot} (12 meses)", ultimos_12(f"{rot} (mês)", "Ref execução"), MOEDA)
+        if rot in ("Liquidado", "Pago"):   # o empenho fica de fora: ver o gráfico em paginas.orcamento
+            m(f"{rot} (12 meses móveis)", movel_12(f"{rot} (mês)", "Ref execução", "Execução", "competencia"),
+              MOEDA)
     sem_local = "REMOVEFILTERS('Unidade'), REMOVEFILTERS('UF'), REMOVEFILTERS('Área')"
     for col, rot in (("dotacao_atualizada", "Dotação atualizada"), ("dotacao_inicial", "Dotação inicial")):
         m(rot, f"VAR a = [Ano do orçamento] RETURN CALCULATE(SUM('Orçamento por ação'[{col}]), "
@@ -444,6 +462,10 @@ def montar_medidas() -> None:
         texto(nome, "inteiro")
         variacao(nome, nome, f"{nome} há 12 meses", "0", contra="em 12 meses")
         m(f"{nome} (12 meses)", ultimos_12(f"{nome} (mês)", "Ref pessoas"), INTEIRO)
+        m(f"{nome} (média 12 meses)", movel_12(f"{nome} (mês)", "Ref pessoas", "Pessoas", "competencia", True),
+          INTEIRO)
+    # UF vazia (cedidos e requisitados sem unidade) fica fora do gráfico por UF: o rótulo "(Em branco)" saía cortado
+    m("Pessoas por UF", "IF(NOT ISBLANK(SELECTEDVALUE(UF[uf])), [Pessoas no Ibama])", INTEIRO)
     m("Ingressos no mês", "SUM('Pessoas mensal'[ingressos_no_mes])", INTEIRO)
     m("Ref folha", ref("Folha", "competencia"), "mmm/yyyy")
     m("Folha (mês)", "SUM(Folha[remuneracao_basica_bruta])", MOEDA)
@@ -507,6 +529,9 @@ def montar_medidas() -> None:
     texto("% contratação direta", "pct")
     variacao("% contratação direta", "% contratação direta", "% contratação direta (ano anterior)", "-", pontos=True)
     m("Contratações (12 meses)", ultimos_12("Contratações (período)", "Ref licitações"), INTEIRO)
+    for base in ("Valor estimado", "Valor homologado"):
+        m(f"{base} (12 meses móveis)", movel_12(f"{base} (período)", "Ref licitações", "Licitações",
+                                                "data_publicacao"), MOEDA)
 
     # ---- PCA: sem filtro de ano, o ano corrente
     m("Ano do PCA", f"IF(ISFILTERED({CAL}[ano]), MAX({CAL}[ano]), YEAR(TODAY()))", "0")
@@ -533,6 +558,8 @@ def montar_medidas() -> None:
         m(f"{rot} no ano anterior", ano_anterior(f"{rot} (mês)", "Ref viagens"), INTEIRO if tipo == "inteiro" else MOEDA)
         texto(f"{rot} no ano", tipo)
         m(f"{rot} (12 meses)", ultimos_12(f"{rot} (mês)", "Ref viagens"), INTEIRO if tipo == "inteiro" else MOEDA)
+        m(f"{rot} (média 12 meses)", movel_12(f"{rot} (mês)", "Ref viagens", "Viagens", "data_ref", True),
+          INTEIRO if tipo == "inteiro" else MOEDA)
     variacao("Viagens", "Viagens no ano", "Viagens no ano anterior", "0")
     variacao("Gasto com viagens", "Gasto com viagens no ano", "Gasto com viagens no ano anterior", "-")
     urg, com_info = 'Viagens[urgente] = "Sim"', 'Viagens[urgente] IN {"Sim", "Não"}'
@@ -543,6 +570,9 @@ def montar_medidas() -> None:
     m("% passagem até 10 dias (período)", f"DIVIDE(CALCULATE([Viagens (mês)], KEEPFILTERS(Viagens[antecedencia_passagem] "
                                           f"IN {faixas_ate10})), CALCULATE([Viagens (mês)], KEEPFILTERS("
                                           f"Viagens[antecedencia_passagem] IN {faixas_com})))", PCT)
+    # só viagens com passagem emitida: as sem passagem (cerca de 80%) escondiam as faixas de antecedência
+    m("Viagens com passagem (mês)", f"CALCULATE([Viagens (mês)], KEEPFILTERS(Viagens[antecedencia_passagem] IN "
+                                   f"{faixas_com}))", INTEIRO)
     for base, rot in (("% urgentes (período)", "% urgentes"), ("% passagem até 10 dias (período)",
                                                                "% passagem até 10 dias")):
         m(rot, no_ano(base, "Ref viagens"), PCT)
@@ -550,6 +580,8 @@ def montar_medidas() -> None:
         texto(rot, "pct")
         variacao(rot, rot, f"{rot} (ano anterior)", "-", pontos=True)
         m(f"{rot} (12 meses)", ultimos_12(base, "Ref viagens"), PCT)
+    # unidades protegidas por sigilo não têm UF: ficam fora do gráfico por UF (o rótulo "(Em branco)" saía cortado)
+    m("Viagens por UF", "IF(NOT ISBLANK(SELECTEDVALUE(UF[uf])), [Viagens no ano])", INTEIRO)
     m("Viagens ao destino", f"VAR a = YEAR([Ref viagens]) RETURN CALCULATE(SUM(Destinos[viagens]), "
                             f"REMOVEFILTERS({CAL}), Destinos[ano] = a)", INTEIRO)
 
@@ -582,6 +614,9 @@ def montar_medidas() -> None:
         variacao(nome, nome, f"{nome} (ano anterior)", "0")
         m(f"{rot} (12 meses)", ultimos_12(f"{rot} (mês)", "Ref arrecadação"), MOEDA)
     m("Arrecadado (mês, desde 2016)", f"IF(MAX({CAL}[ano]) >= 2016, [Arrecadado (mês)])", MOEDA)
+    # de 2013 a 2015 o Portal lança o ano em dezembro: a soma móvel começa em dez/2016 (12 meses desde jan/2016)
+    m("Arrecadado (12 meses móveis)", movel_12("Arrecadado (mês)", "Ref arrecadação", "Arrecadação", "competencia",
+                                               inicio="DATE(2016, 1, 1)"), MOEDA)
     m("Previsto no ano", f"VAR a = YEAR([Ref arrecadação]) RETURN CALCULATE(SUM('Arrecadação'[previsto]), "
                          f"REMOVEFILTERS({CAL}), 'Arrecadação'[ano] = a)", MOEDA)
     m("Previsto (período)", "SUM('Arrecadação'[previsto])", MOEDA)
@@ -608,6 +643,7 @@ def montar_medidas() -> None:
     texto("Pedidos LAI no ano", "inteiro")
     variacao("Pedidos LAI", "Pedidos LAI no ano", "Pedidos LAI no ano anterior", "0")
     m("Pedidos LAI (12 meses)", ultimos_12("Pedidos LAI (mês)", "Ref LAI"), INTEIRO)
+    m("Pedidos LAI (média 12 meses)", movel_12("Pedidos LAI (mês)", "Ref LAI", "LAI", "competencia", True), INTEIRO)
     m("% no prazo (período)", "DIVIDE(CALCULATE([Pedidos LAI (mês)], KEEPFILTERS(LAI[no_prazo] = \"Sim\")), "
                               "CALCULATE([Pedidos LAI (mês)], KEEPFILTERS(LAI[no_prazo] IN {\"Sim\", \"Não\"})))", PCT)
     m("Tempo médio de resposta (período)", f"DIVIDE(SUM(LAI[dias_resposta]), CALCULATE([Pedidos LAI (mês)], "
@@ -665,6 +701,8 @@ def montar_medidas() -> None:
             texto(f"{rot} no ano", "inteiro")
         variacao(rot, f"{rot} no ano", f"{rot} no ano anterior", "0")
         m(f"{rot} (12 meses)", ultimos_12(f"{rot} (mês)", "Ref Sinaflor"), fmt)
+    m("Autorizações (média 12 meses)", movel_12("Autorizações (mês)", "Ref Sinaflor", "Sinaflor", "competencia", True),
+      INTEIRO)
     m("Órgãos emissores (15 maiores)", "IF(RANKX(ALLSELECTED(Sinaflor[orgao_emissor]), [Autorizações no ano]) <= 15, "
                                        "[Autorizações no ano])", INTEIRO)
 
@@ -740,6 +778,8 @@ def tmdl_tabela(t: Tabela) -> str:
             linhas.append("\t\tisHidden")
         if tp in ("data", "dh"):
             linhas.append("\t\tformatString: dd/mm/yyyy" + (" hh:nn" if tp == "dh" else ""))
+        elif tp == "num" and c.startswith("valor_"):   # valores em tabela com "R$", como as medidas
+            linhas.append('\t\tformatString: "R$" #,0.00')
         elif tp == "num":
             linhas.append("\t\tformatString: #,0.00")
         elif tp == "int" and c not in ("ano", "mes", "ano_pca", "ano_assinatura", "nivel", "codigo_modalidade",
