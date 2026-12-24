@@ -8,7 +8,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["Calendário", "UF", "Área", "Bioma", "Unidade", "Fontes", "Orçamento anual", "Orçamento por ação", "Execução", "Contratos", "Contratos (série)", "Licitações", "PCA", "Pessoas", "Pessoas mensal", "Folha", "Estrutura", "Alterações na estrutura", "Viagens", "Destinos", "Arrecadação", "LAI", "Sinaflor", "Focos", "DETER", "PRODES"]
+annotation PBI_QueryOrder = ["Calendário", "UF", "Área", "Bioma", "Unidade", "Fontes", "Orçamento anual", "Orçamento por ação", "Execução", "Contratos", "Contratos (série)", "Licitações", "PCA", "Pessoas", "Pessoas mensal", "Folha", "Estrutura", "Alterações na estrutura", "Viagens", "Destinos", "Arrecadação", "LAI", "Sinaflor", "Focos", "DETER", "PRODES", "Autos", "Embargos"]
 
 ref table 'Calendário'
 ref table UF
@@ -36,5 +36,7 @@ ref table Sinaflor
 ref table Focos
 ref table DETER
 ref table PRODES
+ref table Autos
+ref table Embargos
 ref table Medidas
 

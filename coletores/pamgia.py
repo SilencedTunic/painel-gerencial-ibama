@@ -114,3 +114,31 @@ def agrupar_por_periodo(camada: str, campo_data: str, ano_inicial: int, ano_fina
     if soma != total:
         raise DivisaoIncompleta(f"PAMGIA {camada}: partes somam {soma}, total da camada {total}")
     return serie, fora
+
+
+# ------------------------------------------------------------------------------- fiscalização (autos e embargos)
+SEM_INFORMACAO = "Sem informação"
+VARIOS_BIOMAS = "Mais de um bioma"
+_ACENTOS_BIOMA = {"Amazonia": "Amazônia", "Mata Atlantica": "Mata Atlântica"}
+
+
+def bioma_normalizado(texto: str | None) -> str:
+    """'Amazonia, Amazonia' -> 'Amazônia'; dois biomas diferentes -> 'Mais de um bioma'; vazio -> 'Sem informação'."""
+    partes = {p.strip() for p in (texto or "").replace(";", ",").split(",") if p.strip()}
+    nomes = {_ACENTOS_BIOMA.get(p, p) for p in partes}
+    if not nomes:
+        return SEM_INFORMACAO
+    return nomes.pop() if len(nomes) == 1 else VARIOS_BIOMAS
+
+
+def somar_iguais(linhas: list[dict], chaves: list[str], valores: list[str]) -> list[dict]:
+    """Junta as linhas que ficaram com a mesma chave depois de normalizar os textos, somando os valores."""
+    acumulado: dict[tuple, dict] = {}
+    for l in linhas:
+        k = tuple(l[c] for c in chaves)
+        if k in acumulado:
+            for v in valores:
+                acumulado[k][v] += l[v]
+        else:
+            acumulado[k] = {c: l[c] for c in chaves + valores}
+    return [acumulado[k] for k in sorted(acumulado)]

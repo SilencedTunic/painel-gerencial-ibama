@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Área de alertas de desmatamento no ano (km²)",
+                    "value": "Área em alertas DETER no ano (km²)",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9pt",

@@ -1,9 +1,9 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
   "name": "desmatamento",
-  "displayName": "Desmatamento",
+  "displayName": "Desmatamento e fiscalização",
   "displayOption": "FitToWidth",
-  "height": 1643,
+  "height": 5719,
   "width": 1280,
   "objects": {
     "background": [

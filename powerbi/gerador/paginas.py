@@ -1,4 +1,4 @@
-"""As doze páginas do painel, em layout de fluxo: cada linha ocupa a largura toda ou a divide em colunas, e a
+"""As catorze páginas do painel, em layout de fluxo: cada linha ocupa a largura toda ou a divide em colunas, e a
 página cresce para baixo até caber tudo sem cortar texto (o relatório rola na vertical).
 
 Regras de leitura: gráfico de barras com altura para todas as categorias (`altura_barras`), linha do tempo longa
@@ -8,13 +8,14 @@ em largura inteira, tabela com quebra de linha, contagem sem "Mil".
 from __future__ import annotations
 
 from .base import AGUA, CINZA_ESCURO, NAVY, NAVY_CLARO, TERRA, VERDE, coluna, medida
-from .modelo import CALENDARIO as CAL
+from .modelo import CALENDARIO as CAL, INICIO_INTEGRADO
 from .visuais import ORDEM_PAGINAS, VAO, X0, X1, Pagina, altura_barras, colunas_grade
 
 MI, BI = 1e6, 1e9
 W = X1 - X0          # largura útil
 H_LINHA = 330        # linha do tempo de largura inteira
 H_MEIA = 310         # gráficos lado a lado
+H_BAIXA = 260        # página longa em blocos (desmatamento e fiscalização)
 LEITURA = ("Sem filtro de ano ou mês, cada indicador usa o mês mais recente da fonte; \"no ano\" soma de janeiro "
            "até ele e a variação compara com o mesmo período do ano anterior.")
 POR_UG = (" O filtro de área aqui só separa Sede e Superintendências: diretorias (Dipro, Dilic etc.) não têm unidade "
@@ -591,25 +592,76 @@ def focos() -> Pagina:
 
 
 def desmatamento() -> Pagina:
-    p = Pagina("desmatamento", "Desmatamento", "Subtítulo desmatamento", [("Bioma", "Bioma", "bioma")])
-    p.indicadores([("Área de alertas de desmatamento no ano (km²)", "Área desmatada DETER no ano (texto)",
+    """Desmatamento (INPE) e a resposta do Ibama (autos e embargos): blocos integrado, INPE, autos e embargos."""
+    p = Pagina("desmatamento", "Desmatamento e fiscalização", "Subtítulo desmatamento",
+               [("Bioma", "Bioma", "bioma_grupo")])
+    p.indicadores([("Área em alertas DETER no ano (km²)", "Área desmatada DETER no ano (texto)",
                     "Área desmatada DETER", "Área desmatada DETER (12 meses)"),
                    ("Alertas DETER no ano", "Alertas DETER no ano (texto)", "Alertas DETER", "Alertas DETER (12 meses)"),
-                   ("Desmatamento PRODES no último ano (km²)", "Desmatamento PRODES no ano (texto)",
+                   ("PRODES no último ano (km²)", "Desmatamento PRODES no ano (texto)",
                     "Desmatamento PRODES", None),
                    ("Ano PRODES", "Ano PRODES (texto)", None, None)])
+    p.indicadores([("Autos de infração de Flora no ano", "Autos de Flora no ano (texto)", "Autos de Flora",
+                    "Autos de Flora (12 meses)"),
+                   ("Multas aplicadas em Flora no ano", "Multas em Flora no ano (texto)", "Multas em Flora",
+                    "Multas em Flora (12 meses)"),
+                   ("Embargos no ano", "Embargos no ano (texto)", "Embargos", "Embargos (12 meses)"),
+                   ("Área embargada no ano (km²)", "Área embargada no ano (texto)", "Área embargada",
+                    "Área embargada (12 meses)")])
+
+    p.secao("Desmatamento e resposta do Ibama", "O que o INPE mapeou ao lado do que o Ibama autuou e embargou, no mesmo "
+                                                "período e na mesma UF")
+    # dois gráficos com o mesmo eixo de tempo, e não eixo duplo: ele sugeriria uma relação que o dado não prova
+    duas(p, H_BAIXA,
+         lambda x, y, w, h: p.grafico(
+             "clusteredColumnChart", x, y, w, h, "Quanto se desmata e quanto se embarga?", (CAL, "ano_prodes"),
+             [("Desmatamento PRODES (ano PRODES)", "Desmatamento (PRODES)"),
+              ("Área embargada (ano PRODES)", "Área embargada")],
+             subtitulo=f"Km² por ano PRODES (ago a jul), desde {INICIO_INTEGRADO}", rotulos=False),
+         lambda x, y, w, h: p.grafico(
+             "clusteredColumnChart", x, y, w, h, "Quantos autos e embargos no mesmo período?", (CAL, "ano_prodes"),
+             [("Autos de Flora (ano PRODES)", "Autos de Flora"), ("Embargos (ano PRODES)", "Embargos")],
+             subtitulo="Autos de Flora não cancelados e termos de embargo, também de ago a jul", rotulos=False,
+             cores=[NAVY, AGUA]))
+    y = p.linha(H_BAIXA)
+    p.grafico("lineChart", X0, y, W, H_BAIXA, "O que os alertas mostram a cada mês?", (CAL, "mes_ref"),
+              [("Área desmatada DETER (mês)", "No mês"), ("Área desmatada DETER (média 12 meses)",
+                                                          "Média de 12 meses")],
+              subtitulo="Km² em alertas de desmatamento (corte raso e mineração) do DETER: Amazônia Legal desde 08/2016 e "
+                        "Cerrado desde 05/2018", rotulos=False, cores=[VERDE, CINZA_ESCURO],
+              tracejadas=["Área desmatada DETER (média 12 meses)"])
+    y = p.linha(H_BAIXA)
+    p.grafico("lineChart", X0, y, W, H_BAIXA, "E os autos de Flora, nos mesmos meses?", (CAL, "mes_ref"),
+              [("Autos de Flora (mês, período do DETER)", "No mês"), ("Autos de Flora (média 12 meses)",
+                                                                       "Média de 12 meses")],
+              subtitulo="Autos de Flora por mês, em todo o país; a linha tracejada é a média dos 12 meses até cada mês",
+              rotulos=False, cores=[NAVY, CINZA_ESCURO], tracejadas=["Autos de Flora (média 12 meses)"])
+    y = p.linha(380)
+    p.dispersao(X0, y, W, 380, "Onde se desmata e onde se autua?", ("UF", "uf"),
+                ("Desmatamento PRODES por UF", "Desmatamento PRODES (km²)"),
+                ("Autos de Flora no último ano PRODES", "Autos de Flora"),
+                ("Área embargada no último ano PRODES", "Área embargada (km²)"),
+                subtitulo="Cada bolha é uma UF, no último ano PRODES; o tamanho é a área embargada pelo Ibama",
+                limites=("Limite do eixo X (UF)", "Limite do eixo Y (UF)"))
+    h = 110 + 28 * 20   # 27 UFs e o total, sem rolagem
+    y = p.linha(h)
+    p.tabela(X0, y, W, h, [coluna("UF", "uf", "UF"), medida("Desmatamento PRODES no ano", "PRODES (km²)"),
+                           medida("Área desmatada DETER no último ano PRODES", "Alertas DETER (km²)"),
+                           medida("Autos de Flora no último ano PRODES", "Autos de Flora"),
+                           medida("Multas em Flora no último ano PRODES", "Multas em Flora"),
+                           medida("Embargos no último ano PRODES", "Embargos"),
+                           medida("Área embargada no último ano PRODES", "Área embargada (km²)"),
+                           medida("Autos de Flora por 100 km²", "Autos por 100 km² desmatados")],
+             "Quadro por UF", ordenar=(medida("Desmatamento PRODES no ano"), "Descending"),
+             subtitulo="Tudo no último ano PRODES (agosto a julho); o DETER só cobre a Amazônia Legal e o Cerrado",
+             larguras=[60, 120, 130, 110, 170, 110, 140, 150])
+
+    p.secao("Desmatamento", "Contexto do INPE: não é ação do Ibama")
     y = p.linha(H_LINHA)
     p.grafico("columnChart", X0, y, W, H_LINHA, "Quanto o PRODES mapeou por ano?", (CAL, "ano"),
               ["Desmatamento PRODES (km²)"], serie=("Bioma", "bioma"),
               subtitulo="Km² de desmatamento mapeado em cada ano PRODES (agosto a julho), por bioma; nos primeiros "
                         "anos, alguns biomas têm dado só a cada dois anos", rotulos=False)
-    y = p.linha(H_LINHA)
-    p.grafico("lineChart", X0, y, W, H_LINHA, "O que os alertas mostram a cada mês?", (CAL, "mes_ref"),
-              [("Área desmatada DETER (mês)", "No mês"), ("Área desmatada DETER (média 12 meses)",
-                                                          "Média de 12 meses")],
-              subtitulo="Km² em alertas de desmatamento (corte raso e mineração) do DETER por mês da imagem; a linha "
-                        "tracejada é a média dos 12 meses até cada mês", rotulos=False, cores=[VERDE, CINZA_ESCURO],
-              tracejadas=["Área desmatada DETER (média 12 meses)"])
     duas(p, altura_barras(8, 30),
          lambda x, y, w, h: p.grafico(
              "clusteredBarChart", x, y, w, h, "De que tipo?", ("DETER", "classe"), ["Área em alertas no ano"],
@@ -624,13 +676,64 @@ def desmatamento() -> Pagina:
               [("Desmatamento PRODES por UF", "PRODES no último ano"),
                ("Área desmatada DETER por UF", "Alertas DETER no ano")],
               subtitulo="Km² por UF", ordem="valor", rotulos=False, cores=[VERDE, CINZA_ESCURO])
-    return p.fechar("Fonte: INPE, TerraBrasilis (PRODES e DETER). Contexto da atividade-fim, não ação do Ibama: Brasil "
-                    "inteiro. O PRODES mapeia o desmatamento anual (ano de agosto a julho); a página soma os polígonos "
-                    "mapeados, que diferem da taxa oficial estimada pelo INPE. O DETER é um sistema de alerta para a "
-                    "fiscalização, não uma medição de área: cobre a Amazônia Legal e o Cerrado e conta como "
-                    "desmatamento o corte raso (com solo exposto ou com vegetação) e a mineração. A Amazônia do PRODES "
-                    "e do DETER é a Amazônia Legal; a dos focos de calor é o bioma. A página não responde ao filtro de "
-                    "área. " + LEITURA)
+
+    p.secao("Autos de infração", "Autos lavrados pelo Ibama e não cancelados, de todos os tipos; multa aplicada não é "
+                                 "multa paga")
+    y = p.linha(H_BAIXA)
+    p.grafico("columnChart", X0, y, W, H_BAIXA, "Quantos autos, e de que tipo?", (CAL, "ano"), ["Autos (mês)"],
+              serie=("Autos", "tipo_grupo"), subtitulo="Autos por ano e tipo de infração; em 2008, quase metade dos autos não "
+                                                      "informa o tipo e cai em \"Demais tipos\"", rotulos=False)
+    duas(p, altura_barras(13, 26),
+         lambda x, y, w, h: p.grafico(
+             "clusteredBarChart", x, y, w, h, "De que tipo, neste ano?", ("Autos", "tipo_infracao"), ["Autos no ano"],
+             subtitulo="Autos do ano por tipo de infração", ordem="valor", margem=50),
+         lambda x, y, w, h: p.grafico(
+             "clusteredBarChart", x, y, w, h, "Quanto se multa em cada tipo?", ("Autos", "tipo_infracao"),
+             ["Multas aplicadas no ano"], subtitulo="Multas aplicadas no ano, em R$ milhões", ordem="valor", margem=50,
+             unidades=1e6))
+    duas(p, H_BAIXA,
+         lambda x, y, w, h: p.grafico(
+             "clusteredColumnChart", x, y, w, h, "Quanto se multa em Flora?", (CAL, "ano"), ["Multas em Flora (mês)"],
+             subtitulo="Multas aplicadas por ano, em R$ bilhões, em valores da época", rotulos=False, unidades=1e9),
+         lambda x, y, w, h: p.grafico(
+             "clusteredColumnChart", x, y, w, h, "Quantos autos de Flora vêm com embargo?", (CAL, "ano"),
+             ["% dos autos de Flora com embargo"], subtitulo="Parte dos autos de Flora de cada ano que cita termo de "
+                                                              "embargo", rotulos=False, eixo_max=1))
+    y = p.linha(H_BAIXA)
+    p.grafico("clusteredColumnChart", X0, y, W, H_BAIXA, "Em que UF se autua em Flora?", ("UF", "uf"),
+              ["Autos de Flora por UF"], subtitulo="Autos de Flora do ano por UF", ordem="valor")
+
+    p.secao("Embargos", "Termos de embargo que estão na base pública do Ibama")
+    duas(p, H_BAIXA,
+         lambda x, y, w, h: p.grafico(
+             "clusteredColumnChart", x, y, w, h, "Quantos embargos por ano?", (CAL, "ano"), ["Embargos (mês)"],
+             subtitulo="Termos por ano; anos antigos podem estar subestimados", rotulos=False),
+         lambda x, y, w, h: p.grafico(
+             "clusteredColumnChart", x, y, w, h, "Que área se embarga?", (CAL, "ano"), ["Área embargada (mês)"],
+             subtitulo="Km² por ano, só dos termos que informam a área", rotulos=False))
+    duas(p, altura_barras(9, 24),
+         lambda x, y, w, h: p.grafico(
+             "clusteredBarChart", x, y, w, h, "Em que bioma?", ("Bioma", "bioma_grupo"), ["Embargos no ano"],
+             subtitulo="Embargos do ano por bioma", ordem="valor", margem=50),
+         lambda x, y, w, h: p.grafico(
+             "clusteredColumnChart", x, y, w, h, "Em quantos termos a área é conhecida?", (CAL, "ano"),
+             ["% dos embargos com área"], subtitulo="Abaixo de 100%, a área embargada real é maior que a mostrada",
+             rotulos=False, eixo_max=1))
+    y = p.linha(H_BAIXA)
+    p.grafico("clusteredColumnChart", X0, y, W, H_BAIXA, "Em que UF se embarga?", ("UF", "uf"), ["Embargos por UF"],
+              subtitulo="Embargos do ano por UF", ordem="valor")
+    return p.fechar("Fontes: INPE, TerraBrasilis (PRODES e DETER), e PAMGIA (Ibama), camadas públicas de autos de infração "
+                    "e de embargos, agregadas no servidor, sem dado do autuado. O PRODES mapeia o desmatamento anual (ano "
+                    "de agosto a julho); a página soma os polígonos mapeados, que diferem da taxa oficial estimada pelo "
+                    "INPE. O DETER é alerta para a fiscalização, não medição de área: cobre a Amazônia Legal e o Cerrado "
+                    "e conta como desmatamento o corte raso e a mineração. PRODES e DETER incluem desmatamento "
+                    "autorizado e áreas de competência dos estados. Autos: só os não cancelados; \"Flora\" vai além do "
+                    "desmatamento (inclui, por exemplo, madeira e transporte). Embargos: a base parece não trazer os já "
+                    "encerrados, por isso anos antigos ficam subestimados; parte dos termos não informa área ou bioma. "
+                    "Área embargada e desmatamento mapeado não são os mesmos polígonos: a razão entre eles não é o "
+                    "percentual do desmatamento embargado. No filtro de bioma, \"Amazônia\" junta a Amazônia Legal do "
+                    "INPE e o bioma Amazônia dos autos e embargos, que não coincidem por inteiro. A página não responde "
+                    "ao filtro de área. " + LEITURA)
 
 
 SOBRE = [
@@ -647,7 +750,8 @@ SOBRE = [
                         "mês. As duas começam quando a fonte já tem 12 meses de dado. A arrecadação aparece por ano."),
     ("Recorte", "Só o Ibama, com Sede e Superintendências (CNPJ raiz 03659166; órgão SIAFI e SIASG 20701; órgão SIAPE "
                 "40701; Siorg 1812). Exceções: o Sinaflor mostra o Brasil inteiro, com o que o Ibama emitiu à parte; "
-                "focos de calor e desmatamento são contexto do país inteiro, não ação do Ibama."),
+                "focos de calor e desmatamento são contexto do país inteiro, não ação do Ibama. Autos e "
+                "embargos são só os do Ibama."),
     ("Famílias de páginas", "Gestão (faixa azul) e Atividade-fim (faixa verde), como na navegação."),
     ("Área", "É aproximada. Compras, contratos, execução e viagens só distinguem Sede e Superintendências (as diretorias "
              "não têm unidade gestora própria). Em pessoas, a área sai do nome da unidade no SIAPE (cerca de 3% "
@@ -672,7 +776,10 @@ SOBRE = [
                              "DETER na Amazônia Legal (desde 08/2016) e no Cerrado (desde 05/2018); desmatamento "
                              "anual mapeado pelo PRODES nos seis biomas. O PRODES soma os polígonos mapeados, que "
                              "diferem da taxa oficial estimada pelo INPE."),
-    ("Dados pessoais", "Nenhum nome ou CPF de servidor é publicado. Fornecedor pessoa física aparece como \"Pessoa "
+    ("Autos e embargos", "PAMGIA (Ibama), desde 2008, agregados no servidor. Autos não cancelados, com o valor da multa "
+                         "aplicada, não o da paga. Nos embargos, parte dos termos não informa área ou bioma, e os já "
+                         "encerrados parecem sair da base. Na comparação com o PRODES, o ano vai de agosto a julho."),
+    ("Dados pessoais", "Nenhum nome ou CPF de servidor ou de autuado é publicado. Fornecedor pessoa física aparece como \"Pessoa "
                        "física\", com CPF mascarado."),
 ]
 
@@ -680,7 +787,7 @@ SOBRE = [
 def sobre() -> Pagina:
     p = Pagina("sobre", "Sobre os dados", "Subtítulo sobre")
     metade = (len(SOBRE) + 1) // 2
-    h = 760
+    h = 840
     y = p.linha(h)
     for i, bloco in enumerate((SOBRE[:metade], SOBRE[metade:])):
         x, w = g(2, i)

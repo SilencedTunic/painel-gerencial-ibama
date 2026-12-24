@@ -7,7 +7,7 @@ Repositório público: `SilencedTunic/painel-gerencial-ibama`.
 
 Painel gerencial aberto a todo o Ibama (link público), só com dados públicos. Duas famílias de páginas:
 **Gestão** (orçamento, arrecadação, pessoas, licitações, contratos, PCA, viagens, Siorg e LAI) e **Atividade-fim**
-(Sinaflor, focos de calor e desmatamento PRODES/DETER; na fila: autos de infração e embargos, depois CTF). Levantamento das bases da
+(Sinaflor, focos de calor e desmatamento e fiscalização: PRODES, DETER, autos de infração e embargos; na fila: CTF). Levantamento das bases da
 atividade-fim: `docs/20261223_levantamento_atividade_fim.md`.
 
 **Regra central: a atualização diária é 100% Python + GitHub Actions, sem IA.** Agentes e skills servem
@@ -66,6 +66,8 @@ Teste local grava fora do OneDrive (ex.: scratchpad), nunca em `dados/` dentro d
 | `coletores/terrabrasilis.py` | leitura só de atributos das camadas WFS do TerraBrasilis (INPE), com os contornos 19 a 22 abaixo |
 | `coletores/deter.py` | alertas do DETER (Amazônia Legal desde 08/2016, Cerrado desde 05/2018), **Brasil inteiro**: por mês da imagem, bioma, UF e classe (rótulo em português e grupo "Desmatamento" = corte raso e mineração, como o INPE soma); alertas e km²; recoleta tudo a cada execução (cerca de 1 min) |
 | `coletores/prodes.py` | desmatamento anual mapeado pelo PRODES nos seis biomas (6,9 milhões de polígonos), **Brasil inteiro**: por ano PRODES (ago a jul, `data_ref` 31/07), bioma e UF, só a classe desmatamento; a execução diária só pede a contagem de cada bioma (`feicoes_camada` na própria tabela) e baixa de novo apenas o bioma que mudou |
+| `coletores/autos.py` | autos de infração pelo PAMGIA (`app_dadosabertos/adm_auto_infracao_p`), desde 2008: por mês, UF da infração, tipo, objeto (desmatamento, queimada), bioma, cancelado e se cita termo de embargo; autos e valor das multas aplicadas; sem dado do autuado; cerca de 3 min (mês a mês, por causa do limite de 2.000 grupos) |
+| `coletores/embargos.py` | termos de embargo pelo PAMGIA (`01_Publicacoes_Bases/adm_embargos_ibama_a`), desde 2008: por mês, UF, bioma e objeto; termos, termos com área e área embargada (ha); sem dado do embargado |
 | `coletores/lai.py` | pedidos de acesso à informação ao Ibama pelo download do Fala.BR (CGU, sem chave), desde 2012: por mês de registro, situação, decisão, assunto, prazo e faixa de tempo de resposta; sem solicitante e sem texto livre (motivo, detalhamento); `ano` = ano do arquivo da CGU |
 | `powerbi/gerar_pbip.py` e `powerbi/gerador/` | geram o projeto Power BI (PBIP): modelo em estrela (`modelo.py`), tema (`tema.py`), blocos visuais (`visuais.py`), catorze páginas em duas famílias (`paginas.py`). Não editar os arquivos gerados à mão |
 | `powerbi/validar.py` e `powerbi/validar_tmdl.ps1` | validação do PBIP (esquemas oficiais, campos, medidas, relações, DAX; TMDL pela biblioteca do Desktop); `validar.py <pasta>` valida uma cópia de teste |
@@ -111,6 +113,14 @@ em `powerbi/.esquemas/`, campos, medidas, relações e referências DAX) e `powe
   Atividade-fim (Verde `#1DA838`); página nova entra no grupo certo e herda a cor. Verde só em preenchimento (faixa do
   cabeçalho, marcador na navegação, faixa dos indicadores, minigráfico e série única dos gráficos), nunca em texto;
   o nome da família vem escrito no cabeçalho e na navegação (teste `test_verde_nunca_em_texto`).
+- Desmatamento e fiscalização (decisões de Adriano, 24/12/2026): uma página só, em blocos (`Pagina.secao`), com Flora em
+  foco nos cruzamentos e um bloco com todos os autos por tipo. Cruzamentos no **ano PRODES** (agosto a julho, coluna
+  `ano_prodes` do Calendário), de 2016 em diante (antes, há biomas sem PRODES em alguns anos). Séries comparadas em
+  gráficos alinhados, nunca em eixo duplo. O filtro de bioma usa `bioma_grupo`, que junta Amazônia e Amazônia Legal.
+  Variação de autos, multas e embargos em cor neutra. Coluna por ano (19 anos) precisa de meia largura e por UF, de
+  largura inteira: menos que isso, o Power BI põe barra de rolagem dentro do gráfico.
+- Conferência no Desktop sem clique: abrir a cópia de teste, atualizar pela porta local do `msmdsrv` (AdomdClient, comando
+  TMSL `refresh`) e testar as medidas em DAX pela mesma conexão.
 - O painel não cita o GitHub nem o repositório em nenhuma página (decisão de Adriano, 24/12/2026; teste
   `test_paginas_nao_citam_o_repositorio`).
 - Caixas de texto com folga sobre a altura da fonte (cabeçalho: 7 pt em 20 px, 18 pt em 44 px): quando o texto
@@ -130,6 +140,8 @@ Regra de Adriano: todos os dados são cortados para o Ibama, e só ele. A âncor
 descobertos a partir dela a cada execução, porque as Superintendências têm UASGs próprias e algumas
 estão migrando para órgão SIASG próprio. Unidades antigas que hoje são do ICMBio aparecem só como
 UASGs inativas (tipo "Unidade de conservação (antiga, hoje no ICMBio)").
+
+Autos e embargos são só os do Ibama; a UF é a da infração e eles não respondem ao filtro de área.
 
 **Exceções: Sinaflor, focos de calor, DETER e PRODES** (decisões de Adriano, 23/12/2026). Focos e desmatamento são
 contexto do país inteiro, não ação do Ibama, e não respondem ao filtro de área. Sinaflor: O sistema é coordenado pelo Ibama, mas das 88 mil
@@ -168,6 +180,8 @@ Achados ao testar com dados reais. Toda mudança nos coletores deve preservar es
 | 20 | TerraBrasilis: PRODES devolve no máximo 50 mil linhas, corta sem aviso e o deslocamento fica lento no fim da camada | Amazônia: 50.074 feições com fid de 0 a 50 mil, resposta com 50.000; página no fim do Cerrado em 28 s | blocos por faixa de `fid` (CQL_FILTER, 3 s), cada um com a contagem conferida antes e dividido ao meio se passar do limite; soma conferida com o `numberMatched` |
 | 21 | TerraBrasilis: DETER com FID repetido (histórico e atual com o mesmo gid) | 474.926 linhas, 171.147 FIDs distintos | camada inteira num pedido só (o DETER não tem o limite de 50 mil); número de linhas conferido com o `numberMatched` |
 | 22 | TerraBrasilis: PRODES do Pampa ignora `propertyName` e manda a geometria; erro como XML ou "Falha interna" com HTTP 200 | 23/12/2026 | colunas separadas na leitura; resposta sem cabeçalho `FID` vira nova tentativa e depois ErroFonte |
+| 23 | PAMGIA, autos e embargos: sequencial não identifica o registro | `seq_auto_infracao` nulo em 7.372 autos distintos e `seq_tad` zero em centenas de termos distintos (24/12/2026); 45 autos de 2025 e 373 de 2018 dividem número e série com outro registro | contar linhas, nunca o sequencial; nada é removido. A descrição da camada avisa de autos repetidos desde 10/2019, mas 2018 e 2025 não tinham registro repetido |
+| 24 | PAMGIA, embargos: `qtd_area_desmatada` implausível | 58 termos somam 10,8 dos 13,3 milhões de ha | campo não usado; só `qtd_area_embargada`, sempre com a cobertura (`termos_com_area`: 58% em 2018, 93% em 2025) |
 | 13 | PNCP instável | cadastro de órgãos respondeu 503 ao Actions e ficou fora do ar em 22/12/2026 | disjuntor por servidor (após esgotar tentativas, não chama mais nesta execução); cadastro segue com SIASG, UASGs e a lista de CNPJs da versão anterior |
 
 Outros: a API do PNCP responde 204 para "sem conteúdo" e 404 para "órgão sem unidades" (tratados como
@@ -194,8 +208,8 @@ Painel público: fornecedor pessoa física sai com CPF mascarado (`***.456.789-*
 - Auditoria da 3ª rodada (23/12/2026): `docs/20261223_auditoria_painel.md`.
 - Códigos do PCA sem tabela oficial confirmada (categoria, prioridade, status): publicados sem rótulo.
 - Atividade-fim: Emergências ambientais (Siema) adiadas por decisão de Adriano (23/12/2026): a camada pública
-  `01_Publicacoes/emergencias_ambientais` não recebe registros desde 10/2025. Próximas: autos de infração e embargos
-  (PAMGIA). Licenciamento federal sem fonte pública viva (SISLIC parado em 2021 no CKAN desativado).
+  `01_Publicacoes/emergencias_ambientais` não recebe registros desde 10/2025. Autos de infração e embargos
+  (PAMGIA) implementados em 24/12/2026; próxima: CTF. Licenciamento federal sem fonte pública viva (SISLIC parado em 2021 no CKAN desativado).
 - Sinaflor: a camada não tem data de emissão (usa início da validade); área de PMFS/POA é de manejo, não de supressão.
   Área implausível na origem (polígonos de milhões de ha, 23/12/2026) vai em `alerta_qualidade` e fica fora das somas de
   área (acima de 100 mil ha em supressão, uso alternativo ou floresta plantada; de 1 milhão de ha em manejo).
@@ -204,6 +218,10 @@ Painel público: fornecedor pessoa física sai com CPF mascarado (`***.456.789-*
   Amazônia Legal e o Cerrado e é alerta, não medição. Focos só do satélite de referência (o mensal de todos os
   satélites tem até 120 MB; a execução diária baixa o mês corrente e o anterior). A Amazônia do PRODES e do DETER é a
   Amazônia Legal; a dos focos é o bioma (duas entradas na dimensão Bioma).
+- Autos e embargos (24/12/2026): a camada de embargos parece perder os já encerrados (dos termos citados nos autos, estão
+  nela 98% dos de 2026 e 77% dos de 2012; a confirmar com a área técnica): anos antigos subestimados. O bioma falta em
+  38% dos embargos (os que não citam o auto): os cruzamentos usam UF. O objeto "desmatamento" falta em autos de 2016 a
+  2019, por isso o critério é o tipo "Flora"; em 2008, quase metade dos autos não tem tipo.
 - LAI: o arquivo do Fala.BR é por ano de registro e é regerado todo dia; a execução diária recoleta o ano corrente e o
   anterior. "No prazo" compara a resposta com `PrazoAtendimento` (já com a prorrogação).
 

@@ -21,19 +21,40 @@ table Bioma
 
 		annotation SummarizationSetBy = Automatic
 
+	column bioma_grupo
+		dataType: string
+		lineageTag: a01561bd-c588-516a-89c8-23ae297369e4
+		summarizeBy: none
+		sourceColumn: bioma_grupo
+		sortByColumn: ordem_grupo
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordem_grupo
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: d3db2b4f-961f-5fbd-8707-457fd575e62c
+		summarizeBy: none
+		sourceColumn: ordem_grupo
+
+		annotation SummarizationSetBy = Automatic
+
 	partition Bioma = m
 		mode: import
 		source =
 				let
-				    Fonte = #table(type table [bioma = text, ordem_bioma = Int64.Type], {
-				        {"Amazônia", 1},
-				        {"Amazônia Legal", 2},
-				        {"Cerrado", 3},
-				        {"Caatinga", 4},
-				        {"Mata Atlântica", 5},
-				        {"Pampa", 6},
-				        {"Pantanal", 7},
-				        {"Sem informação", 8}
+				    Fonte = #table(type table [bioma = text, ordem_bioma = Int64.Type, bioma_grupo = text, ordem_grupo = Int64.Type], {
+				        {"Amazônia", 1, "Amazônia", 1},
+				        {"Amazônia Legal", 2, "Amazônia", 1},
+				        {"Cerrado", 3, "Cerrado", 3},
+				        {"Caatinga", 4, "Caatinga", 4},
+				        {"Mata Atlântica", 5, "Mata Atlântica", 5},
+				        {"Pampa", 6, "Pampa", 6},
+				        {"Pantanal", 7, "Pantanal", 7},
+				        {"Costeiro e Marinho", 8, "Costeiro e Marinho", 8},
+				        {"Mais de um bioma", 9, "Mais de um bioma", 9},
+				        {"Sem informação", 10, "Sem informação", 10}
 				    })
 				in
 				    Fonte

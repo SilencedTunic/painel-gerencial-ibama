@@ -5,7 +5,7 @@
     "x": 756,
     "y": 82,
     "z": 35000,
-    "height": 760,
+    "height": 840,
     "width": 508,
     "tabOrder": 35000
   },
@@ -16,43 +16,6 @@
         {
           "properties": {
             "paragraphs": [
-              {
-                "textRuns": [
-                  {
-                    "value": "Arrecadação",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
-                      "color": "#16316F",
-                      "fontWeight": "bold"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Receitas próprias do Ibama desde 2013 pelo Portal da Transparência: TCFA, multas, serviços, compensação mineral e outras, por mês do lançamento. Tudo é lançado na unidade Matriz, por isso não há recorte por UF ou área.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "9.5pt",
-                      "color": "#595959"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": " ",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "5pt",
-                      "color": "#1F1A17"
-                    }
-                  }
-                ]
-              },
               {
                 "textRuns": [
                   {
@@ -278,6 +241,43 @@
               {
                 "textRuns": [
                   {
+                    "value": "Autos e embargos",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10pt",
+                      "color": "#16316F",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "PAMGIA (Ibama), desde 2008, agregados no servidor. Autos não cancelados, com o valor da multa aplicada, não o da paga. Nos embargos, parte dos termos não informa área ou bioma, e os já encerrados parecem sair da base. Na comparação com o PRODES, o ano vai de agosto a julho.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "9.5pt",
+                      "color": "#595959"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "5pt",
+                      "color": "#1F1A17"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
                     "value": "Dados pessoais",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
@@ -291,7 +291,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Nenhum nome ou CPF de servidor é publicado. Fornecedor pessoa física aparece como \"Pessoa física\", com CPF mascarado.",
+                    "value": "Nenhum nome ou CPF de servidor ou de autuado é publicado. Fornecedor pessoa física aparece como \"Pessoa física\", com CPF mascarado.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9.5pt",

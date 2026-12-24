@@ -1,7 +1,7 @@
 """Modelo semântico em estrela (TMDL): tabelas, dimensões, relações e medidas DAX.
 
 Dimensões (todas montadas no Power Query, sem tabela calculada):
-- Calendário: dias de 2012 a 2030, com ano, mês, mês/ano e trimestre; marcado como tabela de datas.
+- Calendário: dias de 2000 a 2030, com ano, mês, mês/ano, trimestre e ano PRODES; marcado como tabela de datas.
 - UF: as 27 UFs com a região.
 - Área: unidades de 1º nível do Siorg (diretorias, Superintendências etc.), mais "Sede" (unidades centrais
   de compras e pagamento, sem separar diretorias), "Não identificada" e "Unidade antiga (hoje no ICMBio)".
@@ -24,6 +24,7 @@ T = {"int": ("int64", "Int64.Type"), "num": ("double", "type number"), "data": (
      "bool": ("boolean", "type logical"), "txt": ("string", "type text"), "dh": ("dateTime", "type datetime")}
 CALENDARIO = "Calendário"
 ANO_FIM_CALENDARIO = 2030
+INICIO_INTEGRADO = 2016   # primeiro ano em que os seis biomas têm PRODES todo ano
 
 
 @dataclass
@@ -84,7 +85,8 @@ NOMES = {"cadastro": "Cadastro de unidades", "contratos": "Contratos", "licitaco
          "orcamento": "Orçamento (série anual e dotação)", "orcamento_mensal": "Execução mensal",
          "receitas": "Arrecadação", "siorg": "Estrutura (Siorg)", "viagens": "Viagens", "pessoas": "Pessoas",
          "lai": "Acesso à informação (LAI)", "sinaflor": "Sinaflor", "focos": "Focos de calor (INPE)",
-         "deter": "Alertas DETER (INPE)", "prodes": "Desmatamento PRODES (INPE)"}
+         "deter": "Alertas DETER (INPE)", "prodes": "Desmatamento PRODES (INPE)",
+         "autos": "Autos de infração", "embargos": "Embargos"}
 NOMES_FONTES = ("Record.FieldOrDefault([" + ", ".join(f'{k} = "{v}"' for k, v in NOMES.items()) + "], [fonte], [fonte])")
 
 # ------------------------------------------------------------------------------------------------ dimensões
@@ -102,9 +104,11 @@ M_CALENDARIO = f"""let
     Ordem = Table.AddColumn(MesAno, "ordem_mes_ano", each [ano] * 100 + [mes], Int64.Type),
     Tri = Table.AddColumn(Ordem, "trimestre_ano", each Text.From([ano]) & " T" & Text.From(Date.QuarterOfYear([data])),
         type text),
-    OrdemTri = Table.AddColumn(Tri, "ordem_trimestre", each [ano] * 10 + Date.QuarterOfYear([data]), Int64.Type)
+    OrdemTri = Table.AddColumn(Tri, "ordem_trimestre", each [ano] * 10 + Date.QuarterOfYear([data]), Int64.Type),
+    // ano PRODES: agosto a julho, com o nome do ano em que termina
+    AnoProdes = Table.AddColumn(OrdemTri, "ano_prodes", each if [mes] >= 8 then [ano] + 1 else [ano], Int64.Type)
 in
-    OrdemTri"""
+    AnoProdes"""
 
 UFS = [("AC", "Acre", "Norte"), ("AL", "Alagoas", "Nordeste"), ("AM", "Amazonas", "Norte"), ("AP", "Amapá", "Norte"),
        ("BA", "Bahia", "Nordeste"), ("CE", "Ceará", "Nordeste"), ("DF", "Distrito Federal", "Centro-Oeste"),
@@ -119,10 +123,17 @@ M_UF = ("let\n    Fonte = #table(type table [uf = text, nome_uf = text, regiao =
         + ",\n        ".join(f'{{"{u}", "{n}", "{r}"}}' for u, n, r in UFS) + "\n    })\nin\n    Fonte")
 
 # biomas do IBGE (focos de calor) e os recortes do PRODES e do DETER, que usam a Amazônia Legal
+# bioma_grupo junta "Amazônia" e "Amazônia Legal": sem ele, filtrar um bioma deixaria de fora o PRODES ou os autos
 BIOMAS = [("Amazônia", 1), ("Amazônia Legal", 2), ("Cerrado", 3), ("Caatinga", 4), ("Mata Atlântica", 5),
-          ("Pampa", 6), ("Pantanal", 7), ("Sem informação", 8)]
-M_BIOMA = ("let\n    Fonte = #table(type table [bioma = text, ordem_bioma = Int64.Type], {\n        "
-           + ",\n        ".join(f'{{"{b}", {o}}}' for b, o in BIOMAS) + "\n    })\nin\n    Fonte")
+          ("Pampa", 6), ("Pantanal", 7), ("Costeiro e Marinho", 8), ("Mais de um bioma", 9), ("Sem informação", 10)]
+GRUPO_BIOMA = {"Amazônia Legal": ("Amazônia", 1)}
+M_BIOMA = ("let\n    Fonte = #table(type table [bioma = text, ordem_bioma = Int64.Type, bioma_grupo = text, "
+           "ordem_grupo = Int64.Type], {\n        "
+           + ",\n        ".join('{{"{}", {}, "{}", {}}}'.format(b, o, *GRUPO_BIOMA.get(b, (b, o))) for b, o in BIOMAS)
+           + "\n    })\nin\n    Fonte")
+# tipos de infração com cor própria no gráfico empilhado; os menores vão para "Demais tipos"
+TIPOS_INFRACAO = ["Flora", "Fauna", "Pesca", "Cadastro Técnico Federal", "Administração Ambiental",
+                  "Controle Ambiental", "Qualidade Ambiental"]
 
 AREAS_EXTRAS = [("Sede", "Sede (unidades centrais)", "Sede e unidades centrais"),
                 ("Não identificada", "Não identificada", "Outras"),
@@ -147,14 +158,14 @@ in
 
 TABELAS: list[Tabela] = [
     Tabela(CALENDARIO, None, ["data:data", "ano:int", "mes:int", "mes_nome", "mes_ref:data", "mes_ano",
-                              "ordem_mes_ano:int", "trimestre_ano", "ordem_trimestre:int"],
+                              "ordem_mes_ano:int", "trimestre_ano", "ordem_trimestre:int", "ano_prodes:int"],
            m=M_CALENDARIO, chave="data", datas=True,
            ordenar={"mes_nome": "mes", "mes_ano": "ordem_mes_ano", "trimestre_ano": "ordem_trimestre"},
            ocultas={"ordem_mes_ano", "ordem_trimestre"}),
     Tabela("UF", None, ["uf", "nome_uf", "regiao"], m=M_UF, chave="uf"),
     Tabela("Área", None, ["area_sigla", "area_nome", "tipo_area"], m=M_AREA, chave="area_sigla"),
-    Tabela("Bioma", None, ["bioma", "ordem_bioma:int"], m=M_BIOMA, chave="bioma", ordenar={"bioma": "ordem_bioma"},
-           ocultas={"ordem_bioma"}),
+    Tabela("Bioma", None, ["bioma", "ordem_bioma:int", "bioma_grupo", "ordem_grupo:int"], m=M_BIOMA, chave="bioma",
+           ordenar={"bioma": "ordem_bioma", "bioma_grupo": "ordem_grupo"}, ocultas={"ordem_bioma", "ordem_grupo"}),
     Tabela("Unidade", "cadastro/uasgs.csv",
            ["codigo_uasg", "nome_uasg", "tipo_unidade", "uf", "municipio", "codigo_ibge", "codigo_orgao", "cnpj_orgao",
             "cnpj_uasg", "codigo_siorg", "uso_sisg", "ativa", "origem", "area_sigla"], chave="codigo_uasg"),
@@ -268,6 +279,18 @@ TABELAS: list[Tabela] = [
            derivadas=[competencia_texto("mes_ref")]),
     Tabela("PRODES", "atividade_fim/prodes_desmatamento.csv",
            ["ano_prodes:int", "data_ref:data", "bioma", "uf", "area_km2:num", "poligonos:int", "feicoes_camada:int"]),
+    Tabela("Autos", "atividade_fim/autos_infracao.csv",
+           ["mes_ref", "uf", "tipo_infracao", "objeto", "bioma", "cancelado", "com_embargo", "autos:int",
+            "valor_multas:num"],
+           derivadas=[competencia_texto("mes_ref"),
+                      ("tipo_grupo", "txt", "each if List.Contains({" + ", ".join(f'"{t}"' for t in TIPOS_INFRACAO)
+                       + '}, [tipo_infracao]) then [tipo_infracao] else "Demais tipos"'),
+                      ("ordem_tipo", "int", "each let p = List.PositionOf({" + ", ".join(f'"{t}"' for t in TIPOS_INFRACAO)
+                       + "}, [tipo_infracao]) in if p < 0 then 99 else p")],
+           ordenar={"tipo_grupo": "ordem_tipo"}, ocultas={"ordem_tipo"}),
+    Tabela("Embargos", "atividade_fim/embargos.csv",
+           ["mes_ref", "uf", "bioma", "objeto", "desmatamento", "termos:int", "termos_com_area:int", "area_ha:num"],
+           derivadas=[competencia_texto("mes_ref")]),
 ]
 POR_NOME = {t.nome: t for t in TABELAS}
 
@@ -315,6 +338,13 @@ RELACOES = [
     ("PRODES", "data_ref", CALENDARIO, "data", True),           # ano PRODES (ago a jul) em 31/07
     ("PRODES", "uf", "UF", "uf", True),
     ("PRODES", "bioma", "Bioma", "bioma", True),
+    # fiscalização do Ibama: UF e bioma da infração, sem área (a camada não diz a unidade que autuou)
+    ("Autos", "competencia", CALENDARIO, "data", True),
+    ("Autos", "uf", "UF", "uf", True),
+    ("Autos", "bioma", "Bioma", "bioma", True),
+    ("Embargos", "competencia", CALENDARIO, "data", True),
+    ("Embargos", "uf", "UF", "uf", True),
+    ("Embargos", "bioma", "Bioma", "bioma", True),
 ]
 
 # ------------------------------------------------------------------------------------------------ medidas
@@ -427,7 +457,7 @@ def montar_medidas() -> None:
                  f'CONCATENATEX(VALUES({CAL}[ano]), {CAL}[ano], ", ", {CAL}[ano], ASC), '
                  f'BLANK())')
     for fonte in ("orcamento", "orcamento_mensal", "pessoas", "contratos", "licitacoes", "pca", "viagens", "siorg",
-                  "receitas", "lai", "sinaflor", "focos", "deter", "prodes"):
+                  "receitas", "lai", "sinaflor", "focos", "deter", "prodes", "autos", "embargos"):
         m(f"Origem {fonte}", f'"Dado de origem até " & CALCULATE(MAX(Fontes[referencia]), Fontes[fonte] = "{fonte}")')
 
     # ---- orçamento: execução mensal (responde a UF e área) e orçamento da despesa (nacional)
@@ -780,8 +810,60 @@ def montar_medidas() -> None:
     variacao("Desmatamento PRODES", "Desmatamento PRODES no ano", "Desmatamento PRODES no ano anterior", "-",
              contra="sobre o ano PRODES anterior")
     m("Ano PRODES (texto)", 'VAR a = YEAR([Ref PRODES]) RETURN IF(ISBLANK([Ref PRODES]), "sem dado", '
-                            '"ago/" & (a - 1) & " a jul/" & a)')
+                            '"ago/" & RIGHT(a - 1, 2) & " a jul/" & RIGHT(a, 2))')
     m("Desmatamento PRODES por UF", "IF(NOT ISBLANK(SELECTEDVALUE(UF[uf])), [Desmatamento PRODES no ano])", "#,0")
+
+    # ---- fiscalização: autos de infração (só os não cancelados) e embargos
+    m("Ref autos", ref("Autos", "competencia"), "mmm/yyyy")
+    m("Ref embargos", ref("Embargos", "competencia"), "mmm/yyyy")
+    valido, flora = 'KEEPFILTERS(Autos[cancelado] = "Não")', 'KEEPFILTERS(Autos[tipo_infracao] = "Flora")'
+    km2 = "#,0"
+    series_fisc = {   # rótulo: (DAX, formato, tipo do texto, medida de referência)
+        "Autos": (f"CALCULATE(SUM(Autos[autos]), {valido})", INTEIRO, "inteiro", "Ref autos"),
+        "Multas aplicadas": (f"CALCULATE(SUM(Autos[valor_multas]), {valido})", MOEDA, "moeda", "Ref autos"),
+        "Autos de Flora": (f"CALCULATE(SUM(Autos[autos]), {valido}, {flora})", INTEIRO, "inteiro", "Ref autos"),
+        "Multas em Flora": (f"CALCULATE(SUM(Autos[valor_multas]), {valido}, {flora})", MOEDA, "moeda", "Ref autos"),
+        "Embargos": ("SUM(Embargos[termos])", INTEIRO, "inteiro", "Ref embargos"),
+        "Área embargada": ("DIVIDE(SUM(Embargos[area_ha]), 100)", km2, "inteiro", "Ref embargos"),
+    }
+    for rot, (dax, fmt, tipo, data_ref) in series_fisc.items():
+        m(f"{rot} (mês)", dax, fmt)
+        m(f"{rot} no ano", no_ano(f"{rot} (mês)", data_ref), fmt)
+        m(f"{rot} no ano anterior", ano_anterior(f"{rot} (mês)", data_ref), fmt)
+        texto(f"{rot} no ano", tipo)
+        variacao(rot, f"{rot} no ano", f"{rot} no ano anterior", "0")   # neutra: mais autuação não é melhor nem pior
+        m(f"{rot} (12 meses)", ultimos_12(f"{rot} (mês)", data_ref), fmt)
+    m("Autos de Flora por UF", "IF(NOT ISBLANK(SELECTEDVALUE(UF[uf])), [Autos de Flora no ano])", INTEIRO)
+    m("Embargos por UF", "IF(NOT ISBLANK(SELECTEDVALUE(UF[uf])), [Embargos no ano])", INTEIRO)
+    m("% dos autos de Flora com embargo", 'DIVIDE(CALCULATE([Autos de Flora (mês)], KEEPFILTERS(Autos[com_embargo] = '
+                                          '"Sim")), [Autos de Flora (mês)])', PCT)
+    com_area = "DIVIDE(SUM(Embargos[termos_com_area]), SUM(Embargos[termos]))"
+    m("% dos embargos com área", com_area, PCT)
+
+    # ---- desmatamento x fiscalização, no mesmo ano PRODES (agosto a julho). De 2016 em diante: antes, Cerrado, Caatinga,
+    # Mata Atlântica e Pantanal têm anos sem PRODES, e a soma dos biomas cairia sem o desmatamento ter caído
+    eixo = f"VAR a = MAX({CAL}[ano_prodes]) RETURN IF(a >= {INICIO_INTEGRADO} && a <= YEAR([Ref PRODES]), "
+    for base, rot, fmt in (("Desmatamento PRODES (km²)", "Desmatamento PRODES", km2),
+                           ("Área desmatada DETER (mês)", "Área desmatada DETER", km2),
+                           ("Área embargada (mês)", "Área embargada", km2),
+                           ("Autos de Flora (mês)", "Autos de Flora", INTEIRO),
+                           ("Multas em Flora (mês)", "Multas em Flora", MOEDA),
+                           ("Embargos (mês)", "Embargos", INTEIRO)):
+        m(f"{rot} (ano PRODES)", f"{eixo}[{base}])", fmt)
+        if rot != "Desmatamento PRODES":   # o do PRODES já existe: "Desmatamento PRODES no ano"
+            m(f"{rot} no último ano PRODES", f"VAR a = YEAR([Ref PRODES]) RETURN CALCULATE([{base}], "
+                                             f"REMOVEFILTERS({CAL}), {CAL}[ano_prodes] = a)", fmt)
+    m("Autos de Flora por 100 km²", "DIVIDE([Autos de Flora no último ano PRODES], [Desmatamento PRODES no ano]) * 100",
+      "#,0.0")
+    # fim dos eixos da dispersão com folga: sem ela, a bolha da maior UF sai cortada na borda
+    for eixo_d, base in (("X", "Desmatamento PRODES por UF"), ("Y", "Autos de Flora no último ano PRODES")):
+        m(f"Limite do eixo {eixo_d} (UF)", f"MAXX(ALLSELECTED(UF[uf]), [{base}]) * 1.12", INTEIRO)
+    # mês a mês, só no período que o DETER cobre: o eixo fica igual ao do gráfico de alertas
+    no_deter = (f"VAR d = MAX({CAL}[mes_ref]) VAR p = CALCULATE(MIN(DETER[competencia]), REMOVEFILTERS({CAL}), "
+                "REMOVEFILTERS(UF)) RETURN IF(d >= p && d <= [Ref DETER], ")
+    m("Autos de Flora (mês, período do DETER)", f"{no_deter}[Autos de Flora (mês)])", INTEIRO)
+    m("Autos de Flora (média 12 meses)",
+      movel_12("Autos de Flora (mês)", "Ref autos", "Autos", "competencia", True, "DATE(2016, 8, 1)"), INTEIRO)
 
     # ---- subtítulos dinâmicos das páginas
     sep = ' & " · " & '
@@ -806,8 +888,9 @@ def montar_medidas() -> None:
         "focos": ['"Focos de calor no Brasil (satélite de referência do INPE) até " & '
                   'FORMAT([Ref focos], "mmm/yyyy", "pt-BR")', "[Origem focos]", "[Período]"],
         "desmatamento": ['"PRODES até o ano " & YEAR([Ref PRODES]) & " e alertas DETER até " & '
-                         'FORMAT([Ref DETER], "mmm/yyyy", "pt-BR") & ", Brasil inteiro"', "[Origem deter]",
-                         "[Período]"],
+                         'FORMAT([Ref DETER], "mmm/yyyy", "pt-BR")',
+                         '"autos até " & FORMAT([Ref autos], "mmm/yyyy", "pt-BR") & " e embargos até " & '
+                         'FORMAT([Ref embargos], "mmm/yyyy", "pt-BR")', "[Período]"],
         "sobre": ['"Como o painel é feito e o que cada número quer dizer"', '"Coleta de " & [Coleta em]'],
     }
     for pagina, partes in subt.items():
@@ -864,7 +947,7 @@ def tmdl_tabela(t: Tabela) -> str:
             linhas.append('\t\tformatString: "R$" #,0.00')
         elif tp == "num":
             linhas.append("\t\tformatString: #,0.00")
-        elif tp == "int" and c not in ("ano", "mes", "ano_pca", "ano_assinatura", "nivel", "codigo_modalidade",
+        elif tp == "int" and c not in ("ano", "mes", "ano_pca", "ano_prodes", "ano_assinatura", "nivel", "codigo_modalidade",
                                        "ordem_mes_ano", "ordem_trimestre"):
             linhas.append("\t\tformatString: #,0")
         elif tp == "int":

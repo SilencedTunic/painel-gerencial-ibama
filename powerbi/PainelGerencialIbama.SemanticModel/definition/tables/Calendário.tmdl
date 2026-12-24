@@ -86,6 +86,15 @@ table 'Calendário'
 
 		annotation SummarizationSetBy = Automatic
 
+	column ano_prodes
+		dataType: int64
+		formatString: 0
+		lineageTag: 29c4ddc3-8af0-5634-90b0-52eae7be2de5
+		summarizeBy: none
+		sourceColumn: ano_prodes
+
+		annotation SummarizationSetBy = Automatic
+
 	partition 'Calendário' = m
 		mode: import
 		source =
@@ -103,8 +112,10 @@ table 'Calendário'
 				    Ordem = Table.AddColumn(MesAno, "ordem_mes_ano", each [ano] * 100 + [mes], Int64.Type),
 				    Tri = Table.AddColumn(Ordem, "trimestre_ano", each Text.From([ano]) & " T" & Text.From(Date.QuarterOfYear([data])),
 				        type text),
-				    OrdemTri = Table.AddColumn(Tri, "ordem_trimestre", each [ano] * 10 + Date.QuarterOfYear([data]), Int64.Type)
+				    OrdemTri = Table.AddColumn(Tri, "ordem_trimestre", each [ano] * 10 + Date.QuarterOfYear([data]), Int64.Type),
+				    // ano PRODES: agosto a julho, com o nome do ano em que termina
+				    AnoProdes = Table.AddColumn(OrdemTri, "ano_prodes", each if [mes] >= 8 then [ano] + 1 else [ano], Int64.Type)
 				in
-				    OrdemTri
+				    AnoProdes
 
 	annotation PBI_ResultType = Table

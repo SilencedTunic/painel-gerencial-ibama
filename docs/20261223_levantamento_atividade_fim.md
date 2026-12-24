@@ -23,7 +23,7 @@ pessoal, sem IA), validação, CSV no branch `dados`, só agregados quando há d
 | Base | Fonte | O que tem | Situação no teste |
 |---|---|---|---|
 | Autos de infração | PAMGIA `app_dadosabertos/adm_auto_infracao_p/MapServer/0` | 715.154 autos; tipo (Flora, Fauna, Pesca, Qualidade Ambiental, CTF etc.), valor, gravidade, UF, município, datas, cancelado S/N, tipo de pessoa | Até 21/12/2026. Não cancelados por ano: 14.774 (2014), 9.060 (2020), 15.553 (2025), 15.384 (2026). Em 2025, Flora: 6.814 autos e R$ 2,85 bi |
-| Embargos | PAMGIA `01_Publicacoes_Bases/adm_embargos_ibama_a/MapServer/0`; zip diário em `https://ftp-pamgia.ibama.gov.br/dados/adm_embargos_ibama_a.zip` (70 MB) | 92.361 termos; área embargada e desmatada (ha), bioma, UF, município, unidade de controle, operação | Até 22/12/2026; 4.928 em 2025. A confirmar se traz só embargos vigentes (o portal de consulta diz isso) |
+| Embargos | PAMGIA `01_Publicacoes_Bases/adm_embargos_ibama_a/MapServer/0`; zip diário em `https://ftp-pamgia.ibama.gov.br/dados/adm_embargos_ibama_a.zip` (70 MB) | 92.361 termos; área embargada e desmatada (ha), bioma, UF, município, unidade de controle, operação | Até 22/12/2026; 4.928 em 2025. Parece trazer só os vigentes: dos termos citados nos autos, estão na camada 98% dos de 2026 e 77% dos de 2012 (24/12/2026; a confirmar com a área técnica) |
 | LAI (pedidos) | CGU, `https://dadosabertos-download.cgu.gov.br/FalaBR/Arquivos_FalaBR/Pedidos_csv_AAAA.zip` (sem chave) | Por pedido: órgão, situação, datas, prazo, prorrogação, assunto, decisão, motivo da negativa | Arquivo de 2025 gerado em 22/12/2026; 2.092 pedidos ao Ibama |
 | Emergências ambientais (Siema) | PAMGIA `01_Publicacoes/emergencias_ambientais/MapServer/0` | 12.821 ocorrências; tipo de evento, substância, óleo, danos, UF, município, origem | 746 em 2025; algumas datas inválidas (ano 2201); 3.476 sem data do fato. **Parada:** último registro em 10/2025, nada em 2026 |
 | Autorizações (Sinaflor) | PAMGIA `SINAFLORGEO/sinaflor_proj_externo_merge_a/MapServer/6` | 88.477 autorizações; órgão emissor, tipo de atividade, área (ha), validade, status, bioma, TI e UC | Até 22/12/2026. Quase tudo emitido por órgãos estaduais; cerca de 300 por Superintendências do Ibama |
@@ -54,4 +54,6 @@ pessoal, sem IA), validação, CSV no branch `dados`, só agregados quando há d
 1. LAI e Sinaflor (este último nacional, com destaque do que o Ibama emitiu): implementados em 23/12/2026.
    Emergências (Siema) adiadas: a camada parou em 10/2025.
 2. Focos de calor e desmatamento (PRODES e DETER): implementados em 23/12/2026, fora da ordem, a pedido de Adriano.
-3. Depois: autos de infração e embargos; em seguida CTF.
+3. Autos de infração e embargos: implementados em 24/12/2026 (`coletores/autos.py`, `coletores/embargos.py`), na página
+   "Desmatamento e fiscalização".
+4. Próximo: CTF.

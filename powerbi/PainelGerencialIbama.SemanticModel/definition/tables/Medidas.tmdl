@@ -52,6 +52,12 @@ table Medidas
 	measure 'Origem prodes' = "Dado de origem até " & CALCULATE(MAX(Fontes[referencia]), Fontes[fonte] = "prodes")
 		lineageTag: 9926885c-1e7b-580c-b524-c51efad346d8
 
+	measure 'Origem autos' = "Dado de origem até " & CALCULATE(MAX(Fontes[referencia]), Fontes[fonte] = "autos")
+		lineageTag: 40ba66f2-305e-591c-8b9a-d9a580a4146d
+
+	measure 'Origem embargos' = "Dado de origem até " & CALCULATE(MAX(Fontes[referencia]), Fontes[fonte] = "embargos")
+		lineageTag: 85698e5b-4de0-5b1f-b6b7-5028550cc491
+
 	measure 'Ref execução' = CALCULATE(MAX('Execução'[competencia]), ALLSELECTED())
 		formatString: mmm/yyyy
 		lineageTag: b406e14d-9012-5f75-b014-53e9d0d75997
@@ -1528,12 +1534,250 @@ table Medidas
 	measure 'Var Desmatamento PRODES (cor)' = VAR a = [Desmatamento PRODES no ano] VAR b = [Desmatamento PRODES no ano anterior] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "#595959", IF(v >= 0, "#9E441D", "#16316F"))
 		lineageTag: bdf4f0b2-1d61-5b85-b1f6-e77d20a0ac4d
 
-	measure 'Ano PRODES (texto)' = VAR a = YEAR([Ref PRODES]) RETURN IF(ISBLANK([Ref PRODES]), "sem dado", "ago/" & (a - 1) & " a jul/" & a)
+	measure 'Ano PRODES (texto)' = VAR a = YEAR([Ref PRODES]) RETURN IF(ISBLANK([Ref PRODES]), "sem dado", "ago/" & RIGHT(a - 1, 2) & " a jul/" & RIGHT(a, 2))
 		lineageTag: 90b79bc1-6c27-5c61-bfbc-9f5faaabad95
 
 	measure 'Desmatamento PRODES por UF' = IF(NOT ISBLANK(SELECTEDVALUE(UF[uf])), [Desmatamento PRODES no ano])
 		formatString: #,0
 		lineageTag: 8d31d387-4d63-5336-b66e-90c8fd9e8710
+
+	measure 'Ref autos' = CALCULATE(MAX(Autos[competencia]), ALLSELECTED())
+		formatString: mmm/yyyy
+		lineageTag: c969c8b3-36cc-5c61-9e3e-aaf81167c3cc
+
+	measure 'Ref embargos' = CALCULATE(MAX(Embargos[competencia]), ALLSELECTED())
+		formatString: mmm/yyyy
+		lineageTag: 6c101488-4189-5d36-99bf-ab654f3a2841
+
+	measure 'Autos (mês)' = CALCULATE(SUM(Autos[autos]), KEEPFILTERS(Autos[cancelado] = "Não"))
+		formatString: #,0
+		lineageTag: 77d661f2-0923-5997-8a9c-08539dcb58ec
+
+	measure 'Autos no ano' = VAR d = [Ref autos] RETURN CALCULATE([Autos (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0))
+		formatString: #,0
+		lineageTag: 2a377434-e5b8-5029-adbd-8074b85be128
+
+	measure 'Autos no ano anterior' = VAR d = [Ref autos] RETURN CALCULATE([Autos (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(EDATE(d, -12), 0))
+		formatString: #,0
+		lineageTag: 7618de80-4051-5af9-95b9-c926c60cebd0
+
+	measure 'Autos no ano (texto)' = VAR v = [Autos no ano] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
+		lineageTag: 4245f088-6336-57be-88cf-b7a8860d985c
+
+	measure 'Var Autos (texto)' = VAR a = [Autos no ano] VAR b = [Autos no ano anterior] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " sobre o ano anterior")
+		lineageTag: 76c97980-c303-5049-9436-934dc5eea704
+
+	measure 'Var Autos (cor)' = VAR a = [Autos no ano] VAR b = [Autos no ano anterior] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "#595959", IF(v >= 0, "#595959", "#595959"))
+		lineageTag: f004e831-5ace-5956-88b4-d9ea897f0aa9
+
+	measure 'Autos (12 meses)' = VAR u = [Ref autos] VAR d = MAX('Calendário'[mes_ref]) RETURN IF(d > EDATE(u, -12) && d <= u, [Autos (mês)])
+		formatString: #,0
+		lineageTag: 4767ec68-5b1c-5291-8e7c-656d818489b0
+
+	measure 'Multas aplicadas (mês)' = CALCULATE(SUM(Autos[valor_multas]), KEEPFILTERS(Autos[cancelado] = "Não"))
+		formatString: "R$" #,0
+		lineageTag: 30c9561a-6e32-5c57-8913-b82a2a31e14c
+
+	measure 'Multas aplicadas no ano' = VAR d = [Ref autos] RETURN CALCULATE([Multas aplicadas (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0))
+		formatString: "R$" #,0
+		lineageTag: df2c8615-42a1-524a-8439-85e63297c9a7
+
+	measure 'Multas aplicadas no ano anterior' = VAR d = [Ref autos] RETURN CALCULATE([Multas aplicadas (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(EDATE(d, -12), 0))
+		formatString: "R$" #,0
+		lineageTag: 05e6abf7-d165-55a1-9aa6-2eb3c7e55525
+
+	measure 'Multas aplicadas no ano (texto)' = VAR v = [Multas aplicadas no ano] RETURN IF(ISBLANK(v), "sem dado", "R$ " & IF(ABS(v) >= 1E9, FORMAT(v / 1E9, "#,0.00", "pt-BR") & " bi", IF(ABS(v) >= 1E6, FORMAT(v / 1E6, "#,0.0", "pt-BR") & " mi", IF(ABS(v) >= 1E3, FORMAT(v / 1E3, "#,0.0", "pt-BR") & " mil", FORMAT(v, "#,0", "pt-BR")))))
+		lineageTag: f6dc47ea-78d4-5ca3-9335-b6f488290819
+
+	measure 'Var Multas aplicadas (texto)' = VAR a = [Multas aplicadas no ano] VAR b = [Multas aplicadas no ano anterior] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " sobre o ano anterior")
+		lineageTag: 55aa22cd-f345-53df-9bf7-7933017bc42f
+
+	measure 'Var Multas aplicadas (cor)' = VAR a = [Multas aplicadas no ano] VAR b = [Multas aplicadas no ano anterior] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "#595959", IF(v >= 0, "#595959", "#595959"))
+		lineageTag: 6730af82-0cae-5bb7-b320-b20790f7f002
+
+	measure 'Multas aplicadas (12 meses)' = VAR u = [Ref autos] VAR d = MAX('Calendário'[mes_ref]) RETURN IF(d > EDATE(u, -12) && d <= u, [Multas aplicadas (mês)])
+		formatString: "R$" #,0
+		lineageTag: 6eebb64a-702f-5bc8-9c77-a0efd9cd356a
+
+	measure 'Autos de Flora (mês)' = CALCULATE(SUM(Autos[autos]), KEEPFILTERS(Autos[cancelado] = "Não"), KEEPFILTERS(Autos[tipo_infracao] = "Flora"))
+		formatString: #,0
+		lineageTag: d36a9d1e-370b-5ee3-b93a-8b87284362a0
+
+	measure 'Autos de Flora no ano' = VAR d = [Ref autos] RETURN CALCULATE([Autos de Flora (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0))
+		formatString: #,0
+		lineageTag: 34313fe6-2c65-5bd8-895e-4b475266a5b7
+
+	measure 'Autos de Flora no ano anterior' = VAR d = [Ref autos] RETURN CALCULATE([Autos de Flora (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(EDATE(d, -12), 0))
+		formatString: #,0
+		lineageTag: 7e555cbc-a4f8-53db-b41c-24fd4751c533
+
+	measure 'Autos de Flora no ano (texto)' = VAR v = [Autos de Flora no ano] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
+		lineageTag: 88bd171b-23f8-56f9-82ff-6b0a046ac313
+
+	measure 'Var Autos de Flora (texto)' = VAR a = [Autos de Flora no ano] VAR b = [Autos de Flora no ano anterior] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " sobre o ano anterior")
+		lineageTag: 8a40d169-0244-522c-9d7d-ef3a5846350e
+
+	measure 'Var Autos de Flora (cor)' = VAR a = [Autos de Flora no ano] VAR b = [Autos de Flora no ano anterior] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "#595959", IF(v >= 0, "#595959", "#595959"))
+		lineageTag: 52ba1aaa-1de2-5cfd-84f1-015b55984f54
+
+	measure 'Autos de Flora (12 meses)' = VAR u = [Ref autos] VAR d = MAX('Calendário'[mes_ref]) RETURN IF(d > EDATE(u, -12) && d <= u, [Autos de Flora (mês)])
+		formatString: #,0
+		lineageTag: aa1b8f66-6257-5ccb-b524-71add89f3866
+
+	measure 'Multas em Flora (mês)' = CALCULATE(SUM(Autos[valor_multas]), KEEPFILTERS(Autos[cancelado] = "Não"), KEEPFILTERS(Autos[tipo_infracao] = "Flora"))
+		formatString: "R$" #,0
+		lineageTag: 3eec8ff5-72d1-5b22-88a5-31d8acc49252
+
+	measure 'Multas em Flora no ano' = VAR d = [Ref autos] RETURN CALCULATE([Multas em Flora (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0))
+		formatString: "R$" #,0
+		lineageTag: 8712844b-ad90-519c-a660-cc0abf9ed3ff
+
+	measure 'Multas em Flora no ano anterior' = VAR d = [Ref autos] RETURN CALCULATE([Multas em Flora (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(EDATE(d, -12), 0))
+		formatString: "R$" #,0
+		lineageTag: db777ecb-240e-50e2-9382-3d3a2b65b197
+
+	measure 'Multas em Flora no ano (texto)' = VAR v = [Multas em Flora no ano] RETURN IF(ISBLANK(v), "sem dado", "R$ " & IF(ABS(v) >= 1E9, FORMAT(v / 1E9, "#,0.00", "pt-BR") & " bi", IF(ABS(v) >= 1E6, FORMAT(v / 1E6, "#,0.0", "pt-BR") & " mi", IF(ABS(v) >= 1E3, FORMAT(v / 1E3, "#,0.0", "pt-BR") & " mil", FORMAT(v, "#,0", "pt-BR")))))
+		lineageTag: 65ef9be3-c3b9-5a91-a820-cb7214828e87
+
+	measure 'Var Multas em Flora (texto)' = VAR a = [Multas em Flora no ano] VAR b = [Multas em Flora no ano anterior] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " sobre o ano anterior")
+		lineageTag: 321c351b-1a91-5494-8193-b8cf5ab19d8c
+
+	measure 'Var Multas em Flora (cor)' = VAR a = [Multas em Flora no ano] VAR b = [Multas em Flora no ano anterior] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "#595959", IF(v >= 0, "#595959", "#595959"))
+		lineageTag: d8cc689c-4669-5a0a-bcd9-5c31736bf3ab
+
+	measure 'Multas em Flora (12 meses)' = VAR u = [Ref autos] VAR d = MAX('Calendário'[mes_ref]) RETURN IF(d > EDATE(u, -12) && d <= u, [Multas em Flora (mês)])
+		formatString: "R$" #,0
+		lineageTag: cb738018-f23e-5e86-8b30-2252b9c11042
+
+	measure 'Embargos (mês)' = SUM(Embargos[termos])
+		formatString: #,0
+		lineageTag: b14fdcb6-0dec-5731-92ec-8303703594c0
+
+	measure 'Embargos no ano' = VAR d = [Ref embargos] RETURN CALCULATE([Embargos (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0))
+		formatString: #,0
+		lineageTag: 13b56a77-203f-5572-8643-2974a9b9fcbd
+
+	measure 'Embargos no ano anterior' = VAR d = [Ref embargos] RETURN CALCULATE([Embargos (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(EDATE(d, -12), 0))
+		formatString: #,0
+		lineageTag: cdfbe4d6-570b-5125-b73d-886fefaa25e9
+
+	measure 'Embargos no ano (texto)' = VAR v = [Embargos no ano] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
+		lineageTag: 08ad5c32-5166-5cd2-ad3f-0afa50cab94f
+
+	measure 'Var Embargos (texto)' = VAR a = [Embargos no ano] VAR b = [Embargos no ano anterior] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " sobre o ano anterior")
+		lineageTag: 2985bf1c-9de2-53ae-beb1-55e78129eb40
+
+	measure 'Var Embargos (cor)' = VAR a = [Embargos no ano] VAR b = [Embargos no ano anterior] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "#595959", IF(v >= 0, "#595959", "#595959"))
+		lineageTag: d9f0d158-f58c-5509-b9f4-0816d93ac75f
+
+	measure 'Embargos (12 meses)' = VAR u = [Ref embargos] VAR d = MAX('Calendário'[mes_ref]) RETURN IF(d > EDATE(u, -12) && d <= u, [Embargos (mês)])
+		formatString: #,0
+		lineageTag: c7e37528-7362-5ae7-a90d-b7b126a78caa
+
+	measure 'Área embargada (mês)' = DIVIDE(SUM(Embargos[area_ha]), 100)
+		formatString: #,0
+		lineageTag: 916a10ea-7574-5dcb-ab79-b513d4d0878e
+
+	measure 'Área embargada no ano' = VAR d = [Ref embargos] RETURN CALCULATE([Área embargada (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0))
+		formatString: #,0
+		lineageTag: 4e41e7f5-81d0-5120-8eac-d0418c0d2081
+
+	measure 'Área embargada no ano anterior' = VAR d = [Ref embargos] RETURN CALCULATE([Área embargada (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(EDATE(d, -12), 0))
+		formatString: #,0
+		lineageTag: fc756c8c-dee4-5429-9238-861a8b54ccba
+
+	measure 'Área embargada no ano (texto)' = VAR v = [Área embargada no ano] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
+		lineageTag: 5d4118aa-7c49-5eed-8b9f-d37a80e74677
+
+	measure 'Var Área embargada (texto)' = VAR a = [Área embargada no ano] VAR b = [Área embargada no ano anterior] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " sobre o ano anterior")
+		lineageTag: 6b0c9ca0-7267-53f9-b5d6-4fbdf586ea7e
+
+	measure 'Var Área embargada (cor)' = VAR a = [Área embargada no ano] VAR b = [Área embargada no ano anterior] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "#595959", IF(v >= 0, "#595959", "#595959"))
+		lineageTag: 564ecec7-3e2e-53e8-a37b-f7e64b7fae67
+
+	measure 'Área embargada (12 meses)' = VAR u = [Ref embargos] VAR d = MAX('Calendário'[mes_ref]) RETURN IF(d > EDATE(u, -12) && d <= u, [Área embargada (mês)])
+		formatString: #,0
+		lineageTag: f7af6843-9a68-57db-9604-6d3b9f77c0f7
+
+	measure 'Autos de Flora por UF' = IF(NOT ISBLANK(SELECTEDVALUE(UF[uf])), [Autos de Flora no ano])
+		formatString: #,0
+		lineageTag: 7f9b1eea-12f2-5579-ad73-a6b4413d4583
+
+	measure 'Embargos por UF' = IF(NOT ISBLANK(SELECTEDVALUE(UF[uf])), [Embargos no ano])
+		formatString: #,0
+		lineageTag: 07227134-df51-53e7-b8d4-9cdc761e475a
+
+	measure '% dos autos de Flora com embargo' = DIVIDE(CALCULATE([Autos de Flora (mês)], KEEPFILTERS(Autos[com_embargo] = "Sim")), [Autos de Flora (mês)])
+		formatString: 0.0%
+		lineageTag: e07c632a-81cc-581f-b849-d762e1bd108b
+
+	measure '% dos embargos com área' = DIVIDE(SUM(Embargos[termos_com_area]), SUM(Embargos[termos]))
+		formatString: 0.0%
+		lineageTag: 65a2eb60-19f8-5de5-8076-804c0746fdce
+
+	measure 'Desmatamento PRODES (ano PRODES)' = VAR a = MAX('Calendário'[ano_prodes]) RETURN IF(a >= 2016 && a <= YEAR([Ref PRODES]), [Desmatamento PRODES (km²)])
+		formatString: #,0
+		lineageTag: cdbc3768-5c29-51d8-8890-43d54412977e
+
+	measure 'Área desmatada DETER (ano PRODES)' = VAR a = MAX('Calendário'[ano_prodes]) RETURN IF(a >= 2016 && a <= YEAR([Ref PRODES]), [Área desmatada DETER (mês)])
+		formatString: #,0
+		lineageTag: 6c43d607-8522-5f2b-9a8a-b1399a1f5024
+
+	measure 'Área desmatada DETER no último ano PRODES' = VAR a = YEAR([Ref PRODES]) RETURN CALCULATE([Área desmatada DETER (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[ano_prodes] = a)
+		formatString: #,0
+		lineageTag: 528f539d-edb5-513d-8cf2-526be1eccaa0
+
+	measure 'Área embargada (ano PRODES)' = VAR a = MAX('Calendário'[ano_prodes]) RETURN IF(a >= 2016 && a <= YEAR([Ref PRODES]), [Área embargada (mês)])
+		formatString: #,0
+		lineageTag: 8140a06e-835b-5754-9827-dc29ec4b9975
+
+	measure 'Área embargada no último ano PRODES' = VAR a = YEAR([Ref PRODES]) RETURN CALCULATE([Área embargada (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[ano_prodes] = a)
+		formatString: #,0
+		lineageTag: b598c018-9562-5ed9-b381-437dba0b7c5a
+
+	measure 'Autos de Flora (ano PRODES)' = VAR a = MAX('Calendário'[ano_prodes]) RETURN IF(a >= 2016 && a <= YEAR([Ref PRODES]), [Autos de Flora (mês)])
+		formatString: #,0
+		lineageTag: a061500c-1b97-50bb-901f-870f43f75fc6
+
+	measure 'Autos de Flora no último ano PRODES' = VAR a = YEAR([Ref PRODES]) RETURN CALCULATE([Autos de Flora (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[ano_prodes] = a)
+		formatString: #,0
+		lineageTag: be43bdce-e1cc-54e8-b0bb-88bafe9f8c70
+
+	measure 'Multas em Flora (ano PRODES)' = VAR a = MAX('Calendário'[ano_prodes]) RETURN IF(a >= 2016 && a <= YEAR([Ref PRODES]), [Multas em Flora (mês)])
+		formatString: "R$" #,0
+		lineageTag: 2a64d577-e3ab-591f-8166-8cb60ca12d0c
+
+	measure 'Multas em Flora no último ano PRODES' = VAR a = YEAR([Ref PRODES]) RETURN CALCULATE([Multas em Flora (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[ano_prodes] = a)
+		formatString: "R$" #,0
+		lineageTag: 8c867143-0be1-5db0-9f8e-87fd45d753d6
+
+	measure 'Embargos (ano PRODES)' = VAR a = MAX('Calendário'[ano_prodes]) RETURN IF(a >= 2016 && a <= YEAR([Ref PRODES]), [Embargos (mês)])
+		formatString: #,0
+		lineageTag: 903b1eb3-ed19-5289-a3cd-3efcc8860a36
+
+	measure 'Embargos no último ano PRODES' = VAR a = YEAR([Ref PRODES]) RETURN CALCULATE([Embargos (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[ano_prodes] = a)
+		formatString: #,0
+		lineageTag: e9ad3749-c2b6-58ae-9d96-4fad5f69340d
+
+	measure 'Autos de Flora por 100 km²' = DIVIDE([Autos de Flora no último ano PRODES], [Desmatamento PRODES no ano]) * 100
+		formatString: #,0.0
+		lineageTag: 951b8c97-73fe-54a2-9775-a064e2c34a87
+
+	measure 'Limite do eixo X (UF)' = MAXX(ALLSELECTED(UF[uf]), [Desmatamento PRODES por UF]) * 1.12
+		formatString: #,0
+		lineageTag: 246a0826-8291-5786-b9d9-40bf5caaff13
+
+	measure 'Limite do eixo Y (UF)' = MAXX(ALLSELECTED(UF[uf]), [Autos de Flora no último ano PRODES]) * 1.12
+		formatString: #,0
+		lineageTag: 98031a58-c7c7-5662-9333-25423e6fa070
+
+	measure 'Autos de Flora (mês, período do DETER)' = VAR d = MAX('Calendário'[mes_ref]) VAR p = CALCULATE(MIN(DETER[competencia]), REMOVEFILTERS('Calendário'), REMOVEFILTERS(UF)) RETURN IF(d >= p && d <= [Ref DETER], [Autos de Flora (mês)])
+		formatString: #,0
+		lineageTag: ca9e4ec1-80c4-5bce-ba01-73a07fb3213e
+
+	measure 'Autos de Flora (média 12 meses)' = VAR d = MAX('Calendário'[mes_ref]) VAR u = [Ref autos] VAR p = MAX(CALCULATE(MIN(Autos[competencia]), REMOVEFILTERS('Calendário')), DATE(2016, 8, 1)) RETURN IF(ISBLANK(u) || d > u || d < EDATE(DATE(YEAR(p), MONTH(p), 1), 11), BLANK(), DIVIDE(CALCULATE([Autos de Flora (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] > EOMONTH(d, -12) && 'Calendário'[data] <= EOMONTH(d, 0)), 12))
+		formatString: #,0
+		lineageTag: 150d6a0a-8ed0-592a-a1ff-def5c30a0379
 
 	measure 'Subtítulo visão' = "Coleta de " & [Coleta em] & " · " & [Fontes em dia] & IF(LEN([Período]) > 0, " · " & [Período])
 		lineageTag: 735fc2d1-00a7-5949-b721-3b1b57a8c011
@@ -1571,7 +1815,7 @@ table Medidas
 	measure 'Subtítulo focos' = "Focos de calor no Brasil (satélite de referência do INPE) até " & FORMAT([Ref focos], "mmm/yyyy", "pt-BR") & " · " & [Origem focos] & IF(LEN([Período]) > 0, " · " & [Período])
 		lineageTag: d0007592-e9db-5155-9996-a399461330a3
 
-	measure 'Subtítulo desmatamento' = "PRODES até o ano " & YEAR([Ref PRODES]) & " e alertas DETER até " & FORMAT([Ref DETER], "mmm/yyyy", "pt-BR") & ", Brasil inteiro" & " · " & [Origem deter] & IF(LEN([Período]) > 0, " · " & [Período])
+	measure 'Subtítulo desmatamento' = "PRODES até o ano " & YEAR([Ref PRODES]) & " e alertas DETER até " & FORMAT([Ref DETER], "mmm/yyyy", "pt-BR") & " · " & "autos até " & FORMAT([Ref autos], "mmm/yyyy", "pt-BR") & " e embargos até " & FORMAT([Ref embargos], "mmm/yyyy", "pt-BR") & IF(LEN([Período]) > 0, " · " & [Período])
 		lineageTag: 8e3774e3-57f1-5aaf-b6ac-fb36def398ec
 
 	measure 'Subtítulo sobre' = "Como o painel é feito e o que cada número quer dizer" & " · " & "Coleta de " & [Coleta em]

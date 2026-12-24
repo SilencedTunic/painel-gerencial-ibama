@@ -3,7 +3,7 @@ table PRODES
 
 	column ano_prodes
 		dataType: int64
-		formatString: #,0
+		formatString: 0
 		lineageTag: c27483e6-b0b5-5f42-8cf7-fea80ab0baa0
 		summarizeBy: none
 		sourceColumn: ano_prodes

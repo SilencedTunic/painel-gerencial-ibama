@@ -25,7 +25,7 @@ NAVEGACAO = [
     ("gestao", [("visao", "Visão geral"), ("orcamento", "Orçamento"), ("arrecadacao", "Arrecadação"),
                 ("pessoas", "Pessoas"), ("contratos", "Contratos"), ("licitacoes", "Licitações"), ("pca", "PCA"),
                 ("viagens", "Viagens"), ("estrutura", "Estrutura"), ("lai", "Acesso à informação")]),
-    ("fim", [("sinaflor", "Sinaflor"), ("focos", "Focos de calor"), ("desmatamento", "Desmatamento")]),
+    ("fim", [("sinaflor", "Sinaflor"), ("focos", "Focos de calor"), ("desmatamento", "Desmatamento e fiscalização")]),
     (None, [("sobre", "Sobre os dados")]),
 ]
 FAMILIA_DA_PAGINA = {nome: fam for fam, itens in NAVEGACAO for nome, _ in itens}
@@ -83,6 +83,13 @@ class Pagina:
         y = self.y
         self.y += h + VAO
         return y
+
+    def secao(self, texto: str, descricao: str):
+        """Abre um bloco da página: título navy e uma linha do que ele mostra."""
+        self.y += 8
+        y = self.linha(48)
+        self.caixa_texto(X0, y, X1 - X0, 48, [(texto, {"tamanho": 13, "cor": NAVY, "negrito": True}),
+                                              (descricao, {"tamanho": 9, "cor": CINZA_ESCURO})])
 
     def fechar(self, nota: str | None = None):
         """Nota no pé, altura final da página e coluna lateral até o fim."""
@@ -351,7 +358,7 @@ class Pagina:
         eixo = {"fontSize": lit(9)}
         if tipo == "clusteredBarChart":   # rótulos das categorias com espaço para o nome inteiro
             eixo["maxMarginFactor"] = lit(margem)
-        if categoria[1] in ("ano", "ano_pca", "nivel"):   # número: sem isto o eixo vira contínuo (2010 a 2030)
+        if categoria[1] in ("ano", "ano_pca", "ano_prodes", "nivel"):   # número: sem isto o eixo vira contínuo (2010 a 2030)
             eixo["axisType"] = lit("Categorical")
         objetos["categoryAxis"] = [{"properties": eixo}]
         if serie or len(medidas) > 1:
@@ -366,6 +373,23 @@ class Pagina:
             ordenar = (coluna(*categoria), "Ascending")
         return self.add(tipo, x, y, w, h, query=query, objetos=objetos, container=titulo(texto, subtitulo),
                         ordenar=ordenar)
+
+    def dispersao(self, x, y, w, h, texto, categoria, eixo_x, eixo_y, tamanho, subtitulo=None,
+                  limites=(None, None)):
+        """Dispersão com bolha: um ponto por categoria, com o nome ao lado. eixo_x, eixo_y e tamanho: (medida, rótulo);
+        limites: medidas com o fim de cada eixo (folga para a bolha da borda)."""
+        def eixo(rotulo, limite):
+            fim = {"end": texto_medida(limite)} if limite else {}
+            return [{"properties": {**fim, "show": lit(True), "showAxisTitle": lit(True), "titleText": lit(rotulo),
+                                    "fontSize": lit(8), "labelDisplayUnits": lit(1)}}]
+        c = VERDE if self.familia == "fim" else NAVY
+        return self.add("scatterChart", x, y, w, h, query={
+            "Category": [coluna(*categoria)], "X": [medida(*eixo_x)], "Y": [medida(*eixo_y)],
+            "Size": [medida(*tamanho)]}, objetos={
+            "categoryAxis": eixo(eixo_x[1], limites[0]), "valueAxis": eixo(eixo_y[1], limites[1]),
+            "categoryLabels": [{"properties": {"show": lit(True), "color": cor(CINZA_ESCURO), "fontSize": lit(9)}}],
+            "legend": [{"properties": {"show": lit(False)}}],
+            "dataPoint": [{"properties": {"fill": cor(c)}}]}, container=titulo(texto, subtitulo))
 
     def treemap(self, x, y, w, h, texto, grupo, valor, subtitulo=None):
         return self.add("treemap", x, y, w, h, query={"Group": [coluna(*grupo)], "Values": [medida(valor)]},

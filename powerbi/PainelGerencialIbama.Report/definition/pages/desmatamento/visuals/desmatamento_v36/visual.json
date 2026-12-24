@@ -23,11 +23,11 @@
                       "Entity": "Bioma"
                     }
                   },
-                  "Property": "bioma"
+                  "Property": "bioma_grupo"
                 }
               },
-              "queryRef": "Bioma.bioma",
-              "nativeQueryRef": "bioma",
+              "queryRef": "Bioma.bioma_grupo",
+              "nativeQueryRef": "bioma_grupo",
               "displayName": "Bioma"
             }
           ]

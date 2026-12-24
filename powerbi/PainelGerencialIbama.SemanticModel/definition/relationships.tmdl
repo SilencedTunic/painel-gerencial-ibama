@@ -162,3 +162,27 @@ relationship c63dab2f-52cd-5bc6-b40c-910a8e232407
 relationship 630dc8cb-74e9-5373-8c15-b7b11411be73
 	fromColumn: PRODES.bioma
 	toColumn: Bioma.bioma
+
+relationship 5d9dc31b-23d5-5ad1-b8df-677fef191ef6
+	fromColumn: Autos.competencia
+	toColumn: 'Calendário'.data
+
+relationship 42a75bcf-a012-5fae-b09f-3a5b45ddd638
+	fromColumn: Autos.uf
+	toColumn: UF.uf
+
+relationship ef93b7b7-f502-52da-ae65-f0a853e8481d
+	fromColumn: Autos.bioma
+	toColumn: Bioma.bioma
+
+relationship 614fc53b-2877-54ef-9347-46e52d166393
+	fromColumn: Embargos.competencia
+	toColumn: 'Calendário'.data
+
+relationship ed385f39-753d-55dc-85a3-7542d32e9498
+	fromColumn: Embargos.uf
+	toColumn: UF.uf
+
+relationship 0a784845-33ba-53a9-9b57-63c470ffd8ad
+	fromColumn: Embargos.bioma
+	toColumn: Bioma.bioma
