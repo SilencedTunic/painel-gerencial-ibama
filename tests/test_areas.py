@@ -1,6 +1,7 @@
 """Testes da dedução de área (unidade de 1º nível do Siorg), com uma estrutura mínima."""
 
-from coletores.areas import ANTIGA_ICMBIO, NAO_IDENTIFICADA, SEDE, Areas, uf_do_nome
+from coletores.areas import (ANTIGA_ICMBIO, NAO_IDENTIFICADA, SEDE, UFS, Areas, carregar_brigadas, e_brigada,
+                             municipio_da_brigada, norm, uf_do_nome)
 
 
 def unidade(codigo, sigla, nome, nivel, sigla1, nome1):
@@ -54,3 +55,22 @@ def test_uasg():
     assert a.de_uasg({"codigo_uasg": "2", "tipo_unidade": "Unidade de conservação (antiga, hoje no ICMBio)",
                       "uf": "MT"}) == ANTIGA_ICMBIO
     assert a.de_uasg({"codigo_uasg": "3", "tipo_unidade": "Centro especializado", "uf": "DF"}) == SEDE
+
+
+def test_brigadas_pelos_varios_nomes():
+    for nome in ("BRIGADA PORTO VELHO-RO", "PREVFOGO-HUMAITA/AM", "PREVFOG-BRIG MUN CAMPO NOVO PARECIS/MT",
+                 "PREFO-BRIG PORTO VELHO PRONTO EMPREGO/RO", "prevfogo-brigada municipal jurema"):
+        assert e_brigada(nome), nome
+    assert not e_brigada("DIVISAO DE PROTECAO AMBIENTAL-PA")
+    assert municipio_da_brigada("BRIGADA PORTO VELHO-RO") == "Porto Velho"
+    assert municipio_da_brigada("PREVFOGO-MUNICÍPIO DE PORTO MURTINHO/MS") == "Porto Murtinho"
+    assert municipio_da_brigada("PREVFOGO MUNICÍPIO DE PAU D'ARCO") == "Pau D Arco"
+    assert municipio_da_brigada("BRIGADA SAO FELIX DO ARAGUAIA-MT") == "Sao Felix do Araguaia"
+
+
+def test_config_das_brigadas():
+    brigadas = carregar_brigadas()
+    assert brigadas and all(uf in UFS or uf == "" for uf, _ in brigadas.values())
+    # grafias diferentes, a mesma brigada
+    assert brigadas[norm("PREVFOGO-CARCERES/MT")] == ("MT", "Cáceres")
+    assert brigadas[norm("PREVFOGO-RIO DE JANEIRO")] == ("RJ", "Rio de Janeiro")

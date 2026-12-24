@@ -39,6 +39,7 @@ ABREVIACOES = {"CG": ["COORDENACAO", "GERAL"], "SUP": ["SUPERINTENDENCIA"]}
 TIPOS_REGIONAIS = ("superintend", "gerência", "gerencia", "escritório", "escritorio", "regional", "posto",
                    "base", "núcleo", "nucleo", "unidade técnica", "unidade tecnica")
 ARQ_CORRECOES = Path(__file__).resolve().parent.parent / "config" / "uorg_area.csv"
+ARQ_BRIGADAS = ARQ_CORRECOES.with_name("brigada_uf.csv")
 
 
 def norm(texto: str) -> str:
@@ -75,6 +76,37 @@ def uf_do_nome(nome: str) -> str:
             if n.endswith(" " + estado):
                 return uf
     return ""
+
+
+def e_brigada(nome: str) -> bool:
+    """Unidade do SIAPE que é brigada de incêndio. O nome muda ao longo dos anos: "BRIGADA PORTO VELHO-RO",
+    "PREVFOGO-HUMAITA/AM", "PREVFOG-BRIG MUN CAMPO NOVO PARECIS/MT", "PREFO-BRIG PORTO VELHO PRONTO EMPREGO/RO".
+    Só pelo termo "BRIGADA", 1.848 dos 2.376 brigadistas de 10/2025 ficavam de fora (visto em 24/12/2026)."""
+    n = norm(nome)
+    return "BRIGADA" in n or "PREVFOG" in n or "PREFO BRIG" in n
+
+
+def carregar_brigadas(caminho: Path = ARQ_BRIGADAS) -> dict[str, tuple[str, str]]:
+    """config/brigada_uf.csv: {nome no SIAPE, normalizado: (UF, município)}, montado com a lista do IBGE. Junta as
+    grafias da mesma brigada ("PREVFOGO-CARCERES/MT" e "BRIGADA CACERES-MT") e dá UF a quem não a tem no nome."""
+    if not caminho.exists():
+        return {}
+    with caminho.open(encoding="utf-8", newline="") as f:
+        return {norm(l["nome_uorg"]): (l["uf"].strip(), l["municipio"].strip())
+                for l in csv.DictReader(f) if l.get("nome_uorg")}
+
+
+# prefixos das unidades de brigada, já normalizados ("PREVFOGO MUNICIPIO DE", "PREVFOG BRIG MUN", "BRIGADA EM")
+_PREFIXO_BRIGADA = re.compile(r"^(?:(?:PREVFOGO?|PREFO|BRIGADAS?|BRIG|MUN[A-Z]{0,2}CIPIO|MUNICIPAL|MUNIC|MUN|EM|DE)\b ?)+")
+
+
+def municipio_da_brigada(nome: str) -> str:
+    """Nome curto da brigada quando ela não está no config: sem o prefixo e sem a UF, em maiúsculas e minúsculas."""
+    n = norm(nome)
+    if uf_do_nome(nome):
+        n = n[:-3]
+    curto = _PREFIXO_BRIGADA.sub("", n).strip() or n
+    return " ".join(p.lower() if p in PARADA else p.capitalize() for p in curto.split())
 
 
 def carregar_correcoes(caminho: Path = ARQ_CORRECOES) -> dict[str, str]:
@@ -129,7 +161,7 @@ class Areas:
             return NAO_IDENTIFICADA, "sem unidade"
         if n in self.correcoes:
             return self.correcoes[n], "correção manual"
-        if "BRIGADA" in n or "PREVFOGO" in n:
+        if e_brigada(nome):
             return ("Dipro" if "Dipro" in self.nivel1 else NAO_IDENTIFICADA), "brigada"
         uf = uf_do_nome(nome)
         if uf and self.supes(uf):

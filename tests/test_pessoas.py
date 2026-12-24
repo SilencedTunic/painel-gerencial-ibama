@@ -64,3 +64,28 @@ def test_mes_anterior_e_grupos():
     assert pessoas.mes_anterior("202601") == "202512" and pessoas.mes_anterior("202611", 3) == "202608"
     assert pessoas.grupo_cargo("Inválido") == "Sem cargo efetivo"
     assert pessoas.grupo_cargo("PROCURADOR FEDERAL") == "Procurador federal"
+
+
+def linha(ref, unidade, ingresso, n):
+    return {"mes_ref": ref, "uf": "", "unidade": unidade, "mes_ingresso": ingresso, "brigadistas": n}
+
+
+def test_brigadistas_so_contagem_e_contratos_pelo_maior_retrato(tmp_path):
+    montar(tmp_path / "s.zip")
+    *_, extra = pessoas.processar(tmp_path / "s.zip", "202611")
+    assert extra["brigadas"] == [linha("2026-11", "BRIGADA PORTO VELHO-RO", "2026-11", 1)]
+    # o mesmo contrato em três retratos, um deles no ano seguinte: conta uma vez, no mês de início
+    ls = pessoas.completar_brigadas([linha("2025-08", "BRIGADA PORTO VELHO-RO", "2025-07", 30),
+                                     linha("2025-09", "BRIGADA PORTO VELHO-RO", "2025-07", 28),
+                                     linha("2025-09", "PREVFOGO-HUMAITA/AM", "2025-07", 5),
+                                     linha("2026-01", "BRIGADA PORTO VELHO-RO", "2025-07", 10),
+                                     linha("2025-09", "BRIGADA PORTO VELHO-RO", "", 2)])
+    assert {tuple(l) for l in ls} == {tuple(pessoas.COLUNAS_BRIGADAS)}  # nenhum campo pessoal
+    assert {l["uf"] for l in ls} == {"RO", "AM"}
+    assert pessoas.contratos_brigada(ls) == [{"mes_ingresso": "2025-07", "uf": "AM", "contratos": 5},
+                                             {"mes_ingresso": "2025-07", "uf": "RO", "contratos": 30}]
+
+
+def test_meses_de_brigada_ausentes():
+    faltam = pessoas.meses_de_brigada_ausentes({"2013-02", "2013-04"}, "201304")
+    assert faltam == ["201303", "201301"]

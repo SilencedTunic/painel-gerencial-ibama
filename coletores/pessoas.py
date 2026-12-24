@@ -14,6 +14,13 @@ Tabelas (uma linha por mês de referência; meses anteriores ficam):
 - pessoas/por_unidade.csv: pessoas por unidade de exercício (UORG do SIAPE) e categoria.
 - pessoas/folha.csv: remuneração por categoria e grupo de cargo.
 - historico/pessoas_serie.csv: total por categoria e ingressos no Ibama no mês.
+- atividade_fim/brigadistas.csv: brigadistas em campo por mês, unidade e mês de ingresso, desde 01/2013.
+- atividade_fim/brigadistas_contratos.csv: contratos de brigadista por mês de início e UF.
+
+Brigadistas: temporário lotado em unidade de brigada ou do Prevfogo (areas.e_brigada). Os contratos duram de 6 a 7
+meses e muitos atravessam o ano (930 dos 2.583 iniciados em 2025 seguiam ativos em 01/2026): somar meses contaria
+o mesmo contrato várias vezes. Como nenhum identificador é guardado, os contratos de um mês de início são o maior
+número deles visto num mesmo retrato mensal (2025: 2.573, contra 2.583 na contagem exata pelos identificadores).
 
 Cuidados com o arquivo do Portal:
 - uma linha por vínculo: quem tem função aparece duas vezes (linha do cargo e linha da função);
@@ -32,18 +39,23 @@ from collections import defaultdict
 from datetime import date, datetime
 from pathlib import Path
 
-from .areas import NAO_IDENTIFICADA, Areas, uf_do_nome
+from .areas import NAO_IDENTIFICADA, Areas, carregar_brigadas, e_brigada, municipio_da_brigada, norm, uf_do_nome
 from .comum import ErroFonte, Saida, baixar_arquivo, hoje, ler_csv
 
 URL = "https://portaldatransparencia.gov.br/download-de-dados/servidores/{mes}_Servidores_SIAPE"
 ORGAO_SIAPE = "40701"
 MESES_CARGA_INICIAL = 24
 PROCURA_MESES = 4  # quantos meses para trás procurar o arquivo mais recente
+INICIO_BRIGADAS = "201301"      # primeiro arquivo mensal do Portal
+BRIGADAS_POR_EXECUCAO = 4       # meses antigos que faltam na série, recuperados por execução diária
+FALHAS_SEGUIDAS = 3             # o Portal passou a recusar (HTTP 405): para e deixa o resto para a próxima execução
 
 ARQ_FORCA = "pessoas/forca_trabalho.csv"
 ARQ_UNIDADE = "pessoas/por_unidade.csv"
 ARQ_FOLHA = "pessoas/folha.csv"
 ARQ_SERIE = "historico/pessoas_serie.csv"
+ARQ_BRIGADAS = "atividade_fim/brigadistas.csv"
+ARQ_CONTRATOS_BRIGADA = "atividade_fim/brigadistas_contratos.csv"
 
 COLUNAS_FORCA = ["mes", "categoria", "em_exercicio_no_ibama", "situacao_vinculo", "grupo_cargo", "uf_exercicio",
                  "uf_unidade", "area_sigla",
@@ -56,6 +68,9 @@ VALORES = {"remuneracao_basica_bruta": "REMUNERAÇÃO BÁSICA BRUTA (R$)",
            "verbas_indenizatorias": "TOTAL DE VERBAS INDENIZATÓRIAS (R$)(*)"}
 COLUNAS_FOLHA = ["mes", "categoria", "grupo_cargo", "pessoas", "pessoas_com_pagamento"] + list(VALORES)
 COLUNAS_SERIE = ["mes", "categoria", "pessoas", "ingressos_no_mes", "remuneracao_basica_bruta"]
+COLUNAS_BRIGADAS = ["mes_ref", "uf", "unidade", "mes_ingresso", "brigadistas", "brigada"]
+COLUNAS_CONTRATOS_BRIGADA = ["mes_ingresso", "uf", "contratos"]
+BRIGADISTA = "Temporário: brigadista"
 FAIXAS_ANOS = ((5, "1. até 5 anos"), (10, "2. 6 a 10 anos"), (15, "3. 11 a 15 anos"), (20, "4. 16 a 20 anos"),
                (25, "5. 21 a 25 anos"), (30, "6. 26 a 30 anos"))
 
@@ -107,7 +122,7 @@ def categoria(p: dict) -> str:
     if exe and not lot:
         return "Requisitado ou em exercício vindo de outro órgão"
     if "TEMPORARIO" in regime or "TEMPORARIO" in sit:
-        return "Temporário: brigadista" if "BRIGADA" in p["uorg"].upper() else "Temporário: outros"
+        return BRIGADISTA if e_brigada(p["uorg"]) else "Temporário: outros"
     if "COMIS" in sit and p["grupo_cargo"] == "Sem cargo efetivo":
         return "Comissionado sem vínculo"
     if "CONSOLIDACAO" in regime:
@@ -151,8 +166,8 @@ def _idx(cab: dict, nome: str) -> int:
     return cab[nome]
 
 
-def processar(caminho: Path, mes: str, areas: Areas | None = None) -> tuple[list, list, list, dict]:
-    ref = date(int(mes[:4]), int(mes[4:]), 1)
+def ler_pessoas(caminho: Path, com_remuneracao: bool = True) -> list[dict]:
+    """Uma entrada por pessoa do Ibama no arquivo do mês, já com a categoria."""
     with zipfile.ZipFile(caminho) as z:
         cab, leitor = _ler(z, "_Cadastro.csv")
         c = {n: _idx(cab, n) for n in ("Id_SERVIDOR_PORTAL", "DESCRICAO_CARGO", "SIGLA_FUNCAO", "NIVEL_FUNCAO",
@@ -169,14 +184,15 @@ def processar(caminho: Path, mes: str, areas: Areas | None = None) -> tuple[list
                 continue
             vinculos[l[c["Id_SERVIDOR_PORTAL"]].strip()].append({k: l[i].strip() for k, i in c.items()})
 
-        cab, leitor = _ler(z, "_Remuneracao.csv")
-        i_id = _idx(cab, "Id_SERVIDOR_PORTAL")
-        iv = {k: _idx(cab, n) for k, n in VALORES.items()}
         remun = defaultdict(lambda: defaultdict(float))
-        for l in leitor:
-            if len(l) > max(iv.values()) and l[i_id].strip() in vinculos:
-                for k, i in iv.items():
-                    remun[l[i_id].strip()][k] += numero(l[i])
+        if com_remuneracao:
+            cab, leitor = _ler(z, "_Remuneracao.csv")
+            i_id = _idx(cab, "Id_SERVIDOR_PORTAL")
+            iv = {k: _idx(cab, n) for k, n in VALORES.items()}
+            for l in leitor:
+                if len(l) > max(iv.values()) and l[i_id].strip() in vinculos:
+                    for k, i in iv.items():
+                        remun[l[i_id].strip()][k] += numero(l[i])
 
     pessoas = []
     for idp, vs in vinculos.items():
@@ -197,13 +213,85 @@ def processar(caminho: Path, mes: str, areas: Areas | None = None) -> tuple[list
         else:
             p["categoria"] = categoria(p)
         pessoas.append(p)
+    return pessoas
+
+
+def uf_unidade(uorg: str, uf_exercicio: str, brigadas: dict[str, tuple[str, str]]) -> str:
+    """UF da unidade pelo nome ("BRIGADA PORTO VELHO-RO" vem com UF de exercício DF no SIAPE). Brigada sem UF no
+    nome: config/brigada_uf.csv; se nem assim, fica vazia (a UF de exercício das brigadas costuma ser a sede)."""
+    if e_brigada(uorg):
+        return brigadas.get(norm(uorg), ("", ""))[0] or uf_do_nome(uorg)
+    return uf_do_nome(uorg) or uf_exercicio
+
+
+def linhas_brigadas(pessoas: list[dict], mes: str) -> list[dict]:
+    """Brigadistas do mês por unidade e mês de ingresso (a UF entra depois, em completar_brigadas)."""
+    n = defaultdict(int)
+    for p in pessoas:
+        if p["categoria"] == BRIGADISTA:
+            n[(p["uorg"], f"{p['ingresso']:%Y-%m}" if p["ingresso"] else "")] += 1
+    return [{"mes_ref": f"{mes[:4]}-{mes[4:]}", "uf": "", "unidade": u, "mes_ingresso": i, "brigadistas": q}
+            for (u, i), q in n.items()]
+
+
+def completar_brigadas(linhas: list[dict]) -> list[dict]:
+    """UF e nome curto da brigada de todas as linhas, inclusive as já publicadas: uma correção em config/brigada_uf.csv vale para a série
+    inteira sem baixar de novo os arquivos."""
+    brigadas = carregar_brigadas()
+    for l in linhas:
+        l["uf"] = uf_unidade(l["unidade"], "", brigadas)
+        municipio = brigadas.get(norm(l["unidade"]), ("", ""))[1] or municipio_da_brigada(l["unidade"])
+        l["brigada"] = f"{municipio} ({l['uf']})" if l["uf"] else municipio
+    return sorted(linhas, key=lambda l: (l["mes_ref"], l["unidade"], l["mes_ingresso"]))
+
+
+def contratos_brigada(linhas: list[dict]) -> list[dict]:
+    """Contratos por mês de início e UF: o maior número visto num mesmo retrato mensal."""
+    retratos = defaultdict(int)
+    for l in linhas:
+        if l["mes_ingresso"] >= f"{INICIO_BRIGADAS[:4]}-{INICIO_BRIGADAS[4:]}":
+            retratos[(l["mes_ingresso"], l["uf"], l["mes_ref"])] += int(l["brigadistas"])
+    maior = defaultdict(int)
+    for (ingresso, uf, _), q in retratos.items():
+        maior[(ingresso, uf)] = max(maior[(ingresso, uf)], q)
+    return [{"mes_ingresso": i, "uf": u, "contratos": q} for (i, u), q in sorted(maior.items())]
+
+
+def brigadas_do_mes(mes: str) -> tuple[str, list[dict] | None, str]:
+    """Só os brigadistas de um mês antigo: (mês, linhas ou None, erro)."""
+    with tempfile.TemporaryDirectory() as tmp:
+        try:
+            caminho = baixar(mes, Path(tmp))
+            if not caminho:
+                return mes, None, "não publicado"
+            pessoas = ler_pessoas(caminho, com_remuneracao=False)
+        except (ErroFonte, zipfile.BadZipFile) as e:
+            return mes, None, str(e)
+    if len(pessoas) < 1000:
+        return mes, None, f"só {len(pessoas)} pessoas do Ibama; recorte ou layout mudou"
+    return mes, linhas_brigadas(pessoas, mes), ""
+
+
+def meses_de_brigada_ausentes(publicados: set[str], ultimo: str) -> list[str]:
+    """Meses da série que faltam, do mais recente ao mais antigo."""
+    saida, mes = [], ultimo
+    while mes >= INICIO_BRIGADAS:
+        if f"{mes[:4]}-{mes[4:]}" not in publicados:
+            saida.append(mes)
+        mes = mes_anterior(mes)
+    return saida
+
+
+def processar(caminho: Path, mes: str, areas: Areas | None = None) -> tuple[list, list, list, dict]:
+    ref = date(int(mes[:4]), int(mes[4:]), 1)
+    pessoas = ler_pessoas(caminho)
+    brigadas = carregar_brigadas()
 
     forca, unidade, folha, serie = defaultdict(int), defaultdict(int), {}, {}
     sem_area = 0
     for p in pessoas:
         exe = "Sim" if p["org_exercicio"] == ORGAO_SIAPE else "Não"
-        # UF da unidade pelo nome ("BRIGADA PORTO VELHO-RO" vem com UF de exercício DF no SIAPE)
-        uf_unid = uf_do_nome(p["uorg"]) or p["uf"]
+        uf_unid = uf_unidade(p["uorg"], p["uf"], brigadas)
         area = areas.de_uorg(p["uorg"])[0] if areas else ""
         sem_area += area == NAO_IDENTIFICADA
         forca[(mes, p["categoria"], exe, p["situacao"], p["grupo_cargo"], p["uf"], uf_unid, area, p["tipo_funcao"],
@@ -228,7 +316,8 @@ def processar(caminho: Path, mes: str, areas: Areas | None = None) -> tuple[list
                for k, v in folha.items()]
     l_serie = [{"mes": mes, "categoria": k, **{a: (round(b, 2) if isinstance(b, float) else b) for a, b in v.items()}}
                for k, v in serie.items()]
-    return l_forca, l_unid, l_folha, {"serie": l_serie, "pessoas": len(pessoas), "sem_area": sem_area}
+    return l_forca, l_unid, l_folha, {"serie": l_serie, "pessoas": len(pessoas), "sem_area": sem_area,
+                                     "brigadas": linhas_brigadas(pessoas, mes)}
 
 
 def coletar(contexto: dict) -> list[Saida]:
@@ -236,7 +325,7 @@ def coletar(contexto: dict) -> list[Saida]:
     ref = hoje()
     atual = f"{ref.year}{ref.month:02d}"
     carga = contexto.get("carga_inicial", False)
-    novos = {"forca": [], "unidade": [], "folha": [], "serie": []}
+    novos = {"forca": [], "unidade": [], "folha": [], "serie": [], "brigadas": []}
     meses_ok, obs = [], []
     siorg = ler_csv(dir_dados / "siorg/unidades.csv")
     areas = Areas(siorg) if siorg else None
@@ -273,11 +362,40 @@ def coletar(contexto: dict) -> list[Saida]:
             novos["unidade"] += u
             novos["folha"] += fo
             novos["serie"] += extra["serie"]
+            novos["brigadas"] += extra["brigadas"]
             if not meses_ok and areas:  # cobertura do casamento de áreas no mês mais recente
                 obs.append(f"área não identificada para {extra['sem_area']} de {extra['pessoas']} pessoas "
                            f"({extra['sem_area'] / extra['pessoas']:.1%})")
             meses_ok.append(mes)
             print(f"  {mes}: {extra['pessoas']} pessoas", flush=True)
+
+    # série de brigadistas desde 2013: só os meses que faltam, todos na carga inicial e alguns por dia no resto. Um
+    # download por vez: com três ao mesmo tempo, o Portal passou a responder 405 a tudo (24/12/2026)
+    lidos = {f"{m[:4]}-{m[4:]}" for m in meses_ok}
+    brigadas = [l for l in ler_csv(dir_dados / ARQ_BRIGADAS) if l["mes_ref"] not in lidos] + novos["brigadas"]
+    faltam = meses_de_brigada_ausentes({l["mes_ref"] for l in brigadas}, meses_ok[0])
+    falhas, seguidas = [], 0
+    for mes in faltam if carga else faltam[:BRIGADAS_POR_EXECUCAO]:
+        mes, linhas, erro = brigadas_do_mes(mes)
+        if linhas is None:
+            falhas.append(f"{mes} ({erro})")
+            seguidas += 1
+            if seguidas == FALHAS_SEGUIDAS:
+                break
+            continue
+        seguidas = 0
+        brigadas += linhas
+        print(f"  brigadistas {mes}: {sum(l['brigadistas'] for l in linhas)}", flush=True)
+    brigadas = completar_brigadas(brigadas)
+    faltam = meses_de_brigada_ausentes({l["mes_ref"] for l in brigadas}, meses_ok[0])
+    if faltam:
+        obs.append(f"aviso: série de brigadistas sem {len(faltam)} mês(es), ex.: {', '.join(faltam[:6])}")
+    if falhas:
+        obs.append("aviso: brigadistas não lidos em " + "; ".join(falhas[:6]))
+    sem_uf = sum(int(l["brigadistas"]) for l in brigadas if not l["uf"])
+    if sem_uf:
+        total = sum(int(l["brigadistas"]) for l in brigadas)
+        obs.append(f"brigadistas em unidade sem UF identificada: {sem_uf / total:.1%} da série")
     obs.insert(0, f"meses processados: {', '.join(meses_ok)}")
 
     def juntar(arq, linhas):
@@ -293,4 +411,7 @@ def coletar(contexto: dict) -> list[Saida]:
         Saida(ARQ_FOLHA, juntar(ARQ_FOLHA, novos["folha"]), COLUNAS_FOLHA, minimo_linhas=5, referencia=referencia),
         Saida(ARQ_SERIE, juntar(ARQ_SERIE, novos["serie"]), COLUNAS_SERIE, minimo_linhas=3,
               tolerancia_queda=1.0, referencia=referencia),
+        Saida(ARQ_BRIGADAS, brigadas, COLUNAS_BRIGADAS, minimo_linhas=20, referencia=referencia),
+        Saida(ARQ_CONTRATOS_BRIGADA, contratos_brigada(brigadas), COLUNAS_CONTRATOS_BRIGADA, minimo_linhas=5,
+              referencia=referencia),
     ]
