@@ -4,6 +4,7 @@ Uso:
     python atualizar.py                         # todas as fontes, modo incremental
     python atualizar.py --fontes contratos pca  # só algumas
     python atualizar.py --carga-inicial         # recoleta o histórico completo
+    python atualizar.py --pendentes             # só as fontes ainda sem coleta boa hoje (agendamentos)
 
 Cada fonte roda isolada: a falha de uma não derruba as outras. Toda tabela passa pela validação
 antes de substituir a versão publicada em dados/. O resultado de cada fonte vai para
@@ -47,6 +48,11 @@ FONTES = {
 }
 COLUNAS_STATUS = ["fonte", "situacao", "ultima_tentativa", "ultima_coleta_ok", "referencia", "tabelas",
                   "linhas", "segundos", "mensagem"]
+
+
+def fontes_pendentes(fontes: list[str], status: dict[str, dict], hoje: str) -> list[str]:
+    """Fontes sem coleta bem-sucedida em `hoje` (AAAA-MM-DD, horário de Brasília)."""
+    return [f for f in fontes if (status.get(f, {}).get("ultima_coleta_ok") or "")[:10] != hoje]
 
 
 def carregar_contexto(dir_dados: Path, carga_inicial: bool) -> dict:
@@ -123,6 +129,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--fontes", nargs="*", choices=list(FONTES), default=list(FONTES))
     ap.add_argument("--carga-inicial", action="store_true")
+    ap.add_argument("--pendentes", action="store_true", help="só as fontes ainda sem coleta boa hoje")
     ap.add_argument("--dir-dados", default="dados")
     args = ap.parse_args()
 
@@ -132,6 +139,11 @@ def main() -> int:
     contexto = carregar_contexto(dir_dados, args.carga_inicial)
 
     ordem = [f for f in FONTES if f in args.fontes]
+    if args.pendentes:
+        ordem = fontes_pendentes(ordem, status, agora_iso()[:10])
+        if not ordem:
+            print("Todas as fontes já foram atualizadas hoje; nada a fazer.", flush=True)
+            return 0
     if "cadastro" not in ordem and not contexto["cnpjs"] and set(ordem) & {"contratos", "licitacoes", "pca", "viagens",
                                                                                  "orcamento_mensal"}:
         ordem.insert(0, "cadastro")  # as outras fontes dependem dele

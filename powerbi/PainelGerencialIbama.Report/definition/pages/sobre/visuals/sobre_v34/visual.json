@@ -69,7 +69,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Todo dia às 5h (horário de Brasília), por scripts em Python no GitHub Actions, sem interpretação humana ou de inteligência artificial. Cada página mostra até quando vai o dado de origem.",
+                    "value": "Todo dia às 5h (horário de Brasília), por scripts automáticos em Python, sem interpretação humana ou de inteligência artificial. Cada página mostra até quando vai o dado de origem.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9.5pt",
@@ -292,43 +292,6 @@
                 "textRuns": [
                   {
                     "value": "Execução mensal desde 2014 (empenhado, liquidado, pago e restos a pagar) pelo Portal da Transparência. Dotação e percentuais são do Ibama inteiro. Valores a preços de hoje pelo IPCA.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "9.5pt",
-                      "color": "#595959"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": " ",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "5pt",
-                      "color": "#1F1A17"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Arrecadação",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
-                      "color": "#16316F",
-                      "fontWeight": "bold"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Receitas próprias do Ibama desde 2013 pelo Portal da Transparência: TCFA, multas, serviços, compensação mineral e outras, por mês do lançamento. Tudo é lançado na unidade Matriz, por isso não há recorte por UF ou área.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9.5pt",

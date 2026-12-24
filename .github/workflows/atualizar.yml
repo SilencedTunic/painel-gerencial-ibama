@@ -1,14 +1,22 @@
 name: Atualizar dados
 
-# Coleta diária às 05:00 de Brasília (08:00 UTC). Publica as tabelas no branch órfão `dados`
+# Coleta diária em três tentativas (05:17, 06:43 e 12:41 de Brasília), porque o GitHub atrasa ou descarta
+# agendamentos: cada uma roda só as fontes ainda sem coleta boa no dia (--pendentes). O e-mail de falha sai só na
+# última; as anteriores deixam o erro no resumo. Publica as tabelas no branch órfão `dados`
 # (sem histórico: cada execução substitui a anterior), que é o que o Power BI lê.
 on:
   schedule:
     - cron: "17 8 * * *"   # minuto quebrado: na hora cheia o GitHub descarta agendamentos sob carga
+    - cron: "43 9 * * *"
+    - cron: "41 15 * * *"  # última tentativa: se mudar, mudar também no passo "Falhar"
   workflow_dispatch:
     inputs:
       carga_inicial:
         description: "Recoletar o histórico completo (licitações desde 2023, execução desde 2014, viagens desde 2019, LAI desde 2012 etc.)"
+        type: boolean
+        default: false
+      pendentes:
+        description: "Só as fontes ainda sem coleta boa hoje (como nos agendamentos)"
         type: boolean
         default: false
       fontes:
@@ -61,6 +69,7 @@ jobs:
           ARGS=""
           if [ "${{ inputs.carga_inicial }}" = "true" ]; then ARGS="$ARGS --carga-inicial"; fi
           if [ -n "${{ inputs.fontes }}" ]; then ARGS="$ARGS --fontes ${{ inputs.fontes }}"; fi
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.pendentes }}" = "true" ]; then ARGS="$ARGS --pendentes"; fi
           python atualizar.py --dir-dados dados $ARGS
 
       - name: Resumo
@@ -86,7 +95,7 @@ jobs:
           git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" HEAD:dados
 
       - name: Falhar se alguma fonte não atualizou (o GitHub avisa por e-mail)
-        if: steps.coleta.outcome == 'failure'
+        if: steps.coleta.outcome == 'failure' && (github.event_name != 'schedule' || github.event.schedule == '41 15 * * *')
         run: |
           echo "Uma ou mais fontes ficaram desatualizadas ou deram erro; ver o resumo."
           exit 1

@@ -62,3 +62,12 @@ def test_painel_de_filtros_oculto(tmp_path):
     rel = json.loads((tmp_path / "PainelGerencialIbama.Report" / "definition" / "report.json").read_text(encoding="utf-8"))
     props = rel["objects"]["outspacePane"][0]["properties"]
     assert props["visible"]["expr"]["Literal"]["Value"] == "false"
+
+
+def test_paginas_nao_citam_o_repositorio():
+    """O repositório fica na conta pessoal de Adriano: nenhuma página mostra o endereço nem o GitHub."""
+    import json
+    for p in _paginas():
+        for v in p.visuais:
+            texto = json.dumps(v, ensure_ascii=False).lower()
+            assert "github" not in texto and "silencedtunic" not in texto, f"{p.nome}/{v['name']}"

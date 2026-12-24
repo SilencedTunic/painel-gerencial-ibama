@@ -16,7 +16,7 @@ só para construir e manter, acionados por Adriano.
 ## Arquitetura
 
 ```
-Fontes públicas → GitHub Actions (cron 08:17 UTC = 05:17 BRT; minuto quebrado porque na hora cheia o GitHub descarta agendamentos, atualizar.py) → validação
+Fontes públicas → GitHub Actions (três tentativas: 05:17, 06:43 e 12:41 BRT, atualizar.py --pendentes) → validação
    → CSVs no branch órfão `dados` (force-push, sem histórico)
    → Power BI Service lê por URL raw fixa (anônima, sem gateway) → "Publicar na Web" → card no hub
 ```
@@ -32,10 +32,14 @@ pip install -r requirements.txt
 python atualizar.py --dir-dados <pasta>                 # incremental, todas as fontes
 python atualizar.py --fontes contratos pca              # só algumas
 python atualizar.py --carga-inicial                     # histórico completo
+python atualizar.py --pendentes                         # só as fontes sem coleta boa hoje
 python -m pytest -q tests                               # testes sem rede
 ```
 
-No Actions: workflow "Atualizar dados" (diário ou manual, com opção de carga inicial e de fontes).
+No Actions: workflow "Atualizar dados" (diário ou manual, com opção de carga inicial, de pendentes e de fontes).
+Agendamento (24/12/2026): o horário único nunca disparou em 23 e 24/12 (o GitHub atrasa ou descarta agendamentos, sem
+log). Por isso são três tentativas em minuto quebrado, cada uma só com as fontes sem coleta boa no dia; o e-mail de
+falha sai só na última (12:41) e nas execuções manuais. Conferir: `gh run list --event schedule`.
 Teste local grava fora do OneDrive (ex.: scratchpad), nunca em `dados/` dentro da pasta sincronizada.
 
 ## Estrutura
@@ -107,6 +111,8 @@ em `powerbi/.esquemas/`, campos, medidas, relações e referências DAX) e `powe
   Atividade-fim (Verde `#1DA838`); página nova entra no grupo certo e herda a cor. Verde só em preenchimento (faixa do
   cabeçalho, marcador na navegação, faixa dos indicadores, minigráfico e série única dos gráficos), nunca em texto;
   o nome da família vem escrito no cabeçalho e na navegação (teste `test_verde_nunca_em_texto`).
+- O painel não cita o GitHub nem o repositório em nenhuma página (decisão de Adriano, 24/12/2026; teste
+  `test_paginas_nao_citam_o_repositorio`).
 - Caixas de texto com folga sobre a altura da fonte (cabeçalho: 7 pt em 20 px, 18 pt em 44 px): quando o texto
   encosta na borda, o Power BI mostra uma barrinha de rolagem no canto (vista por Adriano em todos os títulos,
   23/12/2026).

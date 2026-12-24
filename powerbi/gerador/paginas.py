@@ -636,7 +636,7 @@ def desmatamento() -> Pagina:
 SOBRE = [
     ("O que é", "Painel experimental da Assessoria da Presidência do Ibama, feito só com dados públicos. Não substitui "
                 "as fontes oficiais."),
-    ("Atualização", "Todo dia às 5h (horário de Brasília), por scripts em Python no GitHub Actions, sem interpretação "
+    ("Atualização", "Todo dia às 5h (horário de Brasília), por scripts automáticos em Python, sem interpretação "
                     "humana ou de inteligência artificial. Cada página mostra até quando vai o dado de origem."),
     ("Filtros", "Ano, mês, região, UF, tipo de unidade e área valem para todas as páginas. Sem filtro de período, cada "
                 "indicador usa o dado mais recente; \"no ano\" soma de janeiro até o último mês disponível e a "
@@ -674,7 +674,6 @@ SOBRE = [
                              "diferem da taxa oficial estimada pelo INPE."),
     ("Dados pessoais", "Nenhum nome ou CPF de servidor é publicado. Fornecedor pessoa física aparece como \"Pessoa "
                        "física\", com CPF mascarado."),
-    ("Código e dados", "github.com/SilencedTunic/painel-gerencial-ibama (dados no branch \"dados\")."),
 ]
 
 
