@@ -1,0 +1,120 @@
+table Autos
+	lineageTag: 4a019ba2-c47b-5a27-af27-b8816ebb2e8f
+
+	column mes_ref
+		dataType: string
+		lineageTag: 66b4b850-6057-54cb-a508-ba8f3e3c1d65
+		summarizeBy: none
+		sourceColumn: mes_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column uf
+		dataType: string
+		lineageTag: 71a7da3e-7fd0-5b5e-9e7a-0b0a89ae00b7
+		summarizeBy: none
+		sourceColumn: uf
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_infracao
+		dataType: string
+		lineageTag: 1dd78f34-001d-5cc8-abb6-e17aa84b5943
+		summarizeBy: none
+		sourceColumn: tipo_infracao
+
+		annotation SummarizationSetBy = Automatic
+
+	column objeto
+		dataType: string
+		lineageTag: cc05b678-c1ff-515f-bdd1-f0f76322b3ec
+		summarizeBy: none
+		sourceColumn: objeto
+
+		annotation SummarizationSetBy = Automatic
+
+	column bioma
+		dataType: string
+		lineageTag: e94c5e42-102e-5210-bcb2-23a2e31241c1
+		summarizeBy: none
+		sourceColumn: bioma
+
+		annotation SummarizationSetBy = Automatic
+
+	column cancelado
+		dataType: string
+		lineageTag: 2014b30c-9893-5e61-8f86-7918dcf370cd
+		summarizeBy: none
+		sourceColumn: cancelado
+
+		annotation SummarizationSetBy = Automatic
+
+	column com_embargo
+		dataType: string
+		lineageTag: 5297df8a-22de-53fc-aeb8-54727403d444
+		summarizeBy: none
+		sourceColumn: com_embargo
+
+		annotation SummarizationSetBy = Automatic
+
+	column autos
+		dataType: int64
+		formatString: #,0
+		lineageTag: f1f1adee-f10b-5a9e-9ab6-ce8845c4eaa2
+		summarizeBy: none
+		sourceColumn: autos
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_multas
+		dataType: double
+		formatString: "R$" #,0.00
+		lineageTag: 200b7aad-b43b-5425-ae38-4b5f044d71dd
+		summarizeBy: sum
+		sourceColumn: valor_multas
+
+		annotation SummarizationSetBy = Automatic
+
+	column competencia
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 87c9f46f-9c9c-55f7-a4c9-4171ae2915b3
+		summarizeBy: none
+		sourceColumn: competencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_grupo
+		dataType: string
+		lineageTag: fa515882-5b08-5f51-89dc-bdb7e93de3c3
+		summarizeBy: none
+		sourceColumn: tipo_grupo
+		sortByColumn: ordem_tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordem_tipo
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: a824ede3-0dcd-5ad9-a579-b12897f1e9ae
+		summarizeBy: none
+		sourceColumn: ordem_tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Autos = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://raw.githubusercontent.com/SilencedTunic/painel-gerencial-ibama/dados/atividade_fim/autos_infracao.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    SemVazio = Table.TransformColumns(Cabecalho, List.Transform(Table.ColumnNames(Cabecalho), (c) => {c, each if _ = "" then null else _})),
+				    Tipos = Table.TransformColumnTypes(SemVazio, {{"mes_ref", type text}, {"uf", type text}, {"tipo_infracao", type text}, {"objeto", type text}, {"bioma", type text}, {"cancelado", type text}, {"com_embargo", type text}, {"autos", Int64.Type}, {"valor_multas", type number}}, "en-US"),
+				    D0 = Table.AddColumn(Tipos, "competencia", each if [mes_ref] = null then null else #date(Number.From(Text.Start([mes_ref], 4)), Number.From(Text.End([mes_ref], 2)), 1), type date),
+				    D1 = Table.AddColumn(D0, "tipo_grupo", each if List.Contains({"Flora", "Fauna", "Pesca", "Cadastro Técnico Federal", "Administração Ambiental", "Controle Ambiental", "Qualidade Ambiental"}, [tipo_infracao]) then [tipo_infracao] else "Demais tipos", type text),
+				    D2 = Table.AddColumn(D1, "ordem_tipo", each let p = List.PositionOf({"Flora", "Fauna", "Pesca", "Cadastro Técnico Federal", "Administração Ambiental", "Controle Ambiental", "Qualidade Ambiental"}, [tipo_infracao]) in if p < 0 then 99 else p, Int64.Type)
+				in
+				    D2
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,92 @@
+table Embargos
+	lineageTag: a5e92eca-0b1c-5ca9-b53d-27ccc2f6c1db
+
+	column mes_ref
+		dataType: string
+		lineageTag: 31458933-fba0-59d6-b01a-aab1235e4d75
+		summarizeBy: none
+		sourceColumn: mes_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column uf
+		dataType: string
+		lineageTag: d075e3e0-6910-58be-8e41-22971d5e2718
+		summarizeBy: none
+		sourceColumn: uf
+
+		annotation SummarizationSetBy = Automatic
+
+	column bioma
+		dataType: string
+		lineageTag: c381cf80-0598-55ff-a20c-a1ea6fdd543b
+		summarizeBy: none
+		sourceColumn: bioma
+
+		annotation SummarizationSetBy = Automatic
+
+	column objeto
+		dataType: string
+		lineageTag: b0df2eb8-a64b-59ff-bc77-fd841dcff11b
+		summarizeBy: none
+		sourceColumn: objeto
+
+		annotation SummarizationSetBy = Automatic
+
+	column desmatamento
+		dataType: string
+		lineageTag: 295d4a93-2fdb-5484-bd8b-94a3372b289a
+		summarizeBy: none
+		sourceColumn: desmatamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column termos
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2f4e87da-76ad-5cdf-841f-39d5d642cbce
+		summarizeBy: none
+		sourceColumn: termos
+
+		annotation SummarizationSetBy = Automatic
+
+	column termos_com_area
+		dataType: int64
+		formatString: #,0
+		lineageTag: 01d5092e-3953-50c6-8241-03e201633818
+		summarizeBy: none
+		sourceColumn: termos_com_area
+
+		annotation SummarizationSetBy = Automatic
+
+	column area_ha
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 19736ae3-d3df-5d0a-aa96-f6d969d5258d
+		summarizeBy: sum
+		sourceColumn: area_ha
+
+		annotation SummarizationSetBy = Automatic
+
+	column competencia
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 3a7e89fb-0587-5fba-9a12-1e5c49841dd6
+		summarizeBy: none
+		sourceColumn: competencia
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Embargos = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://raw.githubusercontent.com/SilencedTunic/painel-gerencial-ibama/dados/atividade_fim/embargos.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    SemVazio = Table.TransformColumns(Cabecalho, List.Transform(Table.ColumnNames(Cabecalho), (c) => {c, each if _ = "" then null else _})),
+				    Tipos = Table.TransformColumnTypes(SemVazio, {{"mes_ref", type text}, {"uf", type text}, {"bioma", type text}, {"objeto", type text}, {"desmatamento", type text}, {"termos", Int64.Type}, {"termos_com_area", Int64.Type}, {"area_ha", type number}}, "en-US"),
+				    D0 = Table.AddColumn(Tipos, "competencia", each if [mes_ref] = null then null else #date(Number.From(Text.Start([mes_ref], 4)), Number.From(Text.End([mes_ref], 2)), 1), type date)
+				in
+				    D0
+
+	annotation PBI_ResultType = Table
