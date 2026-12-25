@@ -3,14 +3,14 @@
   "name": "lai_v62",
   "position": {
     "x": 236,
-    "y": 862,
+    "y": 1506,
     "z": 62000,
-    "height": 310,
-    "width": 1028,
+    "height": 326,
+    "width": 508,
     "tabOrder": 62000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "clusteredBarChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Calendário"
+                      "Entity": "LAI"
                     }
                   },
-                  "Property": "ano"
+                  "Property": "decisao"
                 }
               },
-              "queryRef": "Calendário.ano",
-              "nativeQueryRef": "ano"
+              "queryRef": "LAI.decisao",
+              "nativeQueryRef": "decisao",
+              "active": true
             }
           ]
         },
@@ -41,11 +42,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "% no prazo (período)"
+                  "Property": "Pedidos LAI no ano"
                 }
               },
-              "queryRef": "Medidas.% no prazo (período)",
-              "nativeQueryRef": "% no prazo (período)"
+              "queryRef": "Medidas.Pedidos LAI no ano",
+              "nativeQueryRef": "Pedidos LAI no ano"
             }
           ]
         }
@@ -54,19 +55,18 @@
         "sort": [
           {
             "field": {
-              "Column": {
+              "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Calendário"
+                    "Entity": "Medidas"
                   }
                 },
-                "Property": "ano"
+                "Property": "Pedidos LAI no ano"
               }
             },
-            "direction": "Ascending"
+            "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -176,20 +176,6 @@
                   "Value": "8D"
                 }
               }
-            },
-            "start": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
-                }
-              }
-            },
-            "end": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
             }
           }
         }
@@ -225,7 +211,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.% no prazo (período)"
+            "metadata": "Medidas.Pedidos LAI no ano"
           }
         }
       ],
@@ -239,10 +225,10 @@
                 }
               }
             },
-            "axisType": {
+            "maxMarginFactor": {
               "expr": {
                 "Literal": {
-                  "Value": "'Categorical'"
+                  "Value": "50D"
                 }
               }
             }
@@ -264,7 +250,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Responde-se a tempo?'"
+                  "Value": "'Como os pedidos foram decididos?'"
                 }
               }
             },
@@ -309,7 +295,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Pedidos respondidos até o prazo de atendimento, sobre os respondidos'"
+                  "Value": "'Pedidos do ano por decisão'"
                 }
               }
             },

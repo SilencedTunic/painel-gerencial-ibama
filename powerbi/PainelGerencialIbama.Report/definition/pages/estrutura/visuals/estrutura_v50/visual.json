@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Estrutura.sigla_nivel1",
-              "nativeQueryRef": "sigla_nivel1"
+              "nativeQueryRef": "sigla_nivel1",
+              "active": true
             }
           ]
         },
@@ -65,8 +66,7 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {

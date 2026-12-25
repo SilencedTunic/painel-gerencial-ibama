@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "desmatamento_v105",
   "position": {
-    "x": 756,
-    "y": 4982,
+    "x": 236,
+    "y": 5254,
     "z": 105000,
     "height": 260,
-    "width": 508,
+    "width": 1028,
     "tabOrder": 105000
   },
   "visual": {
@@ -20,14 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Calendário"
+                      "Entity": "UF"
                     }
                   },
-                  "Property": "ano"
+                  "Property": "uf"
                 }
               },
-              "queryRef": "Calendário.ano",
-              "nativeQueryRef": "ano"
+              "queryRef": "UF.uf",
+              "nativeQueryRef": "uf",
+              "active": true
             }
           ]
         },
@@ -41,11 +42,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "% dos autos de Flora com embargo"
+                  "Property": "Autos de Flora por UF"
                 }
               },
-              "queryRef": "Medidas.% dos autos de Flora com embargo",
-              "nativeQueryRef": "% dos autos de Flora com embargo"
+              "queryRef": "Medidas.Autos de Flora por UF",
+              "nativeQueryRef": "Autos de Flora por UF"
             }
           ]
         }
@@ -54,19 +55,18 @@
         "sort": [
           {
             "field": {
-              "Column": {
+              "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Calendário"
+                    "Entity": "Medidas"
                   }
                 },
-                "Property": "ano"
+                "Property": "Autos de Flora por UF"
               }
             },
-            "direction": "Ascending"
+            "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -76,7 +76,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -102,6 +102,31 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
+                }
+              }
+            },
+            "enableBackground": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "backgroundColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backgroundTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
                 }
               }
             }
@@ -151,20 +176,6 @@
                   "Value": "8D"
                 }
               }
-            },
-            "start": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
-                }
-              }
-            },
-            "end": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
             }
           }
         }
@@ -200,7 +211,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.% dos autos de Flora com embargo"
+            "metadata": "Medidas.Autos de Flora por UF"
           }
         }
       ],
@@ -211,13 +222,6 @@
               "expr": {
                 "Literal": {
                   "Value": "9D"
-                }
-              }
-            },
-            "axisType": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Categorical'"
                 }
               }
             }
@@ -239,7 +243,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quantos autos de Flora vêm com embargo?'"
+                  "Value": "'Em que UF se autua em Flora?'"
                 }
               }
             },
@@ -284,7 +288,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Parte dos autos de Flora de cada ano que cita termo de embargo'"
+                  "Value": "'Autos de Flora do ano por UF'"
                 }
               }
             },

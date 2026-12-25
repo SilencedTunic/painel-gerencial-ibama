@@ -3,10 +3,10 @@
   "name": "estrutura_v49",
   "position": {
     "x": 1028,
-    "y": 108,
+    "y": 156,
     "z": 49000,
-    "height": 36,
-    "width": 236,
+    "height": 28,
+    "width": 224,
     "tabOrder": 49000
   },
   "visual": {
@@ -134,7 +134,7 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Alterações detectadas (texto)"
+                  "Property": "Var Aviso uf (texto)"
                 }
               }
             },
@@ -142,8 +142,13 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#16316F'"
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Var Aviso uf (cor)"
                     }
                   }
                 }
@@ -152,7 +157,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "19D"
+                  "Value": "8D"
                 }
               }
             },
@@ -166,7 +171,7 @@
             "bold": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -180,7 +185,7 @@
             "titleWrap": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             }

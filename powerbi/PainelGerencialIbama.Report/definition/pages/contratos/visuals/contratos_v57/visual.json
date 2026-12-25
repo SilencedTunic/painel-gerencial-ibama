@@ -3,10 +3,10 @@
   "name": "contratos_v57",
   "position": {
     "x": 236,
-    "y": 198,
+    "y": 520,
     "z": 57000,
     "height": 310,
-    "width": 1028,
+    "width": 508,
     "tabOrder": 57000
   },
   "visual": {
@@ -23,11 +23,12 @@
                       "Entity": "Calendário"
                     }
                   },
-                  "Property": "mes_ano"
+                  "Property": "ano"
                 }
               },
-              "queryRef": "Calendário.mes_ano",
-              "nativeQueryRef": "mes_ano"
+              "queryRef": "Calendário.ano",
+              "nativeQueryRef": "ano",
+              "active": true
             }
           ]
         },
@@ -41,11 +42,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Contratos a vencer"
+                  "Property": "Contratos por ano de início"
                 }
               },
-              "queryRef": "Medidas.Contratos a vencer",
-              "nativeQueryRef": "Contratos a vencer"
+              "queryRef": "Medidas.Contratos por ano de início",
+              "nativeQueryRef": "Contratos por ano de início"
             }
           ]
         }
@@ -60,13 +61,12 @@
                     "Entity": "Calendário"
                   }
                 },
-                "Property": "mes_ano"
+                "Property": "ano"
               }
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -211,7 +211,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Contratos a vencer"
+            "metadata": "Medidas.Contratos por ano de início"
           }
         }
       ],
@@ -222,6 +222,13 @@
               "expr": {
                 "Literal": {
                   "Value": "9D"
+                }
+              }
+            },
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Categorical'"
                 }
               }
             }
@@ -243,7 +250,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quantos contratos vencem em cada mês?'"
+                  "Value": "'Desde quando estão em vigor?'"
                 }
               }
             },
@@ -288,7 +295,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Próximos 24 meses, pela data de fim da vigência'"
+                  "Value": "'Contratos vigentes hoje, pelo ano de início da vigência'"
                 }
               }
             },

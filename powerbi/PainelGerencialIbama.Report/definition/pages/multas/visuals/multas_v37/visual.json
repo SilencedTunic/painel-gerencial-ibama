@@ -3,10 +3,10 @@
   "name": "multas_v37",
   "position": {
     "x": 248,
-    "y": 56,
+    "y": 108,
     "z": 37000,
-    "height": 26,
-    "width": 1004,
+    "height": 36,
+    "width": 236,
     "tabOrder": 37000
   },
   "visual": {
@@ -134,7 +134,7 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Subtítulo multas"
+                  "Property": "Multas lavradas em 12 meses (texto)"
                 }
               }
             },
@@ -143,7 +143,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#595959'"
+                      "Value": "'#16316F'"
                     }
                   }
                 }
@@ -152,7 +152,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "19D"
                 }
               }
             },
@@ -166,7 +166,7 @@
             "bold": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -180,7 +180,7 @@
             "titleWrap": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }

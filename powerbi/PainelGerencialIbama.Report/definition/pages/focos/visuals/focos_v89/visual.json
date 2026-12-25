@@ -3,14 +3,14 @@
   "name": "focos_v89",
   "position": {
     "x": 236,
-    "y": 5960,
+    "y": 5638,
     "z": 89000,
-    "height": 446,
+    "height": 310,
     "width": 1028,
     "tabOrder": 89000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Brigadistas"
+                      "Entity": "UF"
                     }
                   },
-                  "Property": "brigada"
+                  "Property": "uf"
                 }
               },
-              "queryRef": "Brigadistas.brigada",
-              "nativeQueryRef": "brigada"
+              "queryRef": "UF.uf",
+              "nativeQueryRef": "uf",
+              "active": true
             }
           ]
         },
@@ -41,11 +42,27 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Brigadas (15 maiores)"
+                  "Property": "Contratados por UF (ano de referência)"
                 }
               },
-              "queryRef": "Medidas.Brigadas (15 maiores)",
-              "nativeQueryRef": "Brigadas (15 maiores)"
+              "queryRef": "Medidas.Contratados por UF (ano de referência)",
+              "nativeQueryRef": "Contratados por UF (ano de referência)",
+              "displayName": "Este ano"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Contratados por UF (ano anterior)"
+                }
+              },
+              "queryRef": "Medidas.Contratados por UF (ano anterior)",
+              "nativeQueryRef": "Contratados por UF (ano anterior)",
+              "displayName": "Ano anterior"
             }
           ]
         }
@@ -60,13 +77,12 @@
                     "Entity": "Medidas"
                   }
                 },
-                "Property": "Brigadas (15 maiores)"
+                "Property": "Contratados por UF (ano de referência)"
               }
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -139,7 +155,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -154,6 +170,13 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
                 }
               }
             }
@@ -194,6 +217,9 @@
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "Medidas.Contratados por UF (ano de referência)"
           }
         },
         {
@@ -203,7 +229,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#16316F'"
+                      "Value": "'#8EA0C8'"
                     }
                   }
                 }
@@ -211,7 +237,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Brigadas (15 maiores)"
+            "metadata": "Medidas.Contratados por UF (ano anterior)"
           }
         }
       ],
@@ -222,13 +248,6 @@
               "expr": {
                 "Literal": {
                   "Value": "9D"
-                }
-              }
-            },
-            "maxMarginFactor": {
-              "expr": {
-                "Literal": {
-                  "Value": "40D"
                 }
               }
             }
@@ -250,7 +269,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quais são as maiores brigadas?'"
+                  "Value": "'Em que UF se contrata?'"
                 }
               }
             },
@@ -295,7 +314,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'As 15 unidades com mais brigadistas em campo no mês de referência'"
+                  "Value": "'Contratos iniciados no ano e no mesmo período do ano anterior, por UF da unidade; não muda com o bioma'"
                 }
               }
             },

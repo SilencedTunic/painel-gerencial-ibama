@@ -3,9 +3,9 @@
   "name": "contratos_v43",
   "position": {
     "x": 248,
-    "y": 106,
+    "y": 150,
     "z": 43000,
-    "height": 32,
+    "height": 34,
     "width": 172,
     "tabOrder": 43000
   },
@@ -134,7 +134,7 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Contratos vigentes (texto)"
+                  "Property": "Var Contratos vigentes (texto)"
                 }
               }
             },
@@ -142,8 +142,13 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#16316F'"
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Var Contratos vigentes (cor)"
                     }
                   }
                 }
@@ -152,7 +157,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "16D"
+                  "Value": "8D"
                 }
               }
             },
@@ -166,7 +171,7 @@
             "bold": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -180,7 +185,7 @@
             "titleWrap": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             }

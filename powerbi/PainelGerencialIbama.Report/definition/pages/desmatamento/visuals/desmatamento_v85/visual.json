@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "desmatamento_v85",
   "position": {
-    "x": 236,
+    "x": 756,
     "y": 382,
     "z": 85000,
     "height": 260,
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Calendário.ano_prodes",
-              "nativeQueryRef": "ano_prodes"
+              "nativeQueryRef": "ano_prodes",
+              "active": true
             }
           ]
         },
@@ -41,12 +42,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Desmatamento PRODES (ano PRODES)"
+                  "Property": "Autos de Flora (ano PRODES)"
                 }
               },
-              "queryRef": "Medidas.Desmatamento PRODES (ano PRODES)",
-              "nativeQueryRef": "Desmatamento PRODES (ano PRODES)",
-              "displayName": "Desmatamento (PRODES)"
+              "queryRef": "Medidas.Autos de Flora (ano PRODES)",
+              "nativeQueryRef": "Autos de Flora (ano PRODES)",
+              "displayName": "Autos de Flora"
             },
             {
               "field": {
@@ -56,12 +57,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Área embargada (ano PRODES)"
+                  "Property": "Embargos (ano PRODES)"
                 }
               },
-              "queryRef": "Medidas.Área embargada (ano PRODES)",
-              "nativeQueryRef": "Área embargada (ano PRODES)",
-              "displayName": "Área embargada"
+              "queryRef": "Medidas.Embargos (ano PRODES)",
+              "nativeQueryRef": "Embargos (ano PRODES)",
+              "displayName": "Embargos"
             }
           ]
         }
@@ -81,8 +82,7 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -186,7 +186,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1DA838'"
+                      "Value": "'#16316F'"
                     }
                   }
                 }
@@ -194,7 +194,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Desmatamento PRODES (ano PRODES)"
+            "metadata": "Medidas.Autos de Flora (ano PRODES)"
           }
         },
         {
@@ -204,7 +204,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#16316F'"
+                      "Value": "'#0093DD'"
                     }
                   }
                 }
@@ -212,7 +212,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Área embargada (ano PRODES)"
+            "metadata": "Medidas.Embargos (ano PRODES)"
           }
         }
       ],
@@ -251,7 +251,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quanto se desmata e quanto se embarga?'"
+                  "Value": "'Quantos autos e embargos no mesmo período?'"
                 }
               }
             },
@@ -296,7 +296,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Km² por ano PRODES (ago a jul), desde 2016'"
+                  "Value": "'Autos de Flora não cancelados e termos de embargo, também de ago a jul'"
                 }
               }
             },

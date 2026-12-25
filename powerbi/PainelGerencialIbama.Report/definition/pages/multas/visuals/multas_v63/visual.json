@@ -3,9 +3,9 @@
   "name": "multas_v63",
   "position": {
     "x": 236,
-    "y": 1872,
+    "y": 2516,
     "z": 63000,
-    "height": 48,
+    "height": 130,
     "width": 1028,
     "tabOrder": 63000
   },
@@ -19,23 +19,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "E as multas do próprio ano?",
+                    "value": "* Soma dos últimos cinco anos, corrigida pelo IPCA. Fontes: PAMGIA (autos de infração do Ibama), Portal da Transparência (receitas do Ibama e do Fundo Nacional do Meio Ambiente, FNMA) e Relatórios de Gestão do Ibama. Parte de cada multa paga vai por lei para o FNMA; a parte do fundo inclui a das multas do ICMBio, que o Portal não separa. A razão compara valores: não é o percentual de multas pagas, porque não há dado público que ligue cada pagamento ao seu auto. Multa lavrada pode ser cancelada, reduzida, convertida em serviço ambiental ou estar em recurso. Somados Ibama e FNMA, o Portal chega perto do Relatório de Gestão em 2023 (R$ 212 milhões contra R$ 216 milhões), mas fica abaixo em 2024 (R$ 778 milhões contra R$ 860 milhões); a causa dessa diferença está a confirmar. A rubrica \"multas previstas em legislação específica\" em dívida ativa entra como multa do Ibama, também a confirmar. Os relatórios não formam série: de cada um entra só o número do seu próprio exercício, e o sistema de extração mudou (os de 2018 e 2019 contam o que estava pago na data da extração, no início do ano seguinte ou no fim do ano). O número de autos difere um pouco do da base pública. A arrecadação é toda lançada na Matriz, por isso a página não tem filtro de UF nem de área.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "13pt",
-                      "color": "#16316F",
-                      "fontWeight": "bold"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Números oficiais que o Ibama informa ao TCU nos Relatórios de Gestão (Acórdão 1.970/2017)",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
+                      "fontSize": "8pt",
                       "color": "#595959"
                     }
                   }

@@ -3,14 +3,14 @@
   "name": "arrecadacao_v59",
   "position": {
     "x": 236,
-    "y": 198,
+    "y": 946,
     "z": 59000,
     "height": 330,
     "width": 1028,
     "tabOrder": 59000
   },
   "visual": {
-    "visualType": "columnChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Calendário.ano",
-              "nativeQueryRef": "ano"
+              "nativeQueryRef": "ano",
+              "active": true
             }
           ]
         },
@@ -41,29 +42,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Arrecadado (período)"
+                  "Property": "Arrecadado (a preços de hoje)"
                 }
               },
-              "queryRef": "Medidas.Arrecadado (período)",
-              "nativeQueryRef": "Arrecadado (período)"
-            }
-          ]
-        },
-        "Series": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Arrecadação"
-                    }
-                  },
-                  "Property": "grupo"
-                }
-              },
-              "queryRef": "Arrecadação.grupo",
-              "nativeQueryRef": "grupo"
+              "queryRef": "Medidas.Arrecadado (a preços de hoje)",
+              "nativeQueryRef": "Arrecadado (a preços de hoje)",
+              "displayName": "Arrecadado a preços de hoje"
             }
           ]
         }
@@ -83,8 +67,7 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -94,7 +77,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -123,6 +106,31 @@
                 }
               }
             },
+            "enableBackground": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "backgroundColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backgroundTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
+                }
+              }
+            },
             "labelPrecision": {
               "expr": {
                 "Literal": {
@@ -139,7 +147,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -154,13 +162,6 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
                 }
               }
             }
@@ -184,6 +185,41 @@
                 }
               }
             }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#16316F'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#16316F'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Arrecadado (a preços de hoje)"
           }
         }
       ],
@@ -222,7 +258,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quanto se arrecada por ano, e de quê?'"
+                  "Value": "'Quanto se arrecadou por ano, a preços de hoje?'"
                 }
               }
             },
@@ -267,7 +303,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Total de cada ano por grupo de receita; o ano corrente vai até o último mês publicado'"
+                  "Value": "'Receitas realizadas em cada ano, corrigidas pelo IPCA'"
                 }
               }
             },

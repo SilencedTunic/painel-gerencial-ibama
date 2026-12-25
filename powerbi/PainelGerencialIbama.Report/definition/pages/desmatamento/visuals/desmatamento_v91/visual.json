@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "desmatamento_v91",
   "position": {
-    "x": 236,
+    "x": 756,
     "y": 1630,
     "z": 91000,
     "height": 420,
@@ -41,12 +41,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Embargos no último ano PRODES"
+                  "Property": "Área embargada no último ano PRODES"
                 }
               },
-              "queryRef": "Medidas.Embargos no último ano PRODES",
-              "nativeQueryRef": "Embargos no último ano PRODES",
-              "displayName": "Termos de embargo"
+              "queryRef": "Medidas.Área embargada no último ano PRODES",
+              "nativeQueryRef": "Área embargada no último ano PRODES",
+              "displayName": "Km² embargados"
             }
           ]
         }
@@ -108,7 +108,7 @@
                               "Entity": "Medidas"
                             }
                           },
-                          "Property": "Embargos no último ano PRODES"
+                          "Property": "Área embargada no último ano PRODES"
                         }
                       },
                       "FillRule": {
@@ -250,7 +250,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Onde se embarga?'"
+                  "Value": "'Que área se embarga?'"
                 }
               }
             },
@@ -295,7 +295,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Termos de embargo por UF, no último ano PRODES'"
+                  "Value": "'Km² embargados por UF, no último ano PRODES'"
                 }
               }
             },

@@ -23,12 +23,13 @@
                       "Entity": "UF"
                     }
                   },
-                  "Property": "regiao"
+                  "Property": "uf"
                 }
               },
-              "queryRef": "UF.regiao",
-              "nativeQueryRef": "regiao",
-              "displayName": "Região"
+              "queryRef": "UF.uf",
+              "nativeQueryRef": "uf",
+              "displayName": "UF",
+              "active": true
             }
           ]
         }
@@ -61,7 +62,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Região'"
+                  "Value": "'UF'"
                 }
               }
             },
@@ -76,7 +77,7 @@
                 }
               }
             },
-            "fontSize": {
+            "textSize": {
               "expr": {
                 "Literal": {
                   "Value": "8D"
@@ -107,7 +108,7 @@
                 }
               }
             },
-            "fontSize": {
+            "textSize": {
               "expr": {
                 "Literal": {
                   "Value": "9D"
@@ -227,7 +228,7 @@
       ]
     },
     "syncGroup": {
-      "groupName": "global_regiao",
+      "groupName": "global_uf",
       "fieldChanges": true,
       "filterChanges": true
     },

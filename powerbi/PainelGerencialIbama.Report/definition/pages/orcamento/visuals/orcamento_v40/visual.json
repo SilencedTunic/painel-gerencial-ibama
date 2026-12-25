@@ -28,7 +28,8 @@
               },
               "queryRef": "Execução.acao_rotulo",
               "nativeQueryRef": "acao_rotulo",
-              "displayName": "Ação"
+              "displayName": "Ação",
+              "active": true
             }
           ]
         }
@@ -76,7 +77,7 @@
                 }
               }
             },
-            "fontSize": {
+            "textSize": {
               "expr": {
                 "Literal": {
                   "Value": "8D"
@@ -107,7 +108,7 @@
                 }
               }
             },
-            "fontSize": {
+            "textSize": {
               "expr": {
                 "Literal": {
                   "Value": "9D"

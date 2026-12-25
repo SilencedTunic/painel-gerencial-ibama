@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "focos_v75",
   "position": {
-    "x": 236,
-    "y": 1730,
+    "x": 756,
+    "y": 1248,
     "z": 75000,
-    "height": 400,
-    "width": 1028,
+    "height": 470,
+    "width": 508,
     "tabOrder": 75000
   },
   "visual": {
-    "visualType": "scatterChart",
+    "visualType": "shapeMap",
     "query": {
       "queryState": {
         "Category": {
@@ -31,26 +31,7 @@
             }
           ]
         },
-        "X": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Focos por UF"
-                }
-              },
-              "queryRef": "Medidas.Focos por UF",
-              "nativeQueryRef": "Focos por UF",
-              "displayName": "Focos no ano"
-            }
-          ]
-        },
-        "Y": {
+        "Value": {
           "projections": [
             {
               "field": {
@@ -69,7 +50,7 @@
             }
           ]
         },
-        "Size": {
+        "Tooltips": {
           "projections": [
             {
               "field": {
@@ -79,186 +60,169 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Contratados por UF (ano de referência)"
+                  "Property": "Brigadistas contratados no ano"
                 }
               },
-              "queryRef": "Medidas.Contratados por UF (ano de referência)",
-              "nativeQueryRef": "Contratados por UF (ano de referência)",
+              "queryRef": "Medidas.Brigadistas contratados no ano",
+              "nativeQueryRef": "Brigadistas contratados no ano",
               "displayName": "Contratados no ano"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Focos por brigadista"
+                }
+              },
+              "queryRef": "Medidas.Focos por brigadista",
+              "nativeQueryRef": "Focos por brigadista",
+              "displayName": "Focos por brigadista"
             }
           ]
         }
       }
     },
     "objects": {
-      "categoryAxis": [
+      "shape": [
         {
           "properties": {
-            "end": {
-              "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Limite do eixo X (fogo)"
-                }
-              }
-            },
-            "start": {
-              "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Início do eixo X (fogo)"
-                }
-              }
-            },
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "showAxisTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "titleText": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Focos no ano'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "8D"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "valueAxis": [
-        {
-          "properties": {
-            "end": {
-              "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Limite do eixo Y (fogo)"
-                }
-              }
-            },
-            "start": {
-              "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Início do eixo Y (fogo)"
-                }
-              }
-            },
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "showAxisTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "titleText": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Pico de brigadistas no ano'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "8D"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "bubbles": [
-        {
-          "properties": {
-            "bubbleSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "-15D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "categoryLabels": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
+            "map": {
+              "geoJson": {
+                "type": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#595959'"
+                      "Value": "'packaged'"
+                    }
+                  }
+                },
+                "name": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'brasil_uf.json'"
+                    }
+                  }
+                },
+                "content": {
+                  "expr": {
+                    "ResourcePackageItem": {
+                      "PackageName": "RegisteredResources",
+                      "PackageType": 1,
+                      "ItemName": "brasil_uf.json"
                     }
                   }
                 }
               }
             },
-            "fontSize": {
+            "projectionEnum": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "'mercator'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "FillRule": {
+                      "Input": {
+                        "Measure": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Medidas"
+                            }
+                          },
+                          "Property": "Pico de brigadistas por UF"
+                        }
+                      },
+                      "FillRule": {
+                        "linearGradient2": {
+                          "min": {
+                            "color": {
+                              "Literal": {
+                                "Value": "'#DDE4F3'"
+                              }
+                            }
+                          },
+                          "max": {
+                            "color": {
+                              "Literal": {
+                                "Value": "'#16316F'"
+                              }
+                            }
+                          },
+                          "nullColoringStrategy": {
+                            "strategy": {
+                              "Literal": {
+                                "Value": "'noColor'"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "defaultColors": [
+        {
+          "properties": {
+            "defaultShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "defaultColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#ECEEF2'"
+                    }
+                  }
+                }
+              }
+            },
+            "borderColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#A6AEBD'"
+                    }
+                  }
+                }
+              }
+            },
+            "borderThickness": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }
@@ -278,17 +242,27 @@
           }
         }
       ],
-      "dataPoint": [
+      "zoom": [
         {
           "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1DA838'"
-                    }
-                  }
+            "autoZoom": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "selectionZoom": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "manualZoom": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -310,7 +284,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Que UFs têm muito fogo e pouca brigada?'"
+                  "Value": "'Onde há brigada?'"
                 }
               }
             },
@@ -355,7 +329,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cada bolha é uma UF com brigada do Ibama; à direita e embaixo, muito fogo para pouca brigada. O tamanho é o número de contratados no ano'"
+                  "Value": "'Maior número de brigadistas em campo no ano, por UF da unidade; não muda com o bioma'"
                 }
               }
             },

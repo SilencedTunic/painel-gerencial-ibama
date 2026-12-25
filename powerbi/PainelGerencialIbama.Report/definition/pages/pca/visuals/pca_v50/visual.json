@@ -2,19 +2,49 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "pca_v50",
   "position": {
-    "x": 756,
-    "y": 520,
+    "x": 236,
+    "y": 842,
     "z": 50000,
-    "height": 310,
-    "width": 508,
+    "height": 560,
+    "width": 1028,
     "tabOrder": 50000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "tableEx",
     "query": {
       "queryState": {
-        "Category": {
+        "Values": {
           "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PCA"
+                    }
+                  },
+                  "Property": "data_prevista_formalizacao"
+                }
+              },
+              "queryRef": "PCA.data_prevista_formalizacao",
+              "nativeQueryRef": "data_prevista_formalizacao",
+              "displayName": "Previsão"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PCA"
+                    }
+                  },
+                  "Property": "nome_uasg"
+                }
+              },
+              "queryRef": "PCA.nome_uasg",
+              "nativeQueryRef": "nome_uasg",
+              "displayName": "Unidade"
+            },
             {
               "field": {
                 "Column": {
@@ -27,12 +57,24 @@
                 }
               },
               "queryRef": "PCA.tipo_item",
-              "nativeQueryRef": "tipo_item"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
+              "nativeQueryRef": "tipo_item",
+              "displayName": "Tipo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PCA"
+                    }
+                  },
+                  "Property": "objeto_resumo"
+                }
+              },
+              "queryRef": "PCA.objeto_resumo",
+              "nativeQueryRef": "objeto_resumo",
+              "displayName": "Objeto"
+            },
             {
               "field": {
                 "Measure": {
@@ -45,7 +87,8 @@
                 }
               },
               "queryRef": "Medidas.Valor planejado (período)",
-              "nativeQueryRef": "Valor planejado (período)"
+              "nativeQueryRef": "Valor planejado (período)",
+              "displayName": "Valor"
             }
           ]
         }
@@ -65,180 +108,112 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
-      "labels": [
+      "values": [
         {
           "properties": {
-            "show": {
+            "wordWrap": {
               "expr": {
                 "Literal": {
                   "Value": "true"
                 }
               }
             },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#595959'"
-                    }
-                  }
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "8D"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1000000.0D"
-                }
-              }
-            },
-            "enableBackground": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "backgroundColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "backgroundTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "legend": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "position": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Top'"
-                }
-              }
-            },
-            "showTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "valueAxis": [
-        {
-          "properties": {
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1000000.0D"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "8D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#16316F'"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#16316F'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Valor planejado (período)"
-          }
-        }
-      ],
-      "categoryAxis": [
-        {
-          "properties": {
             "fontSize": {
               "expr": {
                 "Literal": {
                   "Value": "9D"
                 }
               }
-            },
-            "maxMarginFactor": {
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "wordWrap": {
               "expr": {
                 "Literal": {
-                  "Value": "40D"
+                  "Value": "true"
                 }
               }
             }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "85D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PCA.data_prevista_formalizacao"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "240D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PCA.nome_uasg"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "70D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PCA.tipo_item"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "430D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PCA.objeto_resumo"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "120D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Valor planejado (período)"
           }
         }
       ]
@@ -257,7 +232,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bens ou serviços?'"
+                  "Value": "'Quais são os maiores itens?'"
                 }
               }
             },
@@ -283,44 +258,6 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "subTitle": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Valor planejado por tipo de item'"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#595959'"
-                    }
-                  }
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
                 }
               }
             }

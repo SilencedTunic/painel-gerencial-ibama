@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "desmatamento_v98",
   "position": {
-    "x": 756,
-    "y": 3546,
+    "x": 236,
+    "y": 3884,
     "z": 98000,
-    "height": 326,
-    "width": 508,
+    "height": 310,
+    "width": 1028,
     "tabOrder": 98000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Bioma"
+                      "Entity": "UF"
                     }
                   },
-                  "Property": "bioma"
+                  "Property": "uf"
                 }
               },
-              "queryRef": "Bioma.bioma",
-              "nativeQueryRef": "bioma"
+              "queryRef": "UF.uf",
+              "nativeQueryRef": "uf",
+              "active": true
             }
           ]
         },
@@ -41,12 +42,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Área desmatada DETER no ano"
+                  "Property": "Desmatamento PRODES por UF"
                 }
               },
-              "queryRef": "Medidas.Área desmatada DETER no ano",
-              "nativeQueryRef": "Área desmatada DETER no ano",
-              "displayName": "Alertas DETER no ano"
+              "queryRef": "Medidas.Desmatamento PRODES por UF",
+              "nativeQueryRef": "Desmatamento PRODES por UF",
+              "displayName": "PRODES no último ano"
             },
             {
               "field": {
@@ -56,12 +57,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Desmatamento PRODES no ano"
+                  "Property": "Área desmatada DETER por UF"
                 }
               },
-              "queryRef": "Medidas.Desmatamento PRODES no ano",
-              "nativeQueryRef": "Desmatamento PRODES no ano",
-              "displayName": "PRODES no último ano"
+              "queryRef": "Medidas.Área desmatada DETER por UF",
+              "nativeQueryRef": "Área desmatada DETER por UF",
+              "displayName": "Alertas DETER no ano"
             }
           ]
         }
@@ -76,13 +77,12 @@
                     "Entity": "Medidas"
                   }
                 },
-                "Property": "Área desmatada DETER no ano"
+                "Property": "Desmatamento PRODES por UF"
               }
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -92,7 +92,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -118,31 +118,6 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
-                }
-              }
-            },
-            "enableBackground": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "backgroundColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "backgroundTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
                 }
               }
             }
@@ -219,7 +194,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Área desmatada DETER no ano"
+            "metadata": "Medidas.Desmatamento PRODES por UF"
           }
         },
         {
@@ -229,7 +204,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#16316F'"
+                      "Value": "'#595959'"
                     }
                   }
                 }
@@ -237,7 +212,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Desmatamento PRODES no ano"
+            "metadata": "Medidas.Área desmatada DETER por UF"
           }
         }
       ],
@@ -248,13 +223,6 @@
               "expr": {
                 "Literal": {
                   "Value": "9D"
-                }
-              }
-            },
-            "maxMarginFactor": {
-              "expr": {
-                "Literal": {
-                  "Value": "40D"
                 }
               }
             }
@@ -276,7 +244,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Em que bioma?'"
+                  "Value": "'Em que UF?'"
                 }
               }
             },
@@ -321,7 +289,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Km² no ano por bioma (o DETER só cobre a Amazônia Legal e o Cerrado)'"
+                  "Value": "'Km² por UF'"
                 }
               }
             },

@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "desmatamento_v86",
   "position": {
-    "x": 756,
-    "y": 382,
+    "x": 236,
+    "y": 654,
     "z": 86000,
     "height": 260,
-    "width": 508,
+    "width": 1028,
     "tabOrder": 86000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
         "Category": {
@@ -23,11 +23,12 @@
                       "Entity": "Calendário"
                     }
                   },
-                  "Property": "ano_prodes"
+                  "Property": "mes_ref"
                 }
               },
-              "queryRef": "Calendário.ano_prodes",
-              "nativeQueryRef": "ano_prodes"
+              "queryRef": "Calendário.mes_ref",
+              "nativeQueryRef": "mes_ref",
+              "active": true
             }
           ]
         },
@@ -41,12 +42,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Autos de Flora (ano PRODES)"
+                  "Property": "Área desmatada DETER (mês)"
                 }
               },
-              "queryRef": "Medidas.Autos de Flora (ano PRODES)",
-              "nativeQueryRef": "Autos de Flora (ano PRODES)",
-              "displayName": "Autos de Flora"
+              "queryRef": "Medidas.Área desmatada DETER (mês)",
+              "nativeQueryRef": "Área desmatada DETER (mês)",
+              "displayName": "No mês"
             },
             {
               "field": {
@@ -56,12 +57,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Embargos (ano PRODES)"
+                  "Property": "Área desmatada DETER (média 12 meses)"
                 }
               },
-              "queryRef": "Medidas.Embargos (ano PRODES)",
-              "nativeQueryRef": "Embargos (ano PRODES)",
-              "displayName": "Embargos"
+              "queryRef": "Medidas.Área desmatada DETER (média 12 meses)",
+              "nativeQueryRef": "Área desmatada DETER (média 12 meses)",
+              "displayName": "Média de 12 meses"
             }
           ]
         }
@@ -76,13 +77,12 @@
                     "Entity": "Calendário"
                   }
                 },
-                "Property": "ano_prodes"
+                "Property": "mes_ref"
               }
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -186,7 +186,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#16316F'"
+                      "Value": "'#1DA838'"
                     }
                   }
                 }
@@ -194,7 +194,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Autos de Flora (ano PRODES)"
+            "metadata": "Medidas.Área desmatada DETER (mês)"
           }
         },
         {
@@ -204,7 +204,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0093DD'"
+                      "Value": "'#595959'"
                     }
                   }
                 }
@@ -212,7 +212,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Embargos (ano PRODES)"
+            "metadata": "Medidas.Área desmatada DETER (média 12 meses)"
           }
         }
       ],
@@ -225,14 +225,48 @@
                   "Value": "9D"
                 }
               }
-            },
-            "axisType": {
+            }
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "strokeWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "'Categorical'"
+                  "Value": "2D"
+                }
+              }
+            },
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
+          }
+        },
+        {
+          "properties": {
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "lineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dashed'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Área desmatada DETER (média 12 meses)"
           }
         }
       ]
@@ -251,7 +285,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quantos autos e embargos no mesmo período?'"
+                  "Value": "'O que os alertas mostram a cada mês?'"
                 }
               }
             },
@@ -296,7 +330,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Autos de Flora não cancelados e termos de embargo, também de ago a jul'"
+                  "Value": "'Km² em alertas de desmatamento (corte raso e mineração) do DETER: Amazônia Legal desde 08/2016 e Cerrado desde 05/2018'"
                 }
               }
             },

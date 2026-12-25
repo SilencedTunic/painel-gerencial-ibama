@@ -20,15 +20,16 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "UF"
+                      "Entity": "Área"
                     }
                   },
-                  "Property": "uf"
+                  "Property": "area_sigla"
                 }
               },
-              "queryRef": "UF.uf",
-              "nativeQueryRef": "uf",
-              "displayName": "UF"
+              "queryRef": "Área.area_sigla",
+              "nativeQueryRef": "area_sigla",
+              "displayName": "Área",
+              "active": true
             }
           ]
         }
@@ -61,7 +62,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'UF'"
+                  "Value": "'Área'"
                 }
               }
             },
@@ -76,7 +77,7 @@
                 }
               }
             },
-            "fontSize": {
+            "textSize": {
               "expr": {
                 "Literal": {
                   "Value": "8D"
@@ -107,7 +108,7 @@
                 }
               }
             },
-            "fontSize": {
+            "textSize": {
               "expr": {
                 "Literal": {
                   "Value": "9D"
@@ -227,7 +228,7 @@
       ]
     },
     "syncGroup": {
-      "groupName": "global_uf",
+      "groupName": "global_area_sigla",
       "fieldChanges": true,
       "filterChanges": true
     },

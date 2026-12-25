@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "multas_v61",
   "position": {
-    "x": 236,
-    "y": 1220,
+    "x": 756,
+    "y": 1932,
     "z": 61000,
     "height": 310,
-    "width": 1028,
+    "width": 508,
     "tabOrder": 61000
   },
   "visual": {
-    "visualType": "columnChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Calendário"
+                      "Entity": "Relatório de Gestão"
                     }
                   },
                   "Property": "ano"
                 }
               },
-              "queryRef": "Calendário.ano",
-              "nativeQueryRef": "ano"
+              "queryRef": "Relatório de Gestão.ano",
+              "nativeQueryRef": "ano",
+              "active": true
             }
           ]
         },
@@ -41,27 +42,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Cobrança administrativa (por ano)"
+                  "Property": "RG % do valor pago no próprio ano"
                 }
               },
-              "queryRef": "Medidas.Cobrança administrativa (por ano)",
-              "nativeQueryRef": "Cobrança administrativa (por ano)",
-              "displayName": "Cobrança administrativa"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Dívida ativa (por ano)"
-                }
-              },
-              "queryRef": "Medidas.Dívida ativa (por ano)",
-              "nativeQueryRef": "Dívida ativa (por ano)",
-              "displayName": "Dívida ativa"
+              "queryRef": "Medidas.RG % do valor pago no próprio ano",
+              "nativeQueryRef": "RG % do valor pago no próprio ano",
+              "displayName": "Valor pago no próprio ano"
             }
           ]
         }
@@ -73,7 +59,7 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Calendário"
+                    "Entity": "Relatório de Gestão"
                   }
                 },
                 "Property": "ano"
@@ -81,8 +67,7 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -92,7 +77,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -117,14 +102,32 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000.0D"
+                  "Value": "1D"
                 }
               }
             },
-            "labelPrecision": {
+            "enableBackground": {
               "expr": {
                 "Literal": {
-                  "Value": "1D"
+                  "Value": "true"
+                }
+              }
+            },
+            "backgroundColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backgroundTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
                 }
               }
             }
@@ -137,7 +140,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -154,13 +157,6 @@
                   "Value": "false"
                 }
               }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
-                }
-              }
             }
           }
         }
@@ -171,7 +167,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000.0D"
+                  "Value": "1D"
                 }
               }
             },
@@ -193,15 +189,12 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1DA838'"
+                      "Value": "'#16316F'"
                     }
                   }
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "Medidas.Cobrança administrativa (por ano)"
           }
         },
         {
@@ -219,7 +212,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Dívida ativa (por ano)"
+            "metadata": "Medidas.RG % do valor pago no próprio ano"
           }
         }
       ],
@@ -258,7 +251,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'De onde vem o dinheiro?'"
+                  "Value": "'E quanto isso é em valor?'"
                 }
               }
             },
@@ -303,7 +296,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'R$ milhões por ano'"
+                  "Value": "'% do valor lavrado no ano: as pagas logo são as pequenas. Não muda com o ano'"
                 }
               }
             },

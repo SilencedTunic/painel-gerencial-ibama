@@ -3,7 +3,7 @@
   "name": "focos_v88",
   "position": {
     "x": 236,
-    "y": 5638,
+    "y": 5316,
     "z": 88000,
     "height": 310,
     "width": 1028,
@@ -20,14 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "UF"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "uf"
+                  "Property": "mes_nome"
                 }
               },
-              "queryRef": "UF.uf",
-              "nativeQueryRef": "uf"
+              "queryRef": "Calendário.mes_nome",
+              "nativeQueryRef": "mes_nome",
+              "active": true
             }
           ]
         },
@@ -41,11 +42,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Contratados por UF (ano de referência)"
+                  "Property": "Contratos de brigada: ano de referência"
                 }
               },
-              "queryRef": "Medidas.Contratados por UF (ano de referência)",
-              "nativeQueryRef": "Contratados por UF (ano de referência)",
+              "queryRef": "Medidas.Contratos de brigada: ano de referência",
+              "nativeQueryRef": "Contratos de brigada: ano de referência",
               "displayName": "Este ano"
             },
             {
@@ -56,11 +57,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Contratados por UF (ano anterior)"
+                  "Property": "Contratos de brigada: ano anterior"
                 }
               },
-              "queryRef": "Medidas.Contratados por UF (ano anterior)",
-              "nativeQueryRef": "Contratados por UF (ano anterior)",
+              "queryRef": "Medidas.Contratos de brigada: ano anterior",
+              "nativeQueryRef": "Contratos de brigada: ano anterior",
               "displayName": "Ano anterior"
             }
           ]
@@ -70,19 +71,18 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Medidas"
+                    "Entity": "Calendário"
                   }
                 },
-                "Property": "Contratados por UF (ano de referência)"
+                "Property": "mes_nome"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -219,7 +219,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Contratados por UF (ano de referência)"
+            "metadata": "Medidas.Contratos de brigada: ano de referência"
           }
         },
         {
@@ -237,7 +237,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Contratados por UF (ano anterior)"
+            "metadata": "Medidas.Contratos de brigada: ano anterior"
           }
         }
       ],
@@ -269,7 +269,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Em que UF se contrata?'"
+                  "Value": "'Em que mês se contrata?'"
                 }
               }
             },
@@ -314,7 +314,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Contratos iniciados no ano e no mesmo período do ano anterior, por UF da unidade'"
+                  "Value": "'Contratos por mês de início; o último mês é parcial, porque o ingresso costuma aparecer no Portal um mês depois. Não muda com o bioma'"
                 }
               }
             },

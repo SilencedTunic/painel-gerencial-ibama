@@ -3,14 +3,14 @@
   "name": "focos_v87",
   "position": {
     "x": 236,
-    "y": 5316,
+    "y": 4974,
     "z": 87000,
-    "height": 310,
+    "height": 330,
     "width": 1028,
     "tabOrder": 87000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "columnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -23,11 +23,12 @@
                       "Entity": "Calendário"
                     }
                   },
-                  "Property": "mes_nome"
+                  "Property": "mes_ref"
                 }
               },
-              "queryRef": "Calendário.mes_nome",
-              "nativeQueryRef": "mes_nome"
+              "queryRef": "Calendário.mes_ref",
+              "nativeQueryRef": "mes_ref",
+              "active": true
             }
           ]
         },
@@ -41,27 +42,29 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Contratos de brigada: ano de referência"
+                  "Property": "Brigadistas em campo (mês)"
                 }
               },
-              "queryRef": "Medidas.Contratos de brigada: ano de referência",
-              "nativeQueryRef": "Contratos de brigada: ano de referência",
-              "displayName": "Este ano"
-            },
+              "queryRef": "Medidas.Brigadistas em campo (mês)",
+              "nativeQueryRef": "Brigadistas em campo (mês)"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
             {
               "field": {
-                "Measure": {
+                "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Medidas"
+                      "Entity": "Brigadistas"
                     }
                   },
-                  "Property": "Contratos de brigada: ano anterior"
+                  "Property": "inicio_contrato"
                 }
               },
-              "queryRef": "Medidas.Contratos de brigada: ano anterior",
-              "nativeQueryRef": "Contratos de brigada: ano anterior",
-              "displayName": "Ano anterior"
+              "queryRef": "Brigadistas.inicio_contrato",
+              "nativeQueryRef": "inicio_contrato"
             }
           ]
         }
@@ -76,13 +79,12 @@
                     "Entity": "Calendário"
                   }
                 },
-                "Property": "mes_nome"
+                "Property": "mes_ref"
               }
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -92,7 +94,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -118,31 +120,6 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
-                }
-              }
-            },
-            "enableBackground": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "backgroundColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "backgroundTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
                 }
               }
             }
@@ -203,44 +180,6 @@
           }
         }
       ],
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#16316F'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Contratos de brigada: ano de referência"
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#8EA0C8'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Contratos de brigada: ano anterior"
-          }
-        }
-      ],
       "categoryAxis": [
         {
           "properties": {
@@ -269,7 +208,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Em que mês se contrata?'"
+                  "Value": "'Quem está em campo é deste ano ou do anterior?'"
                 }
               }
             },
@@ -314,7 +253,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Contratos por mês de início; o último mês é parcial, porque o ingresso costuma aparecer no Portal um mês depois'"
+                  "Value": "'Brigadistas por mês, pelo ano em que o contrato começou: parte dos contratos atravessa a virada do ano; não muda com o bioma'"
                 }
               }
             },

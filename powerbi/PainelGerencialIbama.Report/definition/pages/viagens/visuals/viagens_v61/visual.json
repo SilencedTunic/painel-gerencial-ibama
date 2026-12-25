@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Calendário.mes_ref",
-              "nativeQueryRef": "mes_ref"
+              "nativeQueryRef": "mes_ref",
+              "active": true
             }
           ]
         },
@@ -81,8 +82,7 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {

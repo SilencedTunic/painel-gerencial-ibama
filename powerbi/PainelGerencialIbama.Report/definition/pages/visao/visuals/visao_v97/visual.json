@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "visao_v97",
   "position": {
-    "x": 756,
+    "x": 236,
     "y": 752,
     "z": 97000,
     "height": 310,
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Calendário.mes_ref",
-              "nativeQueryRef": "mes_ref"
+              "nativeQueryRef": "mes_ref",
+              "active": true
             }
           ]
         },
@@ -41,12 +42,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Viagens (mês)"
+                  "Property": "Pessoas no Ibama (mês)"
                 }
               },
-              "queryRef": "Medidas.Viagens (mês)",
-              "nativeQueryRef": "Viagens (mês)",
-              "displayName": "No mês"
+              "queryRef": "Medidas.Pessoas no Ibama (mês)",
+              "nativeQueryRef": "Pessoas no Ibama (mês)",
+              "displayName": "Em exercício"
             },
             {
               "field": {
@@ -56,12 +57,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Viagens (média 12 meses)"
+                  "Property": "Brigadistas (mês)"
                 }
               },
-              "queryRef": "Medidas.Viagens (média 12 meses)",
-              "nativeQueryRef": "Viagens (média 12 meses)",
-              "displayName": "Média de 12 meses"
+              "queryRef": "Medidas.Brigadistas (mês)",
+              "nativeQueryRef": "Brigadistas (mês)",
+              "displayName": "Brigadistas"
             }
           ]
         }
@@ -81,8 +82,7 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -194,7 +194,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Viagens (mês)"
+            "metadata": "Medidas.Pessoas no Ibama (mês)"
           }
         },
         {
@@ -204,7 +204,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#595959'"
+                      "Value": "'#0093DD'"
                     }
                   }
                 }
@@ -212,7 +212,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Viagens (média 12 meses)"
+            "metadata": "Medidas.Brigadistas (mês)"
           }
         }
       ],
@@ -247,27 +247,6 @@
               }
             }
           }
-        },
-        {
-          "properties": {
-            "strokeWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "2D"
-                }
-              }
-            },
-            "lineStyle": {
-              "expr": {
-                "Literal": {
-                  "Value": "'dashed'"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Viagens (média 12 meses)"
-          }
         }
       ]
     },
@@ -285,7 +264,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quanto se viaja?'"
+                  "Value": "'Como evolui a força de trabalho?'"
                 }
               }
             },
@@ -330,7 +309,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Viagens a serviço por mês de início; a linha tracejada é a média dos 12 meses até cada mês'"
+                  "Value": "'Pessoas em exercício e brigadistas, por mês'"
                 }
               }
             },

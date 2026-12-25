@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "contratos_v59",
   "position": {
-    "x": 756,
-    "y": 520,
+    "x": 236,
+    "y": 842,
     "z": 59000,
-    "height": 310,
-    "width": 508,
+    "height": 346,
+    "width": 1028,
     "tabOrder": 59000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "clusteredBarChart",
     "query": {
       "queryState": {
         "Category": {
@@ -23,11 +23,12 @@
                       "Entity": "Contratos"
                     }
                   },
-                  "Property": "prazo_vencimento"
+                  "Property": "fornecedor_nome"
                 }
               },
-              "queryRef": "Contratos.prazo_vencimento",
-              "nativeQueryRef": "prazo_vencimento"
+              "queryRef": "Contratos.fornecedor_nome",
+              "nativeQueryRef": "fornecedor_nome",
+              "active": true
             }
           ]
         },
@@ -41,11 +42,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Contratos vigentes"
+                  "Property": "Valor dos 10 maiores fornecedores"
                 }
               },
-              "queryRef": "Medidas.Contratos vigentes",
-              "nativeQueryRef": "Contratos vigentes"
+              "queryRef": "Medidas.Valor dos 10 maiores fornecedores",
+              "nativeQueryRef": "Valor dos 10 maiores fornecedores"
             }
           ]
         }
@@ -54,19 +55,18 @@
         "sort": [
           {
             "field": {
-              "Column": {
+              "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Contratos"
+                    "Entity": "Medidas"
                   }
                 },
-                "Property": "prazo_vencimento"
+                "Property": "Valor dos 10 maiores fornecedores"
               }
             },
-            "direction": "Ascending"
+            "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -101,7 +101,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1D"
+                  "Value": "1000000.0D"
                 }
               }
             },
@@ -127,6 +127,13 @@
               "expr": {
                 "Literal": {
                   "Value": "15D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }
@@ -166,7 +173,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1D"
+                  "Value": "1000000.0D"
                 }
               }
             },
@@ -211,7 +218,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Contratos vigentes"
+            "metadata": "Medidas.Valor dos 10 maiores fornecedores"
           }
         }
       ],
@@ -222,6 +229,13 @@
               "expr": {
                 "Literal": {
                   "Value": "9D"
+                }
+              }
+            },
+            "maxMarginFactor": {
+              "expr": {
+                "Literal": {
+                  "Value": "60D"
                 }
               }
             }
@@ -243,7 +257,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quanto falta para vencer?'"
+                  "Value": "'Quem são os maiores fornecedores?'"
                 }
               }
             },
@@ -288,7 +302,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Contratos vigentes por prazo até o fim da vigência'"
+                  "Value": "'10 maiores por valor global vigente'"
                 }
               }
             },

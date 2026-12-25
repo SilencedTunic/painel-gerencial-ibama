@@ -111,6 +111,10 @@ relationship 087ecea8-ac42-53f3-b25f-17d2ba901cf5
 	fromColumn: 'Arrecadação'.competencia
 	toColumn: 'Calendário'.data
 
+relationship bb35a76e-7324-53a9-b1d1-13a4323d04d9
+	fromColumn: 'Arrecadação de outros órgãos'.competencia
+	toColumn: 'Calendário'.data
+
 relationship fabb1896-b77a-5c79-87af-f0d9d50fbe56
 	fromColumn: LAI.competencia
 	toColumn: 'Calendário'.data

@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "multas_v50",
   "position": {
-    "x": 768,
+    "x": 1028,
     "y": 88,
     "z": 50000,
     "height": 21,
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Parte que veio da dívida ativa",
+                    "value": "Arrecadado por R$ 100 lavrados*",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9pt",

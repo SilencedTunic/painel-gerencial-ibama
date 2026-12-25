@@ -3,7 +3,7 @@
   "name": "multas_v56",
   "position": {
     "x": 236,
-    "y": 206,
+    "y": 1160,
     "z": 56000,
     "height": 48,
     "width": 1028,
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Quanto se lavra e quanto entra",
+                    "value": "De onde vem e quando entra",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "13pt",
@@ -32,7 +32,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "O que se paga num ano vem quase todo de autos de anos anteriores: por isso a razão usa cinco anos, e não um",
+                    "value": "Multas arrecadadas (Ibama e FNMA) pela cobrança administrativa e pela dívida ativa",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9pt",

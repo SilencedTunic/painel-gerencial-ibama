@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "sinaflor_v38",
   "position": {
-    "x": 1066,
+    "x": 868,
     "y": 12,
     "z": 38000,
     "height": 52,
@@ -23,12 +23,13 @@
                       "Entity": "Sinaflor"
                     }
                   },
-                  "Property": "emissor_ibama"
+                  "Property": "tipo_atividade"
                 }
               },
-              "queryRef": "Sinaflor.emissor_ibama",
-              "nativeQueryRef": "emissor_ibama",
-              "displayName": "Emitida pelo Ibama"
+              "queryRef": "Sinaflor.tipo_atividade",
+              "nativeQueryRef": "tipo_atividade",
+              "displayName": "Tipo de atividade",
+              "active": true
             }
           ]
         }
@@ -61,7 +62,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Emitida pelo Ibama'"
+                  "Value": "'Tipo de atividade'"
                 }
               }
             },
@@ -76,7 +77,7 @@
                 }
               }
             },
-            "fontSize": {
+            "textSize": {
               "expr": {
                 "Literal": {
                   "Value": "8D"
@@ -107,7 +108,7 @@
                 }
               }
             },
-            "fontSize": {
+            "textSize": {
               "expr": {
                 "Literal": {
                   "Value": "9D"

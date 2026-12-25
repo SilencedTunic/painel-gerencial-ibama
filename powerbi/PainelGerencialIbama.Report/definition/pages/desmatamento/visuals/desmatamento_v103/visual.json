@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "desmatamento_v103",
   "position": {
-    "x": 756,
-    "y": 4546,
+    "x": 236,
+    "y": 4982,
     "z": 103000,
-    "height": 424,
+    "height": 260,
     "width": 508,
     "tabOrder": 103000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Autos"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "tipo_infracao"
+                  "Property": "ano"
                 }
               },
-              "queryRef": "Autos.tipo_infracao",
-              "nativeQueryRef": "tipo_infracao"
+              "queryRef": "Calendário.ano",
+              "nativeQueryRef": "ano",
+              "active": true
             }
           ]
         },
@@ -41,11 +42,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Multas aplicadas no ano"
+                  "Property": "Multas em Flora (mês)"
                 }
               },
-              "queryRef": "Medidas.Multas aplicadas no ano",
-              "nativeQueryRef": "Multas aplicadas no ano"
+              "queryRef": "Medidas.Multas em Flora (mês)",
+              "nativeQueryRef": "Multas em Flora (mês)"
             }
           ]
         }
@@ -54,19 +55,18 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Medidas"
+                    "Entity": "Calendário"
                   }
                 },
-                "Property": "Multas aplicadas no ano"
+                "Property": "ano"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -76,7 +76,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -101,32 +101,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000.0D"
-                }
-              }
-            },
-            "enableBackground": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "backgroundColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "backgroundTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
+                  "Value": "1000000000.0D"
                 }
               }
             },
@@ -173,7 +148,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000.0D"
+                  "Value": "1000000000.0D"
                 }
               }
             },
@@ -218,7 +193,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Multas aplicadas no ano"
+            "metadata": "Medidas.Multas em Flora (mês)"
           }
         }
       ],
@@ -232,10 +207,10 @@
                 }
               }
             },
-            "maxMarginFactor": {
+            "axisType": {
               "expr": {
                 "Literal": {
-                  "Value": "50D"
+                  "Value": "'Categorical'"
                 }
               }
             }
@@ -257,7 +232,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quanto se multa em cada tipo?'"
+                  "Value": "'Quanto se multa em Flora?'"
                 }
               }
             },
@@ -302,7 +277,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Multas aplicadas no ano, em R$ milhões'"
+                  "Value": "'Multas aplicadas por ano, em R$ bilhões, em valores da época'"
                 }
               }
             },

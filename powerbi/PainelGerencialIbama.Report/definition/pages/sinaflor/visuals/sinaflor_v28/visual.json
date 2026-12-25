@@ -28,7 +28,8 @@
               },
               "queryRef": "Calendário.mes_nome",
               "nativeQueryRef": "mes_nome",
-              "displayName": "Mês"
+              "displayName": "Mês",
+              "active": true
             }
           ]
         }
@@ -76,7 +77,7 @@
                 }
               }
             },
-            "fontSize": {
+            "textSize": {
               "expr": {
                 "Literal": {
                   "Value": "8D"
@@ -107,7 +108,7 @@
                 }
               }
             },
-            "fontSize": {
+            "textSize": {
               "expr": {
                 "Literal": {
                   "Value": "9D"

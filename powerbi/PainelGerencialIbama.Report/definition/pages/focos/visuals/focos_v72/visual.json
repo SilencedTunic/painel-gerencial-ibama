@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "focos_v72",
   "position": {
-    "x": 756,
+    "x": 236,
     "y": 926,
     "z": 72000,
     "height": 310,
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Calendário.mes_nome",
-              "nativeQueryRef": "mes_nome"
+              "nativeQueryRef": "mes_nome",
+              "active": true
             }
           ]
         },
@@ -41,11 +42,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Brigadistas: ano de referência"
+                  "Property": "Focos: ano de referência"
                 }
               },
-              "queryRef": "Medidas.Brigadistas: ano de referência",
-              "nativeQueryRef": "Brigadistas: ano de referência",
+              "queryRef": "Medidas.Focos: ano de referência",
+              "nativeQueryRef": "Focos: ano de referência",
               "displayName": "Este ano"
             },
             {
@@ -56,11 +57,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Brigadistas: média dos 5 anos anteriores"
+                  "Property": "Focos: média dos 5 anos anteriores"
                 }
               },
-              "queryRef": "Medidas.Brigadistas: média dos 5 anos anteriores",
-              "nativeQueryRef": "Brigadistas: média dos 5 anos anteriores",
+              "queryRef": "Medidas.Focos: média dos 5 anos anteriores",
+              "nativeQueryRef": "Focos: média dos 5 anos anteriores",
               "displayName": "Média dos 5 anteriores"
             }
           ]
@@ -81,8 +82,7 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -186,7 +186,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#16316F'"
+                      "Value": "'#1DA838'"
                     }
                   }
                 }
@@ -194,7 +194,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Brigadistas: ano de referência"
+            "metadata": "Medidas.Focos: ano de referência"
           }
         },
         {
@@ -212,7 +212,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Brigadistas: média dos 5 anos anteriores"
+            "metadata": "Medidas.Focos: média dos 5 anos anteriores"
           }
         }
       ],
@@ -266,7 +266,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Brigadistas: média dos 5 anos anteriores"
+            "metadata": "Medidas.Focos: média dos 5 anos anteriores"
           }
         }
       ]
@@ -285,7 +285,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'E a brigada?'"
+                  "Value": "'O fogo deste ano segue o padrão?'"
                 }
               }
             },
@@ -330,7 +330,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Brigadistas em campo em cada mês, contra a mesma média'"
+                  "Value": "'Focos em cada mês, contra a média do mesmo mês nos cinco anos anteriores'"
                 }
               }
             },

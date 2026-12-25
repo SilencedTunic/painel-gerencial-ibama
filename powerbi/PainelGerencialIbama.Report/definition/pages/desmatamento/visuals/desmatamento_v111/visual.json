@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "desmatamento_v111",
   "position": {
-    "x": 756,
-    "y": 5866,
+    "x": 236,
+    "y": 6180,
     "z": 111000,
-    "height": 302,
-    "width": 508,
+    "height": 260,
+    "width": 1028,
     "tabOrder": 111000
   },
   "visual": {
@@ -20,14 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Calendário"
+                      "Entity": "UF"
                     }
                   },
-                  "Property": "ano"
+                  "Property": "uf"
                 }
               },
-              "queryRef": "Calendário.ano",
-              "nativeQueryRef": "ano"
+              "queryRef": "UF.uf",
+              "nativeQueryRef": "uf",
+              "active": true
             }
           ]
         },
@@ -41,11 +42,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "% dos embargos com área"
+                  "Property": "Embargos por UF"
                 }
               },
-              "queryRef": "Medidas.% dos embargos com área",
-              "nativeQueryRef": "% dos embargos com área"
+              "queryRef": "Medidas.Embargos por UF",
+              "nativeQueryRef": "Embargos por UF"
             }
           ]
         }
@@ -54,19 +55,18 @@
         "sort": [
           {
             "field": {
-              "Column": {
+              "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Calendário"
+                    "Entity": "Medidas"
                   }
                 },
-                "Property": "ano"
+                "Property": "Embargos por UF"
               }
             },
-            "direction": "Ascending"
+            "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -76,7 +76,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -102,6 +102,31 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
+                }
+              }
+            },
+            "enableBackground": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "backgroundColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backgroundTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
                 }
               }
             }
@@ -151,20 +176,6 @@
                   "Value": "8D"
                 }
               }
-            },
-            "start": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
-                }
-              }
-            },
-            "end": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
             }
           }
         }
@@ -200,7 +211,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.% dos embargos com área"
+            "metadata": "Medidas.Embargos por UF"
           }
         }
       ],
@@ -211,13 +222,6 @@
               "expr": {
                 "Literal": {
                   "Value": "9D"
-                }
-              }
-            },
-            "axisType": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Categorical'"
                 }
               }
             }
@@ -239,7 +243,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Em quantos termos a área é conhecida?'"
+                  "Value": "'Em que UF se embarga?'"
                 }
               }
             },
@@ -284,7 +288,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Abaixo de 100%, a área embargada real é maior que a mostrada'"
+                  "Value": "'Embargos do ano por UF'"
                 }
               }
             },

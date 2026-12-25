@@ -5,7 +5,7 @@
     "x": 236,
     "y": 3242,
     "z": 80000,
-    "height": 70,
+    "height": 85,
     "width": 1028,
     "tabOrder": 80000
   },
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Fonte: Portal da Transparência (execução da despesa por mês e orçamento da despesa) e IPCA do Banco Central. Dotação e percentuais são do Ibama inteiro; os valores executados respondem aos filtros de UF e área pela unidade gestora (a Sede paga despesas de todo o país). Sem filtro de ano ou mês, cada indicador usa o mês mais recente da fonte; \"no ano\" soma de janeiro até ele e a variação compara com o mesmo período do ano anterior. O filtro de área aqui só separa Sede e Superintendências: diretorias (Dipro, Dilic etc.) não têm unidade gestora própria e deixam a página vazia.",
+                    "value": "Fonte: Portal da Transparência (execução da despesa por mês e orçamento da despesa) e IPCA do Banco Central. * Dotação atualizada sem a reserva de contingência, que não se executa. Dotação e percentual são do Ibama inteiro (unidade orçamentária 44201) e seguem os filtros de ação e de grupo de despesa; a fonte não separa a dotação por emenda nem a informa por ação antes de 2025. Os valores executados respondem aos filtros de UF e área pela unidade gestora (a Sede paga despesas de todo o país). Sem filtro de ano ou mês, cada indicador usa o mês mais recente da fonte; \"no ano\" soma de janeiro até ele, com o mês em curso ainda parcial, e a variação compara só os meses já encerrados com os mesmos meses do ano anterior. O filtro de área aqui só separa Sede e Superintendências: diretorias (Dipro, Dilic etc.) não têm unidade gestora própria e deixam a página vazia.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "8pt",

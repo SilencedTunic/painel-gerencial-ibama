@@ -3,14 +3,14 @@
   "name": "focos_v71",
   "position": {
     "x": 236,
-    "y": 926,
+    "y": 654,
     "z": 71000,
-    "height": 310,
-    "width": 508,
+    "height": 260,
+    "width": 1028,
     "tabOrder": 71000
   },
   "visual": {
-    "visualType": "lineChart",
+    "visualType": "columnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -23,11 +23,12 @@
                       "Entity": "Calendário"
                     }
                   },
-                  "Property": "mes_nome"
+                  "Property": "mes_ref"
                 }
               },
-              "queryRef": "Calendário.mes_nome",
-              "nativeQueryRef": "mes_nome"
+              "queryRef": "Calendário.mes_ref",
+              "nativeQueryRef": "mes_ref",
+              "active": true
             }
           ]
         },
@@ -41,27 +42,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Focos: ano de referência"
+                  "Property": "Brigadistas em campo (mês)"
                 }
               },
-              "queryRef": "Medidas.Focos: ano de referência",
-              "nativeQueryRef": "Focos: ano de referência",
-              "displayName": "Este ano"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Focos: média dos 5 anos anteriores"
-                }
-              },
-              "queryRef": "Medidas.Focos: média dos 5 anos anteriores",
-              "nativeQueryRef": "Focos: média dos 5 anos anteriores",
-              "displayName": "Média dos 5 anteriores"
+              "queryRef": "Medidas.Brigadistas em campo (mês)",
+              "nativeQueryRef": "Brigadistas em campo (mês)",
+              "displayName": "Brigadistas em campo"
             }
           ]
         }
@@ -76,13 +62,12 @@
                     "Entity": "Calendário"
                   }
                 },
-                "Property": "mes_nome"
+                "Property": "mes_ref"
               }
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -130,7 +115,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -145,13 +130,6 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
                 }
               }
             }
@@ -186,15 +164,12 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1DA838'"
+                      "Value": "'#16316F'"
                     }
                   }
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "Medidas.Focos: ano de referência"
           }
         },
         {
@@ -204,7 +179,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#595959'"
+                      "Value": "'#16316F'"
                     }
                   }
                 }
@@ -212,7 +187,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Focos: média dos 5 anos anteriores"
+            "metadata": "Medidas.Brigadistas em campo (mês)"
           }
         }
       ],
@@ -226,47 +201,6 @@
                 }
               }
             }
-          }
-        }
-      ],
-      "lineStyles": [
-        {
-          "properties": {
-            "strokeWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "2D"
-                }
-              }
-            },
-            "showMarker": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        },
-        {
-          "properties": {
-            "strokeWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "2D"
-                }
-              }
-            },
-            "lineStyle": {
-              "expr": {
-                "Literal": {
-                  "Value": "'dashed'"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Focos: média dos 5 anos anteriores"
           }
         }
       ]
@@ -285,7 +219,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'O fogo deste ano segue o padrão?'"
+                  "Value": "'E a brigada, está em campo nos mesmos meses?'"
                 }
               }
             },
@@ -330,7 +264,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Focos em cada mês, contra a média do mesmo mês nos cinco anos anteriores'"
+                  "Value": "'Brigadistas do Ibama com contrato ativo em cada mês, desde 2013; não muda com o bioma'"
                 }
               }
             },

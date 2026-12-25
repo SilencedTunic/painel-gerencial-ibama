@@ -84,3 +84,10 @@ def test_ano_sem_marcacao_de_urgencia_nem_data_de_emissao(tmp_path):
     resumo, _ = viagens.processar(tmp_path / "w.zip", 2026, {})
     assert {l["urgente"] for l in resumo} == {"Sem informação"}
     assert "Sem data de emissão" in {l["antecedencia_passagem"] for l in resumo}
+
+
+def test_viagem_marcada_para_depois_da_coleta_fica_fora(tmp_path):
+    from datetime import date
+    montar_zip(tmp_path / "v.zip")
+    resumo, _ = viagens.processar(tmp_path / "v.zip", 2026, {}, date(2026, 3, 31))
+    assert sum(l["viagens"] for l in resumo) == 1   # a de abril ainda não aconteceu

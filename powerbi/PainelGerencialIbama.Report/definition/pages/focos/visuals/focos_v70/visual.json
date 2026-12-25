@@ -3,7 +3,7 @@
   "name": "focos_v70",
   "position": {
     "x": 236,
-    "y": 654,
+    "y": 382,
     "z": 70000,
     "height": 260,
     "width": 1028,
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Calendário.mes_ref",
-              "nativeQueryRef": "mes_ref"
+              "nativeQueryRef": "mes_ref",
+              "active": true
             }
           ]
         },
@@ -41,12 +42,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Brigadistas em campo (mês)"
+                  "Property": "Focos (mês, desde 2013)"
                 }
               },
-              "queryRef": "Medidas.Brigadistas em campo (mês)",
-              "nativeQueryRef": "Brigadistas em campo (mês)",
-              "displayName": "Brigadistas em campo"
+              "queryRef": "Medidas.Focos (mês, desde 2013)",
+              "nativeQueryRef": "Focos (mês, desde 2013)",
+              "displayName": "Focos no mês"
             }
           ]
         }
@@ -66,8 +67,7 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -164,7 +164,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#16316F'"
+                      "Value": "'#1DA838'"
                     }
                   }
                 }
@@ -179,7 +179,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#16316F'"
+                      "Value": "'#1DA838'"
                     }
                   }
                 }
@@ -187,7 +187,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Brigadistas em campo (mês)"
+            "metadata": "Medidas.Focos (mês, desde 2013)"
           }
         }
       ],
@@ -219,7 +219,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'E a brigada, está em campo nos mesmos meses?'"
+                  "Value": "'Quando o fogo chega?'"
                 }
               }
             },
@@ -264,7 +264,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Brigadistas do Ibama com contrato ativo em cada mês, desde 2013'"
+                  "Value": "'Focos de calor por mês, Brasil, desde 2013'"
                 }
               }
             },

@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "sinaflor_v66",
   "position": {
-    "x": 756,
-    "y": 540,
+    "x": 236,
+    "y": 862,
     "z": 66000,
-    "height": 310,
+    "height": 680,
     "width": 508,
     "tabOrder": 66000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "shapeMap",
     "query": {
       "queryState": {
         "Category": {
@@ -20,18 +20,18 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Calendário"
+                      "Entity": "UF"
                     }
                   },
-                  "Property": "ano"
+                  "Property": "uf"
                 }
               },
-              "queryRef": "Calendário.ano",
-              "nativeQueryRef": "ano"
+              "queryRef": "UF.uf",
+              "nativeQueryRef": "uf"
             }
           ]
         },
-        "Y": {
+        "Value": {
           "projections": [
             {
               "field": {
@@ -41,12 +41,31 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Área autorizada (mês)"
+                  "Property": "Autorizações no ano"
                 }
               },
-              "queryRef": "Medidas.Área autorizada (mês)",
-              "nativeQueryRef": "Área autorizada (mês)",
-              "displayName": "Supressão e uso alternativo"
+              "queryRef": "Medidas.Autorizações no ano",
+              "nativeQueryRef": "Autorizações no ano",
+              "displayName": "Autorizações"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Área autorizada no ano"
+                }
+              },
+              "queryRef": "Medidas.Área autorizada no ano",
+              "nativeQueryRef": "Área autorizada no ano",
+              "displayName": "Área autorizada (ha)"
             },
             {
               "field": {
@@ -56,129 +75,52 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Área de manejo (mês)"
+                  "Property": "Área de manejo no ano"
                 }
               },
-              "queryRef": "Medidas.Área de manejo (mês)",
-              "nativeQueryRef": "Área de manejo (mês)",
-              "displayName": "Manejo (PMFS/POA)"
+              "queryRef": "Medidas.Área de manejo no ano",
+              "nativeQueryRef": "Área de manejo no ano",
+              "displayName": "Área de manejo (ha)"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Calendário"
-                  }
-                },
-                "Property": "ano"
-              }
-            },
-            "direction": "Ascending"
-          }
-        ],
-        "isDefaultSort": false
       }
     },
     "objects": {
-      "labels": [
+      "shape": [
         {
           "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
+            "map": {
+              "geoJson": {
+                "type": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#595959'"
+                      "Value": "'packaged'"
+                    }
+                  }
+                },
+                "name": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'brasil_uf.json'"
+                    }
+                  }
+                },
+                "content": {
+                  "expr": {
+                    "ResourcePackageItem": {
+                      "PackageName": "RegisteredResources",
+                      "PackageType": 1,
+                      "ItemName": "brasil_uf.json"
                     }
                   }
                 }
               }
             },
-            "fontSize": {
+            "projectionEnum": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1000.0D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "legend": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "position": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Top'"
-                }
-              }
-            },
-            "showTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "valueAxis": [
-        {
-          "properties": {
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1000.0D"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "8D"
+                  "Value": "'mercator'"
                 }
               }
             }
@@ -192,8 +134,42 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#1DA838'"
+                    "FillRule": {
+                      "Input": {
+                        "Measure": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Medidas"
+                            }
+                          },
+                          "Property": "Autorizações no ano"
+                        }
+                      },
+                      "FillRule": {
+                        "linearGradient2": {
+                          "min": {
+                            "color": {
+                              "Literal": {
+                                "Value": "'#DDF3E1'"
+                              }
+                            }
+                          },
+                          "max": {
+                            "color": {
+                              "Literal": {
+                                "Value": "'#0B6B20'"
+                              }
+                            }
+                          },
+                          "nullColoringStrategy": {
+                            "strategy": {
+                              "Literal": {
+                                "Value": "'noColor'"
+                              }
+                            }
+                          }
+                        }
+                      }
                     }
                   }
                 }
@@ -201,42 +177,92 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Área autorizada (mês)"
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ]
           }
-        },
+        }
+      ],
+      "defaultColors": [
         {
           "properties": {
-            "fill": {
+            "defaultShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "defaultColor": {
               "solid": {
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#16316F'"
+                      "Value": "'#ECEEF2'"
                     }
                   }
                 }
               }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Área de manejo (mês)"
-          }
-        }
-      ],
-      "categoryAxis": [
-        {
-          "properties": {
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
+            },
+            "borderColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#A6AEBD'"
+                    }
+                  }
                 }
               }
             },
-            "axisType": {
+            "borderThickness": {
               "expr": {
                 "Literal": {
-                  "Value": "'Categorical'"
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "zoom": [
+        {
+          "properties": {
+            "autoZoom": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "selectionZoom": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "manualZoom": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -258,7 +284,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quanto se autoriza suprimir?'"
+                  "Value": "'Onde se autoriza?'"
                 }
               }
             },
@@ -303,7 +329,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Hectares por ano; manejo é área explorada sob plano, não desmatada'"
+                  "Value": "'Autorizações do ano pela UF do empreendimento'"
                 }
               }
             },

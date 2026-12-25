@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Pessoas.funcao",
-              "nativeQueryRef": "funcao"
+              "nativeQueryRef": "funcao",
+              "active": true
             }
           ]
         },
@@ -65,8 +66,7 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {

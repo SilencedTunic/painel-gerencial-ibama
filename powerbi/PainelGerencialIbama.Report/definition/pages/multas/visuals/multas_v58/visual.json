@@ -3,14 +3,14 @@
   "name": "multas_v58",
   "position": {
     "x": 236,
-    "y": 538,
+    "y": 1542,
     "z": 58000,
-    "height": 260,
+    "height": 310,
     "width": 1028,
     "tabOrder": 58000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "columnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -23,11 +23,12 @@
                       "Entity": "Calendário"
                     }
                   },
-                  "Property": "ano"
+                  "Property": "mes_ref"
                 }
               },
-              "queryRef": "Calendário.ano",
-              "nativeQueryRef": "ano"
+              "queryRef": "Calendário.mes_ref",
+              "nativeQueryRef": "mes_ref",
+              "active": true
             }
           ]
         },
@@ -41,12 +42,27 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Multas arrecadadas (por ano)"
+                  "Property": "Cobrança administrativa (mês, desde 2016)"
                 }
               },
-              "queryRef": "Medidas.Multas arrecadadas (por ano)",
-              "nativeQueryRef": "Multas arrecadadas (por ano)",
-              "displayName": "Multas arrecadadas"
+              "queryRef": "Medidas.Cobrança administrativa (mês, desde 2016)",
+              "nativeQueryRef": "Cobrança administrativa (mês, desde 2016)",
+              "displayName": "Cobrança administrativa"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Dívida ativa (mês, desde 2016)"
+                }
+              },
+              "queryRef": "Medidas.Dívida ativa (mês, desde 2016)",
+              "nativeQueryRef": "Dívida ativa (mês, desde 2016)",
+              "displayName": "Dívida ativa"
             }
           ]
         }
@@ -61,13 +77,12 @@
                     "Entity": "Calendário"
                   }
                 },
-                "Property": "ano"
+                "Property": "mes_ref"
               }
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -77,7 +92,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -106,31 +121,6 @@
                 }
               }
             },
-            "enableBackground": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "backgroundColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "backgroundTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
-                }
-              }
-            },
             "labelPrecision": {
               "expr": {
                 "Literal": {
@@ -147,7 +137,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -162,6 +152,13 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
                 }
               }
             }
@@ -202,6 +199,9 @@
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "Medidas.Cobrança administrativa (mês, desde 2016)"
           }
         },
         {
@@ -211,7 +211,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1DA838'"
+                      "Value": "'#16316F'"
                     }
                   }
                 }
@@ -219,7 +219,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Multas arrecadadas (por ano)"
+            "metadata": "Medidas.Dívida ativa (mês, desde 2016)"
           }
         }
       ],
@@ -230,13 +230,6 @@
               "expr": {
                 "Literal": {
                   "Value": "9D"
-                }
-              }
-            },
-            "axisType": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Categorical'"
                 }
               }
             }
@@ -258,7 +251,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quanto se arrecada em multas?'"
+                  "Value": "'Quando entra?'"
                 }
               }
             },
@@ -303,7 +296,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'R$ milhões por ano, de autos lavrados em qualquer ano, em valores da época. Atenção: a escala não é a do gráfico de cima'"
+                  "Value": "'R$ milhões por mês do lançamento, desde 2016 (antes, o Portal lança o ano inteiro em dezembro)'"
                 }
               }
             },

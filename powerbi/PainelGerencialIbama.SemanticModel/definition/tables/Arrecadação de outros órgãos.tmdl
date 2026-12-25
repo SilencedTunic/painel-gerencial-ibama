@@ -1,0 +1,110 @@
+table 'Arrecadação de outros órgãos'
+	lineageTag: 310017dc-23e1-5bdc-96ee-ba25b14a2635
+
+	column mes
+		dataType: string
+		lineageTag: f7401aef-e226-50e6-bfd9-847b57d0ed16
+		summarizeBy: none
+		sourceColumn: mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 50ec3d78-2c9f-54ad-9782-3902283aaa08
+		summarizeBy: none
+		sourceColumn: ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column orgao
+		dataType: string
+		lineageTag: 11557ef1-5c82-56b1-87fe-5529cd707856
+		summarizeBy: none
+		sourceColumn: orgao
+
+		annotation SummarizationSetBy = Automatic
+
+	column detalhamento
+		dataType: string
+		lineageTag: f72892ca-a63a-551e-9dff-8043d69ed62c
+		summarizeBy: none
+		sourceColumn: detalhamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column grupo
+		dataType: string
+		lineageTag: 7dd51da2-3d0a-5120-b5fa-ae1268aa4d53
+		summarizeBy: none
+		sourceColumn: grupo
+
+		annotation SummarizationSetBy = Automatic
+
+	column parcela
+		dataType: string
+		lineageTag: 8f0abf35-e117-5408-aa63-07204350b76e
+		summarizeBy: none
+		sourceColumn: parcela
+
+		annotation SummarizationSetBy = Automatic
+
+	column previsto
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 94f6dd78-9012-5e71-a4fa-dba82befe6e9
+		summarizeBy: sum
+		sourceColumn: previsto
+
+		annotation SummarizationSetBy = Automatic
+
+	column lancado
+		dataType: double
+		formatString: #,0.00
+		lineageTag: be9e50c6-66c2-53ac-9117-bf11d8cbe6bc
+		summarizeBy: sum
+		sourceColumn: lancado
+
+		annotation SummarizationSetBy = Automatic
+
+	column realizado
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 8ad842c5-c44e-57b3-b56d-6bc0152ba692
+		summarizeBy: sum
+		sourceColumn: realizado
+
+		annotation SummarizationSetBy = Automatic
+
+	column ipca_fator
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 241b6d77-eac0-5fee-831e-5d9c11ae2cc3
+		summarizeBy: sum
+		sourceColumn: ipca_fator
+
+		annotation SummarizationSetBy = Automatic
+
+	column competencia
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: cf192c6c-56d1-551d-89b5-635de4c25f4d
+		summarizeBy: none
+		sourceColumn: competencia
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Arrecadação de outros órgãos' = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://raw.githubusercontent.com/SilencedTunic/painel-gerencial-ibama/dados/receitas/arrecadacao_outros_orgaos.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    SemVazio = Table.TransformColumns(Cabecalho, List.Transform(Table.ColumnNames(Cabecalho), (c) => {c, each if _ = "" then null else _})),
+				    Tipos = Table.TransformColumnTypes(SemVazio, {{"mes", type text}, {"ano", Int64.Type}, {"orgao", type text}, {"detalhamento", type text}, {"grupo", type text}, {"parcela", type text}, {"previsto", type number}, {"lancado", type number}, {"realizado", type number}, {"ipca_fator", type number}}, "en-US"),
+				    D0 = Table.AddColumn(Tipos, "competencia", each if [mes] = null then null else #date(Number.From(Text.Start([mes], 4)), Number.From(Text.End([mes], 2)), 1), type date)
+				in
+				    D0
+
+	annotation PBI_ResultType = Table

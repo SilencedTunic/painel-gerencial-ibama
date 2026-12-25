@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "focos_v83",
   "position": {
-    "x": 756,
+    "x": 236,
     "y": 4248,
     "z": 83000,
     "height": 324,
@@ -10,7 +10,7 @@
     "tabOrder": 83000
   },
   "visual": {
-    "visualType": "lineChart",
+    "visualType": "clusteredBarChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Calendário"
+                      "Entity": "Bioma"
                     }
                   },
-                  "Property": "mes_nome"
+                  "Property": "bioma"
                 }
               },
-              "queryRef": "Calendário.mes_nome",
-              "nativeQueryRef": "mes_nome"
+              "queryRef": "Bioma.bioma",
+              "nativeQueryRef": "bioma",
+              "active": true
             }
           ]
         },
@@ -41,27 +42,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Focos acumulados (ano de referência)"
+                  "Property": "Focos no ano"
                 }
               },
-              "queryRef": "Medidas.Focos acumulados (ano de referência)",
-              "nativeQueryRef": "Focos acumulados (ano de referência)",
-              "displayName": "Este ano"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Focos acumulados (ano anterior)"
-                }
-              },
-              "queryRef": "Medidas.Focos acumulados (ano anterior)",
-              "nativeQueryRef": "Focos acumulados (ano anterior)",
-              "displayName": "Ano anterior"
+              "queryRef": "Medidas.Focos no ano",
+              "nativeQueryRef": "Focos no ano"
             }
           ]
         }
@@ -70,19 +55,18 @@
         "sort": [
           {
             "field": {
-              "Column": {
+              "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Calendário"
+                    "Entity": "Medidas"
                   }
                 },
-                "Property": "mes_nome"
+                "Property": "Focos no ano"
               }
             },
-            "direction": "Ascending"
+            "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -92,7 +76,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -120,6 +104,31 @@
                   "Value": "1D"
                 }
               }
+            },
+            "enableBackground": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "backgroundColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backgroundTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
+                }
+              }
             }
           }
         }
@@ -130,7 +139,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -145,13 +154,6 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
                 }
               }
             }
@@ -192,9 +194,6 @@
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "Medidas.Focos acumulados (ano de referência)"
           }
         },
         {
@@ -204,7 +203,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#595959'"
+                      "Value": "'#1DA838'"
                     }
                   }
                 }
@@ -212,7 +211,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Focos acumulados (ano anterior)"
+            "metadata": "Medidas.Focos no ano"
           }
         }
       ],
@@ -225,24 +224,11 @@
                   "Value": "9D"
                 }
               }
-            }
-          }
-        }
-      ],
-      "lineStyles": [
-        {
-          "properties": {
-            "strokeWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "2D"
-                }
-              }
             },
-            "showMarker": {
+            "maxMarginFactor": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "50D"
                 }
               }
             }
@@ -264,7 +250,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'O ano está acima do anterior?'"
+                  "Value": "'Em que bioma, neste ano?'"
                 }
               }
             },
@@ -309,7 +295,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Focos acumulados de janeiro a cada mês'"
+                  "Value": "'Focos do ano por bioma'"
                 }
               }
             },

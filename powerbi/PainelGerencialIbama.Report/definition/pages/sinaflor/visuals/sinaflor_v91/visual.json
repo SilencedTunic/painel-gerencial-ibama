@@ -3,36 +3,48 @@
   "name": "sinaflor_v91",
   "position": {
     "x": 236,
-    "y": 2158,
+    "y": 2480,
     "z": 91000,
-    "height": 310,
+    "height": 744,
     "width": 1028,
     "tabOrder": 91000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "tableEx",
     "query": {
       "queryState": {
-        "Category": {
+        "Values": {
           "projections": [
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Calendário"
+                      "Entity": "Sinaflor"
                     }
                   },
-                  "Property": "ano"
+                  "Property": "orgao_emissor"
                 }
               },
-              "queryRef": "Calendário.ano",
-              "nativeQueryRef": "ano"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
+              "queryRef": "Sinaflor.orgao_emissor",
+              "nativeQueryRef": "orgao_emissor",
+              "displayName": "Superintendência"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sinaflor"
+                    }
+                  },
+                  "Property": "tipo_atividade"
+                }
+              },
+              "queryRef": "Sinaflor.tipo_atividade",
+              "nativeQueryRef": "tipo_atividade",
+              "displayName": "Tipo de atividade"
+            },
             {
               "field": {
                 "Measure": {
@@ -45,7 +57,23 @@
                 }
               },
               "queryRef": "Medidas.Autorizações do Ibama (mês)",
-              "nativeQueryRef": "Autorizações do Ibama (mês)"
+              "nativeQueryRef": "Autorizações do Ibama (mês)",
+              "displayName": "Autorizações"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Área autorizada pelo Ibama (mês)"
+                }
+              },
+              "queryRef": "Medidas.Área autorizada pelo Ibama (mês)",
+              "nativeQueryRef": "Área autorizada pelo Ibama (mês)",
+              "displayName": "Hectares"
             }
           ]
         }
@@ -54,158 +82,89 @@
         "sort": [
           {
             "field": {
-              "Column": {
+              "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Calendário"
+                    "Entity": "Medidas"
                   }
                 },
-                "Property": "ano"
+                "Property": "Autorizações do Ibama (mês)"
               }
             },
-            "direction": "Ascending"
+            "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
-      "labels": [
+      "values": [
         {
           "properties": {
-            "show": {
+            "wordWrap": {
               "expr": {
                 "Literal": {
                   "Value": "true"
                 }
               }
             },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#595959'"
-                    }
-                  }
-                }
-              }
-            },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "9D"
                 }
               }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            },
-            "enableBackground": {
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "wordWrap": {
               "expr": {
                 "Literal": {
                   "Value": "true"
                 }
               }
-            },
-            "backgroundColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "backgroundTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
-                }
-              }
             }
           }
         }
       ],
-      "legend": [
+      "columnWidth": [
         {
           "properties": {
-            "show": {
+            "value": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "position": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Top'"
-                }
-              }
-            },
-            "showTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
+                  "Value": "420D"
                 }
               }
             }
-          }
-        }
-      ],
-      "valueAxis": [
-        {
-          "properties": {
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "8D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1DA838'"
-                    }
-                  }
-                }
-              }
-            }
+          },
+          "selector": {
+            "metadata": "Sinaflor.orgao_emissor"
           }
         },
         {
           "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1DA838'"
-                    }
-                  }
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "300D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sinaflor.tipo_atividade"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "120D"
                 }
               }
             }
@@ -213,25 +172,19 @@
           "selector": {
             "metadata": "Medidas.Autorizações do Ibama (mês)"
           }
-        }
-      ],
-      "categoryAxis": [
+        },
         {
           "properties": {
-            "fontSize": {
+            "value": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
-                }
-              }
-            },
-            "axisType": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Categorical'"
+                  "Value": "140D"
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "Medidas.Área autorizada pelo Ibama (mês)"
           }
         }
       ]
@@ -250,7 +203,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quanto o Ibama emite?'"
+                  "Value": "'Emitido pelo Ibama'"
                 }
               }
             },
@@ -295,7 +248,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Autorizações emitidas por Superintendências do Ibama'"
+                  "Value": "'No período filtrado (sem filtro, desde 2013)'"
                 }
               }
             },

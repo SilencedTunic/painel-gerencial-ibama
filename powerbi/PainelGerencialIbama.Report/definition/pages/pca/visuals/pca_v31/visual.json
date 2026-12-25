@@ -23,12 +23,13 @@
                       "Entity": "Área"
                     }
                   },
-                  "Property": "tipo_area"
+                  "Property": "area_sigla"
                 }
               },
-              "queryRef": "Área.tipo_area",
-              "nativeQueryRef": "tipo_area",
-              "displayName": "Tipo de unidade"
+              "queryRef": "Área.area_sigla",
+              "nativeQueryRef": "area_sigla",
+              "displayName": "Área",
+              "active": true
             }
           ]
         }
@@ -61,7 +62,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tipo de unidade'"
+                  "Value": "'Área'"
                 }
               }
             },
@@ -76,7 +77,7 @@
                 }
               }
             },
-            "fontSize": {
+            "textSize": {
               "expr": {
                 "Literal": {
                   "Value": "8D"
@@ -107,7 +108,7 @@
                 }
               }
             },
-            "fontSize": {
+            "textSize": {
               "expr": {
                 "Literal": {
                   "Value": "9D"
@@ -227,7 +228,7 @@
       ]
     },
     "syncGroup": {
-      "groupName": "global_tipo_area",
+      "groupName": "global_area_sigla",
       "fieldChanges": true,
       "filterChanges": true
     },

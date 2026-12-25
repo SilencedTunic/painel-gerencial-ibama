@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "desmatamento_v108",
   "position": {
-    "x": 236,
+    "x": 756,
     "y": 5594,
     "z": 108000,
     "height": 260,
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Calendário.ano",
-              "nativeQueryRef": "ano"
+              "nativeQueryRef": "ano",
+              "active": true
             }
           ]
         },
@@ -41,11 +42,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Embargos (mês)"
+                  "Property": "Área embargada (mês)"
                 }
               },
-              "queryRef": "Medidas.Embargos (mês)",
-              "nativeQueryRef": "Embargos (mês)"
+              "queryRef": "Medidas.Área embargada (mês)",
+              "nativeQueryRef": "Área embargada (mês)"
             }
           ]
         }
@@ -65,8 +66,7 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -186,7 +186,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Embargos (mês)"
+            "metadata": "Medidas.Área embargada (mês)"
           }
         }
       ],
@@ -225,7 +225,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quantos embargos por ano?'"
+                  "Value": "'Que área se embarga?'"
                 }
               }
             },
@@ -270,7 +270,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Termos por ano; anos antigos podem estar subestimados'"
+                  "Value": "'Km² por ano, só dos termos que informam a área'"
                 }
               }
             },

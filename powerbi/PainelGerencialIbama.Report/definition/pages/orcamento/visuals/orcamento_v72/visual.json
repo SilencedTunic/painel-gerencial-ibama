@@ -20,14 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Orçamento anual"
+                      "Entity": "Calendário"
                     }
                   },
                   "Property": "ano"
                 }
               },
-              "queryRef": "Orçamento anual.ano",
-              "nativeQueryRef": "ano"
+              "queryRef": "Calendário.ano",
+              "nativeQueryRef": "ano",
+              "active": true
             }
           ]
         },
@@ -58,7 +59,7 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Orçamento anual"
+                    "Entity": "Calendário"
                   }
                 },
                 "Property": "ano"
@@ -66,8 +67,7 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {

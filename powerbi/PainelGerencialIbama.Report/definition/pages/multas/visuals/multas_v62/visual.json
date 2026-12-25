@@ -3,50 +3,32 @@
   "name": "multas_v62",
   "position": {
     "x": 236,
-    "y": 1542,
+    "y": 2254,
     "z": 62000,
-    "height": 310,
+    "height": 250,
     "width": 1028,
     "tabOrder": 62000
   },
   "visual": {
-    "visualType": "columnChart",
+    "visualType": "tableEx",
     "query": {
       "queryState": {
-        "Category": {
+        "Values": {
           "projections": [
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Calendário"
+                      "Entity": "Relatório de Gestão"
                     }
                   },
-                  "Property": "mes_ref"
+                  "Property": "ano"
                 }
               },
-              "queryRef": "Calendário.mes_ref",
-              "nativeQueryRef": "mes_ref"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Cobrança administrativa (mês, desde 2016)"
-                }
-              },
-              "queryRef": "Medidas.Cobrança administrativa (mês, desde 2016)",
-              "nativeQueryRef": "Cobrança administrativa (mês, desde 2016)",
-              "displayName": "Cobrança administrativa"
+              "queryRef": "Relatório de Gestão.ano",
+              "nativeQueryRef": "ano",
+              "displayName": "Ano"
             },
             {
               "field": {
@@ -56,12 +38,87 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Dívida ativa (mês, desde 2016)"
+                  "Property": "RG autos lavrados"
                 }
               },
-              "queryRef": "Medidas.Dívida ativa (mês, desde 2016)",
-              "nativeQueryRef": "Dívida ativa (mês, desde 2016)",
-              "displayName": "Dívida ativa"
+              "queryRef": "Medidas.RG autos lavrados",
+              "nativeQueryRef": "RG autos lavrados",
+              "displayName": "Autos lavrados"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "RG valor lavrado"
+                }
+              },
+              "queryRef": "Medidas.RG valor lavrado",
+              "nativeQueryRef": "RG valor lavrado",
+              "displayName": "Valor lavrado"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "RG pagos no próprio ano"
+                }
+              },
+              "queryRef": "Medidas.RG pagos no próprio ano",
+              "nativeQueryRef": "RG pagos no próprio ano",
+              "displayName": "Pagos no próprio ano"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "RG valor pago no próprio ano"
+                }
+              },
+              "queryRef": "Medidas.RG valor pago no próprio ano",
+              "nativeQueryRef": "RG valor pago no próprio ano",
+              "displayName": "Valor pago no próprio ano"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "RG valor recolhido"
+                }
+              },
+              "queryRef": "Medidas.RG valor recolhido",
+              "nativeQueryRef": "RG valor recolhido",
+              "displayName": "Recolhido no ano, de autos de qualquer ano"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Relatório de Gestão"
+                    }
+                  },
+                  "Property": "fonte"
+                }
+              },
+              "queryRef": "Relatório de Gestão.fonte",
+              "nativeQueryRef": "fonte",
+              "displayName": "Fonte"
             }
           ]
         }
@@ -73,166 +130,161 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Calendário"
+                    "Entity": "Relatório de Gestão"
                   }
                 },
-                "Property": "mes_ref"
+                "Property": "ano"
               }
             },
-            "direction": "Ascending"
+            "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
-      "labels": [
+      "values": [
         {
           "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#595959'"
-                    }
-                  }
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "8D"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1000000.0D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "legend": [
-        {
-          "properties": {
-            "show": {
+            "wordWrap": {
               "expr": {
                 "Literal": {
                   "Value": "true"
                 }
               }
             },
-            "position": {
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "'Top'"
+                  "Value": "9D"
                 }
               }
-            },
-            "showTitle": {
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
               "expr": {
                 "Literal": {
                   "Value": "false"
                 }
               }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
-                }
-              }
             }
           }
         }
       ],
-      "valueAxis": [
+      "columnWidth": [
         {
           "properties": {
-            "labelDisplayUnits": {
+            "value": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000.0D"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "8D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1DA838'"
-                    }
-                  }
+                  "Value": "50D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "Medidas.Cobrança administrativa (mês, desde 2016)"
+            "metadata": "Relatório de Gestão.ano"
           }
         },
         {
           "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#16316F'"
-                    }
-                  }
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "Medidas.Dívida ativa (mês, desde 2016)"
+            "metadata": "Medidas.RG autos lavrados"
           }
-        }
-      ],
-      "categoryAxis": [
+        },
         {
           "properties": {
-            "fontSize": {
+            "value": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "140D"
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "Medidas.RG valor lavrado"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "100D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.RG pagos no próprio ano"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "140D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.RG valor pago no próprio ano"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "180D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.RG valor recolhido"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "270D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Relatório de Gestão.fonte"
           }
         }
       ]
@@ -251,7 +303,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quando entra?'"
+                  "Value": "'O que os Relatórios de Gestão informam'"
                 }
               }
             },
@@ -296,7 +348,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'R$ milhões por mês do lançamento, desde 2016 (antes, o Portal lança o ano inteiro em dezembro)'"
+                  "Value": "'Em branco: não informado. O relatório de 2025 não traz esses números. Não muda com o ano'"
                 }
               }
             },

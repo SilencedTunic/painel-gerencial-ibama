@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "desmatamento_v89",
   "position": {
-    "x": 236,
+    "x": 756,
     "y": 1198,
     "z": 89000,
     "height": 420,
@@ -41,12 +41,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Desmatamento PRODES por UF"
+                  "Property": "Autos de Flora no último ano PRODES"
                 }
               },
-              "queryRef": "Medidas.Desmatamento PRODES por UF",
-              "nativeQueryRef": "Desmatamento PRODES por UF",
-              "displayName": "Km² do PRODES"
+              "queryRef": "Medidas.Autos de Flora no último ano PRODES",
+              "nativeQueryRef": "Autos de Flora no último ano PRODES",
+              "displayName": "Autos de Flora"
             }
           ]
         }
@@ -108,7 +108,7 @@
                               "Entity": "Medidas"
                             }
                           },
-                          "Property": "Desmatamento PRODES por UF"
+                          "Property": "Autos de Flora no último ano PRODES"
                         }
                       },
                       "FillRule": {
@@ -116,14 +116,14 @@
                           "min": {
                             "color": {
                               "Literal": {
-                                "Value": "'#DDF3E1'"
+                                "Value": "'#DDE4F3'"
                               }
                             }
                           },
                           "max": {
                             "color": {
                               "Literal": {
-                                "Value": "'#0B6B20'"
+                                "Value": "'#16316F'"
                               }
                             }
                           },
@@ -250,7 +250,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Onde se desmata?'"
+                  "Value": "'Onde se autua?'"
                 }
               }
             },
@@ -295,7 +295,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Km² do PRODES por UF, no último ano PRODES'"
+                  "Value": "'Autos de Flora por UF, no último ano PRODES'"
                 }
               }
             },

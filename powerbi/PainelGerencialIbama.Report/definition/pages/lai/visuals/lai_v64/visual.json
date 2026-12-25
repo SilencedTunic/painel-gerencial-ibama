@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "lai_v64",
   "position": {
-    "x": 756,
-    "y": 1184,
+    "x": 236,
+    "y": 1844,
     "z": 64000,
-    "height": 310,
-    "width": 508,
+    "height": 346,
+    "width": 1028,
     "tabOrder": 64000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "clusteredBarChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Calendário"
+                      "Entity": "LAI"
                     }
                   },
-                  "Property": "ano"
+                  "Property": "assunto"
                 }
               },
-              "queryRef": "Calendário.ano",
-              "nativeQueryRef": "ano"
+              "queryRef": "LAI.assunto",
+              "nativeQueryRef": "assunto",
+              "active": true
             }
           ]
         },
@@ -41,11 +42,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Tempo médio de resposta (período)"
+                  "Property": "Assuntos LAI (10 maiores)"
                 }
               },
-              "queryRef": "Medidas.Tempo médio de resposta (período)",
-              "nativeQueryRef": "Tempo médio de resposta (período)"
+              "queryRef": "Medidas.Assuntos LAI (10 maiores)",
+              "nativeQueryRef": "Assuntos LAI (10 maiores)"
             }
           ]
         }
@@ -54,19 +55,18 @@
         "sort": [
           {
             "field": {
-              "Column": {
+              "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Calendário"
+                    "Entity": "Medidas"
                   }
                 },
-                "Property": "ano"
+                "Property": "Assuntos LAI (10 maiores)"
               }
             },
-            "direction": "Ascending"
+            "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -188,7 +188,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#8EA0C8'"
+                      "Value": "'#16316F'"
                     }
                   }
                 }
@@ -203,7 +203,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#8EA0C8'"
+                      "Value": "'#16316F'"
                     }
                   }
                 }
@@ -211,7 +211,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Tempo médio de resposta (período)"
+            "metadata": "Medidas.Assuntos LAI (10 maiores)"
           }
         }
       ],
@@ -225,10 +225,10 @@
                 }
               }
             },
-            "axisType": {
+            "maxMarginFactor": {
               "expr": {
                 "Literal": {
-                  "Value": "'Categorical'"
+                  "Value": "40D"
                 }
               }
             }
@@ -250,7 +250,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Em quantos dias?'"
+                  "Value": "'Sobre o que se pergunta?'"
                 }
               }
             },
@@ -295,7 +295,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Dias, em média, do registro à resposta'"
+                  "Value": "'10 assuntos mais frequentes no ano, como o Fala.BR os classifica'"
                 }
               }
             },

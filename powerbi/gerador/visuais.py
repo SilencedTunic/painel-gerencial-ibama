@@ -35,10 +35,32 @@ NAVEGACAO = [
 FAMILIA_DA_PAGINA = {nome: fam for fam, itens in NAVEGACAO for nome, _ in itens}
 ORDEM_PAGINAS = [nome for _, itens in NAVEGACAO for nome, _ in itens]
 
-# filtros globais da coluna lateral (sincronizados em todas as páginas)
+# filtros da coluna lateral, sincronizados entre as páginas que os têm. Cada página mostra só os que mudam o que ela mostra
+# (FILTROS_DA_PAGINA): filtro que não faz nada parece defeito
 FILTROS_GLOBAIS = [("Ano", CALENDARIO, "ano"), ("Mês", CALENDARIO, "mes_nome"), ("Região", "UF", "regiao"),
                    ("UF", "UF", "uf"), ("Tipo de unidade", "Área", "tipo_area"),
                    ("Área", "Área", "area_sigla")]
+
+TODOS = ("ano", "mes_nome", "regiao", "uf", "tipo_area", "area_sigla")
+TEMPO, LOCAL = TODOS[:2], TODOS[2:4]
+FILTROS_DA_PAGINA = {   # página -> (campos, explicação do que falta)
+    "visao": (TODOS, None), "orcamento": (TODOS, None), "pessoas": (TODOS, None), "licitacoes": (TODOS, None),
+    "viagens": (TODOS, None),
+    "arrecadacao": (TEMPO, "Sem UF e área: toda a receita é lançada na unidade Matriz."),
+    "contratos": (TODOS[2:], "Sem período: a página mostra os contratos vigentes hoje."),
+    "pca": (("ano", *TODOS[2:]), None),
+    "estrutura": (TODOS[2:], "Sem período: a página mostra a estrutura de hoje."),
+    "lai": (TEMPO, "Sem UF e área: o pedido é feito ao órgão."),
+    "sinaflor": (TEMPO + LOCAL, "Sem área: quase tudo é emitido por estados e municípios."),
+    "focos": (TEMPO + LOCAL, "Sem área: foco e brigada só têm UF."),
+    "desmatamento": (TEMPO + LOCAL, "Sem área: a origem só informa a UF."),
+    "multas": (("ano",), "Só o ano: a arrecadação não tem UF nem área."),
+    "sobre": ((), None),
+}
+
+PAPEIS_ATIVOS = {"slicer": ["Values"], "scatterChart": ["Category", "X"], "pivotTable": ["Rows", "Columns"],
+                 **dict.fromkeys(("lineChart", "clusteredColumnChart", "clusteredBarChart", "columnChart",
+                                  "hundredPercentStackedColumnChart"), ["Category"])}
 
 SEM_MOLDURA = {"background": [{"properties": {"show": lit(False)}}],
                "border": [{"properties": {"show": lit(False)}}],
@@ -77,6 +99,7 @@ class Pagina:
         self.nome, self.exibicao, self.visuais = nome, exibicao, []
         self.familia = FAMILIA_DA_PAGINA.get(nome)
         self.acento = FAMILIAS[self.familia][0] if self.familia else NAVY
+        self.filtros_pagina = list(filtros_pagina)
         self.y, self.altura, self.altura_minima = Y_CONTEUDO, ALTURA, ALTURA
         self.trilho()
         self.cabecalho(exibicao, subtitulo_medida, filtros_pagina)
@@ -115,11 +138,12 @@ class Pagina:
                           "tabOrder": n * 1000},
              "visual": {"visualType": tipo}}
         if query:
+            for papel in PAPEIS_ATIVOS.get(tipo, ()):   # o Desktop grava isto ao salvar: mesmo padrão, sem diferença
+                query[papel] = [p | {"active": True} for p in query[papel]]
             v["visual"]["query"] = {"queryState": {papel: {"projections": proj} for papel, proj in query.items()}}
             if ordenar:
                 campo, direcao = ordenar
-                v["visual"]["query"]["sortDefinition"] = {"sort": [{"field": campo["field"], "direction": direcao}],
-                                                          "isDefaultSort": False}
+                v["visual"]["query"]["sortDefinition"] = {"sort": [{"field": campo["field"], "direction": direcao}]}
         if objetos:
             if tipo in ("shape", "actionButton"):
                 # formas e botões têm formatação por estado (padrão, passar o mouse, pressionado): sem o seletor
@@ -205,9 +229,13 @@ class Pagina:
                 y += 26
             y += 6
         y += 2
+        campos, falta = FILTROS_DA_PAGINA[self.nome]
+        if not campos and not self.filtros_pagina:   # página de texto: nada a filtrar
+            self.altura_minima = max(ALTURA, y + 14)
+            return
         self.caixa_texto(16, y, 190, 20, [("FILTROS", {"tamanho": 8, "cor": CINZA_ESCURO, "negrito": True})])
         y += 22
-        for rotulo, tabela, campo in FILTROS_GLOBAIS:
+        for rotulo, tabela, campo in (f for f in FILTROS_GLOBAIS if f[2] in campos):
             self.filtro(12, y, 196, 54, tabela, campo, rotulo, sync=f"global_{campo}")
             y += 56
         self.add("actionButton", 12, y + 2, 196, 26, objetos={
@@ -219,7 +247,11 @@ class Pagina:
             "shape": [{"properties": {"tileShape": lit("rectangleRounded"), "rectangleRoundedCurve": lit(6)}}]},
             container={**SEM_MOLDURA, "visualLink": [{"properties": {"show": lit(True),
                                                                       "type": lit("ClearAllSlicers")}}]})
-        self.altura_minima = max(ALTURA, y + 2 + 26 + 14)
+        y += 2 + 26
+        if falta:
+            self.caixa_texto(12, y + 6, 196, 46, [(falta, {"tamanho": 8, "cor": CINZA_ESCURO})])
+            y += 52
+        self.altura_minima = max(ALTURA, y + 14)
 
     def faixa(self, x, y, w, h, c):
         """Retângulo sólido sem contorno (marcador e faixa de família)."""
@@ -247,6 +279,7 @@ class Pagina:
 
     def cabecalho(self, texto: str, subtitulo_medida: str, filtros_pagina):
         filtros_pagina = list(filtros_pagina)
+        cor_subtitulo = subtitulo_medida.replace("Subtítulo", "Cor do subtítulo", 1)   # terracota quando há atraso
         limite = X1 - PASSO_FILTRO * len(filtros_pagina) - 12   # o subtítulo não invade os filtros da página
         if self.familia:   # faixa na cor da família e o nome dela acima do título (a cor nunca vem sozinha)
             self.faixa(X0, 8, 4, 40, self.acento)
@@ -256,10 +289,12 @@ class Pagina:
                                                                                 "negrito": True})])
             self.caixa_texto(X0 + 12, 14, limite - X0 - 12, 44, [(texto, {"tamanho": 18, "cor": NAVY,
                                                                           "negrito": True})])
-            self.texto_medida_esquerda(X0 + 12, 56, limite - X0 - 12, 26, subtitulo_medida, tamanho=9, quebra=True)
+            self.texto_medida_esquerda(X0 + 12, 56, limite - X0 - 12, 26, subtitulo_medida, tamanho=9,
+                                       cor_texto=cor_subtitulo, quebra=True)
         else:
             self.caixa_texto(X0, 4, limite - X0, 44, [(texto, {"tamanho": 18, "cor": NAVY, "negrito": True})])
-            self.texto_medida_esquerda(X0, 48, limite - X0, 32, subtitulo_medida, tamanho=9, quebra=True)
+            self.texto_medida_esquerda(X0, 48, limite - X0, 32, subtitulo_medida, tamanho=9,
+                                       cor_texto=cor_subtitulo, quebra=True)
         # filtros da página, alinhados à direita do cabeçalho
         x = X1
         for rotulo, tabela, campo in reversed(filtros_pagina):
@@ -275,8 +310,8 @@ class Pagina:
         return self.add("slicer", x, y, w, h, query={"Values": [coluna(tabela, campo, rotulo)]}, objetos={
             "data": [{"properties": {"mode": lit("Dropdown")}}],
             "header": [{"properties": {"show": lit(True), "text": lit(rotulo), "fontColor": cor(CINZA_ESCURO),
-                                       "fontSize": lit(8), "fontFamily": lit(FONTE)}}],
-            "items": [{"properties": {"fontColor": cor(PRETO), "fontSize": lit(9), "fontFamily": lit(FONTE)}}],
+                                       "textSize": lit(8), "fontFamily": lit(FONTE)}}],   # no filtro é textSize
+            "items": [{"properties": {"fontColor": cor(PRETO), "textSize": lit(9), "fontFamily": lit(FONTE)}}],
             "selection": [{"properties": {"selectAllCheckboxEnabled": lit(True)}}]},
             container=cont, sync=sync)
 

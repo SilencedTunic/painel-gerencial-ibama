@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "visao_v95",
   "position": {
-    "x": 756,
+    "x": 236,
     "y": 430,
     "z": 95000,
     "height": 310,
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Calendário.mes_nome",
-              "nativeQueryRef": "mes_nome"
+              "nativeQueryRef": "mes_nome",
+              "active": true
             }
           ]
         },
@@ -41,11 +42,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Arrecadado acumulado (ano de referência)"
+                  "Property": "Empenhado acumulado (ano de referência)"
                 }
               },
-              "queryRef": "Medidas.Arrecadado acumulado (ano de referência)",
-              "nativeQueryRef": "Arrecadado acumulado (ano de referência)",
+              "queryRef": "Medidas.Empenhado acumulado (ano de referência)",
+              "nativeQueryRef": "Empenhado acumulado (ano de referência)",
               "displayName": "Este ano"
             },
             {
@@ -56,11 +57,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Arrecadado acumulado (ano anterior)"
+                  "Property": "Empenhado acumulado (ano anterior)"
                 }
               },
-              "queryRef": "Medidas.Arrecadado acumulado (ano anterior)",
-              "nativeQueryRef": "Arrecadado acumulado (ano anterior)",
+              "queryRef": "Medidas.Empenhado acumulado (ano anterior)",
+              "nativeQueryRef": "Empenhado acumulado (ano anterior)",
               "displayName": "Ano anterior"
             }
           ]
@@ -81,8 +82,7 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -201,7 +201,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Arrecadado acumulado (ano de referência)"
+            "metadata": "Medidas.Empenhado acumulado (ano de referência)"
           }
         },
         {
@@ -219,7 +219,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Arrecadado acumulado (ano anterior)"
+            "metadata": "Medidas.Empenhado acumulado (ano anterior)"
           }
         }
       ],
@@ -271,7 +271,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'E a arrecadação?'"
+                  "Value": "'A execução deste ano está à frente da do ano passado?'"
                 }
               }
             },
@@ -316,7 +316,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Receitas próprias acumuladas de janeiro a cada mês (só a Matriz)'"
+                  "Value": "'Empenhado acumulado de janeiro a cada mês'"
                 }
               }
             },

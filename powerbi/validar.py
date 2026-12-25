@@ -111,7 +111,7 @@ def validar_referencias(pasta: Path) -> list[str]:
                 erros.append(f"medida {nome}: tabela inexistente {tab}")
             elif col not in colunas[tab]:
                 erros.append(f"medida {nome}: coluna inexistente {tab}[{col}]")
-        for ref in re.findall(r"\[([^\]]+)\]", re.sub(padrao, "", sem_textos)):
+        for ref in re.findall(r"\[([^\]@][^\]]*)\]", re.sub(padrao, "", sem_textos)):   # [@x] é coluna temporária
             if ref not in medidas:
                 erros.append(f"medida {nome}: referência a medida inexistente [{ref}]")
     return erros

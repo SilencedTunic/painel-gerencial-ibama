@@ -158,7 +158,9 @@ def coletar(contexto: dict) -> list[Saida]:
             destino = Path(tmp) / f"anual_{ano}.zip"
             if baixar_arquivo(URL_ANUAL.format(ano=ano), destino) is None:
                 if ano == ref.year - 1:   # o anual do ano que fechou ainda não saiu: segue pelos mensais
-                    meses = sorted(set(meses) | {(ano, m) for m in range(1, 13)})
+                    # só os meses que a tabela ainda não tem: o mensal chega a 120 MB e o anual pode demorar meses
+                    tem = {l["mes_ref"] for l in anteriores}
+                    meses = sorted(set(meses) | {(ano, m) for m in range(1, 13) if f"{ano}-{m:02d}" not in tem})
                     obs.append(f"arquivo anual de {ano} ainda não publicado; usados os mensais")
                     continue
                 raise ErroFonte(f"arquivo anual de focos de {ano} não encontrado")

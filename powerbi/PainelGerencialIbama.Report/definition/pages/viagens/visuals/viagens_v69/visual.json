@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "UF.uf",
-              "nativeQueryRef": "uf"
+              "nativeQueryRef": "uf",
+              "active": true
             }
           ]
         },
@@ -66,8 +67,7 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {

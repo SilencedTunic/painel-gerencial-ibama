@@ -118,7 +118,9 @@ def _col(cab: list[str], *trechos: str) -> int:
     raise ErroFonte(f"coluna com {trechos} não encontrada no arquivo de viagens: {cab}")
 
 
-def processar(caminho: Path, ano: int, cadastro_ug: dict[str, dict]) -> tuple[list[dict], list[dict]]:
+def processar(caminho: Path, ano: int, cadastro_ug: dict[str, dict], ate: date | None = None) -> tuple[list[dict], list[dict]]:
+    """ate: viagens com início depois desta data ficam fora. O Portal publica também as marcadas para os meses seguintes (em
+    12/2026 já havia o arquivo de 2027), que ainda não aconteceram."""
     with zipfile.ZipFile(caminho) as z:
         # 1) viagens do Ibama
         cab, leitor = _ler(z, "_Viagem.csv")
@@ -131,6 +133,8 @@ def processar(caminho: Path, ano: int, cadastro_ug: dict[str, dict]) -> tuple[li
             if len(l) <= i_out or l[i_org].strip() != ORGAO:
                 continue
             ini = data_br(l[i_ini])
+            if ate and ini and ini > ate:
+                continue
             viagens[l[i_id].strip()] = {
                 "inicio": ini, "situacao": l[i_sit].strip(),
                 "urgente": "Sim" if l[i_urg].strip().upper().startswith("S") else "Não",
@@ -247,7 +251,7 @@ def coletar(contexto: dict) -> list[Saida]:
                     continue
                 raise ErroFonte(f"arquivo de viagens de {ano} não encontrado no Portal")
             caminho, base = baixado
-            r, d = processar(caminho, ano, cadastro_ug)
+            r, d = processar(caminho, ano, cadastro_ug, ref)
             caminho.unlink()
             if not r and ano < ref.year:
                 raise ErroFonte(f"nenhuma viagem do Ibama no arquivo de {ano}; recorte ou layout mudou")

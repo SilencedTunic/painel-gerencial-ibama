@@ -3,7 +3,7 @@
   "name": "desmatamento_v87",
   "position": {
     "x": 236,
-    "y": 654,
+    "y": 926,
     "z": 87000,
     "height": 260,
     "width": 1028,
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Calendário.mes_ref",
-              "nativeQueryRef": "mes_ref"
+              "nativeQueryRef": "mes_ref",
+              "active": true
             }
           ]
         },
@@ -41,11 +42,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Área desmatada DETER (mês)"
+                  "Property": "Autos de Flora (mês, período do DETER)"
                 }
               },
-              "queryRef": "Medidas.Área desmatada DETER (mês)",
-              "nativeQueryRef": "Área desmatada DETER (mês)",
+              "queryRef": "Medidas.Autos de Flora (mês, período do DETER)",
+              "nativeQueryRef": "Autos de Flora (mês, período do DETER)",
               "displayName": "No mês"
             },
             {
@@ -56,11 +57,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Área desmatada DETER (média 12 meses)"
+                  "Property": "Autos de Flora (média 12 meses)"
                 }
               },
-              "queryRef": "Medidas.Área desmatada DETER (média 12 meses)",
-              "nativeQueryRef": "Área desmatada DETER (média 12 meses)",
+              "queryRef": "Medidas.Autos de Flora (média 12 meses)",
+              "nativeQueryRef": "Autos de Flora (média 12 meses)",
               "displayName": "Média de 12 meses"
             }
           ]
@@ -81,8 +82,7 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -186,7 +186,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1DA838'"
+                      "Value": "'#16316F'"
                     }
                   }
                 }
@@ -194,7 +194,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Área desmatada DETER (mês)"
+            "metadata": "Medidas.Autos de Flora (mês, período do DETER)"
           }
         },
         {
@@ -212,7 +212,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Área desmatada DETER (média 12 meses)"
+            "metadata": "Medidas.Autos de Flora (média 12 meses)"
           }
         }
       ],
@@ -266,7 +266,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Área desmatada DETER (média 12 meses)"
+            "metadata": "Medidas.Autos de Flora (média 12 meses)"
           }
         }
       ]
@@ -285,7 +285,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'O que os alertas mostram a cada mês?'"
+                  "Value": "'E os autos de Flora, nos mesmos meses?'"
                 }
               }
             },
@@ -330,7 +330,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Km² em alertas de desmatamento (corte raso e mineração) do DETER: Amazônia Legal desde 08/2016 e Cerrado desde 05/2018'"
+                  "Value": "'Autos de Flora por mês, em todo o país; a linha tracejada é a média dos 12 meses até cada mês'"
                 }
               }
             },

@@ -3,14 +3,14 @@
   "name": "multas_v57",
   "position": {
     "x": 236,
-    "y": 266,
+    "y": 1220,
     "z": 57000,
-    "height": 260,
+    "height": 310,
     "width": 1028,
     "tabOrder": 57000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "columnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Calendário.ano",
-              "nativeQueryRef": "ano"
+              "nativeQueryRef": "ano",
+              "active": true
             }
           ]
         },
@@ -41,12 +42,27 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Multas lavradas (por ano)"
+                  "Property": "Cobrança administrativa (por ano)"
                 }
               },
-              "queryRef": "Medidas.Multas lavradas (por ano)",
-              "nativeQueryRef": "Multas lavradas (por ano)",
-              "displayName": "Multas lavradas"
+              "queryRef": "Medidas.Cobrança administrativa (por ano)",
+              "nativeQueryRef": "Cobrança administrativa (por ano)",
+              "displayName": "Cobrança administrativa"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Dívida ativa (por ano)"
+                }
+              },
+              "queryRef": "Medidas.Dívida ativa (por ano)",
+              "nativeQueryRef": "Dívida ativa (por ano)",
+              "displayName": "Dívida ativa"
             }
           ]
         }
@@ -66,8 +82,7 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -77,7 +92,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -102,32 +117,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000000.0D"
-                }
-              }
-            },
-            "enableBackground": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "backgroundColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "backgroundTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
+                  "Value": "1000000.0D"
                 }
               }
             },
@@ -147,7 +137,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -164,6 +154,13 @@
                   "Value": "false"
                 }
               }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
             }
           }
         }
@@ -174,7 +171,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000000.0D"
+                  "Value": "1000000.0D"
                 }
               }
             },
@@ -196,12 +193,15 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#16316F'"
+                      "Value": "'#1DA838'"
                     }
                   }
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "Medidas.Cobrança administrativa (por ano)"
           }
         },
         {
@@ -219,7 +219,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Multas lavradas (por ano)"
+            "metadata": "Medidas.Dívida ativa (por ano)"
           }
         }
       ],
@@ -258,7 +258,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quanto se lavra em multas?'"
+                  "Value": "'De onde vem o dinheiro?'"
                 }
               }
             },
@@ -303,7 +303,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'R$ bilhões por ano, autos não cancelados de todos os tipos, em valores da época'"
+                  "Value": "'R$ milhões por ano'"
                 }
               }
             },

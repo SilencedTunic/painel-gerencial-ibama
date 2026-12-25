@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "visao_v96",
   "position": {
-    "x": 236,
-    "y": 752,
+    "x": 756,
+    "y": 430,
     "z": 96000,
     "height": 310,
     "width": 508,
@@ -23,11 +23,12 @@
                       "Entity": "Calendário"
                     }
                   },
-                  "Property": "mes_ref"
+                  "Property": "mes_nome"
                 }
               },
-              "queryRef": "Calendário.mes_ref",
-              "nativeQueryRef": "mes_ref"
+              "queryRef": "Calendário.mes_nome",
+              "nativeQueryRef": "mes_nome",
+              "active": true
             }
           ]
         },
@@ -41,12 +42,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Pessoas no Ibama (mês)"
+                  "Property": "Arrecadado acumulado (ano de referência)"
                 }
               },
-              "queryRef": "Medidas.Pessoas no Ibama (mês)",
-              "nativeQueryRef": "Pessoas no Ibama (mês)",
-              "displayName": "Em exercício"
+              "queryRef": "Medidas.Arrecadado acumulado (ano de referência)",
+              "nativeQueryRef": "Arrecadado acumulado (ano de referência)",
+              "displayName": "Este ano"
             },
             {
               "field": {
@@ -56,12 +57,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Brigadistas (mês)"
+                  "Property": "Arrecadado acumulado (ano anterior)"
                 }
               },
-              "queryRef": "Medidas.Brigadistas (mês)",
-              "nativeQueryRef": "Brigadistas (mês)",
-              "displayName": "Brigadistas"
+              "queryRef": "Medidas.Arrecadado acumulado (ano anterior)",
+              "nativeQueryRef": "Arrecadado acumulado (ano anterior)",
+              "displayName": "Ano anterior"
             }
           ]
         }
@@ -76,13 +77,12 @@
                     "Entity": "Calendário"
                   }
                 },
-                "Property": "mes_ref"
+                "Property": "mes_nome"
               }
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -115,6 +115,13 @@
               }
             },
             "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000000.0D"
+                }
+              }
+            },
+            "labelPrecision": {
               "expr": {
                 "Literal": {
                   "Value": "1D"
@@ -164,7 +171,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1D"
+                  "Value": "1000000.0D"
                 }
               }
             },
@@ -194,7 +201,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Pessoas no Ibama (mês)"
+            "metadata": "Medidas.Arrecadado acumulado (ano de referência)"
           }
         },
         {
@@ -204,7 +211,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0093DD'"
+                      "Value": "'#595959'"
                     }
                   }
                 }
@@ -212,7 +219,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Brigadistas (mês)"
+            "metadata": "Medidas.Arrecadado acumulado (ano anterior)"
           }
         }
       ],
@@ -264,7 +271,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Como evolui a força de trabalho?'"
+                  "Value": "'E a arrecadação?'"
                 }
               }
             },
@@ -309,7 +316,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Pessoas em exercício e brigadistas, por mês'"
+                  "Value": "'Receitas do Ibama acumuladas de janeiro a cada mês; não muda com UF ou área'"
                 }
               }
             },

@@ -3,14 +3,14 @@
   "name": "focos_v86",
   "position": {
     "x": 236,
-    "y": 4974,
+    "y": 4652,
     "z": 86000,
-    "height": 330,
+    "height": 310,
     "width": 1028,
     "tabOrder": 86000
   },
   "visual": {
-    "visualType": "columnChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -23,11 +23,12 @@
                       "Entity": "Calendário"
                     }
                   },
-                  "Property": "mes_ref"
+                  "Property": "ano"
                 }
               },
-              "queryRef": "Calendário.mes_ref",
-              "nativeQueryRef": "mes_ref"
+              "queryRef": "Calendário.ano",
+              "nativeQueryRef": "ano",
+              "active": true
             }
           ]
         },
@@ -41,29 +42,27 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Brigadistas em campo (mês)"
+                  "Property": "Contratos de brigada (mês)"
                 }
               },
-              "queryRef": "Medidas.Brigadistas em campo (mês)",
-              "nativeQueryRef": "Brigadistas em campo (mês)"
-            }
-          ]
-        },
-        "Series": {
-          "projections": [
+              "queryRef": "Medidas.Contratos de brigada (mês)",
+              "nativeQueryRef": "Contratos de brigada (mês)",
+              "displayName": "Contratados no ano"
+            },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Brigadistas"
+                      "Entity": "Medidas"
                     }
                   },
-                  "Property": "inicio_contrato"
+                  "Property": "Pico de brigadistas (por ano)"
                 }
               },
-              "queryRef": "Brigadistas.inicio_contrato",
-              "nativeQueryRef": "inicio_contrato"
+              "queryRef": "Medidas.Pico de brigadistas (por ano)",
+              "nativeQueryRef": "Pico de brigadistas (por ano)",
+              "displayName": "Pico em campo"
             }
           ]
         }
@@ -78,13 +77,12 @@
                     "Entity": "Calendário"
                   }
                 },
-                "Property": "mes_ref"
+                "Property": "ano"
               }
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -94,7 +92,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -120,6 +118,31 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
+                }
+              }
+            },
+            "enableBackground": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "backgroundColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backgroundTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
                 }
               }
             }
@@ -180,6 +203,44 @@
           }
         }
       ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#16316F'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Contratos de brigada (mês)"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0093DD'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Pico de brigadistas (por ano)"
+          }
+        }
+      ],
       "categoryAxis": [
         {
           "properties": {
@@ -187,6 +248,13 @@
               "expr": {
                 "Literal": {
                   "Value": "9D"
+                }
+              }
+            },
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Categorical'"
                 }
               }
             }
@@ -208,7 +276,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quem está em campo é deste ano ou do anterior?'"
+                  "Value": "'Quantos são contratados por ano?'"
                 }
               }
             },
@@ -253,7 +321,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Brigadistas por mês, pelo ano em que o contrato começou: parte dos contratos atravessa a virada do ano'"
+                  "Value": "'Contratos iniciados em cada ano e o maior número de brigadistas em campo num mesmo mês; não muda com o bioma'"
                 }
               }
             },

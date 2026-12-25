@@ -3,10 +3,10 @@
   "name": "multas_v36",
   "position": {
     "x": 248,
-    "y": 14,
+    "y": 88,
     "z": 36000,
-    "height": 44,
-    "width": 1004,
+    "height": 21,
+    "width": 224,
     "tabOrder": 36000
   },
   "visual": {
@@ -19,12 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Multas: da lavratura ao pagamento",
+                    "value": "Multas lavradas em 12 meses",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "18pt",
-                      "color": "#16316F",
-                      "fontWeight": "bold"
+                      "fontSize": "9pt",
+                      "color": "#595959"
                     }
                   }
                 ]
