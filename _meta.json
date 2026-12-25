@@ -1,0 +1,13 @@
+{
+  "gerado_em": "2026-12-25T15:37:23-03:00",
+  "carga_inicial": false,
+  "fontes_executadas": [
+    "prodes",
+    "indicadores"
+  ],
+  "status": {
+    "prodes": "atualizado",
+    "indicadores": "atualizado"
+  },
+  "aviso": "Painel gerencial da Assessoria da Presidência do Ibama, a partir de dados públicos; não substitui as fontes oficiais."
+}

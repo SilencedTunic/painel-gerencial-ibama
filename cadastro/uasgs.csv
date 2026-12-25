@@ -1,0 +1,317 @@
+codigo_uasg,nome_uasg,tipo_unidade,uf,municipio,codigo_ibge,codigo_orgao,cnpj_orgao,cnpj_uasg,codigo_siorg,uso_sisg,ativa,origem,area_sigla
+190008,COORD.GERAL DE DESENV.SOCIO AMBIENTAL,Sede e unidades centrais,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+190009,COORDENAÇÃO GERAL DE EDUCACAO AMBIENTAL,Sede e unidades centrais,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+190010,COORDENAçãO GERAL GESTÃO RESERVA EXTRATIVISTA,"Unidade de conservação (antiga, hoje no ICMBio)",DF,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+190011,COORDENAçAO GERAL DE PETROLEO E GAS,Sede e unidades centrais,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+190012,COOR.GERAL DE INFRA-ESTRU DE ENERGIA ELETRICA,Sede e unidades centrais,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+190013,"COOR.GERAL TRANSP.,MINERACAO E OBRAS CIVIS",Sede e unidades centrais,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+190014,COOR.GERAL DE AVAL.E CONT.DE SUST QUIMICAS,Sede e unidades centrais,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+190015,COORDENAçAO-GERAL DE GESTAO DA QUALIDADE AMBI,Sede e unidades centrais,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+190016,COORDENACAO-GERAL DE MONITORAMENTO AMBIENTAL,Sede e unidades centrais,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+190017,COORDENACAO GERAL DE EMERGENCIAIS AMBIENTAIS,Outra,MG,,,20701,03659166002156,,,True,False,órgão 20701,Supes-MG
+190018,IBAMA-COORD-GERAL DE REGULARIZACAO FUNDIARIA,Sede e unidades centrais,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+193030,CENTRO NAC.DE PESQ.P/A CONS.DE PRED.NATURAIS,Centro especializado,SP,ATIBAIA,3504107,20701,03659166002156,03659166005686,1812,True,False,órgão 20701,Supes-SP
+193032,GERENCIA EXECUTIVA II - TEFE/AM,Gerência executiva,AM,,,20701,03659166002156,,,True,False,órgão 20701,Supes-AM
+193033,GERENCIA EXECUTIVA II - JI-PARANA/RO,Gerência executiva,RO,JI-PARANÁ,1100122,20701,03659166002156,,68495,True,True,órgão 20701,Supes-RO
+193034,INST.BRAS.DO MEIO AMB.E DOS REC.NAT.REN.,Sede e unidades centrais,DF,BRASÍLIA,5300108,20701,03659166002156,03659166003551,,True,True,órgão 20701,Sede
+193035,GERÊNCIA EXECUTIVA II IBAMA/SINOP/MT,Gerência executiva,MT,SINOP,5107909,20701,03659166002156,,68890,True,True,órgão 20701,Supes-MT
+193036,CENTRO NAC.PESQ.CONSERVACAO PREDAD. NATURAIS,Centro especializado,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+193037,GERENCIA EXECUTIVA DE JUINA,Gerência executiva,MT,,,20701,03659166002156,,,True,False,órgão 20701,Supes-MT
+193038,GERENCIA EXECUTIVA DE BARREIRAS,Gerência executiva,BA,,,20701,03659166002156,,,True,False,órgão 20701,Supes-BA
+193039,GERENCIA EXECUTIVA DE EUNAPOLIS,Gerência executiva,BA,,,20701,03659166002156,,,True,False,órgão 20701,Supes-BA
+193040,GERENCIA EXECUTIVA DE IMPERATRIZ,Gerência executiva,MA,,,20701,03659166002156,,,True,False,órgão 20701,Supes-MA
+193041,SUPERINTENDENCIA DO DESENV. DA PESCA - RN,Superintendência,RN,,,20701,03659166002156,70009110000019,,True,False,órgão 20701,Supes-RN
+193042,IBAMA-PARQUE NACIONAL DA SERRA DOS ORGAOS/RJ,"Unidade de conservação (antiga, hoje no ICMBio)",RJ,TERESÓPOLIS,3305802,20701,03659166002156,03659166004795,1812,True,True,órgão 20701,Unidade antiga (hoje no ICMBio)
+193043,PARQUE NACIONAL DE ITATIAIA/RJ,"Unidade de conservação (antiga, hoje no ICMBio)",RJ,ITATIAIA,3302254,20701,03659166002156,03659166004876,46285,True,True,órgão 20701,Unidade antiga (hoje no ICMBio)
+193044,ESTACAO ECOLOGICA DE GUARAQUECABA/PR,"Unidade de conservação (antiga, hoje no ICMBio)",PR,,,20701,03659166002156,03659166004957,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193045,PARQUE NACIONAL DA TIJUCA-RJ,"Unidade de conservação (antiga, hoje no ICMBio)",RJ,RIO DE JANEIRO,3304557,20701,03659166002156,03659166005171,70182,True,True,órgão 20701,Unidade antiga (hoje no ICMBio)
+193046,CENTRO DE SENSORIAMENTO REMOTO,Centro especializado,DF,BRASÍLIA,5300108,20701,03659166002156,03659166004604,1812,True,True,órgão 20701,Sede
+193047,PARQUE NACIONAL DE BRASÍLIA,"Unidade de conservação (antiga, hoje no ICMBio)",DF,BRASÍLIA,5300108,20701,03659166002156,,55798,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193048,CENTRO NAC. EST.PROTEÇÃO E MANEJO DE CAVERNAS,Centro especializado,DF,BRASÍLIA,5300108,20701,03659166002156,,25582,True,False,órgão 20701,Sede
+193049,"CENTRO DE CONSER,E MANEJO DE REP E ANFIBIOS",Centro especializado,GO,GOIÂNIA,5208707,20701,03659166002156,,1812,True,False,órgão 20701,Supes-GO
+193050,CENTRO DE PROTECAO PRIMATAS BRASILEIROS - PB,Centro especializado,PB,JOÃO PESSOA,2507507,20701,03659166002156,,89406,True,True,órgão 20701,Supes-PB
+193051,CTR.NAC.PESQU.P/CONSERV.PREDADORES NATURAIS,Centro especializado,SP,,,20701,03659166002156,,,True,False,órgão 20701,Supes-SP
+193052,PARQUE NACIONAL DA RESTINGA DE JURUBATIBA,"Unidade de conservação (antiga, hoje no ICMBio)",DF,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193053,RESERVA BIOLOGICA UNIAO,"Unidade de conservação (antiga, hoje no ICMBio)",DF,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193055,PROJ. DE MANEJO DE REC. NATURAIS DA VARZEA,Sede e unidades centrais,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+193056,PROJ. APOIO AO MANEJO FLOR. SUST. NA AMAZONIA,Sede e unidades centrais,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+193057,PROJ. RESERVAS EXTRATIVISTAS,"Unidade de conservação (antiga, hoje no ICMBio)",DF,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193094,PROJ.EMERG.PREV.CONTR.DE INCENDIO NA AMAZONIA,Sede e unidades centrais,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+193095,PROJ. DE MANEJO DE REC. NATURAIS DA VARZEA,Sede e unidades centrais,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+193096,PROJ. APOIO AO MANEJO FLOR. SUST. NA AMAZONIA,Sede e unidades centrais,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+193097,PROJ. RESERVAS EXTRATIVISTAS,"Unidade de conservação (antiga, hoje no ICMBio)",DF,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193098,SUPERINTENDENCIA DA BORRACHA - DF,Superintendência,DF,,,20701,03659166002156,33650623000169,,True,False,órgão 20701,Sede
+193099,MMA-IBAMA - DEFIN/DF,Sede e unidades centrais,DF,BRASÍLIA,5300108,20701,03659166002156,03659166000102,1812,True,True,órgão 20701,Sede
+193100,IBAMA - SUPERINTENDENCIA ESTADUAL/AM,Superintendência,AM,MANAUS,1302603,20701,03659166002156,03659166000374,00048126,True,True,órgão 20701,Supes-AM
+193101,IBAMA - SUPERINTENDENCIA ESTADUAL/AL,Superintendência,AL,MACEIÓ,2704302,20701,03659166002156,03659166000455,48191,True,True,órgão 20701,Supes-AL
+193102,IBAMA - SUPERINTENDENCIA ESTADUAL/AP,Superintendência,AP,MACAPÁ,1600303,20701,03659166002156,03659166000536,46270,True,True,órgão 20701,Supes-AP
+193103,IBAMA - SUPERINTENDENCIA ESTADUAL/BA,Superintendência,BA,SALVADOR,2927408,20701,03659166002156,03659166002741,48214,True,True,órgão 20701,Supes-BA
+193104,IBAMA - SUPERINTENDENCIA ESTADUAL/CE,Superintendência,CE,FORTALEZA,2304400,20701,03659166002156,03659166000617,48236,True,True,órgão 20701,Supes-CE
+193105,IBAMA - SUPERINTENDENCIA ESTADUAL/AC,Superintendência,AC,RIO BRANCO,1200401,20701,03659166002156,03659166000293,46263,True,True,órgão 20701,Supes-AC
+193106,MMA-IBAMA-SUPERINTENDENCIA ESTADUAL/DF,Superintendência,DF,BRASÍLIA,5300108,20701,03659166002156,03659166000706,48501,True,True,órgão 20701,Sede
+193107,IBAMA - SUPERINTENDENCIA ESTADUAL/ES,Superintendência,ES,VITÓRIA,3205309,20701,03659166002156,03659166000889,40663,True,True,órgão 20701,Supes-ES
+193108,IBAMA - GERêNCIA EXECUTIVA EM GOIáS,Gerência executiva,GO,GOIÂNIA,5208707,20701,03659166002156,03659166000960,48415,True,True,órgão 20701,Supes-GO
+193110,SUPERINTENDENCIA ESTADUAL-IBAMA/MA,Superintendência,MA,SÃO LUÍS,2111300,20701,03659166002156,03659166002822,48254,True,True,órgão 20701,Supes-MA
+193111,IBAMA - SUPERINTENDENCIA ESTADUAL/MG,Superintendência,MG,BELO HORIZONTE,3106200,20701,03659166002156,03659166001001,1812,True,True,órgão 20701,Supes-MG
+193112,IBAMA-SUPERINTENDENCIA ESTADUAL/MS,Superintendência,MS,CAMPO GRANDE,5002704,20701,03659166002156,03659166001265,40668,True,True,órgão 20701,Supes-MS
+193113,CMT-SUPERINTENDÊNCIA REGIONAL DO IBAMA,Superintendência,MT,CUIABÁ,5103403,91343,03659166001346,03659166001346,00048431,True,True,órgão 91343,Supes-MT
+193114,IBAMA - SUPERINTENDENCIA ESTADUAL/PA,Superintendência,PA,BELÉM,1501402,20701,03659166002156,03659166001427,1812,True,True,órgão 20701,Supes-PA
+193115,MMA-IBAMA-SUPERINTENDENCIA ESTADUAL/PB,Superintendência,PB,JOÃO PESSOA,2507507,20701,03659166002156,03659166002903,48361,True,True,órgão 20701,Supes-PB
+193116,IBAMA - SUPERINTENDENCIA ESTADUAL/PE,Superintendência,PE,RECIFE,2611606,20701,03659166002156,03659166001508,48365,True,True,órgão 20701,Supes-PE
+193117,IBAMA - SUPERINTENDENCIA ESTADUAL/PI,Superintendência,PI,TERESINA,2211001,20701,03659166002156,03659166003047,48371,True,True,órgão 20701,Supes-PI
+193118,IBAMA - SUPERINTENDENCIA ESTADUAL/PR,Superintendência,PR,CURITIBA,4106902,20701,03659166002156,03659166001699,48628,True,True,órgão 20701,Supes-PR
+193119,CRJ-IBAMA-SUPERINTENDÊNCIA REGIONAL,Superintendência,RJ,RIO DE JANEIRO,3304557,59457,03659166001770,03659166001770,1812,True,True,órgão 59457,Supes-RJ
+193120,IBAMA - SUPERINTENDENCIA ESTADUAL/RN,Superintendência,RN,NATAL,2408102,20701,03659166002156,03659166001850,1812,True,True,órgão 20701,Supes-RN
+193121,MMA-IBAMA-SUPERINTENDENCIA ESTADUAL/RO,Superintendência,RO,PORTO VELHO,1100205,20701,03659166002156,33633413014201,40664,True,True,órgão 20701,Supes-RO
+193122,IBAMA - SUPERINTENDENCIA ESTADUAL/RR,Superintendência,RR,BOA VISTA,1400100,20701,03659166002156,03659166002075,48181,True,True,órgão 20701,Supes-RR
+193123,IBAMA-CENTRO DE PESQUISA RIO GRANDE/RS,Centro especializado,RS,RIO GRANDE,4315602,20701,03659166002156,03659166003985,60374,True,True,órgão 20701,Supes-RS
+193124,IBAMA SUPERINT REGIONAL NO RIO GRANDE DO SUL,Superintendência,RS,PORTO ALEGRE,4314902,20701,03659166002156,03659166002156,1812,True,True,órgão 20701,Supes-RS
+193125,IBAMA - SUPERINTENDENCIA ESTADUAL/SC,Superintendência,SC,FLORIANÓPOLIS,4205407,20701,03659166002156,03659166002237,46248,True,True,órgão 20701,Supes-SC
+193126,IBAMA - SUPERINTENDENCIA ESTADUAL/SE,Superintendência,SE,ARACAJU,2800308,20701,03659166002156,03659166002318,48411,True,True,órgão 20701,Supes-SE
+193127,IBAMA - CENTRO DE PESQUISA - PIRASSUNUNGA/SP,Centro especializado,SP,PIRASSUNUNGA,3539301,20701,03659166002156,03659166003128,1812,True,True,órgão 20701,Supes-SP
+193128,IBAMA - CENTRO DE PESQUISA - SANTOS/SP,Centro especializado,SP,SANTOS,3548500,20701,03659166002156,03659166003209,1812,True,True,órgão 20701,Supes-SP
+193129,IBAMA - SUPERINTENDENCIA ESTADUAL/SP,Superintendência,SP,SÃO PAULO,3550308,20701,03659166002156,03659166002407,48524,True,True,órgão 20701,Supes-SP
+193130,ESCRITORIO REGIONAL DE PARNAIBA/PI,Escritório regional,PI,PARNAÍBA,2207702,20701,03659166002156,33667767001523,60664,True,True,órgão 20701,Supes-PI
+193131,IBAMA - CENTRO DE PESQUISA - RIO FORMOSO/PE,Centro especializado,PE,RIO FORMOSO,2611903,20701,03659166002156,03659166002660,60204,True,True,órgão 20701,Supes-PE
+193132,IBAMA - CENTRO DE PESQUISA - ITAJAI/SC,Centro especializado,SC,FLORIANÓPOLIS,4205407,20701,03659166002156,03659166003390,1812,True,True,órgão 20701,Supes-SC
+193133,SECRETARIA DE PLANEJAMENTO - SEPLAG,Sede e unidades centrais,DF,,,20701,03659166002156,70010110000039,,True,False,órgão 20701,Sede
+193134,DIRETORIA DE CONTR.E FISCALIZACAO-DIRCOF,Sede e unidades centrais,DF,,,20701,03659166002156,70010150000080,,True,False,órgão 20701,Sede
+193135,DIRETORIA DE RECUR.NAT.RENOVAVEIS-DIREN,Sede e unidades centrais,DF,,,20701,03659166002156,70010190000022,,True,False,órgão 20701,Sede
+193136,DIRETORIA DE INCENT.A PESQ.E DIV.-DIRPED,Centro especializado,DF,,,20701,03659166002156,70010230000036,,True,False,órgão 20701,Sede
+193137,DIRETORIA DE ADMINIST.E FINAN¢AS/DIRAF,Sede e unidades centrais,DF,BRASÍLIA,5300108,20701,03659166002156,70010270000088,,True,True,órgão 20701,Sede
+193138,DIRETORIA DE ECOSSISTEMAS/DIREC,Sede e unidades centrais,DF,,,20701,03659166002156,70010310000091,,True,False,órgão 20701,Sede
+193183,IBAMA - GERÊNCIA EXECUTIVA I - TOCANTINS,Gerência executiva,TO,PALMAS,1721000,20701,03659166002156,03659166003470,48200,True,True,órgão 20701,Supes-TO
+193186,CENT.NAC.CONS.E MANEJO TARTARUGAS MARINHAS/BA,Centro especializado,BA,MATA DE SÃO JOÃO,2921005,20701,03659166002156,33832551000170,2144,True,False,órgão 20701,Supes-BA
+193187,PARQUE NACIONAL DE FOZ DO IGUACU/PR,"Unidade de conservação (antiga, hoje no ICMBio)",PR,FOZ DO IGUAÇU,4108304,20701,03659166002156,03659166003713,60262,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193188,IBAMA - FLORESTA DE CAPAO BONITO,"Unidade de conservação (antiga, hoje no ICMBio)",SP,CAPÃO BONITO,3510203,20701,03659166002156,03659166004019,48524,True,True,órgão 20701,Unidade antiga (hoje no ICMBio)
+193189,CENT.NAC.DOS QUELONIOS DA AMAZONIA/GO,Centro especializado,GO,GOIÂNIA,5208707,20701,03659166002156,03659166004280,,True,True,órgão 20701,Supes-GO
+193190,CENTRO DE ESTUDO DE MIGRACAO DE AVES/PB,Centro especializado,PB,CABEDELO,2503209,20701,03659166002156,03659166004108,2141,True,True,órgão 20701,Supes-PB
+193191,MMA-LPF-LABORATORIO DE PRODUTOS FLORESTAIS/DF,"Unidade de conservação (antiga, hoje no ICMBio)",DF,BRASÍLIA,5300108,20701,03659166002156,03659166003802,1812,True,True,órgão 20701,Unidade antiga (hoje no ICMBio)
+193193,IBAMA/DEFIN/BR 3173,Outra,EX,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+193208,PARQUE NACIONAL SERRA DOS ORGAOES/RJ - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",RJ,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193209,PARQUE NACIONAL APARADOS DA SERRA/RS - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",RS,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193210,PARQUE NACIONAL DO ARAGUAIA/TO - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",TO,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193211,PARQUE NACIONAL CHAPADA DOS VEADEIROS/GO -UGR,"Unidade de conservação (antiga, hoje no ICMBio)",GO,GOIÂNIA,5208707,20701,03659166002156,,,True,True,órgão 20701,Unidade antiga (hoje no ICMBio)
+193212,PARQUE NACIONAL DAS EMAS/GO - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",GO,GOIÂNIA,5208707,20701,03659166002156,,,True,True,órgão 20701,Unidade antiga (hoje no ICMBio)
+193213,PARQUE NACIONAL CAPARAO/MG - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",MG,CAPARAÓ,3112109,20701,03659166002156,,,True,True,órgão 20701,Unidade antiga (hoje no ICMBio)
+193214,PARQUE NACIONAL DE SAO JOAQUIM/SC - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",SC,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193215,PARQUE NACIONAL DE MONTE PASCOAL/BA - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",BA,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193216,PARQUE NACIONAL DA SERRA DA BOCAINA/SP - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",SP,BOCAINA,3506805,20701,03659166002156,,,True,True,órgão 20701,Unidade antiga (hoje no ICMBio)
+193217,PARQUE NACIONAL PANTANAL MATOGROSSENSE/MT-UGR,"Unidade de conservação (antiga, hoje no ICMBio)",MT,CUIABÁ,5103403,20701,03659166002156,,,True,True,órgão 20701,Unidade antiga (hoje no ICMBio)
+193218,PARQUE NACIONAL DA SERRA DA CANASTRA/MG - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",MG,BELO HORIZONTE,3106200,20701,03659166002156,,,True,True,órgão 20701,Unidade antiga (hoje no ICMBio)
+193219,PARQUE NACIONAL DA AMAZONAS/PA - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",PA,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193220,PARQUE NACIONAL DO PICO DA NEBLINA/AM - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",MA,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193221,PARQUE NACIONAL SERRA DA CAPIVARA/PI - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",PI,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193222,PARQUE NACIONAL DE PACAAS NOVOS/RO - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",RO,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193223,PARQUE NACIONAL DE CABO ORANGE/AP - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",AP,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193224,PARQUE NACIONAL DO JAU/AM - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",AM,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193225,PARQUE NACIONAL LENCOIS MARANHENSES/AM - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",AM,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193226,PARQUE NACIONAL MARINHO DOS ABROLHOS/BA - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",BA,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193227,PARQUE NACIONAL SERRA DO CIPO/MG - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",MG,BELO HORIZONTE,3106200,20701,03659166002156,,,True,True,órgão 20701,Unidade antiga (hoje no ICMBio)
+193228,PARQUE NACIONAL CHAPADA DA DIAMANTINA/BA -UGR,"Unidade de conservação (antiga, hoje no ICMBio)",BA,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193229,PARQUE NACIONAL LAGOA DO PEIXE/RS - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",RS,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193230,PARQUE NACIONAL MARINHO F.DE NORONHA/PE - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",PE,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193231,PARQUE NACIONAL GRANDE SERTAO VEREDAS/MG -UGR,"Unidade de conservação (antiga, hoje no ICMBio)",MG,BELO HORIZONTE,3106200,20701,03659166002156,,,True,True,órgão 20701,Unidade antiga (hoje no ICMBio)
+193232,PARQUE NACIONAL CHAPADA DOS GUIMARAES/MT -UGR,"Unidade de conservação (antiga, hoje no ICMBio)",MT,CHAPADA DOS GUIMARÃES,5103007,20701,03659166002156,,,True,True,órgão 20701,Unidade antiga (hoje no ICMBio)
+193233,PARQUE NACIONAL SUPERAGUI/PR - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",PR,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193234,PARQUE NACIONAL SERRA DO DIVISOR/AC - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",AC,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193235,PARQUE NACIONAL MONTE RORAIMA/RR - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",RR,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193236,PARQUE NACIONAL SERRA GERAL/RS - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",RS,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193237,PARQUE NACIONAL DE ITATIAIA/RJ - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",RJ,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193238,PARQUE NACIONAL DO IGUACU/PR - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",PR,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193239,PARQUE NACIONAL DE UBAJARA/CE - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",CE,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193240,PARQUE NACIONAL SETE CIDADES/PI - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",PI,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193241,PARQUE NACIONAL DA TIJUCA/RJ - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",RJ,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193242,PARQUE NACIONAL DE BRASILIA/DF - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",DF,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193243,RESERVA BIOLOGICA DO ABUFARI/AM - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",AM,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193244,RESERVA BIOLOGICA UNA/BA - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",BA,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193245,RESERVA BIOLOGICA LAGO PIRATUBA/AP - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",AP,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193246,RESERVA BIOLOGICA DO JARU/RO - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",RO,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193247,RESERVA BIOLOGICA DE ATOL DAS ROCAS/RN - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",RN,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193248,RESERVA BIOLOGICA CORREGO DO VEADO/ES - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",ES,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193249,RESERVA BIOLOGICA GUAPORE/RO - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",RO,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193250,RESERVA BIOLOGICA AUGUSTO RUSCHI/ES - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",ES,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193251,RESERVA BIOLOGICA SERRA NEGRA/PE - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",PE,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193252,RESERVA BIOLOGICA SOORETAMA/ES - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",ES,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193253,RESERVA BIOLOGICA SALTINHO/PE - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",PE,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193254,RESERVA BIOLOGICA COMBOIOS/ES - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",ES,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193255,RESERVA BIOLOGICA DE GURUPI/MA - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",MA,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193256,RESERVA BIOLOGICA SANTA ISABEL/SE - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",SE,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193257,RESERVA BIOLOGICA CORREGO GRANDE/ES - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",ES,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193258,RESERVA BIOLOGICA TAPIRAPE/PA - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",PA,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193259,RESERVA BIOLOGICA TINGUA/RJ - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",RJ,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193260,RESERVA BIOLOGICA PEDRA TALHADA/AL - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",AL,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193261,RESERVA BIOLOGICA GUARIBAS/PB - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",PB,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193262,RESERVA BIOLOGICA MARINHA DO ARVOREDO/SC -UGR,"Unidade de conservação (antiga, hoje no ICMBio)",SC,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193263,RESERVA BIOLOGICA UATUMA/AM - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",AM,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193264,RESERVA BIOLOGICA POCO DAS ANTAS/RJ - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",RJ,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193265,ESTACAO ECOLOGICA RIO ACRE/AC - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",AC,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193266,ESTACAO ECOLOGICA ANAVILHANAS/AM - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",AM,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193267,ESTACAO ECOLOGICA MARACA-JIPIOCA/AP - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",AP,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193268,ESTACAO ECOLOGICA IQUE/MT - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",MT,CUIABÁ,5103403,20701,03659166002156,,,True,True,órgão 20701,Unidade antiga (hoje no ICMBio)
+193269,ESTACAO ECOLOGICA TAIAMA/MT - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",MT,CUIABÁ,5103403,20701,03659166002156,,,True,True,órgão 20701,Unidade antiga (hoje no ICMBio)
+193270,ESTACAO ECOLOGICA URUCUI-UNA/PI - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",PI,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193271,ESTACAO ECOLOGICA MARACA/RR - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",RR,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193272,ESTACAO ECOLOGICA ARACURI-ESMERALDA/RS - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",RS,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193273,ESTACAO ECOLOGICA JARI/PA - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",PA,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193274,ESTACAO ECOLOGICA SERRA DAS ARARAS/MT - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",MT,CUIABÁ,5103403,20701,03659166002156,,,True,True,órgão 20701,Unidade antiga (hoje no ICMBio)
+193275,ESTACAO ECOLOGICA GUARAQUECABA/PR - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",PR,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193276,ESTACAO ECOLOGICA SIRIDO/RN - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",RN,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193277,ESTACAO ECOLOGICA CARACARAI/RR - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",RR,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193278,ESTACAO ECOLOGICA NIQUIA/RR - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",RR,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193279,ESTACAO ECOLOGICA TAIM/RS - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",RS,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193280,ESTACAO ECOLOGICA PIRAPITINGA/MG - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",MG,BELO HORIZONTE,3106200,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193281,ESTACAO ECOLOGICA CARIJOS/SC - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",SC,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193282,ESTACAO ECOLOGICA TAMOIOS/RJ - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",RJ,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193283,ESTACAO ECOLOGICA FOZ SAO FRANCISCO/AL - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",AL,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193284,ESTACAO ECOLOGICA AIUABA/CE - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",CE,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193285,ESTACAO ECOLOGICA ITABAIANA/SE - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",SE,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193286,RESERVA ECOLOGICA SAUIM-CASTANHEIRAS/AM - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",AM,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193287,RESERVA ECOLOGICA ILHA DOS LOBOS/RS - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",RS,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193288,RESERVA ECOLOGICA JUTAI-SOLIMOES/AM - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",AM,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193289,RESERVA ECOLOGICA RASO DA CATARINA/BA - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",BA,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193290,AREA DE PROTECAO AMBIENTAL DE PETROPOLIS/RJ,"Unidade de conservação (antiga, hoje no ICMBio)",RJ,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193291,AREA DE PROTECAO AMBIENTAL PIACABUCU/AL - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",AL,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193292,AREA DE PROTECAO AMBIENTAL DO R.S.BARTOLOMEU,"Unidade de conservação (antiga, hoje no ICMBio)",DF,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193293,AREA DE PROTECAO AMB.DO RIO DESCOBERTO/DF-UGR,"Unidade de conservação (antiga, hoje no ICMBio)",DF,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193294,AREA DE PROTECAO AMBIENTAL CAIRUCU/RJ - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",RJ,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193295,AREA DE PROTECAO AMBIENTAL GUAPI-MIRIM/RJ-UGR,"Unidade de conservação (antiga, hoje no ICMBio)",RJ,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193296,AREA DE PROTECAO AMBIENTAL JERICOACOARA/CE,"Unidade de conservação (antiga, hoje no ICMBio)",CE,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193297,AREA DE PROT.AMB.CANANEIA-IGUAPE E PERUIBE/SP,"Unidade de conservação (antiga, hoje no ICMBio)",SP,PERUÍBE,3537602,20701,03659166002156,,,True,True,órgão 20701,Unidade antiga (hoje no ICMBio)
+193298,AREA DE PROTECAO AMBIENTAL S.DA MANTIQUEIRA,"Unidade de conservação (antiga, hoje no ICMBio)",MG,BELO HORIZONTE,3106200,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193299,AREA DE PROTECAO AMBIENTAL GUARAQUECABA/PR,"Unidade de conservação (antiga, hoje no ICMBio)",PR,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193300,AREA DE PROTECAO AMBIENTAL IGARAPE-GELADO/PA,"Unidade de conservação (antiga, hoje no ICMBio)",PA,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193301,AREA DE PROT.AMBIENTAL CAVERNAS DO PERUACU/MG,"Unidade de conservação (antiga, hoje no ICMBio)",MG,BELO HORIZONTE,3106200,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193302,AREA DE PROT.AMB.CARST DE LAGOA SANTA/MG -UGR,"Unidade de conservação (antiga, hoje no ICMBio)",MG,LAGOA SANTA,3137601,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193303,AREA DE PROTECAO AMBIENTAL MORRO DA PEDREIRA,"Unidade de conservação (antiga, hoje no ICMBio)",MG,BELO HORIZONTE,3106200,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193304,AREA DE PROTECAO AMBIENTAL SERRA DA TABATINGA,"Unidade de conservação (antiga, hoje no ICMBio)",TO,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193305,AREA DE PROTECAO AMBIENTAL IBIRAPUITA/RS -UGR,"Unidade de conservação (antiga, hoje no ICMBio)",RS,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193306,AREA DE PROTECAO AMBIENTAL ANHTOMIRIM/SC -UGR,"Unidade de conservação (antiga, hoje no ICMBio)",SC,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193307,DEPARTAMENTO DE VIDA SILVESTRE/DF,Sede e unidades centrais,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+193308,DEPARTAMENTO DE UNIDADE DE CONSERVACAO,Sede e unidades centrais,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+193309,CENTRO NAC.DE CONS.E MANUT.DE TARTAR.MARINHAS,Centro especializado,BA,,,20701,03659166002156,,,True,False,órgão 20701,Supes-BA
+193310,CENTRO DE PESQUISA PARA CONSERVACAO DE AVES,Centro especializado,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+193311,CENTRO NACIONAL DE QUELONIOS DA AMAZONIA,Centro especializado,GO,GOIÂNIA,5208707,20701,03659166002156,,,True,False,órgão 20701,Supes-GO
+193312,CENTRO NAC.DE CONS.MAN.DE SIRENIOS PEIXE-BOI,Centro especializado,PE,,,20701,03659166002156,,,True,False,órgão 20701,Supes-PE
+193313,DIRETORIA DE ECOSSISTEMAS/GABINETE,Sede e unidades centrais,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+193314,DIRETORIA DE CONTROLE E FISCALIZACAO - UGR,Sede e unidades centrais,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+193315,DEPARTAMENTO DE QUALIDADE AMBIENTAL - UGR,Sede e unidades centrais,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+193316,DEPARTAMENTO DE FISCALIZACAO,Sede e unidades centrais,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+193317,DEPARTAMENTO DE REG.E LICENCIAMENTO - UGR,Sede e unidades centrais,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+193318,POSTO DE CONTROLE E FISCALIZACAO - UGR,Sede e unidades centrais,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+193319,DIRETORIA DE RECURSOS NATURAIS RENOVAVEIS-UGR,Sede e unidades centrais,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+193320,DEPARTAMENTO DE PESCA E AQUICULTURA - UGR,Sede e unidades centrais,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+193321,DEPARTAMENTO DE RECURSOS FLOR.E FAUNISTICO,Sede e unidades centrais,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+193322,DEPARTAMENTO DE TRANSFORM.E COMERCIALIZACAO,Sede e unidades centrais,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+193323,FLORESTAS NACIONAIS - UGR,"Unidade de conservação (antiga, hoje no ICMBio)",DF,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193324,ESTACOES AQUICULTURA - UGR,Sede e unidades centrais,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+193325,DIRETORIA DE INCENTIVO A PESQ. E DIVULGACAO,Sede e unidades centrais,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+193326,DEPARTAMENTO DE INSENTIVO A EST.E PESQUISAS,Sede e unidades centrais,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+193327,DEPARTAMENTO DE DIVISAO CIENTIFICA - UGR,Sede e unidades centrais,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+193328,DIRETORIA DE ADMINISTRACAO E FINANCAS - UGR,Sede e unidades centrais,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+193329,DEPARTAMENTO DE ADMINISTRACAO - UGR,Sede e unidades centrais,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+193330,DEPARTAMENTO DE RECURSOS HUMANOS - UGR,Sede e unidades centrais,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+193331,DEPARTAMENTO DE FINANCAS - UGR,Sede e unidades centrais,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+193332,COORDENADORIA GERAL DE PLANEJAMENTO - UGR,Sede e unidades centrais,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+193333,COORDENADORIA DE PLANEJAMENTO - UGR,Sede e unidades centrais,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+193334,COORDENADORIA DE INFORMATICA - UGR,Sede e unidades centrais,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+193335,COORDENADORIA DE MOD. ADMINISTRATIVA - UGR,Sede e unidades centrais,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+193336,COORDENADORIA DE ORCAMENTO - UGR,Sede e unidades centrais,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+193337,PRESIDENCIA - UGR,Sede e unidades centrais,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+193338,AUDITORIA - UGR,Sede e unidades centrais,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+193339,OUVIDORIA - UGR,Sede e unidades centrais,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+193340,PROCURADORIA GERAL - UGR,Sede e unidades centrais,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+193341,ASSESSORIA DE COMUNICACAO SOCIAL - UGR,Sede e unidades centrais,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+193342,ASSESSORIA INTERNACIONAL - UGR,Sede e unidades centrais,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+193343,ASSESSORIA PARLAMENTAR - UGR,Sede e unidades centrais,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+193344,RESERVA BIOLOGICA DO RIO TROMBETAS,"Unidade de conservação (antiga, hoje no ICMBio)",PA,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193345,RESERVA BIOLOGICA DE POCO DAS ANTAS,"Unidade de conservação (antiga, hoje no ICMBio)",RJ,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193346,PROGRAMA NACIONAL DO MEIO AMBIENTE,Sede e unidades centrais,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+193347,CENT.NAC.CONS.MANEJO SIRENIOS PEIXE-BOI ITAM.,Centro especializado,PE,ILHA DE ITAMARACÁ,2607604,20701,03659166002156,03659166004442,23191,True,False,órgão 20701,Supes-PE
+193348,FLONA DE IPANEMA/SP,Outra,SP,IPERÓ,3521002,20701,03659166002156,03659166004523,1812,True,False,órgão 20701,Supes-SP
+193349,FLORESTA NACIONAL DE IRATI,"Unidade de conservação (antiga, hoje no ICMBio)",PR,,,20701,03659166002156,03659166005090,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193356,GERêNCIA EXECUTIVA IBAMA SANTARéM - PA,Gerência executiva,PA,SANTARÉM,1506807,20701,03659166002156,03659166005252,68916,True,False,órgão 20701,Supes-PA
+193400,GERENCIA EXECUTIVA DE MARABA/PA,Gerência executiva,PA,MARABÁ,1504208,20701,03659166002156,,68915,True,False,órgão 20701,Supes-PA
+193401,CENTRO PESQ.EXT.PESQUEIRA DO NORTE DO BRASIL,Centro especializado,PA,BELÉM,1501402,20701,03659166002156,,1812,True,False,órgão 20701,Supes-PA
+193402,ESTACAO ECOLOGICA JUAMI JAPURA,"Unidade de conservação (antiga, hoje no ICMBio)",AM,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193403,ESTACAO ECOLOGICA DE MURICI,"Unidade de conservação (antiga, hoje no ICMBio)",AL,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193404,ESTACAO ECOLOGICA CASTANHAO,"Unidade de conservação (antiga, hoje no ICMBio)",CE,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193405,ESTACAO ECOLOGICA DE CUNIA,"Unidade de conservação (antiga, hoje no ICMBio)",MT,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193406,ESTACAO ECOLOGICA DE TUPINAMBAS,"Unidade de conservação (antiga, hoje no ICMBio)",SP,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193407,ESTACAO ECOLOGICA DE TUPINIQUINS,"Unidade de conservação (antiga, hoje no ICMBio)",SP,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193408,ESTACAO ECOLOGICA SERRA GERAL DO TOCANTINS,"Unidade de conservação (antiga, hoje no ICMBio)",TO,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193409,RESERVA ECOLOGICA DE ALCOBACA,"Unidade de conservação (antiga, hoje no ICMBio)",RJ,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193410,AREA PROTECAO AMBIENTAL COSTA DOS CORAIS,Outra,AL,,,20701,03659166002156,,,True,False,órgão 20701,Supes-AL
+193411,AREA PROTECAO AMBIENTAL CHAPADA DO ARARIPE,Outra,CE,,,20701,03659166002156,,,True,False,órgão 20701,Supes-CE
+193412,IBAMA - DIRETORIA DESEN.SOCIO-AMBIENTAL-DISAM,Sede e unidades centrais,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+193413,AREA DE PROT.AMBIENTAL MEANDROS DO ARAGUAIA,"Unidade de conservação (antiga, hoje no ICMBio)",GO,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193414,AREA PROT.AMB.ILHAS E VARZEAS DO RIO PARANA,Outra,MT,,,20701,03659166002156,,,True,False,órgão 20701,Supes-MT
+193415,AREA DE PROT.AMB.BARRA DO RIO MAMANGUAPE,"Unidade de conservação (antiga, hoje no ICMBio)",PB,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193416,AREA DE PROTECAO AMBIENTAL DELTA DO PARANAIBA,"Unidade de conservação (antiga, hoje no ICMBio)",PI,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193417,IBAMA - DIRETORIA QUALIDADE AMBIENTAL - DIQUA,Sede e unidades centrais,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+193418,AREA  DE PROTECAO AMBIENTALDE BALEIA FRANCA,Outra,SC,,,20701,03659166002156,,,True,False,órgão 20701,Supes-SC
+193419,PARQUE NACIONAL DO PAU BRASIL,"Unidade de conservação (antiga, hoje no ICMBio)",BA,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193420,PARQUE NACIOPNAL DO DESCOBRIMENTO,"Unidade de conservação (antiga, hoje no ICMBio)",BA,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193421,PARQUE NACIONAL SERRA DA BODOQUEMA,"Unidade de conservação (antiga, hoje no ICMBio)",MG,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193422,PARQUE NACIONAL CAVERNAS DO PERUACU,"Unidade de conservação (antiga, hoje no ICMBio)",MG,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193423,PARQUE NACIONAL SERRA DAS CONFUSOES,"Unidade de conservação (antiga, hoje no ICMBio)",PI,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193424,PARQUE NACIONAL DE ILHA GRANDE,"Unidade de conservação (antiga, hoje no ICMBio)",PR,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193425,PARQUE NACIONAL SAINT-HILAIRE/LANCE,"Unidade de conservação (antiga, hoje no ICMBio)",PR,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193426,PARQUE NACIONAL RESTINGA DE JURUBAIA,"Unidade de conservação (antiga, hoje no ICMBio)",RJ,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193427,PARQUE NACIONAL SERRA DA CUTIA,"Unidade de conservação (antiga, hoje no ICMBio)",MT,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193428,PARQUE  NACIONAL DE VIRUA,Outra,RR,,,20701,03659166002156,,,True,False,órgão 20701,Supes-RR
+193429,PARQUE NACIONAL DA SERRA DA MOCIDADE,"Unidade de conservação (antiga, hoje no ICMBio)",RR,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193430,PARQUE NACIONAL COCO JAVAES,"Unidade de conservação (antiga, hoje no ICMBio)",TO,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193431,ESCRITORIO REGIONAL CRUZEIRO DO SUL,Escritório regional,AC,,,20701,03659166002156,,,True,False,órgão 20701,Supes-AC
+193432,ESCRITORIO REGIONAL SENA MADUREIRA,Escritório regional,AC,,,20701,03659166002156,,,True,False,órgão 20701,Supes-AC
+193433,ESCRITORIO REGIONAL BRASILEIA,Escritório regional,AC,,,20701,03659166002156,,,True,False,órgão 20701,Supes-AC
+193435,ESCRITORIO REGIONAL BOCA DO ACRE,Escritório regional,AM,,,20701,03659166002156,,,True,False,órgão 20701,Supes-AM
+193436,ESCRITORIO REGIONAL ALTA FLORESTA,Escritório regional,MT,,,20701,03659166002156,,,True,False,órgão 20701,Supes-MT
+193437,ESCRITORIO REGIONAL BARRA DO GARCA,Escritório regional,MT,,,20701,03659166002156,,,True,False,órgão 20701,Supes-MT
+193438,ESCRITORIO REGIONAL CACERES,Escritório regional,MT,,,20701,03659166002156,,,True,False,órgão 20701,Supes-MT
+193439,ESCRITORIO REGIONAL PARAGOMINAS,Escritório regional,PA,,,20701,03659166002156,,,True,False,órgão 20701,Supes-PA
+193440,ESCRITORIO REGIONAL NOVO PROGRESSO,Escritório regional,PA,,,20701,03659166002156,,,True,False,órgão 20701,Supes-PA
+193441,ESCRITORIO REGIONAL ARIQUENS,Escritório regional,RO,,,20701,03659166002156,,,True,False,órgão 20701,Supes-RO
+193442,ESCRITORIO REGIONAL PIMENTA BUENO,Escritório regional,RO,,,20701,03659166002156,,,True,False,órgão 20701,Supes-RO
+193443,ESCRITORIO REGIONAL VILHENA,Escritório regional,RO,,,20701,03659166002156,,,True,False,órgão 20701,Supes-RO
+193444,ESCRITORIO REGIONAL RURAINOPOLIS,Escritório regional,DF,,,20701,03659166002156,,,True,False,órgão 20701,Sede
+193445,ESCRITORIO REGIONAL CARACARAI,Escritório regional,RR,,,20701,03659166002156,,,True,False,órgão 20701,Supes-RR
+193446,ESCRITORIO REGIONAL GURUPI,Escritório regional,TO,,,20701,03659166002156,,,True,False,órgão 20701,Supes-TO
+193447,ESCRITORIO REGIONAL ARAGUAINA,Escritório regional,TO,,,20701,03659166002156,,,True,False,órgão 20701,Supes-TO
+193448,ESCRITORIO REGIONAL TABATINGA,Escritório regional,AM,,,20701,03659166002156,,,True,False,órgão 20701,Supes-AM
+193449,FLORESTAS NACIONAIS MACAUA,"Unidade de conservação (antiga, hoje no ICMBio)",AC,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193450,FLORESTAS NACIONAIS/AMAPA/AP,"Unidade de conservação (antiga, hoje no ICMBio)",AP,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193451,FLORESTAS NACIONAIS/PURUS,"Unidade de conservação (antiga, hoje no ICMBio)",AM,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193452,FLORESTAS NACIONAIS/TEFE/AM,"Unidade de conservação (antiga, hoje no ICMBio)",AM,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193453,FLORESTAS NACIONAIS/SINCORA,"Unidade de conservação (antiga, hoje no ICMBio)",BA,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193454,FLORESTAS NACIONAIS/CRISTOPOLIS/BA,"Unidade de conservação (antiga, hoje no ICMBio)",BA,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193455,FLORESTAS NACIONAIS ARARIPE/CE,"Unidade de conservação (antiga, hoje no ICMBio)",CE,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193456,FLORESTAS NACIONAIS/SOBRAL/CE,"Unidade de conservação (antiga, hoje no ICMBio)",CE,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193457,FLORESTAS NACIONAIS/BRASILIA/DF,"Unidade de conservação (antiga, hoje no ICMBio)",DF,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193458,FLORETAS NACIONAIS/RIO PRETO/ES,Outra,MG,,,20701,03659166002156,,,True,False,órgão 20701,Supes-MG
+193459,FLORESTAS NACIONAIS/SILVANIA/GO,"Unidade de conservação (antiga, hoje no ICMBio)",GO,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193460,FLORESTAS NACIONAIS/PASSA QUATRO/MG,"Unidade de conservação (antiga, hoje no ICMBio)",MG,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193461,FLORESTAS NACIONAIS//RITAPOLIS/MG,"Unidade de conservação (antiga, hoje no ICMBio)",MG,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193462,FLORESTAS NACIONAIS/PARAOPEBA/MG,"Unidade de conservação (antiga, hoje no ICMBio)",MG,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193463,FLORESTAS NACIONAIS/CAXIUNA,"Unidade de conservação (antiga, hoje no ICMBio)",PA,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193464,FLORESTAS NACIONAIS/CARAJAS,"Unidade de conservação (antiga, hoje no ICMBio)",PA,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193465,FLORESTAS NACIONAIS/SARACA TAQUERA,"Unidade de conservação (antiga, hoje no ICMBio)",PA,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193466,FLORESTAS NACIONAIS ACUNGUI,"Unidade de conservação (antiga, hoje no ICMBio)",PR,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193467,FLORESTAS NACIONAIS/MARIO XAVIER/RJ,"Unidade de conservação (antiga, hoje no ICMBio)",RJ,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193468,FLORESTAS NACIONAIS/ACU,"Unidade de conservação (antiga, hoje no ICMBio)",RN,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193469,FLORESTAS NACIONAIS/NISIA FLORESTA/RN,"Unidade de conservação (antiga, hoje no ICMBio)",RN,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193470,FLORESTAS NACIONAIS/CANELA/RS,"Unidade de conservação (antiga, hoje no ICMBio)",RS,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193471,FLORESTAS NACIONAIS/SAO FRANCISCO DE PAULA/RS,"Unidade de conservação (antiga, hoje no ICMBio)",RS,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193472,FLORESTAS NACIONAIS/PASSO FUNDO/RS,"Unidade de conservação (antiga, hoje no ICMBio)",RS,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193473,FLORESTAS NACIONAIS/BOM FRUTO,"Unidade de conservação (antiga, hoje no ICMBio)",RO,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193474,FLORESTAS NACIONAIS/JAMARI/RO,"Unidade de conservação (antiga, hoje no ICMBio)",RO,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193475,FLORESTAS NACIONAIS/RORAIMA/RR,"Unidade de conservação (antiga, hoje no ICMBio)",RR,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193476,FLORESTA NACIONAL -CACADOR,"Unidade de conservação (antiga, hoje no ICMBio)",SC,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193478,FLORESTAS NACIONAIS/CHAPECO/SC,"Unidade de conservação (antiga, hoje no ICMBio)",SC,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193479,FLORESTAS NACIONAIS/TRES BARRAS/SC,"Unidade de conservação (antiga, hoje no ICMBio)",SC,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193480,FLORESTAS NACIONAIS/LORENA/SP,"Unidade de conservação (antiga, hoje no ICMBio)",SP,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193481,FLORESTAS NACIONAIS/TAPAJOS/PA,"Unidade de conservação (antiga, hoje no ICMBio)",PA,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193482,FLORESTAS NACIONAIS/TAPIRAPE-AQUIRI/PA,"Unidade de conservação (antiga, hoje no ICMBio)",PA,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+193483,FLORESTA NACIONAL IBIRAMA,"Unidade de conservação (antiga, hoje no ICMBio)",SC,,,20701,03659166002156,,,True,False,órgão 20701,Unidade antiga (hoje no ICMBio)
+913412,AREA PROTECAO AMBIENTAL SERRA DA IBIAPABA,Outra,CE,,,20701,03659166002156,,,True,False,órgão 20701,Supes-CE
+927582,ERO-INST BRAS MEIO AMBIENTE,Outra,RO,PORTO VELHO,1100205,82477,03659166001931,,,False,True,órgão 82477,Supes-RO

@@ -1,0 +1,49 @@
+mes,codigo_nivel1,sigla_nivel1,nome_nivel1,categoria,unidades
+202612,1815,Gabin,Gabinete,Assistência Direta e Imediata,3
+202612,1821,PFE,Procuradoria Federal Especializada,Seccional,24
+202612,1825,Audit,Auditoria Interna,Seccional,5
+202612,1826,Dilic,Diretoria de Licenciamento Ambiental,Específico Singular,25
+202612,1836,DBFlo,Diretoria de Biodiversidade e Florestas,Específico Singular,20
+202612,1914,CNPF,Conselho Nacional de Proteção à Fauna,Colegiado,1
+202612,1916,Coges,Conselho Gestor,Colegiado,1
+202612,215358,CMIF,Comitê Interfederativo,Colegiado,1
+202612,217219,Cipea,Comitê Intersetorial Permanente de Educação Ambiental,Colegiado,1
+202612,217323,CIMAN,Centro Integrado Multiagências de Coordenação Operacional Nacional,Colegiado,1
+202612,220196,Cenima,Centro Nacional de Monitoramento e Informações Ambientais,Específico Singular,4
+202612,297204,OUV,Ouvidoria,Seccional,3
+202612,297859,Agest,Assessoria de Gestão Estratégica,Seccional,5
+202612,40565,Dipro,Diretoria de Proteção Ambiental,Específico Singular,55
+202612,40663,Supes-ES,Superintendência no estado do Espírito Santo,Descentralizado,7
+202612,40664,Supes-RO,Superintendência no estado de Rondônia,Descentralizado,9
+202612,40668,Supes-MS,Superintendência no estado de Mato Grosso do Sul,Descentralizado,9
+202612,419093,Aspar,Assessoria Parlamentar,Assistência Direta e Imediata,1
+202612,423589,Asclima,Assessoria de Mudanças Climáticas,Assistência Direta e Imediata,1
+202612,42777,Supes-RJ,Superintendência no estado do Rio de Janeiro,Descentralizado,8
+202612,428209,Cenea,Centro Nacional de Educação Ambiental,Específico Singular,2
+202612,46248,Supes-SC,Superintendência no estado de Santa Catarina,Descentralizado,8
+202612,46254,Supes-RS,Superintendência no estado do Rio Grande do Sul,Descentralizado,12
+202612,46263,Supes-AC,Superintendência no estado do Acre,Descentralizado,9
+202612,46270,Supes-AP,Superintendência no estado do Amapá,Descentralizado,8
+202612,48126,Supes-AM,Superintendência no estado do Amazonas,Descentralizado,9
+202612,48158,Supes-PA,Superintendência no estado do Pará,Descentralizado,13
+202612,48181,Supes-RR,Superintendência no estado de Roraima,Descentralizado,8
+202612,48191,Supes-AL,Superintendência no estado de Alagoas,Descentralizado,7
+202612,48200,Supes-TO,Superintendência no estado do Tocantins,Descentralizado,7
+202612,48214,Supes-BA,Superintendência no estado da Bahia,Descentralizado,12
+202612,48236,Supes-CE,Superintendência no estado do Ceará,Descentralizado,7
+202612,48254,Supes-MA,Superintendência no estado do Maranhão,Descentralizado,9
+202612,48361,Supes-PB,Superintendência no estado da Paraíba,Descentralizado,7
+202612,48365,Supes-PE,Superintendência no estado de Pernambuco,Descentralizado,6
+202612,48371,Supes-PI,Superintendência no estado do Piauí,Descentralizado,8
+202612,48387,Supes-RN,Superintendência no estado do Rio Grande do Norte,Descentralizado,8
+202612,48411,Supes-SE,Superintendência no estado de Sergipe,Descentralizado,7
+202612,48415,Supes-GO,Superintendência no estado de Goiás,Descentralizado,9
+202612,48431,Supes-MT,Superintendência no estado de Mato Grosso,Descentralizado,11
+202612,48508,Supes-MG,Superintendência no estado de Minas Gerais,Descentralizado,14
+202612,48524,Supes-SP,Superintendência no estado de São Paulo,Descentralizado,13
+202612,48628,Supes-PR,Superintendência no estado do Paraná,Descentralizado,10
+202612,677757,CGov,Conselho de Governança,Colegiado,1
+202612,89391,Diqua,Diretoria de Qualidade Ambiental,Específico Singular,14
+202612,89401,Ascom,Assessoria de Comunicação Social,Assistência Direta e Imediata,2
+202612,91860,Coger,Corregedoria,Seccional,4
+202612,91861,Diplan,"Diretoria de Planejamento, Administração e Logística",Seccional,51

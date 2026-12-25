@@ -1,0 +1,122 @@
+mes,categoria,pessoas,ingressos_no_mes,remuneracao_basica_bruta
+202412,Cedido a outro órgão,102,0,1529407.61
+202412,Efetivo,2818,0,31728403.33
+202412,Requisitado ou em exercício vindo de outro órgão,119,0,2414192.23
+202412,Temporário: brigadista,2113,16,1624635.9
+202412,Temporário: outros,2,0,
+202501,Cedido a outro órgão,101,0,1530107.58
+202501,Efetivo,2811,0,31676868.95
+202501,Requisitado ou em exercício vindo de outro órgão,118,0,2360171.77
+202501,Temporário: brigadista,1069,36,1150274.0
+202501,Temporário: outros,2,0,
+202502,Cedido a outro órgão,102,0,1541892.02
+202502,Efetivo,2792,0,31725084.92
+202502,Requisitado ou em exercício vindo de outro órgão,117,0,2373119.24
+202502,Temporário: brigadista,643,9,878064.0
+202502,Temporário: outros,2,0,
+202503,Cedido a outro órgão,99,0,1491585.59
+202503,Efetivo,2787,0,31719779.92
+202503,Requisitado ou em exercício vindo de outro órgão,116,0,2344391.69
+202503,Temporário: brigadista,485,3,840576.0
+202503,Temporário: outros,1,0,
+202504,Cedido a outro órgão,97,0,1694430.2
+202504,Efetivo,2781,0,37138691.79
+202504,Requisitado ou em exercício vindo de outro órgão,116,0,2443675.54
+202504,Temporário: brigadista,488,3,794970.0
+202504,Temporário: outros,1,0,
+202505,Cedido a outro órgão,97,0,1699678.66
+202505,Efetivo,2772,0,37039199.22
+202505,Requisitado ou em exercício vindo de outro órgão,117,0,2471036.47
+202505,Temporário: brigadista,520,98,552182.4
+202506,Cedido a outro órgão,94,0,1626777.32
+202506,Efetivo,2763,0,36998998.82
+202506,Requisitado ou em exercício vindo de outro órgão,116,0,2581300.08
+202506,Temporário: brigadista,1715,390,3284299.7
+202506,Temporário: outros,2,0,
+202507,Cedido a outro órgão,93,0,1598547.75
+202507,Efetivo,2747,0,36966396.57
+202507,Requisitado ou em exercício vindo de outro órgão,114,0,2557655.84
+202507,Temporário: brigadista,2243,50,4432296.0
+202507,Temporário: outros,3,0,
+202508,Cedido a outro órgão,95,1,1625500.08
+202508,Efetivo,2737,0,36933180.14
+202508,Requisitado ou em exercício vindo de outro órgão,111,0,2563967.6
+202508,Temporário: brigadista,2327,4,4614842.82
+202508,Temporário: outros,4,0,
+202509,Cedido a outro órgão,94,0,1625641.85
+202509,Efetivo,2722,0,36784930.04
+202509,Requisitado ou em exercício vindo de outro órgão,113,0,2599723.25
+202509,Temporário: brigadista,2389,1,4706994.6
+202509,Temporário: outros,4,0,
+202510,Cedido a outro órgão,93,0,1603036.9
+202510,Efetivo,3075,4,39826371.46
+202510,Requisitado ou em exercício vindo de outro órgão,113,0,2604554.42
+202510,Temporário: brigadista,2372,0,4702582.5
+202510,Temporário: outros,4,0,
+202511,Cedido a outro órgão,96,0,1650690.97
+202511,Efetivo,3093,0,40391353.05
+202511,Requisitado ou em exercício vindo de outro órgão,111,0,2543463.98
+202511,Temporário: brigadista,2549,0,5002255.5
+202511,Temporário: outros,4,0,
+202512,Cedido a outro órgão,97,0,1671479.04
+202512,Efetivo,3091,0,40502086.86
+202512,Requisitado ou em exercício vindo de outro órgão,109,0,2514483.57
+202512,Temporário: brigadista,2543,0,2069232.0
+202512,Temporário: outros,4,0,
+202601,Cedido a outro órgão,98,0,1740950.96
+202601,Efetivo,3167,1,41310942.04
+202601,Requisitado ou em exercício vindo de outro órgão,111,1,2605076.87
+202601,Temporário: brigadista,1015,0,1077681.0
+202601,Temporário: outros,2,0,
+202602,Cedido a outro órgão,101,0,1816262.68
+202602,Efetivo,3156,1,41220235.44
+202602,Requisitado ou em exercício vindo de outro órgão,112,0,2607805.3
+202602,Temporário: brigadista,513,0,905536.5
+202602,Temporário: outros,1,0,
+202603,Cedido a outro órgão,105,0,1892422.16
+202603,Efetivo,3153,0,41156309.82
+202603,Requisitado ou em exercício vindo de outro órgão,111,0,2576832.34
+202603,Temporário: brigadista,420,0,837622.5
+202603,Temporário: outros,1,0,
+202604,Cedido a outro órgão,104,0,1976861.14
+202604,Efetivo,3146,0,42860121.2
+202604,Requisitado ou em exercício vindo de outro órgão,110,0,2752631.04
+202604,Temporário: brigadista,392,0,899598.7
+202604,Temporário: outros,1,0,
+202605,Cedido a outro órgão,103,0,1988121.12
+202605,Efetivo,3136,0,42754632.06
+202605,Requisitado ou em exercício vindo de outro órgão,109,0,2730481.87
+202605,Temporário: brigadista,328,37,833229.0
+202605,Temporário: outros,2,1,
+202606,Cedido a outro órgão,102,0,1976535.74
+202606,Efetivo,3127,0,42719145.22
+202606,Requisitado ou em exercício vindo de outro órgão,108,0,2703509.35
+202606,Temporário: brigadista,1946,132,3635743.37
+202606,Temporário: outros,2,0,
+202607,Cedido a outro órgão,103,0,1956699.34
+202607,Efetivo,3116,0,42807866.73
+202607,Requisitado ou em exercício vindo de outro órgão,106,0,2684132.32
+202607,Temporário: brigadista,2211,118,4512521.3
+202607,Temporário: outros,1,0,
+202608,Cedido a outro órgão,104,0,1949975.14
+202608,Efetivo,3113,0,42917365.53
+202608,Requisitado ou em exercício vindo de outro órgão,108,0,2689728.93
+202608,Temporário: brigadista,2328,0,4760311.31
+202608,Temporário: outros,1,0,
+202609,Cedido a outro órgão,103,0,1968949.28
+202609,Efetivo,3110,0,42946634.94
+202609,Requisitado ou em exercício vindo de outro órgão,109,0,2695997.6
+202609,Temporário: brigadista,2371,1,4849170.84
+202609,Temporário: outros,1,0,
+202610,Cedido a outro órgão,103,0,1967535.66
+202610,Comissionado sem vínculo,9,0,124009.33
+202610,Efetivo,3096,0,42910450.7
+202610,Requisitado ou em exercício vindo de outro órgão,107,0,2675435.82
+202610,Temporário: brigadista,2361,1,4818466.52
+202610,Temporário: outros,1,0,
+202611,Cedido a outro órgão,103,0,1970054.4
+202611,Comissionado sem vínculo,10,0,109589.64
+202611,Efetivo,3083,0,42855627.21
+202611,Requisitado ou em exercício vindo de outro órgão,108,0,2697860.53
+202611,Temporário: brigadista,2541,35,4915976.13
+202611,Temporário: outros,1,0,
