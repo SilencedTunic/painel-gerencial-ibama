@@ -10,6 +10,11 @@ Fonte: dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/ (sem chave).
 Contexto da atividade-fim, não ação do Ibama; Brasil inteiro, como o Sinaflor (decisão de Adriano, 23/12/2026).
 Datas em GMT, como publica o INPE. Sem coordenadas nem município: só contagem por mês, UF e bioma.
 
+Conferência a cada coleta com a estatística que o INPE publica em data.inpe.br/queimadas/estatisticas (outro caminho:
+JSON já agregado). Em 25/12/2026 os 288 meses desde 2003 eram iguais. O INPE prepara a troca do satélite de referência
+para o NOAA-20, que detecta várias vezes mais focos: quando a configuração dele mudar, o coletor avisa, e a série precisa de
+decisão (não se compara AQUA com NOAA-20).
+
 Tabela atividade_fim/focos_calor.csv: mes_ref, uf, bioma, focos e arquivo (anual ou mensal: o ano que fechou
 troca os meses pelo arquivo anual quando ele sai).
 """
@@ -18,18 +23,23 @@ from __future__ import annotations
 
 import csv
 import io
+import re
 import tempfile
 import zipfile
 from collections import defaultdict
 from datetime import date
 from pathlib import Path
 
+import requests
+
 from .areas import UFS, norm
-from .comum import ErroFonte, Saida, baixar_arquivo, hoje, ler_csv
+from .comum import SESSAO, ErroFonte, Saida, baixar_arquivo, get_json, hoje, ler_csv
 
 BASE = "https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv"
 URL_ANUAL = BASE + "/anual/Brasil_sat_ref/focos_br_ref_{ano}.zip"
 URL_MENSAL = BASE + "/mensal/Brasil/focos_mensal_br_{ano}{mes:02d}.{ext}"
+ESTATISTICA = "https://data.inpe.br/queimadas/estatisticas"
+PASTA_REFERENCIA = "aqua_m-t"   # nome do satélite de referência na configuração da página de estatísticas do INPE
 ANO_INICIAL = 2003
 SATELITE_REFERENCIA = "AQUA_M-T"
 ARQ = "atividade_fim/focos_calor.csv"
@@ -102,6 +112,38 @@ def plano(carga_inicial: bool, ref: date, anteriores: list[dict]) -> tuple[list[
     return anos, meses
 
 
+def comparar_com_oficial(linhas: list[dict], historico: list[dict]) -> str:
+    """Aviso se algum mês fechado difere da estatística do INPE. O mês mais recente muda de hora em hora: fica fora."""
+    nosso, oficial = defaultdict(int), defaultdict(int)
+    for l in linhas:
+        nosso[l["mes_ref"]] += int(l["focos"])
+    for h in historico:
+        for m, n in h["meses"].items():
+            oficial[f"{h['ano']}-{int(m):02d}"] += n or 0
+    fechados = sorted(m for m in nosso if m < max(nosso))
+    difere = [m for m in fechados if nosso[m] != oficial[m]]
+    if not difere:
+        return f"{len(fechados)} meses iguais à estatística do INPE"
+    m = difere[-1]
+    return (f"aviso: {len(difere)} mês(es) diferem da estatística do INPE, o último {m} "
+            f"({nosso[m]} contra {oficial[m]})")
+
+
+def conferir_inpe(linhas: list[dict]) -> list[str]:
+    try:
+        obs = [comparar_com_oficial(linhas, get_json(f"{ESTATISTICA}/media/estatistica/{PASTA_REFERENCIA}/paises/"
+                                                     "brasil.json")["historico_mensal"])]
+        r = SESSAO.get(f"{ESTATISTICA}/config-sa/satelite.yaml", timeout=60)
+        r.raise_for_status()
+        atual = re.search(r'^pasta_do_satelite:\s*"?([\w-]*)', r.text, re.M)
+        if not atual or atual.group(1) not in ("", PASTA_REFERENCIA):
+            obs.append(f"aviso: o INPE trocou o satélite de referência ({atual.group(1) if atual else 'não lido'}); "
+                       "a série de focos precisa de decisão")
+        return obs
+    except (ErroFonte, requests.RequestException, KeyError, TypeError, ValueError) as e:
+        return [f"aviso: conferência com a estatística do INPE não rodou ({type(e).__name__})"]
+
+
 def coletar(contexto: dict) -> list[Saida]:
     dir_dados = Path(contexto["dir_dados"])
     ref = hoje()
@@ -159,6 +201,6 @@ def coletar(contexto: dict) -> list[Saida]:
     if sem_uf_total:
         obs.append(f"aviso: focos com estado sem UF reconhecida: {dict(sem_uf_total)}")
     total_ano = sum(int(l["focos"]) for l in todas if l["mes_ref"].startswith(str(ref.year)))
-    obs.insert(0, f"{total_ano} focos em {ref.year}")
+    obs = [f"{total_ano} focos em {ref.year}", *conferir_inpe(todas), *obs]
     ultimo = max((l["mes_ref"] for l in todas), default="")
     return [Saida(ARQ, todas, COLUNAS, minimo_linhas=1000, referencia=ultimo, observacao="; ".join(obs))]

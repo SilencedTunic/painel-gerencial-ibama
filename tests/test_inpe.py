@@ -58,6 +58,16 @@ def test_plano_de_coleta():
     assert anos == [2026] and meses == [(2026, 12), (2027, 1)]
 
 
+def test_conferencia_com_a_estatistica_do_inpe():
+    linhas = [{"mes_ref": "2026-10", "focos": "3"}, {"mes_ref": "2026-10", "focos": 2}, {"mes_ref": "2026-11", "focos": 7},
+              {"mes_ref": "2026-12", "focos": 1}]
+    oficial = [{"ano": 2026, "meses": {"10": 5, "11": 7, "12": 40}}]
+    assert focos.comparar_com_oficial(linhas, oficial) == "2 meses iguais à estatística do INPE"   # o mês aberto não conta
+    oficial[0]["meses"]["11"] = 9
+    aviso = focos.comparar_com_oficial(linhas, oficial)
+    assert aviso.startswith("aviso: 1 mês") and "2026-11 (7 contra 9)" in aviso
+
+
 # ------------------------------------------------------------------ DETER
 def test_deter_agrega_com_rotulos():
     brutas = [

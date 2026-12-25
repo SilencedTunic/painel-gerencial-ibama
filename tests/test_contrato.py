@@ -43,7 +43,7 @@ def alterar(caminho, muda):
 
 
 def test_pasta_completa_passa(pasta):
-    assert contrato.conferir_pasta(pasta) == []
+    assert contrato.conferir_pasta(pasta) == ([], [])
 
 
 @pytest.mark.parametrize("arquivo, muda, trecho", [
@@ -60,7 +60,7 @@ def test_pasta_completa_passa(pasta):
 ])
 def test_quebras_sao_barradas(pasta, arquivo, muda, trecho):
     alterar(pasta / arquivo, muda)
-    problemas = contrato.conferir_pasta(pasta)
+    problemas, _ = contrato.conferir_pasta(pasta)
     assert len(problemas) == 1 and problemas[0].startswith(arquivo) and trecho in problemas[0], problemas
 
 
@@ -68,9 +68,13 @@ def test_arquivo_ausente_ou_sumido(pasta, tmp_path):
     shutil.copytree(pasta, tmp_path / "anterior")
     gravar_csv(tmp_path / "anterior" / "historico/retrato.csv", [{"a": 1}], ["a"])
     (pasta / "pca/pca_itens.csv").unlink()
-    assert contrato.conferir_pasta(pasta, tmp_path / "anterior") == [
+    assert contrato.conferir_pasta(pasta, tmp_path / "anterior") == ([
         "pca/pca_itens.csv: arquivo ausente", "historico/retrato.csv: estava publicado e sumiu",
-        "pca/pca_itens.csv: estava publicado e sumiu"]
+        "pca/pca_itens.csv: estava publicado e sumiu"], [])
+    # tabela nova no relatório, que ainda não existia no ar: avisa, mas não trava a publicação
+    (tmp_path / "anterior/pca/pca_itens.csv").unlink()
+    (tmp_path / "anterior/historico/retrato.csv").unlink()
+    assert contrato.conferir_pasta(pasta, tmp_path / "anterior") == ([], ["pca/pca_itens.csv: arquivo ausente"])
 
 
 def test_validacao_recusa_tabela_fora_do_contrato(tmp_path):

@@ -23,8 +23,15 @@ def test_agrega_por_mes_e_detalhamento_so_do_ibama(tmp_path):
             linha("20701", "TAXA DE CONTROLE E FISC.AMBIENTAL-PRINCIPAL", "99,50", data="30/01/2025"),
             linha("20701", "TAXA DE CONTROLE E FISC.AMBIENTAL-PRINCIPAL", "0,00", data="", previsto="5.000,00"),
             linha("20701", "MULTAS PREV.EM LEG.ESPECIFICA-DIV.AT-MUL.JUR.", "10,00", data="03/02/2025"),
-            linha("44207", "TAXA DE CONTROLE E FISC.AMBIENTAL-PRINCIPAL", "9.999,00")]).encode("cp1252"))
-    linhas = rc.processar(zp, 2025)
+            linha("44207", "TAXA DE CONTROLE E FISC.AMBIENTAL-PRINCIPAL", "9.999,00"),
+            linha("44204", "MULTAS ADMINIST.POR DANOS AMBIENTAIS-PRINC.", "300,00"),
+            linha("44204", "MULTAS JUDICIAIS POR DANOS AMBIENTAIS-PRINC.", "7,00"),
+            linha("44204", "OUTRAS RESTITUICOES-PRINCIPAL", "8,00"),
+            linha("25000", "TAXA DE CONTROLE E FISC.AMBIENTAL-PRINCIPAL", "471,64"),
+            linha("25000", "TAXAS INSPECAO,CONTROLE E FISCALIZACAO-PRINC.", "5.000,00"),
+            linha("25000", "TX.CONTROLE E FISCALIZ.PROD.QUIMICOS-PRINC.", "6.000,00"),
+            linha("25000", "MULTAS PREV.EM LEG.ESPECIFICA-PRINC.", "9,00")]).encode("cp1252"))
+    linhas, outros = rc.processar(zp, 2025)
     assert len(linhas) == 2
     tcfa = next(l for l in linhas if l["grupo"] == "TCFA")
     assert tcfa["mes"] == "2025-01" and tcfa["realizado"] == 1100.0 and tcfa["previsto"] == 5000.0
@@ -32,6 +39,10 @@ def test_agrega_por_mes_e_detalhamento_so_do_ibama(tmp_path):
     multa = next(l for l in linhas if l["grupo"] != "TCFA")
     assert multa["mes"] == "2025-02" and multa["grupo"] == "Multas (legislação específica)"
     assert multa["parcela"] == "Multas e juros"
+    # só multa ambiental no FNMA e TCFA no Ministério da Fazenda, fora da tabela do Ibama
+    assert {(l["orgao"], l["grupo"], l["realizado"]) for l in outros} == {
+        ("Fundo Nacional do Meio Ambiente", "Multas ambientais", 300.0), ("União (Ministério da Fazenda)", "TCFA", 471.64)}
+    assert set(outros[0]) | {"ipca_fator"} == set(rc.COLUNAS_OUTROS)
 
 
 def test_grupos_e_parcelas():
@@ -39,7 +50,11 @@ def test_grupos_e_parcelas():
     assert rc.grupo("BENS,DIR.VAL.PERD.POD.PUB-DEM.INFR.-PRINC.") == "Bens perdidos por infração"
     assert rc.grupo("COMPENS.FIN.EXPL.REC.MINERAIS-DIV.AT.-MUL.JUR") == "CFEM"
     assert rc.grupo("OUTRAS RESTITUICOES-PRINCIPAL") == "Outras"
+    for nome in ("TAXA DE CONTROLE E FISCALIZACAO AMBIENTAL", "TX.CONTROLE E FISC.AMBIENTAL-DIV.AT.-MUL.JUR."):
+        assert rc.grupo(nome) == "TCFA"
+    assert rc.grupo("TAXAS INSPEÇÃO,CONTROLE E FISCALIZAÇÃO-PR") == "Outras"
     assert rc.parcela("TAXA DE CONTROLE E FISC.AMBIENTAL-DIV.ATIVA") == "Dívida ativa"
+    assert rc.parcela("TAXA DE CONTROLE E FISC.AMBIENTAL-DÍV.ATIVA") == "Dívida ativa"
     assert rc.parcela("MULTAS PREVISTAS EM LEGISL.ESPECIFICA-DIV.AT.") == "Dívida ativa"
 
 

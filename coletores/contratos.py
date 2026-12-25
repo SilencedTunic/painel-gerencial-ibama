@@ -165,5 +165,7 @@ def coletar(contexto: dict) -> list[Saida]:
               minimo_linhas=1, tolerancia_queda=None, referencia=ref.isoformat()),
         Saida(ARQ_SERIE, serie_mensal(linhas, ref, ler_csv(Path(contexto["dir_dados"]) / ARQ_SERIE)
                                       if contexto.get("dir_dados") else []),
-              COLUNAS_SERIE, minimo_linhas=1, tolerancia_queda=1.0, referencia=ref.isoformat()),
+              # o retrato do mês corrente é refeito todo dia e pode encolher quando um contrato vence (de 141 para 139
+              # linhas em 25/12/2026); os meses fechados são mantidos por construção
+              COLUNAS_SERIE, minimo_linhas=1, tolerancia_queda=0.7, referencia=ref.isoformat()),
     ]

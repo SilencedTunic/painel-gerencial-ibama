@@ -462,7 +462,7 @@ def coletar(contexto: dict) -> list[Saida]:
         # tolerância menor: recusar a folha por ter menos linhas manteria no ar os grupos pequenos que a proteção reuniu
         Saida(ARQ_FOLHA, folha, COLUNAS_FOLHA, minimo_linhas=5, tolerancia_queda=0.4, referencia=referencia),
         Saida(ARQ_SERIE, serie, COLUNAS_SERIE, minimo_linhas=3,
-              tolerancia_queda=1.0, referencia=referencia),
+              tolerancia_queda=0.9, referencia=referencia),   # um mês refeito pode perder uma categoria
         Saida(ARQ_BRIGADAS, brigadas, COLUNAS_BRIGADAS, minimo_linhas=20, referencia=referencia),
         Saida(ARQ_CONTRATOS_BRIGADA, contratos_brigada(brigadas), COLUNAS_CONTRATOS_BRIGADA, minimo_linhas=5,
               referencia=referencia),
