@@ -268,7 +268,8 @@ def pessoas() -> Pagina:
               ["Folha do mês"], subtitulo="Remuneração básica bruta por categoria, Ibama inteiro", ordem="valor",
               unidades=MI, margem=35)
     return p.fechar("Fonte: Portal da Transparência, servidores do Executivo Federal (SIAPE). Só dados agregados; sem "
-                    "nome, CPF ou remuneração individual. A folha e os ingressos por mês não respondem a UF e área. " + LEITURA)
+                    "nome, CPF ou remuneração individual; categoria com menos de 5 pessoas pagas no mês fica fora da folha. "
+                    "A folha e os ingressos por mês não respondem a UF e área. " + LEITURA)
 
 
 def contratos() -> Pagina:
@@ -981,7 +982,8 @@ SOBRE = [
                     "compensação mineral e outras, por mês do lançamento. Tudo é lançado na unidade Matriz, por isso "
                     "não há recorte por UF ou área."),
     ("Pessoas", "Arquivo mensal de servidores (SIAPE). Cada pessoa conta uma vez. A UF é a da unidade (o SIAPE põe "
-                "brigadas de outros estados no DF). Remuneração só somada por categoria, sem UF nem unidade."),
+                "brigadas de outros estados no DF). Remuneração só somada por categoria, sem UF nem unidade, e nunca "
+                "de menos de 5 pessoas."),
     ("Contratos, licitações e PCA", "Contratos com vigência até hoje ou depois, sem empenhos com força de contrato; "
                                     "contratações publicadas no PNCP pela Lei 14.133 desde 2023; itens do PCA do ano "
                                     "corrente e dos dois seguintes."),

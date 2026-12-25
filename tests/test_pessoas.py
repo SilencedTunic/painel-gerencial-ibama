@@ -95,3 +95,35 @@ def test_mes_sem_brigadista_fica_registrado():
     linhas = pessoas.completar_brigadas(pessoas.linhas_brigadas([], "201703"))
     assert [(l["mes_ref"], l["brigadistas"], l["brigada"]) for l in linhas] == [("2017-03", 0, "")]
     assert pessoas.contratos_brigada(linhas) == []
+
+
+def folha(categoria, grupo, pagas, valor, pessoas_=None):
+    return {"mes": "202611", "categoria": categoria, "grupo_cargo": grupo, "pessoas": pessoas_ or pagas,
+            "pessoas_com_pagamento": pagas, **{k: valor for k in pessoas.VALORES}}
+
+
+def serie(categoria, n, valor):
+    return {"mes": "202611", "categoria": categoria, "pessoas": n, "ingressos_no_mes": 0,
+            "remuneracao_basica_bruta": valor}
+
+
+def test_folha_nunca_mostra_menos_de_cinco_pessoas():
+    linhas = [folha("Efetivo", "Analista ambiental", 100, 1000.0), folha("Efetivo", "Auxiliar administrativo", 9, 90.0),
+              folha("Efetivo", "Agente administrativo", 1, 7.0),
+              folha("Efetivo", "Outros cargos", 2, 20.0, pessoas_=8),   # 8 pessoas, só 2 pagas: também revela
+              folha("Temporário: outros", "Sem cargo efetivo", 1, 1621.0)]
+    s = [serie("Efetivo", 118, 1117.0), serie("Temporário: outros", 1, 1621.0)]
+    f, s2 = pessoas.proteger_folha(linhas, s)
+    assert {(l["grupo_cargo"], l["pessoas_com_pagamento"]) for l in f} == {("Analista ambiental", 100),
+                                                                          (pessoas.CARGOS_REUNIDOS, 12)}
+    assert sum(l["remuneracao_basica_bruta"] for l in f) == 1117.0      # o total da categoria não muda
+    assert [l["remuneracao_basica_bruta"] for l in s2] == [1117.0, ""]  # a categoria pequena não sai por outra tabela
+    assert [l["pessoas"] for l in s2] == [118, 1]                       # a contagem de pessoas continua
+    assert pessoas.proteger_folha(f, s2) == (f, s2)                     # vale também para o que já estava publicado
+
+
+def test_forca_de_trabalho_sem_nivel_da_funcao():
+    base = dict.fromkeys(pessoas.COLUNAS_FORCA, "x")
+    linhas = pessoas.sem_nivel_da_funcao([base | {"nivel_funcao": "0107", "pessoas": "1"},
+                                          base | {"nivel_funcao": "0110", "pessoas": 2}])
+    assert linhas == [base | {"nivel_funcao": "", "pessoas": 3}]

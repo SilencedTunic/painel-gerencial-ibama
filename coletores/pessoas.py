@@ -6,7 +6,10 @@ Ibama (cedidos a outros órgãos aparecem em categoria própria).
 
 LGPD: o arquivo traz nome, CPF parcial, matrícula e remuneração individual. Nada disso é publicado.
 Só saem contagens e somas agregadas. A remuneração sai só por categoria e grupo de cargo, em nível
-nacional (sem UF nem unidade), para que nenhuma soma corresponda a uma pessoa identificável.
+nacional (sem UF nem unidade), e nunca de menos de 5 pessoas pagas (proteger_folha): em 11/2026 havia grupos de uma
+pessoa só, e a soma do grupo era o salário dela. Grupo de cargo pequeno se junta a outros da mesma categoria;
+categoria pequena sai da folha e fica com a remuneração vazia na série, de modo que nenhum total publicado
+permite chegar ao valor omitido por subtração. O nível da função (que tem valor tabelado) também não é publicado.
 
 Tabelas (uma linha por mês de referência; meses anteriores ficam):
 - pessoas/forca_trabalho.csv: pessoas por categoria, situação do vínculo, grupo de cargo, UF de
@@ -71,6 +74,8 @@ COLUNAS_SERIE = ["mes", "categoria", "pessoas", "ingressos_no_mes", "remuneracao
 COLUNAS_BRIGADAS = ["mes_ref", "uf", "unidade", "mes_ingresso", "brigadistas", "brigada"]
 COLUNAS_CONTRATOS_BRIGADA = ["mes_ingresso", "uf", "contratos"]
 BRIGADISTA = "Temporário: brigadista"
+MINIMO_FOLHA = 5                # nenhuma remuneração somada de menos pessoas do que isso
+CARGOS_REUNIDOS = "Cargos reunidos (grupos pequenos)"
 FAIXAS_ANOS = ((5, "1. até 5 anos"), (10, "2. 6 a 10 anos"), (15, "3. 11 a 15 anos"), (20, "4. 16 a 20 anos"),
                (25, "5. 21 a 25 anos"), (30, "6. 26 a 30 anos"))
 
@@ -322,6 +327,49 @@ def processar(caminho: Path, mes: str, areas: Areas | None = None) -> tuple[list
                                      "brigadas": linhas_brigadas(pessoas, mes)}
 
 
+def _quantos(linha: dict) -> int:
+    """Pessoas por trás do valor: só as que receberam no mês."""
+    return min(int(linha["pessoas"]), int(linha["pessoas_com_pagamento"]))
+
+
+def _somar(linhas: list[dict]) -> dict:
+    soma = {"mes": linhas[0]["mes"], "categoria": linhas[0]["categoria"], "grupo_cargo": CARGOS_REUNIDOS}
+    for k in ("pessoas", "pessoas_com_pagamento"):
+        soma[k] = sum(int(l[k]) for l in linhas)
+    for k in VALORES:
+        soma[k] = round(sum(float(l[k] or 0) for l in linhas), 2)
+    return soma
+
+
+def proteger_folha(folha: list[dict], serie: list[dict]) -> tuple[list[dict], list[dict]]:
+    """Folha e série sem remuneração de menos de MINIMO_FOLHA pessoas. Trabalha sobre as linhas já agregadas, para
+    valer também nos meses publicados antes da regra; aplicar de novo não muda nada."""
+    grupos = defaultdict(list)
+    for l in folha:
+        grupos[(str(l["mes"]), l["categoria"])].append(l)
+    saida, publicadas = [], set()
+    for chave, linhas in grupos.items():
+        linhas = sorted(linhas, key=_quantos)
+        reunidos = [l for l in linhas if _quantos(l) < MINIMO_FOLHA]
+        restantes = linhas[len(reunidos):]
+        while reunidos and restantes and sum(map(_quantos, reunidos)) < MINIMO_FOLHA:
+            reunidos.append(restantes.pop(0))   # reúne também o menor grupo seguinte: senão o total da categoria o revelaria
+        if reunidos and sum(map(_quantos, reunidos)) < MINIMO_FOLHA:
+            continue                            # a categoria inteira é pequena: fora da folha
+        saida += restantes + ([_somar(reunidos)] if reunidos else [])
+        publicadas.add(chave)
+    serie = [l if (str(l["mes"]), l["categoria"]) in publicadas else l | {"remuneracao_basica_bruta": ""} for l in serie]
+    return sorted(saida, key=lambda l: (str(l["mes"]), l["categoria"], l["grupo_cargo"])), serie
+
+
+def sem_nivel_da_funcao(linhas: list[dict]) -> list[dict]:
+    """Soma as linhas que só diferiam pelo nível da função. A coluna fica, vazia: o relatório publicado ainda a lê."""
+    n = defaultdict(int)
+    for l in linhas:
+        n[tuple("" if c == "nivel_funcao" else str(l[c]) for c in COLUNAS_FORCA[:-1])] += int(l["pessoas"])
+    return [dict(zip(COLUNAS_FORCA, k + (q,))) for k, q in n.items()]
+
+
 def coletar(contexto: dict) -> list[Saida]:
     dir_dados = Path(contexto["dir_dados"])
     ref = hoje()
@@ -405,13 +453,15 @@ def coletar(contexto: dict) -> list[Saida]:
         return sorted(mantidas + linhas, key=lambda l: tuple(str(v) for v in l.values()))
 
     referencia = f"{meses_ok[0][:4]}-{meses_ok[0][4:]}"
+    folha, serie = proteger_folha(juntar(ARQ_FOLHA, novos["folha"]), juntar(ARQ_SERIE, novos["serie"]))
     return [
-        Saida(ARQ_FORCA, juntar(ARQ_FORCA, novos["forca"]), COLUNAS_FORCA, minimo_linhas=100,
+        Saida(ARQ_FORCA, sem_nivel_da_funcao(juntar(ARQ_FORCA, novos["forca"])), COLUNAS_FORCA, minimo_linhas=100,
               referencia=referencia, observacao="; ".join(obs)),
         Saida(ARQ_UNIDADE, juntar(ARQ_UNIDADE, novos["unidade"]), COLUNAS_UNIDADE, minimo_linhas=100,
               referencia=referencia),
-        Saida(ARQ_FOLHA, juntar(ARQ_FOLHA, novos["folha"]), COLUNAS_FOLHA, minimo_linhas=5, referencia=referencia),
-        Saida(ARQ_SERIE, juntar(ARQ_SERIE, novos["serie"]), COLUNAS_SERIE, minimo_linhas=3,
+        # tolerância menor: recusar a folha por ter menos linhas manteria no ar os grupos pequenos que a proteção reuniu
+        Saida(ARQ_FOLHA, folha, COLUNAS_FOLHA, minimo_linhas=5, tolerancia_queda=0.4, referencia=referencia),
+        Saida(ARQ_SERIE, serie, COLUNAS_SERIE, minimo_linhas=3,
               tolerancia_queda=1.0, referencia=referencia),
         Saida(ARQ_BRIGADAS, brigadas, COLUNAS_BRIGADAS, minimo_linhas=20, referencia=referencia),
         Saida(ARQ_CONTRATOS_BRIGADA, contratos_brigada(brigadas), COLUNAS_CONTRATOS_BRIGADA, minimo_linhas=5,
