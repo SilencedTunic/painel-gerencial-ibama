@@ -5,10 +5,10 @@ Repositório público: `SilencedTunic/painel-gerencial-ibama`.
 
 ## O que é
 
-Painel gerencial aberto a todo o Ibama (link público), só com dados públicos. Duas famílias de páginas:
-**Gestão** (orçamento, arrecadação, pessoas, licitações, contratos, PCA, viagens, Siorg e LAI) e **Atividade-fim**
+Painel gerencial aberto a todo o Ibama (link público), só com dados públicos. Três famílias de páginas:
+**Gestão** (orçamento, arrecadação, pessoas, licitações, contratos, PCA, viagens, Siorg e LAI), **Atividade-fim**
 (Sinaflor, focos de calor e brigadas, desmatamento e fiscalização: PRODES, DETER, autos de infração e embargos, e multas
-lavradas x arrecadadas; na fila: CTF). Levantamento das bases da
+lavradas x arrecadadas; na fila: CTF) e **Indicadores** (desempenho institucional, calculado a partir de todas as fontes). Levantamento das bases da
 atividade-fim: `docs/20261223_levantamento_atividade_fim.md`.
 
 **Regra central: a atualização diária é 100% Python + GitHub Actions, sem IA.** Agentes e skills servem
@@ -17,7 +17,7 @@ só para construir e manter, acionados por Adriano.
 ## Arquitetura
 
 ```
-Fontes públicas → GitHub Actions (três tentativas: 05:17, 06:43 e 12:41 BRT, atualizar.py --pendentes) → validação
+Fontes públicas → GitHub Actions (oito tentativas por dia, atualizar.py --pendentes) → validação → contrato → conferência
    → CSVs no branch órfão `dados` (force-push, sem histórico)
    → Power BI Service lê por URL raw fixa (anônima, sem gateway) → "Publicar na Web" → card no hub
 ```
@@ -38,9 +38,11 @@ python -m pytest -q tests                               # testes sem rede
 ```
 
 No Actions: workflow "Atualizar dados" (diário ou manual, com opção de carga inicial, de pendentes e de fontes).
-Agendamento (24/12/2026): o horário único nunca disparou em 23 e 24/12 (o GitHub atrasa ou descarta agendamentos, sem
-log). Por isso são três tentativas em minuto quebrado, cada uma só com as fontes sem coleta boa no dia; o e-mail de
-falha sai só na última (12:41) e nas execuções manuais. Conferir: `gh run list --event schedule`.
+Agendamento (25/12/2026): o GitHub atrasa ou descarta agendamentos sem log (em 25/12 o primeiro disparo foi às 12:41). Por
+isso são oito tentativas (04:23 a 17:49 BRT, minuto quebrado), cada uma só com as fontes sem coleta boa no dia; o e-mail de
+falha sai só a partir das 12h BRT e nas execuções manuais. Conferir: `gh run list --event schedule`. Segundo disparador, fora do
+GitHub: rota `app/api/atualizar-painel-gerencial` do hub (Vercel, cinco horários em `vercel.json`), que só funciona com
+`CRON_SECRET` e `GITHUB_TOKEN_PAINEL` cadastrados na Vercel.
 Teste local grava fora do OneDrive (ex.: scratchpad), nunca em `dados/` dentro da pasta sincronizada.
 
 ## Estrutura
@@ -49,18 +51,21 @@ Teste local grava fora do OneDrive (ex.: scratchpad), nunca em `dados/` dentro d
 |---|---|
 | `atualizar.py` | orquestrador; cada fonte isolada; grava `_status.csv` e `_meta.json`; sai 1 se alguma fonte não atualizou |
 | `validacao.py` | mínimo de linhas, colunas, queda > 30% → recusa e mantém a versão anterior |
+| `contrato.py` | o que o Power BI lê (`TABELAS` e `RELACOES` de `modelo.py`): arquivo, colunas, tipos e chaves das dimensões. Fora do contrato, não publica. Coluna que o relatório **publicado** ainda lê não pode sair do CSV antes de ele ser republicado |
+| `conferencia.py` | a cada coleta: somas entre tabelas, meses faltando (erro) e saltos fora do histórico (aviso), escritos no `_status.csv`; `python conferencia.py <pasta>` |
+| `indicadores/` | `catalogo.py` (registro único dos indicadores, das lacunas e das fontes sem indicador) e `calcular.py` (uma função por indicador, com o mesmo nome do id); gravam `indicadores/valores.csv`, `catalogo.csv` e `cobertura.csv` |
 | `coletores/comum.py` | HTTP com retry, `buscar_compras` (contorno da paginação), CSV atômico, máscara de CPF, códigos do Ibama |
 | `coletores/cadastro.py` | UASGs (ativas e inativas, com área) e CNPJs do Ibama |
 | `coletores/areas.py` | área (unidade de 1º nível do Siorg) de UASGs e de unidades do SIAPE, por regras (brigada → Dipro, UF ou estado no nome → Supes, nome, prefixo de palavras só se a área for única); correções manuais em `config/uorg_area.csv`; `e_brigada` reconhece as brigadas (BRIGADA, PREVFOGO e abreviações) e `config/brigada_uf.csv` dá UF e município a cada nome do SIAPE |
-| `coletores/contratos.py` | contratos vigentes (todos os anos) + retrato mensal em `historico/` e série única `historico/contratos_serie.csv` (por mês e UG; começa em 12/2026) |
+| `coletores/contratos.py` | contratos vigentes (todos os anos, inclusive os de prazo indeterminado, com fim em 2070 ou 2099) + retrato mensal em `historico/` e série única `historico/contratos_serie.csv` (por mês e UG; começa em 12/2026) |
 | `coletores/licitacoes.py` | contratações da Lei 14.133 desde 2023; `alerta_qualidade` para valor estimado acima de R$ 10 bi ou de 100x o homologado (o painel deixa esses fora das somas) |
-| `coletores/pca.py` | PCA do ano corrente e dos dois seguintes |
+| `coletores/pca.py` | PCA desde 2023 pela publicação oficial no PNCP (CSV por CNPJ e ano), aceito só se quantidade e valor fecharem com o `consolidado`; colunas sem origem no PNCP saem vazias até o relatório novo ser publicado |
 | `coletores/orcamento.py` | Portal da Transparência (órgão SIAFI 20701, UO 44201): série anual desde 2014 deflacionada pelo IPCA (BCB, série 433), dotação e execução por ação/grupo/elemento, retrato diário em `historico/orcamento_acompanhamento.csv` |
 | `coletores/orcamento_mensal.py` | execução mensal desde 2014 pelo download `despesas-execucao` do Portal (sem chave), órgão subordinado 20701: empenhado, liquidado, pago e restos a pagar por mês, UG, ação, PO, grupo, elemento, modalidade e emenda; soma anual conferida com a série anual (aviso acima de 1%; nos anos completos bate exatamente); mês antigo recusado pelo Portal (HTTP 405) fica de fora e a execução diária tenta de novo até 6 por vez, com aviso dos que faltam |
 | `coletores/siorg.py` | estrutura vigente do Ibama no Siorg (unidade 1812 e subordinadas, com nível, caminho e unidade de 1º nível), alterações detectadas entre retratos e contagem mensal |
 | `coletores/viagens.py` | viagens a serviço (SCDP) pelo zip anual do Portal, órgão solicitante 20701; só agregados (resumo por mês, unidade, urgência, âmbito, grupo de cargo e antecedência da passagem; destinos) |
-| `coletores/pessoas.py` | força de trabalho e folha pelo zip mensal de servidores do Portal (órgão SIAPE **40701**); consolida por pessoa; só agregados; remuneração só nacional por categoria e grupo de cargo; `uf_unidade` (UF pelo nome da unidade: o SIAPE põe brigadas de RO e MS em DF) e área; série de brigadistas desde 01/2013 (`atividade_fim/brigadistas.csv`, por mês, unidade e mês de ingresso) e contratos por mês de início (`brigadistas_contratos.csv`), só contagens; os meses que faltam na série são recuperados até 4 por execução |
-| `coletores/receitas.py` | arrecadação (receitas próprias) pelo download `receitas` do Portal (sem chave), órgão 20701, desde 2013: previsto, lançado e realizado por mês do lançamento e detalhamento, com `grupo` (TCFA, multas ambientais, multas de legislação específica, bens perdidos, CFEM, serviços administrativos, outras) e `parcela` (principal, multas e juros, dívida ativa); tudo lançado na UG Matriz (sem UF nem área); de 2013 a 2015 o Portal lança o ano em dezembro; total anual conferido com a API (só com a chave) |
+| `coletores/pessoas.py` | força de trabalho e folha pelo zip mensal de servidores do Portal (órgão SIAPE **40701**); consolida por pessoa; só agregados; remuneração só nacional por categoria e grupo de cargo; `uf_unidade` (UF pelo nome da unidade: o SIAPE põe brigadas de RO e MS em DF) e área; série de brigadistas desde 01/2013 (`atividade_fim/brigadistas.csv`, por mês, unidade e mês de ingresso) e contratos por mês de início (`brigadistas_contratos.csv`), só contagens; os meses que faltam na série são recuperados até 4 por execução; `historico/efetivos_junho.csv` (efetivos em junho, desde 2013) para os indicadores; `folha.csv` nunca publica grupo com menos de 5 pessoas |
+| `coletores/receitas.py` | arrecadação (receitas próprias) pelo download `receitas` do Portal (sem chave), órgão 20701, desde 2013: previsto, lançado e realizado por mês do lançamento e detalhamento, com `grupo` (TCFA, multas ambientais, multas de legislação específica, bens perdidos, CFEM, serviços administrativos, outras) e `parcela` (principal, multas e juros, dívida ativa); tudo lançado na UG Matriz (sem UF nem área); de 2013 a 2015 o Portal lança o ano em dezembro; total anual conferido com a API (só com a chave); à parte, `arrecadacao_outros_orgaos.csv`: multas lançadas no FNMA (44204, inclui as do ICMBio) e TCFA na União (25000), nunca somadas sem avisar |
 | `coletores/pamgia.py` | consultas agregadas ao PAMGIA (ArcGIS Server público do Ibama): agrupamento no servidor, divisão por ano e mês acima de 2.000 grupos, conferência da soma com a contagem da camada; base das fontes da atividade-fim |
 | `coletores/sinaflor.py` | autorizações do Sinaflor pelo PAMGIA (camada `SINAFLORGEO/sinaflor_proj_externo_merge_a`): **Brasil inteiro** (exceção ao recorte, abaixo), por mês de início da validade, UF, órgão emissor, tipo, situação, bioma, TI e UC; `emissor_ibama` e área da Superintendência emissora; sem dado do detentor |
 | `coletores/focos.py` | focos de calor do INPE (Programa Queimadas, sem chave) pelo **satélite de referência AQUA_M-T**, desde 2003, **Brasil inteiro**: anos fechados pelo zip anual de referência, ano corrente pelos arquivos mensais (todos os satélites) filtrados; por mês (GMT), UF e bioma; `arquivo` diz se o mês veio do anual ou do mensal (o anual substitui os mensais quando sai) |
@@ -70,8 +75,9 @@ Teste local grava fora do OneDrive (ex.: scratchpad), nunca em `dados/` dentro d
 | `coletores/autos.py` | autos de infração pelo PAMGIA (`app_dadosabertos/adm_auto_infracao_p`), desde 2008: por mês, UF da infração, tipo, objeto (desmatamento, queimada), bioma, cancelado e se cita termo de embargo; autos e valor das multas aplicadas; sem dado do autuado; cerca de 3 min (mês a mês, por causa do limite de 2.000 grupos) |
 | `coletores/embargos.py` | termos de embargo pelo PAMGIA (`01_Publicacoes_Bases/adm_embargos_ibama_a`), desde 2008: por mês, UF, bioma e objeto; termos, termos com área e área embargada (ha); sem dado do embargado |
 | `coletores/lai.py` | pedidos de acesso à informação ao Ibama pelo download do Fala.BR (CGU, sem chave), desde 2012: por mês de registro, situação, decisão, assunto, prazo e faixa de tempo de resposta; sem solicitante e sem texto livre (motivo, detalhamento); `ano` = ano do arquivo da CGU |
-| `powerbi/gerar_pbip.py` e `powerbi/gerador/` | geram o projeto Power BI (PBIP): modelo em estrela (`modelo.py`), tema (`tema.py`), blocos visuais (`visuais.py`), quinze páginas em duas famílias (`paginas.py`); contornos das UFs em `powerbi/recursos/brasil_uf.json` (malha do IBGE, com a sigla). Não editar os arquivos gerados à mão |
+| `powerbi/gerar_pbip.py` e `powerbi/gerador/` | geram o projeto Power BI (PBIP): modelo em estrela (`modelo.py`), tema (`tema.py`), blocos visuais (`visuais.py`), dezoito páginas em três famílias (`paginas.py`); contornos das UFs em `powerbi/recursos/brasil_uf.json` (malha do IBGE, com a sigla). Não editar os arquivos gerados à mão |
 | `powerbi/validar.py` e `powerbi/validar_tmdl.ps1` | validação do PBIP (esquemas oficiais, campos, medidas, relações, DAX; TMDL pela biblioteca do Desktop); `validar.py <pasta>` valida uma cópia de teste |
+| `powerbi/conferir.py` e `powerbi/dax.ps1` | recalcula cada número em Python e compara com o DAX do Desktop aberto, em nove cenários de filtro, mais os indicadores (939 valores em 25/12/2026). Página nova entra aqui: o PCA ficou de fora e foi onde o erro passou |
 | `sonda/sonda.py` | teste de acesso a todas as fontes (workflow "Sonda das fontes") |
 | `tests/` | testes dos contornos, sem rede |
 
@@ -120,6 +126,9 @@ em `powerbi/.esquemas/`, campos, medidas, relações e referências DAX) e `powe
   gráficos alinhados, nunca em eixo duplo. O filtro de bioma usa `bioma_grupo`, que junta Amazônia e Amazônia Legal.
   Variação de autos, multas e embargos em cor neutra. Coluna por ano (19 anos) precisa de meia largura e por UF, de
   largura inteira: menos que isso, o Power BI põe barra de rolagem dentro do gráfico.
+- Filtros (25/12/2026): a página só mostra filtro que muda algo nela (listas por página em `visuais.py`). Visual que ignora um
+  filtro visível diz isso no subtítulo ("não muda com UF"); `tests/test_filtros.py` falha se faltar o aviso.
+- Comparações (25/12/2026): a variação só conta meses já encerrados (medidas "Fechado X"). Contagem vazia sai "sem registro".
 - Mapas (24/12/2026): "Mapa de formas" nativo (`Pagina.mapa`), com os contornos embutidos no relatório, sem serviço externo
   (o do Bing está sendo desativado e o Azure Maps depende da TI). Não escreve valores sobre as UFs: vai sempre com barras ou
   quadro por UF. Nas páginas de gestão, só Superintendências (a Sede, no DF, apagaria o resto). As 27 UFs em barras horizontais
@@ -145,6 +154,18 @@ em `powerbi/.esquemas/`, campos, medidas, relações e referências DAX) e `powe
 
 Publicação (Adriano): abrir o .pbip, Atualizar, credencial Anônima e privacidade Pública para
 raw.githubusercontent.com, Publicar; no Service, atualização agendada às 08:00 e Arquivo > Inserir > Publicar na Web.
+
+## Indicadores institucionais (decisões de Adriano, 25/12/2026)
+
+- Só tendência histórica: cada indicador contra a média dos até 5 anos anteriores (mínimo de 3), no mesmo período do ano, até o
+  último mês encerrado. Sem meta, sem semáforo, sem nota. UF só como contexto, em ordem alfabética, **sem ranking**.
+- Contribuição, não atribuição: desmatamento e fogo dependem de muitos atores; o texto da página diz isso.
+- Seis dimensões (efetividade, eficácia, eficiência, economicidade, excelência, execução). Cor só quando o sentido é inequívoco.
+- **Indicador novo**: entrada em `INDICADORES` (`catalogo.py`) e função de mesmo id em `calcular.py`, com numerador e
+  denominador separados. Aparece no Power BI sem republicar. Um teste falha se uma fonte não tiver indicador nem justificativa
+  em `FONTES_SEM_INDICADOR`. O que não se mede fica em `LACUNAS` (página própria).
+- Fiscalização = ações 214N, 21EK e 168N (a 21BS fica fora: repasses a estados). "Experimental" = série curta ou medida discutível.
+- Modelo com compatibilidade 1601, por causa do formato dinâmico (`formatStringDefinition`).
 
 ## Recorte: só o Ibama (Sede e Superintendências)
 
@@ -197,6 +218,11 @@ Achados ao testar com dados reais. Toda mudança nos coletores deve preservar es
 | 24 | PAMGIA, embargos: `qtd_area_desmatada` implausível | 58 termos somam 10,8 dos 13,3 milhões de ha | campo não usado; só `qtd_area_embargada`, sempre com a cobertura (`termos_com_area`: 58% em 2018, 93% em 2025) |
 | 25 | Portal da Transparência passa a responder 405 a todo download depois de rajadas simultâneas | três downloads de servidores ao mesmo tempo, 24/12/2026; voltou depois de cerca de 5 minutos sem pedidos | um download por vez; três falhas seguidas encerram a série de brigadistas, que continua na execução seguinte |
 | 26 | SIAPE muda o nome das unidades de brigada | "BRIGADA PORTO VELHO-RO", "PREVFOGO-HUMAITA/AM", "PREFO-BRIG ..."; só com "BRIGADA", 1.848 dos 2.376 brigadistas de 10/2025 ficavam de fora | `areas.e_brigada`; UF errada na origem (Buriticupu/AP, Uiramutã/PA) corrigida em `config/brigada_uf.csv` |
+| 27 | Módulo PGC do Compras.gov.br traz só parte do PCA e repete itens em dois CNPJs | 2025: 624 itens (R$ 219 mi) contra 2.062 (R$ 1,20 bi) no plano publicado; 93/2026 e 170/2026 nos CNPJs 0019-31 e 0021-56 (25/12/2026) | PCA pelo PNCP (`coletores/pca.py`) |
+| 28 | CSV do PCA no PNCP traz aspas soltas (polegadas) | tratar aspas como delimitador perdia 120 dos 3.363 itens de 2024 | leitura com `QUOTE_NONE` |
+| 29 | Contrato por prazo indeterminado vem com fim em 2070 ou 2099 | o limite antigo (2060) deixava 36 contratos fora | `VIGENCIA_MAXIMA` 2199 |
+| 30 | API orcamento-despesa não desconta estornos de pessoal no ano corrente | 2026: empenhado de R$ 2,99 bi contra dotação de R$ 2,66 bi (ações 20TP e 09HB) | dessa API só se usa a dotação; empenhado vem da execução mensal |
+| 31 | API do Compras.gov.br não traz as compras feitas pelo Contrata+Brasil | 3 dispensas de 2026, R$ 13 mil somadas | não tratado (valor irrelevante) |
 | 13 | PNCP instável | cadastro de órgãos respondeu 503 ao Actions e ficou fora do ar em 22/12/2026 | disjuntor por servidor (após esgotar tentativas, não chama mais nesta execução); cadastro segue com SIASG, UASGs e a lista de CNPJs da versão anterior |
 
 Outros: a API do PNCP responde 204 para "sem conteúdo" e 404 para "órgão sem unidades" (tratados como
@@ -221,7 +247,8 @@ Painel público: fornecedor pessoa física sai com CPF mascarado (`***.456.789-*
 - Execução mensal: os 6 meses recusados na carga inicial foram recuperados pela execução diária; série completa de 01/2014 a 12/2026 (23/12/2026).
 - Filtro de área: orçamento, contratos, licitações, PCA e viagens só distinguem Sede e Superintendências (diretorias não têm unidade gestora); escolher uma diretoria deixa essas páginas vazias, como as notas das páginas avisam. Arrecadação, folha e ingressos não respondem a UF e área.
 - Auditoria da 3ª rodada (23/12/2026): `docs/20261223_auditoria_painel.md`.
-- Códigos do PCA sem tabela oficial confirmada (categoria, prioridade, status): publicados sem rótulo.
+- PCA: sem comparação com o ano anterior no cartão (plano em montagem contra plano fechado enganaria). Ao republicar o relatório,
+  as colunas vazias de `SEM_ORIGEM` podem sair do CSV.
 - Atividade-fim: Emergências ambientais (Siema) adiadas por decisão de Adriano (23/12/2026): a camada pública
   `01_Publicacoes/emergencias_ambientais` não recebe registros desde 10/2025. Autos de infração e embargos
   (PAMGIA) implementados em 24/12/2026; próxima: CTF. Licenciamento federal sem fonte pública viva (SISLIC parado em 2021 no CKAN desativado).
@@ -240,7 +267,7 @@ Painel público: fornecedor pessoa física sai com CPF mascarado (`***.456.789-*
 - Brigadistas (24/12/2026): contratos medidos pelo maior número visto num retrato mensal, sem guardar identificador (2025:
   2.578, contra 2.583 na contagem exata); o último mês de início é parcial. A UF é a da unidade, não a de onde a brigada atuou.
   Unidade nova sem UF no nome aparece na observação do `_status.csv`: completar em `config/brigada_uf.csv`.
-- Multas, a confirmar com a área de arrecadação: o Portal mostra R$ 509 mi em 2024 e o Relatório de Gestão, R$ 860 mi; e se
+- Multas, a confirmar com a área de arrecadação: Ibama e FNMA somam R$ 778 mi em 2024 e o Relatório de Gestão, R$ 860 mi; e se
   "multas de legislação específica" em dívida ativa são todas do Ibama. Taxa de pagamento por auto (UF, tipo, faixa de valor)
   depende de chave do dados.gov.br ou de extração agregada do Qlik da arrecadação, ambos com Adriano.
 - LAI: o arquivo do Fala.BR é por ano de registro e é regerado todo dia; a execução diária recoleta o ano corrente e o
