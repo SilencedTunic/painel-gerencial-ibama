@@ -3,7 +3,7 @@
   "name": "viagens_v29",
   "position": {
     "x": 12,
-    "y": 744,
+    "y": 658,
     "z": 29000,
     "height": 54,
     "width": 196,
@@ -20,15 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Área"
+                      "Entity": "UF"
                     }
                   },
-                  "Property": "tipo_area"
+                  "Property": "regiao"
                 }
               },
-              "queryRef": "Área.tipo_area",
-              "nativeQueryRef": "tipo_area",
-              "displayName": "Tipo de unidade"
+              "queryRef": "UF.regiao",
+              "nativeQueryRef": "regiao",
+              "displayName": "Região"
             }
           ]
         }
@@ -61,7 +61,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tipo de unidade'"
+                  "Value": "'Região'"
                 }
               }
             },
@@ -227,7 +227,7 @@
       ]
     },
     "syncGroup": {
-      "groupName": "global_tipo_area",
+      "groupName": "global_regiao",
       "fieldChanges": true,
       "filterChanges": true
     },

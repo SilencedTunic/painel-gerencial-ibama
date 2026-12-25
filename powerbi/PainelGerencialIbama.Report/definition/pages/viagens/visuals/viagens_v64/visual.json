@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "viagens_v64",
   "position": {
-    "x": 756,
-    "y": 1184,
+    "x": 236,
+    "y": 862,
     "z": 64000,
-    "height": 346,
-    "width": 508,
+    "height": 310,
+    "width": 1028,
     "tabOrder": 64000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "hundredPercentStackedColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Destinos"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "cidade"
+                  "Property": "ano"
                 }
               },
-              "queryRef": "Destinos.cidade",
-              "nativeQueryRef": "cidade"
+              "queryRef": "Calendário.ano",
+              "nativeQueryRef": "ano"
             }
           ]
         },
@@ -41,11 +41,29 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Viagens ao destino (10 maiores)"
+                  "Property": "Viagens com passagem (mês)"
                 }
               },
-              "queryRef": "Medidas.Viagens ao destino (10 maiores)",
-              "nativeQueryRef": "Viagens ao destino (10 maiores)"
+              "queryRef": "Medidas.Viagens com passagem (mês)",
+              "nativeQueryRef": "Viagens com passagem (mês)"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Viagens"
+                    }
+                  },
+                  "Property": "antecedencia"
+                }
+              },
+              "queryRef": "Viagens.antecedencia",
+              "nativeQueryRef": "antecedencia"
             }
           ]
         }
@@ -54,16 +72,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Medidas"
+                    "Entity": "Calendário"
                   }
                 },
-                "Property": "Viagens ao destino (10 maiores)"
+                "Property": "ano"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ],
         "isDefaultSort": false
@@ -76,7 +94,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -104,31 +122,6 @@
                   "Value": "1D"
                 }
               }
-            },
-            "enableBackground": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "backgroundColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "backgroundTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
-                }
-              }
             }
           }
         }
@@ -139,7 +132,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -154,6 +147,13 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
                 }
               }
             }
@@ -180,26 +180,6 @@
           }
         }
       ],
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#16316F'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Viagens ao destino (10 maiores)"
-          }
-        }
-      ],
       "categoryAxis": [
         {
           "properties": {
@@ -210,10 +190,10 @@
                 }
               }
             },
-            "maxMarginFactor": {
+            "axisType": {
               "expr": {
                 "Literal": {
-                  "Value": "40D"
+                  "Value": "'Categorical'"
                 }
               }
             }
@@ -235,7 +215,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Para onde se vai?'"
+                  "Value": "'Com quanta antecedência se compra?'"
                 }
               }
             },
@@ -280,7 +260,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'10 destinos mais frequentes no ano'"
+                  "Value": "'Só viagens com passagem emitida (a maioria viaja sem passagem), pela antecedência da 1ª emissão; em 2019 o Portal não traz a data de emissão'"
                 }
               }
             },

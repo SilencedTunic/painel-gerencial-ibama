@@ -27,6 +27,11 @@
           "type": "Image"
         },
         {
+          "name": "brasil_uf.json",
+          "path": "brasil_uf.json",
+          "type": "ShapeMap"
+        },
+        {
           "name": "logo_ibama.png",
           "path": "logo_ibama.png",
           "type": "Image"

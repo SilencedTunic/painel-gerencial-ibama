@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "pca_v48",
   "position": {
-    "x": 756,
-    "y": 520,
+    "x": 236,
+    "y": 198,
     "z": 48000,
     "height": 310,
-    "width": 508,
+    "width": 1028,
     "tabOrder": 48000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "PCA"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "tipo_item"
+                  "Property": "mes_ano"
                 }
               },
-              "queryRef": "PCA.tipo_item",
-              "nativeQueryRef": "tipo_item"
+              "queryRef": "Calendário.mes_ano",
+              "nativeQueryRef": "mes_ano"
             }
           ]
         },
@@ -54,16 +54,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Medidas"
+                    "Entity": "Calendário"
                   }
                 },
-                "Property": "Valor planejado (período)"
+                "Property": "mes_ano"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ],
         "isDefaultSort": false
@@ -201,6 +201,21 @@
                 }
               }
             }
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#16316F'"
+                    }
+                  }
+                }
+              }
+            }
           },
           "selector": {
             "metadata": "Medidas.Valor planejado (período)"
@@ -214,13 +229,6 @@
               "expr": {
                 "Literal": {
                   "Value": "9D"
-                }
-              }
-            },
-            "maxMarginFactor": {
-              "expr": {
-                "Literal": {
-                  "Value": "40D"
                 }
               }
             }
@@ -242,7 +250,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bens ou serviços?'"
+                  "Value": "'Quando as contratações devem sair?'"
                 }
               }
             },
@@ -287,7 +295,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Valor planejado por tipo de item'"
+                  "Value": "'Valor planejado por mês previsto de formalização'"
                 }
               }
             },

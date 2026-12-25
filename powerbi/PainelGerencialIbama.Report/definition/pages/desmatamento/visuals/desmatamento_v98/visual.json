@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "desmatamento_v98",
   "position": {
-    "x": 236,
-    "y": 4118,
+    "x": 756,
+    "y": 3546,
     "z": 98000,
-    "height": 260,
+    "height": 326,
     "width": 508,
     "tabOrder": 98000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "clusteredBarChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Calendário"
+                      "Entity": "Bioma"
                     }
                   },
-                  "Property": "ano"
+                  "Property": "bioma"
                 }
               },
-              "queryRef": "Calendário.ano",
-              "nativeQueryRef": "ano"
+              "queryRef": "Bioma.bioma",
+              "nativeQueryRef": "bioma"
             }
           ]
         },
@@ -41,11 +41,27 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Multas em Flora (mês)"
+                  "Property": "Área desmatada DETER no ano"
                 }
               },
-              "queryRef": "Medidas.Multas em Flora (mês)",
-              "nativeQueryRef": "Multas em Flora (mês)"
+              "queryRef": "Medidas.Área desmatada DETER no ano",
+              "nativeQueryRef": "Área desmatada DETER no ano",
+              "displayName": "Alertas DETER no ano"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Desmatamento PRODES no ano"
+                }
+              },
+              "queryRef": "Medidas.Desmatamento PRODES no ano",
+              "nativeQueryRef": "Desmatamento PRODES no ano",
+              "displayName": "PRODES no último ano"
             }
           ]
         }
@@ -54,16 +70,16 @@
         "sort": [
           {
             "field": {
-              "Column": {
+              "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Calendário"
+                    "Entity": "Medidas"
                   }
                 },
-                "Property": "ano"
+                "Property": "Área desmatada DETER no ano"
               }
             },
-            "direction": "Ascending"
+            "direction": "Descending"
           }
         ],
         "isDefaultSort": false
@@ -76,7 +92,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -101,14 +117,32 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000000.0D"
+                  "Value": "1D"
                 }
               }
             },
-            "labelPrecision": {
+            "enableBackground": {
               "expr": {
                 "Literal": {
-                  "Value": "1D"
+                  "Value": "true"
+                }
+              }
+            },
+            "backgroundColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backgroundTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
                 }
               }
             }
@@ -121,7 +155,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -138,6 +172,13 @@
                   "Value": "false"
                 }
               }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
             }
           }
         }
@@ -148,7 +189,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000000.0D"
+                  "Value": "1D"
                 }
               }
             },
@@ -178,7 +219,25 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Multas em Flora (mês)"
+            "metadata": "Medidas.Área desmatada DETER no ano"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#16316F'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Desmatamento PRODES no ano"
           }
         }
       ],
@@ -192,10 +251,10 @@
                 }
               }
             },
-            "axisType": {
+            "maxMarginFactor": {
               "expr": {
                 "Literal": {
-                  "Value": "'Categorical'"
+                  "Value": "40D"
                 }
               }
             }
@@ -217,7 +276,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quanto se multa em Flora?'"
+                  "Value": "'Em que bioma?'"
                 }
               }
             },
@@ -262,7 +321,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Multas aplicadas por ano, em R$ bilhões, em valores da época'"
+                  "Value": "'Km² no ano por bioma (o DETER só cobre a Amazônia Legal e o Cerrado)'"
                 }
               }
             },

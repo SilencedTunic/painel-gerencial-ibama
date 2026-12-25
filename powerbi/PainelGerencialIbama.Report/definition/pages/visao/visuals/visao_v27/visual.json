@@ -3,7 +3,7 @@
   "name": "visao_v27",
   "position": {
     "x": 12,
-    "y": 632,
+    "y": 546,
     "z": 27000,
     "height": 54,
     "width": 196,
@@ -20,15 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "UF"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "regiao"
+                  "Property": "ano"
                 }
               },
-              "queryRef": "UF.regiao",
-              "nativeQueryRef": "regiao",
-              "displayName": "Região"
+              "queryRef": "Calendário.ano",
+              "nativeQueryRef": "ano",
+              "displayName": "Ano"
             }
           ]
         }
@@ -61,7 +61,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Região'"
+                  "Value": "'Ano'"
                 }
               }
             },
@@ -227,7 +227,7 @@
       ]
     },
     "syncGroup": {
-      "groupName": "global_regiao",
+      "groupName": "global_ano",
       "fieldChanges": true,
       "filterChanges": true
     },

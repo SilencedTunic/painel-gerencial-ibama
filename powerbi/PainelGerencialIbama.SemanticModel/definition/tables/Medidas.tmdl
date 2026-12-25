@@ -1422,6 +1422,150 @@ table Medidas
 		formatString: #,0
 		lineageTag: 0edde1a0-b97e-59bf-a79b-65cde38a929c
 
+	measure 'Focos: variação no ano' = DIVIDE([Focos no ano] - [Focos no ano anterior], [Focos no ano anterior])
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: 0cb7f072-eb40-59d0-b0b6-8e4f4f5280e8
+
+	measure 'Ref brigadas' = CALCULATE(MAX(Brigadistas[competencia]), ALLSELECTED())
+		formatString: mmm/yyyy
+		lineageTag: 95c00c18-d15a-5c1c-ba40-e028a988b3ce
+
+	measure 'Brigadistas em campo (mês)' = SUM(Brigadistas[brigadistas])
+		formatString: #,0
+		lineageTag: bdaa53d7-dbe9-5518-b1fa-2ac4bf67c790
+
+	measure 'Brigadistas em campo' = VAR d = [Ref brigadas] RETURN CALCULATE([Brigadistas em campo (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[mes_ref] = d)
+		formatString: #,0
+		lineageTag: 3c45beb0-cabd-5a9a-a1a1-9b06c7612d25
+
+	measure 'Brigadistas em campo há 12 meses' = VAR d = [Ref brigadas] RETURN CALCULATE([Brigadistas em campo (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[mes_ref] = EDATE(d, -12))
+		formatString: #,0
+		lineageTag: 25e73b37-78ea-5d1a-80f1-7449c25cbd8c
+
+	measure 'Brigadistas em campo (texto)' = VAR v = [Brigadistas em campo] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
+		lineageTag: 7bee9324-3549-5afd-872d-a3bf2607521e
+
+	measure 'Var Brigadistas em campo (texto)' = VAR a = [Brigadistas em campo] VAR b = [Brigadistas em campo há 12 meses] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " em 12 meses")
+		lineageTag: ebf33de7-ac86-5ddb-8fd4-4e2a73147eeb
+
+	measure 'Var Brigadistas em campo (cor)' = VAR a = [Brigadistas em campo] VAR b = [Brigadistas em campo há 12 meses] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "#595959", IF(v >= 0, "#595959", "#595959"))
+		lineageTag: 7d879bde-8dab-5ed3-a7ff-520ade880521
+
+	measure 'Brigadistas em campo (12 meses)' = VAR u = [Ref brigadas] VAR d = MAX('Calendário'[mes_ref]) RETURN IF(d > EDATE(u, -12) && d <= u, [Brigadistas em campo (mês)])
+		formatString: #,0
+		lineageTag: e53db35d-423e-5623-ad28-006c577d4316
+
+	measure 'Pico de brigadistas no ano' = VAR d = [Ref brigadas] VAR meses = CALCULATETABLE(VALUES('Calendário'[mes_ref]), REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0)) VAR n = MAXX(meses, [Brigadistas em campo (mês)]) RETURN n
+		formatString: #,0
+		lineageTag: 4d6947ee-2992-51bb-821d-99b0e652e7c8
+
+	measure 'Pico de brigadistas no ano (texto)' = VAR d = [Ref brigadas] VAR meses = CALCULATETABLE(VALUES('Calendário'[mes_ref]), REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0)) VAR n = MAXX(meses, [Brigadistas em campo (mês)]) VAR pico = MAXX(FILTER(meses, [Brigadistas em campo (mês)] = n), 'Calendário'[mes_ref]) RETURN IF(ISBLANK(n), "sem dado", FORMAT(n, "#,0", "pt-BR") & " em " & FORMAT(pico, "mmm", "pt-BR"))
+		lineageTag: cf34f0bf-c69c-5026-96ac-bcbb8294a7b1
+
+	measure 'Pico de brigadistas (por ano)' = MAXX(VALUES('Calendário'[mes_ref]), [Brigadistas em campo (mês)])
+		formatString: #,0
+		lineageTag: d92c11de-b86c-5024-ac05-c9c7cc0ebdff
+
+	measure 'Pico de brigadistas por UF' = IF(NOT ISBLANK(SELECTEDVALUE(UF[uf])), [Pico de brigadistas no ano])
+		formatString: #,0
+		lineageTag: 302ff79e-4ba2-5534-82be-b8d661b89ade
+
+	measure 'UFs com brigada' = COUNTROWS(FILTER(VALUES(UF[uf]), [Brigadistas em campo] > 0))
+		formatString: #,0
+		lineageTag: 595d4462-00c1-56ff-9a1f-bccbcd0966b1
+
+	measure 'Brigadas em campo' = VAR d = [Ref brigadas] RETURN CALCULATE([Brigadas (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[mes_ref] = d)
+		formatString: #,0
+		lineageTag: 51e9823a-b2f4-51e6-9ef7-d79e5b640a3e
+
+	measure 'Brigadas (mês)' = DISTINCTCOUNTNOBLANK(Brigadistas[brigada])
+		formatString: #,0
+		lineageTag: c0e3de8b-4407-5d0d-8b37-44d0b8b1b7cd
+
+	measure 'UFs e brigadas (texto)' = IF(ISBLANK([Brigadas em campo]), "sem dado", FORMAT([UFs com brigada], "0") & " UFs, " & FORMAT([Brigadas em campo], "0") & " brigadas")
+		lineageTag: adfa2129-1b46-5b53-a39a-8501f2afdd5b
+
+	measure 'Contratos de brigada (mês)' = SUM('Contratos de brigada'[contratos])
+		formatString: #,0
+		lineageTag: 29c58735-fe1b-5378-8872-92d974671f4a
+
+	measure 'Brigadistas contratados no ano' = VAR d = [Ref brigadas] RETURN CALCULATE([Contratos de brigada (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0))
+		formatString: #,0
+		lineageTag: 5e40b2b6-9479-5d1a-add3-15c8f88f417b
+
+	measure 'Brigadistas contratados no ano anterior' = VAR d = [Ref brigadas] RETURN CALCULATE([Contratos de brigada (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(EDATE(d, -12), 0))
+		formatString: #,0
+		lineageTag: 7e95aaf8-91ac-547c-af36-91d4fecfd81d
+
+	measure 'Brigadistas contratados no ano (texto)' = VAR v = [Brigadistas contratados no ano] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
+		lineageTag: c2b68678-02c9-512d-be3e-d4e2710e0c65
+
+	measure 'Var Brigadistas contratados (texto)' = VAR a = [Brigadistas contratados no ano] VAR b = [Brigadistas contratados no ano anterior] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " sobre o ano anterior")
+		lineageTag: 440b5e0e-c8e4-542f-92c0-a528b652d3aa
+
+	measure 'Var Brigadistas contratados (cor)' = VAR a = [Brigadistas contratados no ano] VAR b = [Brigadistas contratados no ano anterior] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "#595959", IF(v >= 0, "#595959", "#595959"))
+		lineageTag: a92cbeae-f559-5b86-8814-19123fa34deb
+
+	measure 'Contratados por UF (ano de referência)' = IF(NOT ISBLANK(SELECTEDVALUE(UF[uf])), [Brigadistas contratados no ano])
+		formatString: #,0
+		lineageTag: 9efd604b-7b55-531c-857a-4d420a64cc75
+
+	measure 'Contratados por UF (ano anterior)' = IF(NOT ISBLANK(SELECTEDVALUE(UF[uf])), [Brigadistas contratados no ano anterior])
+		formatString: #,0
+		lineageTag: dd70b198-3bf0-5700-b647-636b8638d0b3
+
+	measure 'Focos por brigadista' = DIVIDE([Focos no ano], [Pico de brigadistas no ano])
+		formatString: #,0.0
+		lineageTag: db48b360-c368-5e5c-b4f8-ce81ecbe10f3
+
+	measure 'Focos (mês, desde 2013)' = IF(MAX('Calendário'[ano]) >= 2013, [Focos (mês)])
+		formatString: #,0
+		lineageTag: 0145b799-a7e3-5140-8275-714765eca1e1
+
+	measure 'Brigadas (15 maiores)' = IF(RANKX(ALLSELECTED(Brigadistas[brigada]), [Brigadistas em campo]) <= 15, [Brigadistas em campo])
+		formatString: #,0
+		lineageTag: acfe3cb4-ba33-53e5-b74f-38a624ea830c
+
+	measure 'Focos: ano de referência' = VAR u = [Ref focos] VAR a = YEAR(u) VAR mm = MAX('Calendário'[mes]) RETURN IF(mm > MONTH(u), BLANK(), CALCULATE([Focos (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[ano] = a, 'Calendário'[mes] = mm))
+		formatString: #,0
+		lineageTag: e38c66a9-dc31-5e89-82a5-b95c33fe439d
+
+	measure 'Focos: média dos 5 anos anteriores' = VAR u = [Ref focos] VAR a = YEAR(u) VAR mm = MAX('Calendário'[mes]) RETURN DIVIDE(CALCULATE([Focos (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[ano] >= a - 5 && 'Calendário'[ano] < a, 'Calendário'[mes] = mm), CALCULATE(DISTINCTCOUNT(Focos[competencia]), ALL(Focos), REMOVEFILTERS('Calendário'), 'Calendário'[ano] >= a - 5 && 'Calendário'[ano] < a, 'Calendário'[mes] = mm))
+		formatString: #,0
+		lineageTag: ee0a4d9a-dc13-58ca-8f86-369b43a66c38
+
+	measure 'Brigadistas: ano de referência' = VAR u = [Ref brigadas] VAR a = YEAR(u) VAR mm = MAX('Calendário'[mes]) RETURN IF(mm > MONTH(u), BLANK(), CALCULATE([Brigadistas em campo (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[ano] = a, 'Calendário'[mes] = mm))
+		formatString: #,0
+		lineageTag: 1980017d-ee82-5db8-8f8f-10b6d3d3c521
+
+	measure 'Brigadistas: média dos 5 anos anteriores' = VAR u = [Ref brigadas] VAR a = YEAR(u) VAR mm = MAX('Calendário'[mes]) RETURN DIVIDE(CALCULATE([Brigadistas em campo (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[ano] >= a - 5 && 'Calendário'[ano] < a, 'Calendário'[mes] = mm), CALCULATE(DISTINCTCOUNT(Brigadistas[competencia]), ALL(Brigadistas), REMOVEFILTERS('Calendário'), 'Calendário'[ano] >= a - 5 && 'Calendário'[ano] < a, 'Calendário'[mes] = mm))
+		formatString: #,0
+		lineageTag: dda1e3aa-6cc8-5107-93ed-ef46a88c5800
+
+	measure 'Contratos de brigada: ano de referência' = VAR u = [Ref brigadas] VAR a = YEAR(u) VAR mm = MAX('Calendário'[mes]) RETURN IF(mm > MONTH(u), BLANK(), CALCULATE([Contratos de brigada (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[ano] = a, 'Calendário'[mes] = mm))
+		formatString: #,0
+		lineageTag: a498fc4d-8b5a-553c-8c90-e0b520b23a88
+
+	measure 'Contratos de brigada: ano anterior' = VAR u = [Ref brigadas] VAR a = YEAR(u) VAR mm = MAX('Calendário'[mes]) RETURN CALCULATE([Contratos de brigada (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[ano] = a - 1, 'Calendário'[mes] = mm)
+		formatString: #,0
+		lineageTag: 557cca57-4c85-51d5-9725-d45a883b92b5
+
+	measure 'Limite do eixo X (fogo)' = MAXX(ALLSELECTED(UF[uf]), [Focos por UF]) * 1.12
+		formatString: #,0
+		lineageTag: 58f2c7ee-e204-5f14-ab78-08932468428a
+
+	measure 'Início do eixo X (fogo)' = MAXX(ALLSELECTED(UF[uf]), [Focos por UF]) * -0.05
+		formatString: #,0
+		lineageTag: 8237031f-cc77-5a1b-ad63-d4bcde2c7ff5
+
+	measure 'Limite do eixo Y (fogo)' = MAXX(ALLSELECTED(UF[uf]), [Pico de brigadistas por UF]) * 1.12
+		formatString: #,0
+		lineageTag: e044305d-127f-5df6-9fa5-53f419c7d9c2
+
+	measure 'Início do eixo Y (fogo)' = MAXX(ALLSELECTED(UF[uf]), [Pico de brigadistas por UF]) * -0.05
+		formatString: #,0
+		lineageTag: baa2d069-f163-510e-a131-c23f992b92bb
+
 	measure 'Ref DETER' = CALCULATE(MAX(DETER[competencia]), ALLSELECTED())
 		formatString: mmm/yyyy
 		lineageTag: af455912-5d10-5628-9645-b458fa4a5f15
@@ -1779,6 +1923,167 @@ table Medidas
 		formatString: #,0
 		lineageTag: 150d6a0a-8ed0-592a-a1ff-def5c30a0379
 
+	measure 'Multas lavradas (mês)' = CALCULATE([Multas aplicadas (mês)], REMOVEFILTERS(UF), REMOVEFILTERS(Bioma))
+		formatString: "R$" #,0
+		lineageTag: df6d2f2c-572d-5342-8b3c-8c6314c7af50
+
+	measure 'Ref multas' = MIN([Ref autos], [Ref arrecadação])
+		formatString: mmm/yyyy
+		lineageTag: 41415a81-74f5-53e1-bb0b-e61d3809a71b
+
+	measure 'Multas em dívida ativa (mês)' = CALCULATE([Multas (mês)], KEEPFILTERS('Arrecadação'[parcela] = "Dívida ativa"))
+		formatString: "R$" #,0
+		lineageTag: 12e23d8a-c521-5715-bf7c-b6896a2d858b
+
+	measure 'Multas em cobrança administrativa (mês)' = [Multas (mês)] - [Multas em dívida ativa (mês)]
+		formatString: "R$" #,0
+		lineageTag: 19090416-8425-5102-90b8-1621ac663b45
+
+	measure 'Multas lavradas em 12 meses' = VAR d = [Ref multas] RETURN CALCULATE([Multas lavradas (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] > EOMONTH(d, -12) && 'Calendário'[data] <= EOMONTH(d, 0))
+		formatString: "R$" #,0
+		lineageTag: 96703d31-6b17-51cc-a3a4-395d920faca8
+
+	measure 'Multas lavradas nos 12 meses anteriores' = VAR d = [Ref multas] RETURN CALCULATE([Multas lavradas (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] > EOMONTH(d, -24) && 'Calendário'[data] <= EOMONTH(d, -12))
+		formatString: "R$" #,0
+		lineageTag: 36d1af2b-028b-5b69-876d-e9bc1b6bc02b
+
+	measure 'Multas lavradas em 12 meses (texto)' = VAR v = [Multas lavradas em 12 meses] RETURN IF(ISBLANK(v), "sem dado", "R$ " & IF(ABS(v) >= 1E9, FORMAT(v / 1E9, "#,0.00", "pt-BR") & " bi", IF(ABS(v) >= 1E6, FORMAT(v / 1E6, "#,0.0", "pt-BR") & " mi", IF(ABS(v) >= 1E3, FORMAT(v / 1E3, "#,0.0", "pt-BR") & " mil", FORMAT(v, "#,0", "pt-BR")))))
+		lineageTag: f9a1f9b5-02ac-55ed-b856-d08167922825
+
+	measure 'Var Multas lavradas em 12 meses (texto)' = VAR a = [Multas lavradas em 12 meses] VAR b = [Multas lavradas nos 12 meses anteriores] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " sobre os 12 meses anteriores")
+		lineageTag: e6625c6d-5003-595e-b8ef-0f47d32fc890
+
+	measure 'Var Multas lavradas em 12 meses (cor)' = VAR a = [Multas lavradas em 12 meses] VAR b = [Multas lavradas nos 12 meses anteriores] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "#595959", IF(v >= 0, "#595959", "#595959"))
+		lineageTag: fa1e701e-a658-506f-8418-3087bc5942c6
+
+	measure 'Multas arrecadadas em 12 meses' = VAR d = [Ref multas] RETURN CALCULATE([Multas (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] > EOMONTH(d, -12) && 'Calendário'[data] <= EOMONTH(d, 0))
+		formatString: "R$" #,0
+		lineageTag: 6b8cb017-0754-577c-94b0-2125155102fc
+
+	measure 'Multas arrecadadas nos 12 meses anteriores' = VAR d = [Ref multas] RETURN CALCULATE([Multas (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] > EOMONTH(d, -24) && 'Calendário'[data] <= EOMONTH(d, -12))
+		formatString: "R$" #,0
+		lineageTag: 01408c8d-1a0c-5b0f-80c5-0cec87b398ec
+
+	measure 'Multas arrecadadas em 12 meses (texto)' = VAR v = [Multas arrecadadas em 12 meses] RETURN IF(ISBLANK(v), "sem dado", "R$ " & IF(ABS(v) >= 1E9, FORMAT(v / 1E9, "#,0.00", "pt-BR") & " bi", IF(ABS(v) >= 1E6, FORMAT(v / 1E6, "#,0.0", "pt-BR") & " mi", IF(ABS(v) >= 1E3, FORMAT(v / 1E3, "#,0.0", "pt-BR") & " mil", FORMAT(v, "#,0", "pt-BR")))))
+		lineageTag: 66a34cd2-79bb-539e-bffb-6b45d6160a6b
+
+	measure 'Var Multas arrecadadas em 12 meses (texto)' = VAR a = [Multas arrecadadas em 12 meses] VAR b = [Multas arrecadadas nos 12 meses anteriores] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " sobre os 12 meses anteriores")
+		lineageTag: 2480cfd7-f354-5879-87af-b1088f75810f
+
+	measure 'Var Multas arrecadadas em 12 meses (cor)' = VAR a = [Multas arrecadadas em 12 meses] VAR b = [Multas arrecadadas nos 12 meses anteriores] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "#595959", IF(v >= 0, "#595959", "#595959"))
+		lineageTag: e6e88ede-e78f-5be9-9bdf-c4b02023ac51
+
+	measure 'Multas em dívida ativa em 12 meses' = VAR d = [Ref multas] RETURN CALCULATE([Multas em dívida ativa (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] > EOMONTH(d, -12) && 'Calendário'[data] <= EOMONTH(d, 0))
+		formatString: "R$" #,0
+		lineageTag: 44f30d9a-26eb-5e08-bec5-110bffde396a
+
+	measure 'Multas em dívida ativa nos 12 meses anteriores' = VAR d = [Ref multas] RETURN CALCULATE([Multas em dívida ativa (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] > EOMONTH(d, -24) && 'Calendário'[data] <= EOMONTH(d, -12))
+		formatString: "R$" #,0
+		lineageTag: 516fef8d-ba96-5570-a9b2-efc87d99dd61
+
+	measure 'Multas em dívida ativa em 12 meses (texto)' = VAR v = [Multas em dívida ativa em 12 meses] RETURN IF(ISBLANK(v), "sem dado", "R$ " & IF(ABS(v) >= 1E9, FORMAT(v / 1E9, "#,0.00", "pt-BR") & " bi", IF(ABS(v) >= 1E6, FORMAT(v / 1E6, "#,0.0", "pt-BR") & " mi", IF(ABS(v) >= 1E3, FORMAT(v / 1E3, "#,0.0", "pt-BR") & " mil", FORMAT(v, "#,0", "pt-BR")))))
+		lineageTag: 364a80ee-2f2b-534e-ac3d-df54b545bc6b
+
+	measure 'Var Multas em dívida ativa em 12 meses (texto)' = VAR a = [Multas em dívida ativa em 12 meses] VAR b = [Multas em dívida ativa nos 12 meses anteriores] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " sobre os 12 meses anteriores")
+		lineageTag: 96eb23d7-3b9d-5046-9cb2-9dc9b23fd0bd
+
+	measure 'Var Multas em dívida ativa em 12 meses (cor)' = VAR a = [Multas em dívida ativa em 12 meses] VAR b = [Multas em dívida ativa nos 12 meses anteriores] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "#595959", IF(v >= 0, "#595959", "#595959"))
+		lineageTag: ca3f8c88-0c0d-5488-a02c-ceb0328021cd
+
+	measure '% das multas pela dívida ativa' = DIVIDE([Multas em dívida ativa em 12 meses], [Multas arrecadadas em 12 meses])
+		formatString: 0.0%
+		lineageTag: 17967fee-d50b-5142-9a52-b7e04afcd5b3
+
+	measure '% das multas pela dívida ativa (texto)' = VAR v = [% das multas pela dívida ativa] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "0.0%", "pt-BR"))
+		lineageTag: e2e59a50-cd21-5688-9438-833f994fdf13
+
+	measure 'Arrecadado a cada R$ 100 lavrados (5 anos)' = VAR a = MAX('Calendário'[ano]) RETURN IF(a >= 2017 && a <= YEAR([Ref multas]), 100 * DIVIDE(SUMX(FILTER(ALL('Calendário'[ano]), 'Calendário'[ano] >= a - 4 && 'Calendário'[ano] <= a), VAR y = 'Calendário'[ano] RETURN CALCULATE([Multas (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[ano] = y) * CALCULATE(AVERAGE('Arrecadação'[ipca_fator]), ALL('Arrecadação'), REMOVEFILTERS('Calendário'), 'Calendário'[ano] = y)), SUMX(FILTER(ALL('Calendário'[ano]), 'Calendário'[ano] >= a - 4 && 'Calendário'[ano] <= a), VAR y = 'Calendário'[ano] RETURN CALCULATE([Multas lavradas (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[ano] = y) * CALCULATE(AVERAGE('Arrecadação'[ipca_fator]), ALL('Arrecadação'), REMOVEFILTERS('Calendário'), 'Calendário'[ano] = y))))
+		formatString: "R$" #,0.00
+		lineageTag: 75f8e0a5-8963-5490-87f1-206798bfc34b
+
+	measure 'Arrecadado a cada R$ 100 lavrados' = VAR a = YEAR([Ref multas]) RETURN IF(a >= 2017, 100 * DIVIDE(SUMX(FILTER(ALL('Calendário'[ano]), 'Calendário'[ano] >= a - 4 && 'Calendário'[ano] <= a), VAR y = 'Calendário'[ano] RETURN CALCULATE([Multas (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[ano] = y) * CALCULATE(AVERAGE('Arrecadação'[ipca_fator]), ALL('Arrecadação'), REMOVEFILTERS('Calendário'), 'Calendário'[ano] = y)), SUMX(FILTER(ALL('Calendário'[ano]), 'Calendário'[ano] >= a - 4 && 'Calendário'[ano] <= a), VAR y = 'Calendário'[ano] RETURN CALCULATE([Multas lavradas (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[ano] = y) * CALCULATE(AVERAGE('Arrecadação'[ipca_fator]), ALL('Arrecadação'), REMOVEFILTERS('Calendário'), 'Calendário'[ano] = y))))
+		formatString: "R$" #,0.00
+		lineageTag: bc8ce2ba-520a-5eb9-8786-20cd07d409c6
+
+	measure 'Arrecadado a cada R$ 100 lavrados (texto)' = VAR v = [Arrecadado a cada R$ 100 lavrados] RETURN IF(ISBLANK(v), "sem dado", "R$ " & FORMAT(v, "0.00", "pt-BR"))
+		lineageTag: 6fc16ffb-ab61-5284-979a-a992442caed6
+
+	measure 'Multas lavradas (por ano)' = IF(MAX('Calendário'[ano]) >= 2013, [Multas lavradas (mês)])
+		formatString: "R$" #,0
+		lineageTag: 3c1d72be-cc5b-5ffd-933a-bc85b429a219
+
+	measure 'Multas arrecadadas (por ano)' = IF(MAX('Calendário'[ano]) >= 2013, [Multas (mês)])
+		formatString: "R$" #,0
+		lineageTag: 8de7562c-bd89-55d1-ad55-3b5a19c0ddf6
+
+	measure 'Dívida ativa (por ano)' = IF(MAX('Calendário'[ano]) >= 2013, [Multas em dívida ativa (mês)])
+		formatString: "R$" #,0
+		lineageTag: 855e92da-ce5e-535a-8d50-28230861996b
+
+	measure 'Cobrança administrativa (por ano)' = IF(MAX('Calendário'[ano]) >= 2013, [Multas em cobrança administrativa (mês)])
+		formatString: "R$" #,0
+		lineageTag: 3b52d9bf-7a7d-5af6-a931-ed7191e0923a
+
+	measure 'Dívida ativa (mês, desde 2016)' = IF(MAX('Calendário'[ano]) >= 2016, [Multas em dívida ativa (mês)])
+		formatString: "R$" #,0
+		lineageTag: accae111-02b1-596d-b020-02cbfe3b05ec
+
+	measure 'Cobrança administrativa (mês, desde 2016)' = IF(MAX('Calendário'[ano]) >= 2016, [Multas em cobrança administrativa (mês)])
+		formatString: "R$" #,0
+		lineageTag: 2bd7ffaa-e4f8-56f4-a785-d697d9a8c9c7
+
+	measure 'RG autos lavrados' = SUM('Relatório de Gestão'[autos_lavrados])
+		formatString: #,0
+		lineageTag: 8432f299-4f96-5127-96fd-34f4871ef040
+
+	measure 'RG valor lavrado' = SUM('Relatório de Gestão'[valor_lavrado])
+		formatString: "R$" #,0
+		lineageTag: 922859b0-36de-57d6-abe5-5220b2ed9e5a
+
+	measure 'RG pagos no próprio ano' = SUM('Relatório de Gestão'[pagos_do_ano])
+		formatString: #,0
+		lineageTag: f365df8f-3633-5add-ae54-3055d28cc8e7
+
+	measure 'RG valor pago no próprio ano' = SUM('Relatório de Gestão'[valor_pago_do_ano])
+		formatString: "R$" #,0
+		lineageTag: 6d764ef0-d79f-57af-aff7-62581d330ac7
+
+	measure 'RG valor recolhido' = SUM('Relatório de Gestão'[valor_recolhido_no_ano])
+		formatString: "R$" #,0
+		lineageTag: fdd8bb70-a425-5cb5-8140-46d8960ceb33
+
+	measure 'RG % dos autos pagos no próprio ano' = DIVIDE([RG pagos no próprio ano], [RG autos lavrados])
+		formatString: 0.0%
+		lineageTag: 01da1634-9db6-5c93-9965-8d8b77305c0b
+
+	measure 'RG % do valor pago no próprio ano' = DIVIDE([RG valor pago no próprio ano], [RG valor lavrado])
+		formatString: 0.00%
+		lineageTag: a3ac52e3-cb22-57c5-b5b4-01de9a8e80c0
+
+	measure 'Efetivos nas Superintendências' = IF(NOT ISBLANK(SELECTEDVALUE(UF[uf])), CALCULATE([Efetivos], KEEPFILTERS('Área'[tipo_area] = "Superintendência")))
+		formatString: #,0
+		lineageTag: 7d94b1ec-f5cd-5684-a588-64a697b6c8ae
+
+	measure 'Viagens das Superintendências' = IF(NOT ISBLANK(SELECTEDVALUE(UF[uf])), CALCULATE([Viagens no ano], KEEPFILTERS('Área'[tipo_area] = "Superintendência")))
+		formatString: #,0
+		lineageTag: b2acdab8-a182-5d04-bb19-7712c1b1ef97
+
+	measure 'Contratos das Superintendências' = IF(NOT ISBLANK(SELECTEDVALUE(UF[uf])), CALCULATE([Valor global vigente], KEEPFILTERS('Área'[tipo_area] = "Superintendência")))
+		formatString: "R$" #,0
+		lineageTag: e848eedd-7ccc-5be7-8b41-e0c54ef72525
+
+	measure 'Contratações das Superintendências' = IF(NOT ISBLANK(SELECTEDVALUE(UF[uf])), CALCULATE([Contratações (período)], KEEPFILTERS('Área'[tipo_area] = "Superintendência")))
+		formatString: #,0
+		lineageTag: ef786bdd-f340-5926-8954-b047d5367fcc
+
+	measure 'Empenhado nas Superintendências' = IF(NOT ISBLANK(SELECTEDVALUE(UF[uf])), CALCULATE([Empenhado no ano], KEEPFILTERS('Área'[tipo_area] = "Superintendência")))
+		formatString: "R$" #,0
+		lineageTag: c9aa81ff-bcb8-5525-b66e-839dc67ca83f
+
+	measure 'Brigadistas por UF' = IF(NOT ISBLANK(SELECTEDVALUE(UF[uf])), [Brigadistas])
+		formatString: #,0
+		lineageTag: f16655af-0924-521e-8443-2532fca09725
+
 	measure 'Subtítulo visão' = "Coleta de " & [Coleta em] & " · " & [Fontes em dia] & IF(LEN([Período]) > 0, " · " & [Período])
 		lineageTag: 735fc2d1-00a7-5949-b721-3b1b57a8c011
 
@@ -1791,7 +2096,7 @@ table Medidas
 	measure 'Subtítulo pessoas' = "Mês de referência " & FORMAT([Ref pessoas], "mmm/yyyy", "pt-BR") & " (SIAPE, órgão 40701)" & IF(LEN([Período]) > 0, " · " & [Período])
 		lineageTag: 9f2367e4-50a4-569a-a7cc-f79d6efd0b67
 
-	measure 'Subtítulo contratos' = "Contratos vigentes hoje, Sede e Superintendências" & " · " & [Origem contratos]
+	measure 'Subtítulo contratos' = "Contratos vigentes hoje" & " · " & [Origem contratos]
 		lineageTag: 1989daa1-7b7d-5c5e-a856-cd23d9d9652d
 
 	measure 'Subtítulo licitações' = "Contratações da Lei 14.133 publicadas no PNCP" & " · " & [Origem licitacoes] & IF(LEN([Período]) > 0, " · " & [Período])
@@ -1812,8 +2117,11 @@ table Medidas
 	measure 'Subtítulo sinaflor' = "Autorizações no Brasil inteiro, por início da validade, até " & FORMAT([Ref Sinaflor], "mmm/yyyy", "pt-BR") & " · " & [Origem sinaflor] & IF(LEN([Período]) > 0, " · " & [Período])
 		lineageTag: 104b1049-cce9-5b86-a5fa-83be2b928615
 
-	measure 'Subtítulo focos' = "Focos de calor no Brasil (satélite de referência do INPE) até " & FORMAT([Ref focos], "mmm/yyyy", "pt-BR") & " · " & [Origem focos] & IF(LEN([Período]) > 0, " · " & [Período])
+	measure 'Subtítulo focos' = "Focos de calor no Brasil (satélite de referência do INPE) até " & FORMAT([Ref focos], "mmm/yyyy", "pt-BR") & " · " & "brigadistas do Ibama até " & FORMAT([Ref brigadas], "mmm/yyyy", "pt-BR") & IF(LEN([Período]) > 0, " · " & [Período])
 		lineageTag: d0007592-e9db-5155-9996-a399461330a3
+
+	measure 'Subtítulo multas' = "Multas lavradas e arrecadadas até " & FORMAT([Ref multas], "mmm/yyyy", "pt-BR") & ", Brasil" & IF(LEN([Período]) > 0, " · " & [Período])
+		lineageTag: 720c6e91-22c7-5514-8d67-43b42a8ac879
 
 	measure 'Subtítulo desmatamento' = "PRODES até o ano " & YEAR([Ref PRODES]) & " e alertas DETER até " & FORMAT([Ref DETER], "mmm/yyyy", "pt-BR") & " · " & "autos até " & FORMAT([Ref autos], "mmm/yyyy", "pt-BR") & " e embargos até " & FORMAT([Ref embargos], "mmm/yyyy", "pt-BR") & IF(LEN([Período]) > 0, " · " & [Período])
 		lineageTag: 8e3774e3-57f1-5aaf-b6ac-fb36def398ec

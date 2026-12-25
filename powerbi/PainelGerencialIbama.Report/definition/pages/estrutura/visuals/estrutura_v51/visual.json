@@ -3,92 +3,49 @@
   "name": "estrutura_v51",
   "position": {
     "x": 236,
-    "y": 1630,
+    "y": 1352,
     "z": 51000,
-    "height": 240,
-    "width": 1028,
+    "height": 266,
+    "width": 508,
     "tabOrder": 51000
   },
   "visual": {
-    "visualType": "tableEx",
+    "visualType": "clusteredBarChart",
     "query": {
       "queryState": {
-        "Values": {
+        "Category": {
           "projections": [
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Alterações na estrutura"
+                      "Entity": "Estrutura"
                     }
                   },
-                  "Property": "data_deteccao"
+                  "Property": "categoria"
                 }
               },
-              "queryRef": "Alterações na estrutura.data_deteccao",
-              "nativeQueryRef": "data_deteccao",
-              "displayName": "Detectada em"
-            },
+              "queryRef": "Estrutura.categoria",
+              "nativeQueryRef": "categoria"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Alterações na estrutura"
+                      "Entity": "Medidas"
                     }
                   },
-                  "Property": "sigla"
+                  "Property": "Unidades"
                 }
               },
-              "queryRef": "Alterações na estrutura.sigla",
-              "nativeQueryRef": "sigla",
-              "displayName": "Sigla"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Alterações na estrutura"
-                    }
-                  },
-                  "Property": "alteracao"
-                }
-              },
-              "queryRef": "Alterações na estrutura.alteracao",
-              "nativeQueryRef": "alteracao",
-              "displayName": "Alteração"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Alterações na estrutura"
-                    }
-                  },
-                  "Property": "antes"
-                }
-              },
-              "queryRef": "Alterações na estrutura.antes",
-              "nativeQueryRef": "antes",
-              "displayName": "Antes"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Alterações na estrutura"
-                    }
-                  },
-                  "Property": "depois"
-                }
-              },
-              "queryRef": "Alterações na estrutura.depois",
-              "nativeQueryRef": "depois",
-              "displayName": "Depois"
+              "queryRef": "Medidas.Unidades",
+              "nativeQueryRef": "Unidades"
             }
           ]
         }
@@ -97,13 +54,13 @@
         "sort": [
           {
             "field": {
-              "Column": {
+              "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Alterações na estrutura"
+                    "Entity": "Medidas"
                   }
                 },
-                "Property": "data_deteccao"
+                "Property": "Unidades"
               }
             },
             "direction": "Descending"
@@ -113,108 +70,168 @@
       }
     },
     "objects": {
-      "values": [
+      "labels": [
         {
           "properties": {
-            "wordWrap": {
+            "show": {
               "expr": {
                 "Literal": {
                   "Value": "true"
                 }
               }
             },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#595959'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "enableBackground": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "backgroundColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backgroundTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
+                }
+              }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#16316F'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#16316F'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Unidades"
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
             "fontSize": {
               "expr": {
                 "Literal": {
                   "Value": "9D"
                 }
               }
-            }
-          }
-        }
-      ],
-      "columnHeaders": [
-        {
-          "properties": {
-            "wordWrap": {
+            },
+            "maxMarginFactor": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "45D"
                 }
               }
             }
-          }
-        }
-      ],
-      "columnWidth": [
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "100D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Alterações na estrutura.data_deteccao"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "110D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Alterações na estrutura.sigla"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "140D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Alterações na estrutura.alteracao"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "320D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Alterações na estrutura.antes"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "320D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Alterações na estrutura.depois"
           }
         }
       ]
@@ -233,7 +250,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'O que mudou na estrutura?'"
+                  "Value": "'De que tipo são?'"
                 }
               }
             },
@@ -259,6 +276,44 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Unidades por categoria no Siorg'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#595959'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
                 }
               }
             }

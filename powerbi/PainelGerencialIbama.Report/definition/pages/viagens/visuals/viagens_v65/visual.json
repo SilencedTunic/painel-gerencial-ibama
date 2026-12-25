@@ -3,14 +3,14 @@
   "name": "viagens_v65",
   "position": {
     "x": 236,
-    "y": 1542,
+    "y": 1184,
     "z": 65000,
-    "height": 294,
-    "width": 1028,
+    "height": 346,
+    "width": 508,
     "tabOrder": 65000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Viagens"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "grupo_cargo"
+                  "Property": "ano"
                 }
               },
-              "queryRef": "Viagens.grupo_cargo",
-              "nativeQueryRef": "grupo_cargo"
+              "queryRef": "Calendário.ano",
+              "nativeQueryRef": "ano"
             }
           ]
         },
@@ -41,11 +41,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Viagens no ano"
+                  "Property": "% urgentes (período)"
                 }
               },
-              "queryRef": "Medidas.Viagens no ano",
-              "nativeQueryRef": "Viagens no ano"
+              "queryRef": "Medidas.% urgentes (período)",
+              "nativeQueryRef": "% urgentes (período)"
             }
           ]
         }
@@ -54,16 +54,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Medidas"
+                    "Entity": "Calendário"
                   }
                 },
-                "Property": "Viagens no ano"
+                "Property": "ano"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ],
         "isDefaultSort": false
@@ -176,6 +176,20 @@
                   "Value": "8D"
                 }
               }
+            },
+            "start": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "end": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
             }
           }
         }
@@ -188,7 +202,22 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#16316F'"
+                      "Value": "'#9E441D'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#9E441D'"
                     }
                   }
                 }
@@ -196,7 +225,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Viagens no ano"
+            "metadata": "Medidas.% urgentes (período)"
           }
         }
       ],
@@ -210,10 +239,10 @@
                 }
               }
             },
-            "maxMarginFactor": {
+            "axisType": {
               "expr": {
                 "Literal": {
-                  "Value": "40D"
+                  "Value": "'Categorical'"
                 }
               }
             }
@@ -235,7 +264,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quem viaja?'"
+                  "Value": "'A urgência está caindo?'"
                 }
               }
             },
@@ -280,7 +309,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Viagens no ano por grupo de cargo'"
+                  "Value": "'Viagens urgentes sobre o total (2019 sem informação)'"
                 }
               }
             },

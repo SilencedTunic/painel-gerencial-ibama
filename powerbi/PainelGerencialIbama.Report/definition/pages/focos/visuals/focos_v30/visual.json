@@ -3,7 +3,7 @@
   "name": "focos_v30",
   "position": {
     "x": 12,
-    "y": 800,
+    "y": 714,
     "z": 30000,
     "height": 54,
     "width": 196,
@@ -20,15 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Área"
+                      "Entity": "UF"
                     }
                   },
-                  "Property": "area_sigla"
+                  "Property": "uf"
                 }
               },
-              "queryRef": "Área.area_sigla",
-              "nativeQueryRef": "area_sigla",
-              "displayName": "Área"
+              "queryRef": "UF.uf",
+              "nativeQueryRef": "uf",
+              "displayName": "UF"
             }
           ]
         }
@@ -61,7 +61,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Área'"
+                  "Value": "'UF'"
                 }
               }
             },
@@ -227,7 +227,7 @@
       ]
     },
     "syncGroup": {
-      "groupName": "global_area_sigla",
+      "groupName": "global_uf",
       "fieldChanges": true,
       "filterChanges": true
     },

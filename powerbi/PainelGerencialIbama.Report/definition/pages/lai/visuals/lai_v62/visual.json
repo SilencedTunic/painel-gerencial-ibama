@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "lai_v62",
   "position": {
-    "x": 756,
-    "y": 1184,
+    "x": 236,
+    "y": 862,
     "z": 62000,
     "height": 310,
-    "width": 508,
+    "width": 1028,
     "tabOrder": 62000
   },
   "visual": {
@@ -41,11 +41,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Tempo médio de resposta (período)"
+                  "Property": "% no prazo (período)"
                 }
               },
-              "queryRef": "Medidas.Tempo médio de resposta (período)",
-              "nativeQueryRef": "Tempo médio de resposta (período)"
+              "queryRef": "Medidas.% no prazo (período)",
+              "nativeQueryRef": "% no prazo (período)"
             }
           ]
         }
@@ -176,6 +176,20 @@
                   "Value": "8D"
                 }
               }
+            },
+            "start": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "end": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
             }
           }
         }
@@ -188,7 +202,22 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#8EA0C8'"
+                      "Value": "'#16316F'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#16316F'"
                     }
                   }
                 }
@@ -196,7 +225,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Tempo médio de resposta (período)"
+            "metadata": "Medidas.% no prazo (período)"
           }
         }
       ],
@@ -235,7 +264,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Em quantos dias?'"
+                  "Value": "'Responde-se a tempo?'"
                 }
               }
             },
@@ -280,7 +309,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Dias, em média, do registro à resposta'"
+                  "Value": "'Pedidos respondidos até o prazo de atendimento, sobre os respondidos'"
                 }
               }
             },

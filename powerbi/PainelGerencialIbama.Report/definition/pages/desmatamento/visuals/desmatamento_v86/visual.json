@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "desmatamento_v86",
   "position": {
-    "x": 236,
-    "y": 926,
+    "x": 756,
+    "y": 382,
     "z": 86000,
     "height": 260,
-    "width": 1028,
+    "width": 508,
     "tabOrder": 86000
   },
   "visual": {
-    "visualType": "lineChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -23,11 +23,11 @@
                       "Entity": "Calendário"
                     }
                   },
-                  "Property": "mes_ref"
+                  "Property": "ano_prodes"
                 }
               },
-              "queryRef": "Calendário.mes_ref",
-              "nativeQueryRef": "mes_ref"
+              "queryRef": "Calendário.ano_prodes",
+              "nativeQueryRef": "ano_prodes"
             }
           ]
         },
@@ -41,12 +41,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Autos de Flora (mês, período do DETER)"
+                  "Property": "Autos de Flora (ano PRODES)"
                 }
               },
-              "queryRef": "Medidas.Autos de Flora (mês, período do DETER)",
-              "nativeQueryRef": "Autos de Flora (mês, período do DETER)",
-              "displayName": "No mês"
+              "queryRef": "Medidas.Autos de Flora (ano PRODES)",
+              "nativeQueryRef": "Autos de Flora (ano PRODES)",
+              "displayName": "Autos de Flora"
             },
             {
               "field": {
@@ -56,12 +56,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Autos de Flora (média 12 meses)"
+                  "Property": "Embargos (ano PRODES)"
                 }
               },
-              "queryRef": "Medidas.Autos de Flora (média 12 meses)",
-              "nativeQueryRef": "Autos de Flora (média 12 meses)",
-              "displayName": "Média de 12 meses"
+              "queryRef": "Medidas.Embargos (ano PRODES)",
+              "nativeQueryRef": "Embargos (ano PRODES)",
+              "displayName": "Embargos"
             }
           ]
         }
@@ -76,7 +76,7 @@
                     "Entity": "Calendário"
                   }
                 },
-                "Property": "mes_ref"
+                "Property": "ano_prodes"
               }
             },
             "direction": "Ascending"
@@ -194,7 +194,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Autos de Flora (mês, período do DETER)"
+            "metadata": "Medidas.Autos de Flora (ano PRODES)"
           }
         },
         {
@@ -204,7 +204,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#595959'"
+                      "Value": "'#0093DD'"
                     }
                   }
                 }
@@ -212,7 +212,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Autos de Flora (média 12 meses)"
+            "metadata": "Medidas.Embargos (ano PRODES)"
           }
         }
       ],
@@ -225,48 +225,14 @@
                   "Value": "9D"
                 }
               }
-            }
-          }
-        }
-      ],
-      "lineStyles": [
-        {
-          "properties": {
-            "strokeWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "2D"
-                }
-              }
             },
-            "showMarker": {
+            "axisType": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "'Categorical'"
                 }
               }
             }
-          }
-        },
-        {
-          "properties": {
-            "strokeWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "2D"
-                }
-              }
-            },
-            "lineStyle": {
-              "expr": {
-                "Literal": {
-                  "Value": "'dashed'"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Autos de Flora (média 12 meses)"
           }
         }
       ]
@@ -285,7 +251,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'E os autos de Flora, nos mesmos meses?'"
+                  "Value": "'Quantos autos e embargos no mesmo período?'"
                 }
               }
             },
@@ -330,7 +296,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Autos de Flora por mês, em todo o país; a linha tracejada é a média dos 12 meses até cada mês'"
+                  "Value": "'Autos de Flora não cancelados e termos de embargo, também de ago a jul'"
                 }
               }
             },

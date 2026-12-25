@@ -230,6 +230,8 @@ def linhas_brigadas(pessoas: list[dict], mes: str) -> list[dict]:
     for p in pessoas:
         if p["categoria"] == BRIGADISTA:
             n[(p["uorg"], f"{p['ingresso']:%Y-%m}" if p["ingresso"] else "")] += 1
+    if not n:   # entressafra (03 e 04/2017): o zero fica registrado, senão o mês pareceria não baixado
+        n[("", "")] = 0
     return [{"mes_ref": f"{mes[:4]}-{mes[4:]}", "uf": "", "unidade": u, "mes_ingresso": i, "brigadistas": q}
             for (u, i), q in n.items()]
 

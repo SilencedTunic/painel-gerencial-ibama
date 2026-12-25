@@ -3,14 +3,14 @@
   "name": "licitacoes_v57",
   "position": {
     "x": 236,
-    "y": 862,
+    "y": 540,
     "z": 57000,
-    "height": 222,
+    "height": 310,
     "width": 508,
     "tabOrder": 57000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Licitações"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "modalidade"
+                  "Property": "trimestre_ano"
                 }
               },
-              "queryRef": "Licitações.modalidade",
-              "nativeQueryRef": "modalidade"
+              "queryRef": "Calendário.trimestre_ano",
+              "nativeQueryRef": "trimestre_ano"
             }
           ]
         },
@@ -41,11 +41,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Contratações (período)"
+                  "Property": "% contratação direta (período)"
                 }
               },
-              "queryRef": "Medidas.Contratações (período)",
-              "nativeQueryRef": "Contratações (período)"
+              "queryRef": "Medidas.% contratação direta (período)",
+              "nativeQueryRef": "% contratação direta (período)"
             }
           ]
         }
@@ -54,16 +54,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Medidas"
+                    "Entity": "Calendário"
                   }
                 },
-                "Property": "Contratações (período)"
+                "Property": "trimestre_ano"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ],
         "isDefaultSort": false
@@ -76,7 +76,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -102,31 +102,6 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
-                }
-              }
-            },
-            "enableBackground": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "backgroundColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "backgroundTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
                 }
               }
             }
@@ -194,9 +169,24 @@
                 }
               }
             }
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#16316F'"
+                    }
+                  }
+                }
+              }
+            }
           },
           "selector": {
-            "metadata": "Medidas.Contratações (período)"
+            "metadata": "Medidas.% contratação direta (período)"
           }
         }
       ],
@@ -207,13 +197,6 @@
               "expr": {
                 "Literal": {
                   "Value": "9D"
-                }
-              }
-            },
-            "maxMarginFactor": {
-              "expr": {
-                "Literal": {
-                  "Value": "45D"
                 }
               }
             }
@@ -235,7 +218,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Por qual modalidade?'"
+                  "Value": "'A contratação direta está caindo?'"
                 }
               }
             },
@@ -280,7 +263,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Contratações publicadas no período'"
+                  "Value": "'Dispensa e inexigibilidade sobre o total, por trimestre'"
                 }
               }
             },

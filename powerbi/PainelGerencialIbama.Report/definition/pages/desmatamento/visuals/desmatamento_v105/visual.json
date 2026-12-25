@@ -3,9 +3,9 @@
   "name": "desmatamento_v105",
   "position": {
     "x": 756,
-    "y": 5002,
+    "y": 4982,
     "z": 105000,
-    "height": 302,
+    "height": 260,
     "width": 508,
     "tabOrder": 105000
   },
@@ -41,11 +41,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "% dos embargos com área"
+                  "Property": "% dos autos de Flora com embargo"
                 }
               },
-              "queryRef": "Medidas.% dos embargos com área",
-              "nativeQueryRef": "% dos embargos com área"
+              "queryRef": "Medidas.% dos autos de Flora com embargo",
+              "nativeQueryRef": "% dos autos de Flora com embargo"
             }
           ]
         }
@@ -183,9 +183,24 @@
                 }
               }
             }
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1DA838'"
+                    }
+                  }
+                }
+              }
+            }
           },
           "selector": {
-            "metadata": "Medidas.% dos embargos com área"
+            "metadata": "Medidas.% dos autos de Flora com embargo"
           }
         }
       ],
@@ -224,7 +239,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Em quantos termos a área é conhecida?'"
+                  "Value": "'Quantos autos de Flora vêm com embargo?'"
                 }
               }
             },
@@ -269,7 +284,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Abaixo de 100%, a área embargada real é maior que a mostrada'"
+                  "Value": "'Parte dos autos de Flora de cada ano que cita termo de embargo'"
                 }
               }
             },

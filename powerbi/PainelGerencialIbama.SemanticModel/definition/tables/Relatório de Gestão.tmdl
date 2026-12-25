@@ -1,0 +1,82 @@
+table 'Relatório de Gestão'
+	lineageTag: 6f302be0-9bdf-559c-a719-7bf85d4d59b3
+
+	column ano
+		dataType: int64
+		formatString: 0
+		lineageTag: fd2b9361-5b39-5dbe-9b79-00ee5db9698e
+		summarizeBy: none
+		sourceColumn: ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column autos_lavrados
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d69b3f58-2f76-5f60-b51c-cc79d6faf067
+		summarizeBy: sum
+		sourceColumn: autos_lavrados
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_lavrado
+		dataType: double
+		formatString: "R$" #,0.00
+		lineageTag: f201344d-7662-53c4-b010-c6cd1689ca1a
+		summarizeBy: sum
+		sourceColumn: valor_lavrado
+
+		annotation SummarizationSetBy = Automatic
+
+	column pagos_do_ano
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3a577763-a2d5-5648-897a-09c2dfbeb4ff
+		summarizeBy: sum
+		sourceColumn: pagos_do_ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_pago_do_ano
+		dataType: double
+		formatString: "R$" #,0.00
+		lineageTag: c4beab6c-ae66-599f-8347-6415af4b9fc3
+		summarizeBy: sum
+		sourceColumn: valor_pago_do_ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_recolhido_no_ano
+		dataType: double
+		formatString: "R$" #,0.00
+		lineageTag: 8341b3f5-5f97-50ac-a35c-16712e339f62
+		summarizeBy: sum
+		sourceColumn: valor_recolhido_no_ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column fonte
+		dataType: string
+		lineageTag: 470d75f8-eafb-5b4e-a894-e5efc7d416d3
+		summarizeBy: none
+		sourceColumn: fonte
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Relatório de Gestão' = m
+		mode: import
+		source =
+				let
+				    Fonte = #table(type table [ano = Int64.Type, autos_lavrados = nullable number, valor_lavrado = nullable number, pagos_do_ano = nullable number, valor_pago_do_ano = nullable number, valor_recolhido_no_ano = nullable number, fonte = text], {
+				        {2018, 14787, 4405948533.04, 1778, 13826352.70, null, "RG 2018, p. 53 (Sicafi, 21/02/2019)"},
+				        {2019, 10647, 4261378640.74, 1476, 17012199.54, null, "RG 2019, p. 38"},
+				        {2020, 9148, 1392137865, null, null, 97260124, "RG 2020, aditamento, p. 1"},
+				        {2021, 8931, null, null, null, 122018866.09, "RG 2021, p. 22"},
+				        {2022, 12402, null, null, null, 132477691.98, "RG 2022, p. 24"},
+				        {2023, 19339, 5334754983, 576, 10275942.37, 215813501.27, "RG 2023, aditamento, p. 5"},
+				        {2024, 11724, 4707673155.62, 416, 2634615.52, 859720249.80, "RG 2024, p. 148"}
+				    })
+				in
+				    Fonte
+
+	annotation PBI_ResultType = Table

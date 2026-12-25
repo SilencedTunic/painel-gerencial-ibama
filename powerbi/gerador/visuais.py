@@ -10,7 +10,7 @@ Grade da página (1280 de largura; a altura cresce com o conteúdo, mínimo 720,
 from __future__ import annotations
 
 from .base import (AGUA, BORDA, BRANCO, CINZA_ESCURO, FAMILIAS, FONTE, NAVY, NAVY_CLARO, PRETO, SCHEMA, TERRA,
-                   V_VISUAL, VERDE, coluna, cor, cor_medida, lit, medida, texto_medida)
+                   V_VISUAL, VERDE, coluna, cor, cor_medida, lit, medida, ref_medida, texto_medida)
 from .modelo import CALENDARIO
 
 LARGURA, ALTURA = 1280, 740   # ALTURA: mínima; cresce até o fim da coluna lateral e com o conteúdo
@@ -18,6 +18,9 @@ Y_CONTEUDO = 82               # primeira linha abaixo do cabeçalho
 TRILHO = 220                # coluna lateral
 X0, X1 = 236, 1264          # área de conteúdo
 VAO = 12
+ARQ_MAPA = "brasil_uf.json"   # contornos das UFs (malha do IBGE, com a sigla em cada UF); fonte em powerbi/recursos/
+CLARA_ESCURA = {"fim": ("#DDF3E1", "#0B6B20"), "gestao": ("#DDE4F3", NAVY)}   # pontas do degradê dos mapas
+MEIO_TOM = {"#DDF3E1": "#7CCB8B", "#DDE4F3": "#8EA0C8"}   # fundo mais forte das matrizes: o número preto segue legível
 PASSO_FILTRO = 198          # filtro da página no cabeçalho (190 de largura: o rótulo cabe inteiro)
 
 # navegação em grupos, na ordem do relatório: (família ou None, [(nome interno, rótulo do botão)])
@@ -25,7 +28,8 @@ NAVEGACAO = [
     ("gestao", [("visao", "Visão geral"), ("orcamento", "Orçamento"), ("arrecadacao", "Arrecadação"),
                 ("pessoas", "Pessoas"), ("contratos", "Contratos"), ("licitacoes", "Licitações"), ("pca", "PCA"),
                 ("viagens", "Viagens"), ("estrutura", "Estrutura"), ("lai", "Acesso à informação")]),
-    ("fim", [("sinaflor", "Sinaflor"), ("focos", "Focos de calor"), ("desmatamento", "Desmatamento e fiscalização")]),
+    ("fim", [("sinaflor", "Sinaflor"), ("focos", "Focos e combate a incêndios"),
+             ("desmatamento", "Desmatamento e fiscalização"), ("multas", "Multas: lavradas e pagas")]),
     (None, [("sobre", "Sobre os dados")]),
 ]
 FAMILIA_DA_PAGINA = {nome: fam for fam, itens in NAVEGACAO for nome, _ in itens}
@@ -355,6 +359,8 @@ class Pagina:
                 paleta = cores or ([NAVY] if len(medidas) == 1 else [NAVY, AGUA, NAVY_CLARO, TERRA])
             objetos["dataPoint"] = [{"properties": {"fill": cor(c)}, "selector": {"metadata": f"Medidas.{mm}"}}
                                     for mm, c in zip(medidas, paleta)]
+            if len(medidas) == 1:   # barra e coluna de uma medida só ignoram a cor com seletor (saíam em navy)
+                objetos["dataPoint"].insert(0, {"properties": {"fill": cor(paleta[0])}})
         eixo = {"fontSize": lit(9)}
         if tipo == "clusteredBarChart":   # rótulos das categorias com espaço para o nome inteiro
             eixo["maxMarginFactor"] = lit(margem)
@@ -375,21 +381,73 @@ class Pagina:
                         ordenar=ordenar)
 
     def dispersao(self, x, y, w, h, texto, categoria, eixo_x, eixo_y, tamanho, subtitulo=None,
-                  limites=(None, None)):
+                  limites=(None, None), inicios=(None, None)):
         """Dispersão com bolha: um ponto por categoria, com o nome ao lado. eixo_x, eixo_y e tamanho: (medida, rótulo);
-        limites: medidas com o fim de cada eixo (folga para a bolha da borda)."""
-        def eixo(rotulo, limite):
+        limites e inicios: medidas com o fim e o começo de cada eixo (folga para a bolha da borda)."""
+        def eixo(rotulo, limite, inicio):
             fim = {"end": texto_medida(limite)} if limite else {}
+            if inicio:
+                fim["start"] = texto_medida(inicio)
             return [{"properties": {**fim, "show": lit(True), "showAxisTitle": lit(True), "titleText": lit(rotulo),
                                     "fontSize": lit(8), "labelDisplayUnits": lit(1)}}]
         c = VERDE if self.familia == "fim" else NAVY
         return self.add("scatterChart", x, y, w, h, query={
             "Category": [coluna(*categoria)], "X": [medida(*eixo_x)], "Y": [medida(*eixo_y)],
             "Size": [medida(*tamanho)]}, objetos={
-            "categoryAxis": eixo(eixo_x[1], limites[0]), "valueAxis": eixo(eixo_y[1], limites[1]),
+            "categoryAxis": eixo(eixo_x[1], limites[0], inicios[0]), "valueAxis": eixo(eixo_y[1], limites[1], inicios[1]),
+            "bubbles": [{"properties": {"bubbleSize": lit(-15)}}],
             "categoryLabels": [{"properties": {"show": lit(True), "color": cor(CINZA_ESCURO), "fontSize": lit(9)}}],
             "legend": [{"properties": {"show": lit(False)}}],
             "dataPoint": [{"properties": {"fill": cor(c)}}]}, container=titulo(texto, subtitulo))
+
+    def mapa(self, x, y, w, h, texto, valor, subtitulo=None, dicas=(), categoria=("UF", "uf"), escura=None,
+             clara=None):
+        """Mapa do Brasil por UF ("Mapa de formas" nativo, com os contornos do IBGE embutidos no relatório). valor e
+        dicas: medida ou (medida, rótulo). Degradê de uma cor só; UF sem dado fica cinza. O mapa não escreve valores
+        sobre as UFs: vai sempre acompanhado de barras ou de um quadro por UF."""
+        valor = valor if isinstance(valor, tuple) else (valor, None)
+        clara_padrao, forte = CLARA_ESCURA["fim" if self.familia == "fim" else "gestao"]
+        def ponta(c):
+            return {"color": {"Literal": {"Value": f"'{c}'"}}}
+        degrade = {"solid": {"color": {"expr": {"FillRule": {
+            "Input": ref_medida(valor[0]),
+            "FillRule": {"linearGradient2": {"min": ponta(clara or clara_padrao), "max": ponta(escura or forte),
+                                             "nullColoringStrategy": {"strategy": {"Literal": {
+                                                 "Value": "'noColor'"}}}}}}}}}}
+        query = {"Category": [coluna(*categoria)], "Value": [medida(*valor)]}
+        if dicas:
+            query["Tooltips"] = [medida(*(d if isinstance(d, tuple) else (d, None))) for d in dicas]
+        return self.add("shapeMap", x, y, w, h, query=query, objetos={
+            "shape": [{"properties": {
+                "map": {"geoJson": {"type": lit("packaged"), "name": lit(ARQ_MAPA), "content": imagem(ARQ_MAPA)}},
+                "projectionEnum": lit("mercator")}}],
+            "dataPoint": [{"properties": {"fill": degrade},
+                           "selector": {"data": [{"dataViewWildcard": {"matchingOption": 1}}]}}],
+            "defaultColors": [{"properties": {"defaultShow": lit(True), "defaultColor": cor("#ECEEF2"),
+                                              "borderColor": cor("#A6AEBD"), "borderThickness": lit(1)}}],
+            "legend": [{"properties": {"show": lit(False)}}],
+            "zoom": [{"properties": {"autoZoom": lit(False), "selectionZoom": lit(False),
+                                     "manualZoom": lit(False)}}]}, container=titulo(texto, subtitulo))
+
+    def matriz_calor(self, x, y, w, h, texto, linhas, colunas_, valor, subtitulo=None):
+        """Matriz com a célula colorida pelo valor (degradê de uma cor): linhas e colunas_ são (tabela, coluna)."""
+        clara, forte = CLARA_ESCURA["fim" if self.familia == "fim" else "gestao"]
+        def ponta(c):
+            return {"color": {"Literal": {"Value": f"'{c}'"}}}
+        fundo = {"solid": {"color": {"expr": {"FillRule": {"Input": ref_medida(valor), "FillRule": {"linearGradient2": {
+            "min": ponta("#FFFFFF"), "max": ponta(MEIO_TOM[clara]),
+            "nullColoringStrategy": {"strategy": {"Literal": {"Value": "'noColor'"}}}}}}}}}}
+        return self.add("pivotTable", x, y, w, h, query={
+            "Rows": [coluna(*linhas, "Ano")], "Columns": [coluna(*colunas_)], "Values": [medida(valor)]}, objetos={
+            "values": [{"properties": {"backColor": fundo},
+                        "selector": {"data": [{"dataViewWildcard": {"matchingOption": 1}}],
+                                     "metadata": f"Medidas.{valor}"}},
+                       {"properties": {"fontSize": lit(8)}}],
+            "columnHeaders": [{"properties": {"fontSize": lit(9), "fontColor": cor(NAVY), "alignment": lit("Right")}}],
+            "rowHeaders": [{"properties": {"fontSize": lit(9), "fontColor": cor(NAVY)}}],
+            "subTotals": [{"properties": {"rowSubtotals": lit(False), "columnSubtotals": lit(True)}}],
+            "grid": [{"properties": {"rowPadding": lit(3)}}]},
+            container=titulo(texto, subtitulo), ordenar=(coluna(*linhas), "Descending"))
 
     def treemap(self, x, y, w, h, texto, grupo, valor, subtitulo=None):
         return self.add("treemap", x, y, w, h, query={"Group": [coluna(*grupo)], "Values": [medida(valor)]},
@@ -397,11 +455,14 @@ class Pagina:
                                  "legend": [{"properties": {"show": lit(False)}}]},
                         container=titulo(texto, subtitulo), ordenar=(medida(valor), "Descending"))
 
-    def tabela(self, x, y, w, h, campos: list[dict], texto, ordenar=None, subtitulo=None, larguras=None, quebra=True):
+    def tabela(self, x, y, w, h, campos: list[dict], texto, ordenar=None, subtitulo=None, larguras=None, quebra=True,
+               totais=True):
         """larguras: largura de cada coluna em px (None = automática); com quebra, texto longo vai para a linha
         de baixo em vez de ser cortado."""
         objetos = {"values": [{"properties": {"wordWrap": lit(quebra), "fontSize": lit(9)}}],
                    "columnHeaders": [{"properties": {"wordWrap": lit(True)}}]}
+        if not totais:
+            objetos["total"] = [{"properties": {"totals": lit(False)}}]
         if larguras:
             objetos["columnWidth"] = [{"properties": {"value": lit(lg)}, "selector": {"metadata": c["queryRef"]}}
                                       for c, lg in zip(campos, larguras) if lg]

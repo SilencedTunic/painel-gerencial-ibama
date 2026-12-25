@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "contratos_v59",
   "position": {
-    "x": 236,
-    "y": 1200,
+    "x": 756,
+    "y": 520,
     "z": 59000,
-    "height": 346,
-    "width": 1028,
+    "height": 310,
+    "width": 508,
     "tabOrder": 59000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -23,11 +23,11 @@
                       "Entity": "Contratos"
                     }
                   },
-                  "Property": "categoria"
+                  "Property": "prazo_vencimento"
                 }
               },
-              "queryRef": "Contratos.categoria",
-              "nativeQueryRef": "categoria"
+              "queryRef": "Contratos.prazo_vencimento",
+              "nativeQueryRef": "prazo_vencimento"
             }
           ]
         },
@@ -41,11 +41,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Valor global vigente"
+                  "Property": "Contratos vigentes"
                 }
               },
-              "queryRef": "Medidas.Valor global vigente",
-              "nativeQueryRef": "Valor global vigente"
+              "queryRef": "Medidas.Contratos vigentes",
+              "nativeQueryRef": "Contratos vigentes"
             }
           ]
         }
@@ -54,16 +54,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Medidas"
+                    "Entity": "Contratos"
                   }
                 },
-                "Property": "Valor global vigente"
+                "Property": "prazo_vencimento"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ],
         "isDefaultSort": false
@@ -101,7 +101,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000.0D"
+                  "Value": "1D"
                 }
               }
             },
@@ -127,13 +127,6 @@
               "expr": {
                 "Literal": {
                   "Value": "15D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
                 }
               }
             }
@@ -173,7 +166,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000.0D"
+                  "Value": "1D"
                 }
               }
             },
@@ -201,9 +194,24 @@
                 }
               }
             }
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#16316F'"
+                    }
+                  }
+                }
+              }
+            }
           },
           "selector": {
-            "metadata": "Medidas.Valor global vigente"
+            "metadata": "Medidas.Contratos vigentes"
           }
         }
       ],
@@ -214,13 +222,6 @@
               "expr": {
                 "Literal": {
                   "Value": "9D"
-                }
-              }
-            },
-            "maxMarginFactor": {
-              "expr": {
-                "Literal": {
-                  "Value": "30D"
                 }
               }
             }
@@ -242,7 +243,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Em que se gasta?'"
+                  "Value": "'Quanto falta para vencer?'"
                 }
               }
             },
@@ -287,7 +288,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Valor global vigente por categoria'"
+                  "Value": "'Contratos vigentes por prazo até o fim da vigência'"
                 }
               }
             },

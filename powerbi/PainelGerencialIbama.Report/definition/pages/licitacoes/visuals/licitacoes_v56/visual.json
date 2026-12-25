@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "licitacoes_v56",
   "position": {
-    "x": 756,
-    "y": 540,
+    "x": 236,
+    "y": 198,
     "z": 56000,
-    "height": 310,
-    "width": 508,
+    "height": 330,
+    "width": 1028,
     "tabOrder": 56000
   },
   "visual": {
-    "visualType": "lineChart",
+    "visualType": "columnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -41,27 +41,29 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Valor estimado (12 meses móveis)"
+                  "Property": "Contratações (período)"
                 }
               },
-              "queryRef": "Medidas.Valor estimado (12 meses móveis)",
-              "nativeQueryRef": "Valor estimado (12 meses móveis)",
-              "displayName": "Estimado"
-            },
+              "queryRef": "Medidas.Contratações (período)",
+              "nativeQueryRef": "Contratações (período)"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
             {
               "field": {
-                "Measure": {
+                "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Medidas"
+                      "Entity": "Licitações"
                     }
                   },
-                  "Property": "Valor homologado (12 meses móveis)"
+                  "Property": "modalidade"
                 }
               },
-              "queryRef": "Medidas.Valor homologado (12 meses móveis)",
-              "nativeQueryRef": "Valor homologado (12 meses móveis)",
-              "displayName": "Homologado"
+              "queryRef": "Licitações.modalidade",
+              "nativeQueryRef": "modalidade"
             }
           ]
         }
@@ -117,13 +119,6 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000.0D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
                   "Value": "1D"
                 }
               }
@@ -171,7 +166,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000.0D"
+                  "Value": "1D"
                 }
               }
             },
@@ -185,44 +180,6 @@
           }
         }
       ],
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#16316F'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Valor estimado (12 meses móveis)"
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#0093DD'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Valor homologado (12 meses móveis)"
-          }
-        }
-      ],
       "categoryAxis": [
         {
           "properties": {
@@ -230,26 +187,6 @@
               "expr": {
                 "Literal": {
                   "Value": "9D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "lineStyles": [
-        {
-          "properties": {
-            "strokeWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "2D"
-                }
-              }
-            },
-            "showMarker": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
                 }
               }
             }
@@ -271,7 +208,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quanto se estima e quanto se homologa?'"
+                  "Value": "'Quanto se publica a cada mês, e por qual modalidade?'"
                 }
               }
             },
@@ -316,7 +253,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Soma dos 12 meses até cada mês de publicação'"
+                  "Value": "'Contratações publicadas por mês desde 2023'"
                 }
               }
             },

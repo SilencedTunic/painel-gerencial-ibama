@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "pessoas_v73",
   "position": {
-    "x": 236,
-    "y": 1184,
+    "x": 756,
+    "y": 540,
     "z": 73000,
-    "height": 1142,
-    "width": 1028,
+    "height": 310,
+    "width": 508,
     "tabOrder": 73000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Área"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "area_sigla"
+                  "Property": "mes_ref"
                 }
               },
-              "queryRef": "Área.area_sigla",
-              "nativeQueryRef": "area_sigla"
+              "queryRef": "Calendário.mes_ref",
+              "nativeQueryRef": "mes_ref"
             }
           ]
         },
@@ -41,11 +41,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Pessoas no Ibama"
+                  "Property": "Ingressos no mês"
                 }
               },
-              "queryRef": "Medidas.Pessoas no Ibama",
-              "nativeQueryRef": "Pessoas no Ibama"
+              "queryRef": "Medidas.Ingressos no mês",
+              "nativeQueryRef": "Ingressos no mês"
             }
           ]
         }
@@ -54,16 +54,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Medidas"
+                    "Entity": "Calendário"
                   }
                 },
-                "Property": "Pessoas no Ibama"
+                "Property": "mes_ref"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ],
         "isDefaultSort": false
@@ -76,7 +76,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -102,31 +102,6 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
-                }
-              }
-            },
-            "enableBackground": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "backgroundColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "backgroundTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
                 }
               }
             }
@@ -194,9 +169,24 @@
                 }
               }
             }
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#16316F'"
+                    }
+                  }
+                }
+              }
+            }
           },
           "selector": {
-            "metadata": "Medidas.Pessoas no Ibama"
+            "metadata": "Medidas.Ingressos no mês"
           }
         }
       ],
@@ -207,13 +197,6 @@
               "expr": {
                 "Literal": {
                   "Value": "9D"
-                }
-              }
-            },
-            "maxMarginFactor": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
                 }
               }
             }
@@ -235,7 +218,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Em que área?'"
+                  "Value": "'Quantos entram a cada mês?'"
                 }
               }
             },
@@ -280,7 +263,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Em exercício por unidade de 1º nível (aproximada, pelo nome da unidade no SIAPE)'"
+                  "Value": "'Ingressos no Ibama por mês, todas as categorias'"
                 }
               }
             },

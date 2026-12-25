@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "desmatamento_v99",
   "position": {
-    "x": 756,
-    "y": 4118,
+    "x": 236,
+    "y": 3884,
     "z": 99000,
-    "height": 260,
-    "width": 508,
+    "height": 310,
+    "width": 1028,
     "tabOrder": 99000
   },
   "visual": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Calendário"
+                      "Entity": "UF"
                     }
                   },
-                  "Property": "ano"
+                  "Property": "uf"
                 }
               },
-              "queryRef": "Calendário.ano",
-              "nativeQueryRef": "ano"
+              "queryRef": "UF.uf",
+              "nativeQueryRef": "uf"
             }
           ]
         },
@@ -41,11 +41,27 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "% dos autos de Flora com embargo"
+                  "Property": "Desmatamento PRODES por UF"
                 }
               },
-              "queryRef": "Medidas.% dos autos de Flora com embargo",
-              "nativeQueryRef": "% dos autos de Flora com embargo"
+              "queryRef": "Medidas.Desmatamento PRODES por UF",
+              "nativeQueryRef": "Desmatamento PRODES por UF",
+              "displayName": "PRODES no último ano"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Área desmatada DETER por UF"
+                }
+              },
+              "queryRef": "Medidas.Área desmatada DETER por UF",
+              "nativeQueryRef": "Área desmatada DETER por UF",
+              "displayName": "Alertas DETER no ano"
             }
           ]
         }
@@ -54,16 +70,16 @@
         "sort": [
           {
             "field": {
-              "Column": {
+              "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Calendário"
+                    "Entity": "Medidas"
                   }
                 },
-                "Property": "ano"
+                "Property": "Desmatamento PRODES por UF"
               }
             },
-            "direction": "Ascending"
+            "direction": "Descending"
           }
         ],
         "isDefaultSort": false
@@ -114,7 +130,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -129,6 +145,13 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
                 }
               }
             }
@@ -151,20 +174,6 @@
                   "Value": "8D"
                 }
               }
-            },
-            "start": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
-                }
-              }
-            },
-            "end": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
             }
           }
         }
@@ -185,7 +194,25 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.% dos autos de Flora com embargo"
+            "metadata": "Medidas.Desmatamento PRODES por UF"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#595959'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Área desmatada DETER por UF"
           }
         }
       ],
@@ -196,13 +223,6 @@
               "expr": {
                 "Literal": {
                   "Value": "9D"
-                }
-              }
-            },
-            "axisType": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Categorical'"
                 }
               }
             }
@@ -224,7 +244,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quantos autos de Flora vêm com embargo?'"
+                  "Value": "'Em que UF?'"
                 }
               }
             },
@@ -269,7 +289,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Parte dos autos de Flora de cada ano que cita termo de embargo'"
+                  "Value": "'Km² por UF'"
                 }
               }
             },

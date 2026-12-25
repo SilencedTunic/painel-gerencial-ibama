@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "pessoas_v77",
   "position": {
-    "x": 756,
-    "y": 2644,
+    "x": 236,
+    "y": 1636,
     "z": 77000,
-    "height": 346,
-    "width": 508,
+    "height": 1142,
+    "width": 1028,
     "tabOrder": 77000
   },
   "visual": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Pessoas"
+                      "Entity": "Área"
                     }
                   },
-                  "Property": "funcao"
+                  "Property": "area_sigla"
                 }
               },
-              "queryRef": "Pessoas.funcao",
-              "nativeQueryRef": "funcao"
+              "queryRef": "Área.area_sigla",
+              "nativeQueryRef": "area_sigla"
             }
           ]
         },
@@ -41,11 +41,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Com função"
+                  "Property": "Pessoas no Ibama"
                 }
               },
-              "queryRef": "Medidas.Com função",
-              "nativeQueryRef": "Com função"
+              "queryRef": "Medidas.Pessoas no Ibama",
+              "nativeQueryRef": "Pessoas no Ibama"
             }
           ]
         }
@@ -60,7 +60,7 @@
                     "Entity": "Medidas"
                   }
                 },
-                "Property": "Com função"
+                "Property": "Pessoas no Ibama"
               }
             },
             "direction": "Descending"
@@ -194,9 +194,24 @@
                 }
               }
             }
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#16316F'"
+                    }
+                  }
+                }
+              }
+            }
           },
           "selector": {
-            "metadata": "Medidas.Com função"
+            "metadata": "Medidas.Pessoas no Ibama"
           }
         }
       ],
@@ -213,7 +228,7 @@
             "maxMarginFactor": {
               "expr": {
                 "Literal": {
-                  "Value": "40D"
+                  "Value": "15D"
                 }
               }
             }
@@ -235,7 +250,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quem tem função?'"
+                  "Value": "'Em que área?'"
                 }
               }
             },
@@ -280,7 +295,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Em exercício com função, por tipo de função (sigla do SIAPE)'"
+                  "Value": "'Em exercício por unidade de 1º nível (aproximada, pelo nome da unidade no SIAPE)'"
                 }
               }
             },

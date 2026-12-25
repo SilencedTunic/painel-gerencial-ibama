@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "pessoas_v38",
   "position": {
-    "x": 670,
+    "x": 1066,
     "y": 12,
     "z": 38000,
     "height": 52,
@@ -23,12 +23,12 @@
                       "Entity": "Pessoas"
                     }
                   },
-                  "Property": "categoria"
+                  "Property": "funcao"
                 }
               },
-              "queryRef": "Pessoas.categoria",
-              "nativeQueryRef": "categoria",
-              "displayName": "Categoria"
+              "queryRef": "Pessoas.funcao",
+              "nativeQueryRef": "funcao",
+              "displayName": "Função"
             }
           ]
         }
@@ -61,7 +61,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Categoria'"
+                  "Value": "'Função'"
                 }
               }
             },

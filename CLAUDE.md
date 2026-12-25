@@ -7,7 +7,8 @@ Repositório público: `SilencedTunic/painel-gerencial-ibama`.
 
 Painel gerencial aberto a todo o Ibama (link público), só com dados públicos. Duas famílias de páginas:
 **Gestão** (orçamento, arrecadação, pessoas, licitações, contratos, PCA, viagens, Siorg e LAI) e **Atividade-fim**
-(Sinaflor, focos de calor e desmatamento e fiscalização: PRODES, DETER, autos de infração e embargos; na fila: CTF). Levantamento das bases da
+(Sinaflor, focos de calor e brigadas, desmatamento e fiscalização: PRODES, DETER, autos de infração e embargos, e multas
+lavradas x arrecadadas; na fila: CTF). Levantamento das bases da
 atividade-fim: `docs/20261223_levantamento_atividade_fim.md`.
 
 **Regra central: a atualização diária é 100% Python + GitHub Actions, sem IA.** Agentes e skills servem
@@ -50,7 +51,7 @@ Teste local grava fora do OneDrive (ex.: scratchpad), nunca em `dados/` dentro d
 | `validacao.py` | mínimo de linhas, colunas, queda > 30% → recusa e mantém a versão anterior |
 | `coletores/comum.py` | HTTP com retry, `buscar_compras` (contorno da paginação), CSV atômico, máscara de CPF, códigos do Ibama |
 | `coletores/cadastro.py` | UASGs (ativas e inativas, com área) e CNPJs do Ibama |
-| `coletores/areas.py` | área (unidade de 1º nível do Siorg) de UASGs e de unidades do SIAPE, por regras (brigada → Dipro, UF ou estado no nome → Supes, nome, prefixo de palavras só se a área for única); correções manuais em `config/uorg_area.csv` |
+| `coletores/areas.py` | área (unidade de 1º nível do Siorg) de UASGs e de unidades do SIAPE, por regras (brigada → Dipro, UF ou estado no nome → Supes, nome, prefixo de palavras só se a área for única); correções manuais em `config/uorg_area.csv`; `e_brigada` reconhece as brigadas (BRIGADA, PREVFOGO e abreviações) e `config/brigada_uf.csv` dá UF e município a cada nome do SIAPE |
 | `coletores/contratos.py` | contratos vigentes (todos os anos) + retrato mensal em `historico/` e série única `historico/contratos_serie.csv` (por mês e UG; começa em 12/2026) |
 | `coletores/licitacoes.py` | contratações da Lei 14.133 desde 2023; `alerta_qualidade` para valor estimado acima de R$ 10 bi ou de 100x o homologado (o painel deixa esses fora das somas) |
 | `coletores/pca.py` | PCA do ano corrente e dos dois seguintes |
@@ -58,7 +59,7 @@ Teste local grava fora do OneDrive (ex.: scratchpad), nunca em `dados/` dentro d
 | `coletores/orcamento_mensal.py` | execução mensal desde 2014 pelo download `despesas-execucao` do Portal (sem chave), órgão subordinado 20701: empenhado, liquidado, pago e restos a pagar por mês, UG, ação, PO, grupo, elemento, modalidade e emenda; soma anual conferida com a série anual (aviso acima de 1%; nos anos completos bate exatamente); mês antigo recusado pelo Portal (HTTP 405) fica de fora e a execução diária tenta de novo até 6 por vez, com aviso dos que faltam |
 | `coletores/siorg.py` | estrutura vigente do Ibama no Siorg (unidade 1812 e subordinadas, com nível, caminho e unidade de 1º nível), alterações detectadas entre retratos e contagem mensal |
 | `coletores/viagens.py` | viagens a serviço (SCDP) pelo zip anual do Portal, órgão solicitante 20701; só agregados (resumo por mês, unidade, urgência, âmbito, grupo de cargo e antecedência da passagem; destinos) |
-| `coletores/pessoas.py` | força de trabalho e folha pelo zip mensal de servidores do Portal (órgão SIAPE **40701**); consolida por pessoa; só agregados; remuneração só nacional por categoria e grupo de cargo; `uf_unidade` (UF pelo nome da unidade: o SIAPE põe brigadas de RO e MS em DF) e área |
+| `coletores/pessoas.py` | força de trabalho e folha pelo zip mensal de servidores do Portal (órgão SIAPE **40701**); consolida por pessoa; só agregados; remuneração só nacional por categoria e grupo de cargo; `uf_unidade` (UF pelo nome da unidade: o SIAPE põe brigadas de RO e MS em DF) e área; série de brigadistas desde 01/2013 (`atividade_fim/brigadistas.csv`, por mês, unidade e mês de ingresso) e contratos por mês de início (`brigadistas_contratos.csv`), só contagens; os meses que faltam na série são recuperados até 4 por execução |
 | `coletores/receitas.py` | arrecadação (receitas próprias) pelo download `receitas` do Portal (sem chave), órgão 20701, desde 2013: previsto, lançado e realizado por mês do lançamento e detalhamento, com `grupo` (TCFA, multas ambientais, multas de legislação específica, bens perdidos, CFEM, serviços administrativos, outras) e `parcela` (principal, multas e juros, dívida ativa); tudo lançado na UG Matriz (sem UF nem área); de 2013 a 2015 o Portal lança o ano em dezembro; total anual conferido com a API (só com a chave) |
 | `coletores/pamgia.py` | consultas agregadas ao PAMGIA (ArcGIS Server público do Ibama): agrupamento no servidor, divisão por ano e mês acima de 2.000 grupos, conferência da soma com a contagem da camada; base das fontes da atividade-fim |
 | `coletores/sinaflor.py` | autorizações do Sinaflor pelo PAMGIA (camada `SINAFLORGEO/sinaflor_proj_externo_merge_a`): **Brasil inteiro** (exceção ao recorte, abaixo), por mês de início da validade, UF, órgão emissor, tipo, situação, bioma, TI e UC; `emissor_ibama` e área da Superintendência emissora; sem dado do detentor |
@@ -69,7 +70,7 @@ Teste local grava fora do OneDrive (ex.: scratchpad), nunca em `dados/` dentro d
 | `coletores/autos.py` | autos de infração pelo PAMGIA (`app_dadosabertos/adm_auto_infracao_p`), desde 2008: por mês, UF da infração, tipo, objeto (desmatamento, queimada), bioma, cancelado e se cita termo de embargo; autos e valor das multas aplicadas; sem dado do autuado; cerca de 3 min (mês a mês, por causa do limite de 2.000 grupos) |
 | `coletores/embargos.py` | termos de embargo pelo PAMGIA (`01_Publicacoes_Bases/adm_embargos_ibama_a`), desde 2008: por mês, UF, bioma e objeto; termos, termos com área e área embargada (ha); sem dado do embargado |
 | `coletores/lai.py` | pedidos de acesso à informação ao Ibama pelo download do Fala.BR (CGU, sem chave), desde 2012: por mês de registro, situação, decisão, assunto, prazo e faixa de tempo de resposta; sem solicitante e sem texto livre (motivo, detalhamento); `ano` = ano do arquivo da CGU |
-| `powerbi/gerar_pbip.py` e `powerbi/gerador/` | geram o projeto Power BI (PBIP): modelo em estrela (`modelo.py`), tema (`tema.py`), blocos visuais (`visuais.py`), catorze páginas em duas famílias (`paginas.py`). Não editar os arquivos gerados à mão |
+| `powerbi/gerar_pbip.py` e `powerbi/gerador/` | geram o projeto Power BI (PBIP): modelo em estrela (`modelo.py`), tema (`tema.py`), blocos visuais (`visuais.py`), quinze páginas em duas famílias (`paginas.py`); contornos das UFs em `powerbi/recursos/brasil_uf.json` (malha do IBGE, com a sigla). Não editar os arquivos gerados à mão |
 | `powerbi/validar.py` e `powerbi/validar_tmdl.ps1` | validação do PBIP (esquemas oficiais, campos, medidas, relações, DAX; TMDL pela biblioteca do Desktop); `validar.py <pasta>` valida uma cópia de teste |
 | `sonda/sonda.py` | teste de acesso a todas as fontes (workflow "Sonda das fontes") |
 | `tests/` | testes dos contornos, sem rede |
@@ -119,6 +120,18 @@ em `powerbi/.esquemas/`, campos, medidas, relações e referências DAX) e `powe
   gráficos alinhados, nunca em eixo duplo. O filtro de bioma usa `bioma_grupo`, que junta Amazônia e Amazônia Legal.
   Variação de autos, multas e embargos em cor neutra. Coluna por ano (19 anos) precisa de meia largura e por UF, de
   largura inteira: menos que isso, o Power BI põe barra de rolagem dentro do gráfico.
+- Mapas (24/12/2026): "Mapa de formas" nativo (`Pagina.mapa`), com os contornos embutidos no relatório, sem serviço externo
+  (o do Bing está sendo desativado e o Azure Maps depende da TI). Não escreve valores sobre as UFs: vai sempre com barras ou
+  quadro por UF. Nas páginas de gestão, só Superintendências (a Sede, no DF, apagaria o resto). As 27 UFs em barras horizontais
+  precisam de cerca de 680 px (`H_MAPA`). "Publicar na Web" com mapa próprio: conferir quando a TI autorizar.
+- Focos e brigadas (decisões de Adriano, 24/12/2026): os brigadistas ficam em Pessoas **e** na página de focos. "Contratados
+  no ano" conta cada contrato uma vez, no ano de início; "em campo" são os ativos no mês, de qualquer ano (contratos de 6 a 7
+  meses atravessam a virada). Focos e brigadistas em gráficos alinhados, nunca em eixo duplo. Páginas longas são bem-vindas.
+- Multas (24/12/2026): página própria, só totais nacionais. A razão é a soma móvel de 5 anos, corrigida pelo IPCA; nunca chamar
+  de "percentual de multas pagas" (não há dado público que ligue pagamento e auto). O quadro oficial vem de
+  `config/multas_relatorio_gestao.csv` (manual, uma vez por ano): de cada Relatório de Gestão só entra o número do próprio
+  exercício, porque os de anos anteriores são recontados a cada extração (2017: 1.786 pagos no RG 2018, 2.461 no RG 2019).
+- Barra ou coluna de uma medida só: a cor precisa também de uma entrada de `dataPoint` sem seletor (com seletor, sai navy).
 - Conferência no Desktop sem clique: abrir a cópia de teste, atualizar pela porta local do `msmdsrv` (AdomdClient, comando
   TMSL `refresh`) e testar as medidas em DAX pela mesma conexão.
 - O painel não cita o GitHub nem o repositório em nenhuma página (decisão de Adriano, 24/12/2026; teste
@@ -182,6 +195,8 @@ Achados ao testar com dados reais. Toda mudança nos coletores deve preservar es
 | 22 | TerraBrasilis: PRODES do Pampa ignora `propertyName` e manda a geometria; erro como XML ou "Falha interna" com HTTP 200 | 23/12/2026 | colunas separadas na leitura; resposta sem cabeçalho `FID` vira nova tentativa e depois ErroFonte |
 | 23 | PAMGIA, autos e embargos: sequencial não identifica o registro | `seq_auto_infracao` nulo em 7.372 autos distintos e `seq_tad` zero em centenas de termos distintos (24/12/2026); 45 autos de 2025 e 373 de 2018 dividem número e série com outro registro | contar linhas, nunca o sequencial; nada é removido. A descrição da camada avisa de autos repetidos desde 10/2019, mas 2018 e 2025 não tinham registro repetido |
 | 24 | PAMGIA, embargos: `qtd_area_desmatada` implausível | 58 termos somam 10,8 dos 13,3 milhões de ha | campo não usado; só `qtd_area_embargada`, sempre com a cobertura (`termos_com_area`: 58% em 2018, 93% em 2025) |
+| 25 | Portal da Transparência passa a responder 405 a todo download depois de rajadas simultâneas | três downloads de servidores ao mesmo tempo, 24/12/2026; voltou depois de cerca de 5 minutos sem pedidos | um download por vez; três falhas seguidas encerram a série de brigadistas, que continua na execução seguinte |
+| 26 | SIAPE muda o nome das unidades de brigada | "BRIGADA PORTO VELHO-RO", "PREVFOGO-HUMAITA/AM", "PREFO-BRIG ..."; só com "BRIGADA", 1.848 dos 2.376 brigadistas de 10/2025 ficavam de fora | `areas.e_brigada`; UF errada na origem (Buriticupu/AP, Uiramutã/PA) corrigida em `config/brigada_uf.csv` |
 | 13 | PNCP instável | cadastro de órgãos respondeu 503 ao Actions e ficou fora do ar em 22/12/2026 | disjuntor por servidor (após esgotar tentativas, não chama mais nesta execução); cadastro segue com SIASG, UASGs e a lista de CNPJs da versão anterior |
 
 Outros: a API do PNCP responde 204 para "sem conteúdo" e 404 para "órgão sem unidades" (tratados como
@@ -222,6 +237,12 @@ Painel público: fornecedor pessoa física sai com CPF mascarado (`***.456.789-*
   nela 98% dos de 2026 e 77% dos de 2012; a confirmar com a área técnica): anos antigos subestimados. O bioma falta em
   38% dos embargos (os que não citam o auto): os cruzamentos usam UF. O objeto "desmatamento" falta em autos de 2016 a
   2019, por isso o critério é o tipo "Flora"; em 2008, quase metade dos autos não tem tipo.
+- Brigadistas (24/12/2026): contratos medidos pelo maior número visto num retrato mensal, sem guardar identificador (2025:
+  2.578, contra 2.583 na contagem exata); o último mês de início é parcial. A UF é a da unidade, não a de onde a brigada atuou.
+  Unidade nova sem UF no nome aparece na observação do `_status.csv`: completar em `config/brigada_uf.csv`.
+- Multas, a confirmar com a área de arrecadação: o Portal mostra R$ 509 mi em 2024 e o Relatório de Gestão, R$ 860 mi; e se
+  "multas de legislação específica" em dívida ativa são todas do Ibama. Taxa de pagamento por auto (UF, tipo, faixa de valor)
+  depende de chave do dados.gov.br ou de extração agregada do Qlik da arrecadação, ambos com Adriano.
 - LAI: o arquivo do Fala.BR é por ano de registro e é regerado todo dia; a execução diária recoleta o ano corrente e o
   anterior. "No prazo" compara a resposta com `PrazoAtendimento` (já com a prorrogação).
 

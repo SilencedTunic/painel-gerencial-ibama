@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "desmatamento_v97",
   "position": {
-    "x": 756,
-    "y": 3682,
+    "x": 236,
+    "y": 3546,
     "z": 97000,
-    "height": 424,
+    "height": 326,
     "width": 508,
     "tabOrder": 97000
   },
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Autos"
+                      "Entity": "DETER"
                     }
                   },
-                  "Property": "tipo_infracao"
+                  "Property": "classe"
                 }
               },
-              "queryRef": "Autos.tipo_infracao",
-              "nativeQueryRef": "tipo_infracao"
+              "queryRef": "DETER.classe",
+              "nativeQueryRef": "classe"
             }
           ]
         },
@@ -41,11 +41,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Multas aplicadas no ano"
+                  "Property": "Área em alertas no ano"
                 }
               },
-              "queryRef": "Medidas.Multas aplicadas no ano",
-              "nativeQueryRef": "Multas aplicadas no ano"
+              "queryRef": "Medidas.Área em alertas no ano",
+              "nativeQueryRef": "Área em alertas no ano"
             }
           ]
         }
@@ -60,7 +60,7 @@
                     "Entity": "Medidas"
                   }
                 },
-                "Property": "Multas aplicadas no ano"
+                "Property": "Área em alertas no ano"
               }
             },
             "direction": "Descending"
@@ -101,7 +101,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000.0D"
+                  "Value": "1D"
                 }
               }
             },
@@ -127,13 +127,6 @@
               "expr": {
                 "Literal": {
                   "Value": "15D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
                 }
               }
             }
@@ -173,7 +166,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000.0D"
+                  "Value": "1D"
                 }
               }
             },
@@ -201,9 +194,24 @@
                 }
               }
             }
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1DA838'"
+                    }
+                  }
+                }
+              }
+            }
           },
           "selector": {
-            "metadata": "Medidas.Multas aplicadas no ano"
+            "metadata": "Medidas.Área em alertas no ano"
           }
         }
       ],
@@ -242,7 +250,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quanto se multa em cada tipo?'"
+                  "Value": "'De que tipo?'"
                 }
               }
             },
@@ -287,7 +295,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Multas aplicadas no ano, em R$ milhões'"
+                  "Value": "'Km² em alertas do ano por classe'"
                 }
               }
             },

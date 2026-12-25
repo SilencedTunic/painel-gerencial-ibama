@@ -3,14 +3,14 @@
   "name": "pessoas_v76",
   "position": {
     "x": 236,
-    "y": 2644,
+    "y": 1314,
     "z": 76000,
-    "height": 346,
-    "width": 508,
+    "height": 310,
+    "width": 1028,
     "tabOrder": 76000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Pessoas"
+                      "Entity": "UF"
                     }
                   },
-                  "Property": "grupo_cargo"
+                  "Property": "uf"
                 }
               },
-              "queryRef": "Pessoas.grupo_cargo",
-              "nativeQueryRef": "grupo_cargo"
+              "queryRef": "UF.uf",
+              "nativeQueryRef": "uf"
             }
           ]
         },
@@ -41,11 +41,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Pessoas no Ibama"
+                  "Property": "Pessoas por UF"
                 }
               },
-              "queryRef": "Medidas.Pessoas no Ibama",
-              "nativeQueryRef": "Pessoas no Ibama"
+              "queryRef": "Medidas.Pessoas por UF",
+              "nativeQueryRef": "Pessoas por UF"
             }
           ]
         }
@@ -60,7 +60,7 @@
                     "Entity": "Medidas"
                   }
                 },
-                "Property": "Pessoas no Ibama"
+                "Property": "Pessoas por UF"
               }
             },
             "direction": "Descending"
@@ -194,9 +194,24 @@
                 }
               }
             }
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#16316F'"
+                    }
+                  }
+                }
+              }
+            }
           },
           "selector": {
-            "metadata": "Medidas.Pessoas no Ibama"
+            "metadata": "Medidas.Pessoas por UF"
           }
         }
       ],
@@ -207,13 +222,6 @@
               "expr": {
                 "Literal": {
                   "Value": "9D"
-                }
-              }
-            },
-            "maxMarginFactor": {
-              "expr": {
-                "Literal": {
-                  "Value": "45D"
                 }
               }
             }
@@ -235,7 +243,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Que cargos?'"
+                  "Value": "'Quantos em cada UF, com a Sede?'"
                 }
               }
             },
@@ -280,7 +288,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Em exercício por grupo de cargo'"
+                  "Value": "'Em exercício por UF da unidade (sem as poucas pessoas sem UF no SIAPE)'"
                 }
               }
             },

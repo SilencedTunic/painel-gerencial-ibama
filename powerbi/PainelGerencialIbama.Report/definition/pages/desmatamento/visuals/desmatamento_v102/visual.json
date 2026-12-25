@@ -3,14 +3,14 @@
   "name": "desmatamento_v102",
   "position": {
     "x": 236,
-    "y": 4730,
+    "y": 4546,
     "z": 102000,
-    "height": 260,
+    "height": 424,
     "width": 508,
     "tabOrder": 102000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "clusteredBarChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Calendário"
+                      "Entity": "Autos"
                     }
                   },
-                  "Property": "ano"
+                  "Property": "tipo_infracao"
                 }
               },
-              "queryRef": "Calendário.ano",
-              "nativeQueryRef": "ano"
+              "queryRef": "Autos.tipo_infracao",
+              "nativeQueryRef": "tipo_infracao"
             }
           ]
         },
@@ -41,11 +41,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Embargos (mês)"
+                  "Property": "Autos no ano"
                 }
               },
-              "queryRef": "Medidas.Embargos (mês)",
-              "nativeQueryRef": "Embargos (mês)"
+              "queryRef": "Medidas.Autos no ano",
+              "nativeQueryRef": "Autos no ano"
             }
           ]
         }
@@ -54,16 +54,16 @@
         "sort": [
           {
             "field": {
-              "Column": {
+              "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Calendário"
+                    "Entity": "Medidas"
                   }
                 },
-                "Property": "ano"
+                "Property": "Autos no ano"
               }
             },
-            "direction": "Ascending"
+            "direction": "Descending"
           }
         ],
         "isDefaultSort": false
@@ -76,7 +76,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -102,6 +102,31 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
+                }
+              }
+            },
+            "enableBackground": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "backgroundColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backgroundTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
                 }
               }
             }
@@ -169,9 +194,24 @@
                 }
               }
             }
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1DA838'"
+                    }
+                  }
+                }
+              }
+            }
           },
           "selector": {
-            "metadata": "Medidas.Embargos (mês)"
+            "metadata": "Medidas.Autos no ano"
           }
         }
       ],
@@ -185,10 +225,10 @@
                 }
               }
             },
-            "axisType": {
+            "maxMarginFactor": {
               "expr": {
                 "Literal": {
-                  "Value": "'Categorical'"
+                  "Value": "50D"
                 }
               }
             }
@@ -210,7 +250,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quantos embargos por ano?'"
+                  "Value": "'De que tipo, neste ano?'"
                 }
               }
             },
@@ -255,7 +295,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Termos por ano; anos antigos podem estar subestimados'"
+                  "Value": "'Autos do ano por tipo de infração'"
                 }
               }
             },

@@ -3,10 +3,10 @@
   "name": "lai_v65",
   "position": {
     "x": 236,
-    "y": 1844,
+    "y": 1506,
     "z": 65000,
-    "height": 346,
-    "width": 1028,
+    "height": 326,
+    "width": 508,
     "tabOrder": 65000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "LAI"
                     }
                   },
-                  "Property": "assunto"
+                  "Property": "decisao"
                 }
               },
-              "queryRef": "LAI.assunto",
-              "nativeQueryRef": "assunto"
+              "queryRef": "LAI.decisao",
+              "nativeQueryRef": "decisao"
             }
           ]
         },
@@ -41,11 +41,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Assuntos LAI (10 maiores)"
+                  "Property": "Pedidos LAI no ano"
                 }
               },
-              "queryRef": "Medidas.Assuntos LAI (10 maiores)",
-              "nativeQueryRef": "Assuntos LAI (10 maiores)"
+              "queryRef": "Medidas.Pedidos LAI no ano",
+              "nativeQueryRef": "Pedidos LAI no ano"
             }
           ]
         }
@@ -60,7 +60,7 @@
                     "Entity": "Medidas"
                   }
                 },
-                "Property": "Assuntos LAI (10 maiores)"
+                "Property": "Pedidos LAI no ano"
               }
             },
             "direction": "Descending"
@@ -194,9 +194,24 @@
                 }
               }
             }
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#16316F'"
+                    }
+                  }
+                }
+              }
+            }
           },
           "selector": {
-            "metadata": "Medidas.Assuntos LAI (10 maiores)"
+            "metadata": "Medidas.Pedidos LAI no ano"
           }
         }
       ],
@@ -213,7 +228,7 @@
             "maxMarginFactor": {
               "expr": {
                 "Literal": {
-                  "Value": "40D"
+                  "Value": "50D"
                 }
               }
             }
@@ -235,7 +250,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Sobre o que se pergunta?'"
+                  "Value": "'Como os pedidos foram decididos?'"
                 }
               }
             },
@@ -280,7 +295,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'10 assuntos mais frequentes no ano, como o Fala.BR os classifica'"
+                  "Value": "'Pedidos do ano por decisão'"
                 }
               }
             },

@@ -139,6 +139,22 @@ relationship f44f1e56-7150-5923-8e21-e34925f026ae
 	fromColumn: Focos.bioma
 	toColumn: Bioma.bioma
 
+relationship 58c511fa-bbf3-5f54-a015-78931b688d5f
+	fromColumn: Brigadistas.competencia
+	toColumn: 'Calendário'.data
+
+relationship 2213d2b0-fd4c-55ac-8c4e-4092b495facb
+	fromColumn: Brigadistas.uf
+	toColumn: UF.uf
+
+relationship 9e38e0fb-972d-59ab-a881-566f6bb8c19b
+	fromColumn: 'Contratos de brigada'.competencia
+	toColumn: 'Calendário'.data
+
+relationship 1a10b4b1-a1f7-552b-9d0a-3aa01e74acbd
+	fromColumn: 'Contratos de brigada'.uf
+	toColumn: UF.uf
+
 relationship 0d36fd6a-889b-5131-b5dd-98492cba0c09
 	fromColumn: DETER.competencia
 	toColumn: 'Calendário'.data

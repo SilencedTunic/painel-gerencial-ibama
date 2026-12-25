@@ -3,14 +3,14 @@
   "name": "lai_v61",
   "position": {
     "x": 236,
-    "y": 1184,
+    "y": 540,
     "z": 61000,
     "height": 310,
-    "width": 508,
+    "width": 1028,
     "tabOrder": 61000
   },
   "visual": {
-    "visualType": "hundredPercentStackedColumnChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -48,24 +48,6 @@
               "nativeQueryRef": "Pedidos LAI (mês)"
             }
           ]
-        },
-        "Series": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "LAI"
-                    }
-                  },
-                  "Property": "decisao"
-                }
-              },
-              "queryRef": "LAI.decisao",
-              "nativeQueryRef": "decisao"
-            }
-          ]
         }
       },
       "sortDefinition": {
@@ -94,7 +76,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -122,6 +104,31 @@
                   "Value": "1D"
                 }
               }
+            },
+            "enableBackground": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "backgroundColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backgroundTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
+                }
+              }
             }
           }
         }
@@ -132,7 +139,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -147,13 +154,6 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
                 }
               }
             }
@@ -177,6 +177,41 @@
                 }
               }
             }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#16316F'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#16316F'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Pedidos LAI (mês)"
           }
         }
       ],
@@ -215,7 +250,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'O que se decide?'"
+                  "Value": "'Quantos por ano?'"
                 }
               }
             },
@@ -260,7 +295,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Pedidos por decisão, em cada ano'"
+                  "Value": "'Pedidos registrados em cada ano (2012 a partir de maio, quando a LAI entrou em vigor)'"
                 }
               }
             },

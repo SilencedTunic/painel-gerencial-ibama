@@ -3,7 +3,7 @@
   "name": "focos_v23",
   "position": {
     "x": 12,
-    "y": 464,
+    "y": 458,
     "z": 23000,
     "height": 24,
     "width": 196,
@@ -42,7 +42,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Sobre os dados'"
+                  "Value": "'Multas: lavradas e pagas'"
                 }
               }
             },
@@ -266,7 +266,7 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'sobre'"
+                  "Value": "'multas'"
                 }
               }
             }

@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "estrutura_v50",
   "position": {
-    "x": 756,
-    "y": 1352,
+    "x": 236,
+    "y": 198,
     "z": 50000,
-    "height": 266,
-    "width": 508,
+    "height": 1142,
+    "width": 1028,
     "tabOrder": 50000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "clusteredBarChart",
     "query": {
       "queryState": {
         "Category": {
@@ -23,11 +23,11 @@
                       "Entity": "Estrutura"
                     }
                   },
-                  "Property": "nivel"
+                  "Property": "sigla_nivel1"
                 }
               },
-              "queryRef": "Estrutura.nivel",
-              "nativeQueryRef": "nivel"
+              "queryRef": "Estrutura.sigla_nivel1",
+              "nativeQueryRef": "sigla_nivel1"
             }
           ]
         },
@@ -54,16 +54,16 @@
         "sort": [
           {
             "field": {
-              "Column": {
+              "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Estrutura"
+                    "Entity": "Medidas"
                   }
                 },
-                "Property": "nivel"
+                "Property": "Unidades"
               }
             },
-            "direction": "Ascending"
+            "direction": "Descending"
           }
         ],
         "isDefaultSort": false
@@ -194,6 +194,21 @@
                 }
               }
             }
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#16316F'"
+                    }
+                  }
+                }
+              }
+            }
           },
           "selector": {
             "metadata": "Medidas.Unidades"
@@ -210,10 +225,10 @@
                 }
               }
             },
-            "axisType": {
+            "maxMarginFactor": {
               "expr": {
                 "Literal": {
-                  "Value": "'Categorical'"
+                  "Value": "15D"
                 }
               }
             }
@@ -235,7 +250,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Em que nível?'"
+                  "Value": "'Como as unidades se distribuem?'"
                 }
               }
             },
@@ -280,7 +295,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Unidades por nível hierárquico (0 = Ibama, 1 = abaixo da Presidência)'"
+                  "Value": "'Unidades por unidade de 1º nível'"
                 }
               }
             },

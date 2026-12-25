@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "viagens_v61",
   "position": {
-    "x": 756,
-    "y": 540,
+    "x": 236,
+    "y": 198,
     "z": 61000,
-    "height": 310,
-    "width": 508,
+    "height": 330,
+    "width": 1028,
     "tabOrder": 61000
   },
   "visual": {
-    "visualType": "columnChart",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
         "Category": {
@@ -23,11 +23,11 @@
                       "Entity": "Calendário"
                     }
                   },
-                  "Property": "ano"
+                  "Property": "mes_ref"
                 }
               },
-              "queryRef": "Calendário.ano",
-              "nativeQueryRef": "ano"
+              "queryRef": "Calendário.mes_ref",
+              "nativeQueryRef": "mes_ref"
             }
           ]
         },
@@ -41,12 +41,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Diárias (mês)"
+                  "Property": "Viagens (mês)"
                 }
               },
-              "queryRef": "Medidas.Diárias (mês)",
-              "nativeQueryRef": "Diárias (mês)",
-              "displayName": "Diárias"
+              "queryRef": "Medidas.Viagens (mês)",
+              "nativeQueryRef": "Viagens (mês)",
+              "displayName": "No mês"
             },
             {
               "field": {
@@ -56,12 +56,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Passagens (mês)"
+                  "Property": "Viagens (média 12 meses)"
                 }
               },
-              "queryRef": "Medidas.Passagens (mês)",
-              "nativeQueryRef": "Passagens (mês)",
-              "displayName": "Passagens"
+              "queryRef": "Medidas.Viagens (média 12 meses)",
+              "nativeQueryRef": "Viagens (média 12 meses)",
+              "displayName": "Média de 12 meses"
             }
           ]
         }
@@ -76,7 +76,7 @@
                     "Entity": "Calendário"
                   }
                 },
-                "Property": "ano"
+                "Property": "mes_ref"
               }
             },
             "direction": "Ascending"
@@ -115,13 +115,6 @@
               }
             },
             "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1000000.0D"
-                }
-              }
-            },
-            "labelPrecision": {
               "expr": {
                 "Literal": {
                   "Value": "1D"
@@ -171,7 +164,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000.0D"
+                  "Value": "1D"
                 }
               }
             },
@@ -201,7 +194,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Diárias (mês)"
+            "metadata": "Medidas.Viagens (mês)"
           }
         },
         {
@@ -211,7 +204,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0093DD'"
+                      "Value": "'#595959'"
                     }
                   }
                 }
@@ -219,7 +212,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Passagens (mês)"
+            "metadata": "Medidas.Viagens (média 12 meses)"
           }
         }
       ],
@@ -232,14 +225,48 @@
                   "Value": "9D"
                 }
               }
-            },
-            "axisType": {
+            }
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "strokeWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "'Categorical'"
+                  "Value": "2D"
+                }
+              }
+            },
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
+          }
+        },
+        {
+          "properties": {
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "lineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dashed'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Viagens (média 12 meses)"
           }
         }
       ]
@@ -258,7 +285,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Com o que se gasta?'"
+                  "Value": "'Como evoluem as viagens?'"
                 }
               }
             },
@@ -303,7 +330,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Diárias e passagens por ano'"
+                  "Value": "'Viagens por mês de início, desde 2019; a linha tracejada é a média dos 12 meses até cada mês'"
                 }
               }
             },

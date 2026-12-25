@@ -1,0 +1,50 @@
+table 'Contratos de brigada'
+	lineageTag: 39308324-1ac3-57a8-b033-860d1bf7ccf7
+
+	column mes_ingresso
+		dataType: string
+		lineageTag: 0b2aad37-7265-581c-b5ac-a9ef81be1d32
+		summarizeBy: none
+		sourceColumn: mes_ingresso
+
+		annotation SummarizationSetBy = Automatic
+
+	column uf
+		dataType: string
+		lineageTag: 05598cd7-117d-5739-bba7-75c626031248
+		summarizeBy: none
+		sourceColumn: uf
+
+		annotation SummarizationSetBy = Automatic
+
+	column contratos
+		dataType: int64
+		formatString: #,0
+		lineageTag: 84fc9fcc-7468-5625-95f4-429474bc932f
+		summarizeBy: sum
+		sourceColumn: contratos
+
+		annotation SummarizationSetBy = Automatic
+
+	column competencia
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 5dc0419f-ac66-508f-a36d-0a75082e3a7c
+		summarizeBy: none
+		sourceColumn: competencia
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Contratos de brigada' = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://raw.githubusercontent.com/SilencedTunic/painel-gerencial-ibama/dados/atividade_fim/brigadistas_contratos.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    SemVazio = Table.TransformColumns(Cabecalho, List.Transform(Table.ColumnNames(Cabecalho), (c) => {c, each if _ = "" then null else _})),
+				    Tipos = Table.TransformColumnTypes(SemVazio, {{"mes_ingresso", type text}, {"uf", type text}, {"contratos", Int64.Type}}, "en-US"),
+				    D0 = Table.AddColumn(Tipos, "competencia", each if [mes_ingresso] = null then null else #date(Number.From(Text.Start([mes_ingresso], 4)), Number.From(Text.End([mes_ingresso], 2)), 1), type date)
+				in
+				    D0
+
+	annotation PBI_ResultType = Table

@@ -71,3 +71,30 @@ def test_paginas_nao_citam_o_repositorio():
         for v in p.visuais:
             texto = json.dumps(v, ensure_ascii=False).lower()
             assert "github" not in texto and "silencedtunic" not in texto, f"{p.nome}/{v['name']}"
+
+
+def test_contornos_do_mapa_iguais_a_dimensao_uf():
+    """O mapa casa pela sigla: uma UF sem contorno sumiria sem erro nenhum."""
+    import json
+    from coletores.areas import UFS
+    from gerador.modelo import M_UF
+    mapa = json.loads((RAIZ / "recursos" / "brasil_uf.json").read_text(encoding="utf-8"))
+    siglas = [g["properties"]["uf"] for o in mapa["objects"].values() for g in o["geometries"]]
+    assert sorted(siglas) == sorted(UFS)
+    assert all(f'"{uf}"' in M_UF for uf in siglas)
+
+
+def test_multas_na_atividade_fim_e_focos_com_brigadas():
+    import json
+    from gerador.visuais import FAMILIA_DA_PAGINA
+    ps = {p.nome: json.dumps([v["visual"] for v in p.visuais], ensure_ascii=False) for p in _paginas()}
+    assert FAMILIA_DA_PAGINA["multas"] == "fim"
+    assert "Brigadistas contratados no ano" in ps["focos"] and "shapeMap" in ps["focos"]
+    assert "rigadista" in ps["pessoas"]   # os brigadistas continuam também em Pessoas
+
+
+def test_relatorio_de_gestao_com_fonte():
+    import csv
+    linhas = list(csv.DictReader((RAIZ.parent / "config" / "multas_relatorio_gestao.csv").open(encoding="utf-8")))
+    assert [l["ano"] for l in linhas] == sorted({l["ano"] for l in linhas})
+    assert all("p." in l["fonte"] for l in linhas)

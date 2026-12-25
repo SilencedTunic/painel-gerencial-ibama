@@ -3,14 +3,14 @@
   "name": "pessoas_v72",
   "position": {
     "x": 236,
-    "y": 862,
+    "y": 540,
     "z": 72000,
     "height": 310,
-    "width": 1028,
+    "width": 508,
     "tabOrder": 72000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "UF"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "uf"
+                  "Property": "mes_ref"
                 }
               },
-              "queryRef": "UF.uf",
-              "nativeQueryRef": "uf"
+              "queryRef": "Calendário.mes_ref",
+              "nativeQueryRef": "mes_ref"
             }
           ]
         },
@@ -41,11 +41,27 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Pessoas por UF"
+                  "Property": "Brigadistas (mês)"
                 }
               },
-              "queryRef": "Medidas.Pessoas por UF",
-              "nativeQueryRef": "Pessoas por UF"
+              "queryRef": "Medidas.Brigadistas (mês)",
+              "nativeQueryRef": "Brigadistas (mês)",
+              "displayName": "No mês"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Brigadistas (média 12 meses)"
+                }
+              },
+              "queryRef": "Medidas.Brigadistas (média 12 meses)",
+              "nativeQueryRef": "Brigadistas (média 12 meses)",
+              "displayName": "Média de 12 meses"
             }
           ]
         }
@@ -54,16 +70,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Medidas"
+                    "Entity": "Calendário"
                   }
                 },
-                "Property": "Pessoas por UF"
+                "Property": "mes_ref"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ],
         "isDefaultSort": false
@@ -76,7 +92,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -104,31 +120,6 @@
                   "Value": "1D"
                 }
               }
-            },
-            "enableBackground": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "backgroundColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "backgroundTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
-                }
-              }
             }
           }
         }
@@ -139,7 +130,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -154,6 +145,13 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
                 }
               }
             }
@@ -188,7 +186,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#16316F'"
+                      "Value": "'#9E441D'"
                     }
                   }
                 }
@@ -196,7 +194,25 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Pessoas por UF"
+            "metadata": "Medidas.Brigadistas (mês)"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#595959'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Brigadistas (média 12 meses)"
           }
         }
       ],
@@ -210,6 +226,47 @@
                 }
               }
             }
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "lineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dashed'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Brigadistas (média 12 meses)"
           }
         }
       ]
@@ -228,7 +285,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Onde estão?'"
+                  "Value": "'Quando a brigada cresce?'"
                 }
               }
             },
@@ -273,7 +330,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Em exercício por UF da unidade (sem as poucas pessoas sem UF no SIAPE)'"
+                  "Value": "'Brigadistas temporários por mês (sazonalidade do fogo); tracejado: média de 12 meses'"
                 }
               }
             },

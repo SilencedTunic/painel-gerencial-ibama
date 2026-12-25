@@ -4,7 +4,7 @@
 - modelo.py: tabelas, dimensões, relações e medidas (TMDL);
 - tema.py: tema do relatório e régua de cinco cores;
 - visuais.py: página com coluna lateral, indicadores, gráficos, tabelas e filtros (PBIR);
-- paginas.py: as doze páginas, em duas famílias (gestão e atividade-fim);
+- paginas.py: as quinze páginas, em duas famílias (gestão e atividade-fim);
 - relatorio.py: grava o relatório.
 """
 
@@ -22,6 +22,8 @@ from .relatorio import gerar_relatorio
 def gerar_pbip(destino: Path, logo: Path | None) -> str:
     for sufixo in (".SemanticModel", ".Report"):
         alvo = destino / f"{NOME}{sufixo}"
+        identidade = alvo / ".platform"   # criado pelo Desktop, com o identificador do item: não é gerado aqui
+        guardada = identidade.read_bytes() if identidade.exists() else None
         if alvo.exists():
             # o OneDrive às vezes trava pasta vazia (ex.: cultures, criada pelo Desktop): pasta vazia pode ficar,
             # arquivo velho não
@@ -29,6 +31,9 @@ def gerar_pbip(destino: Path, logo: Path | None) -> str:
             restos = [f for f in alvo.rglob("*") if f.is_file()] if alvo.exists() else []
             if restos:
                 raise RuntimeError(f"não consegui apagar {len(restos)} arquivo(s) antigos em {alvo}, ex.: {restos[0]}")
+        if guardada:
+            alvo.mkdir(parents=True, exist_ok=True)
+            identidade.write_bytes(guardada)
     destino.mkdir(parents=True, exist_ok=True)
     gerar_modelo(destino)
     escritos = gerar_relatorio(destino, logo)

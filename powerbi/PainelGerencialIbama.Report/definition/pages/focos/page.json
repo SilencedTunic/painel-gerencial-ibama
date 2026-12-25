@@ -1,9 +1,9 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
   "name": "focos",
-  "displayName": "Focos de calor",
+  "displayName": "Focos de calor e combate a incêndios",
   "displayOption": "FitToWidth",
-  "height": 1606,
+  "height": 6549,
   "width": 1280,
   "objects": {
     "background": [

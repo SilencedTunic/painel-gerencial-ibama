@@ -3,9 +3,9 @@
   "name": "desmatamento_v107",
   "position": {
     "x": 236,
-    "y": 5588,
+    "y": 5534,
     "z": 107000,
-    "height": 115,
+    "height": 48,
     "width": 1028,
     "tabOrder": 107000
   },
@@ -19,10 +19,23 @@
               {
                 "textRuns": [
                   {
-                    "value": "Fontes: INPE, TerraBrasilis (PRODES e DETER), e PAMGIA (Ibama), camadas públicas de autos de infração e de embargos, agregadas no servidor, sem dado do autuado. O PRODES mapeia o desmatamento anual (ano de agosto a julho); a página soma os polígonos mapeados, que diferem da taxa oficial estimada pelo INPE. O DETER é alerta para a fiscalização, não medição de área: cobre a Amazônia Legal e o Cerrado e conta como desmatamento o corte raso e a mineração. PRODES e DETER incluem desmatamento autorizado e áreas de competência dos estados. Autos: só os não cancelados; \"Flora\" vai além do desmatamento (inclui, por exemplo, madeira e transporte). Embargos: a base parece não trazer os já encerrados, por isso anos antigos ficam subestimados; parte dos termos não informa área ou bioma. Área embargada e desmatamento mapeado não são os mesmos polígonos: a razão entre eles não é o percentual do desmatamento embargado. No filtro de bioma, \"Amazônia\" junta a Amazônia Legal do INPE e o bioma Amazônia dos autos e embargos, que não coincidem por inteiro. A página não responde ao filtro de área. Sem filtro de ano ou mês, cada indicador usa o mês mais recente da fonte; \"no ano\" soma de janeiro até ele e a variação compara com o mesmo período do ano anterior.",
+                    "value": "Embargos",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "8pt",
+                      "fontSize": "13pt",
+                      "color": "#16316F",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Termos de embargo que estão na base pública do Ibama",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "9pt",
                       "color": "#595959"
                     }
                   }

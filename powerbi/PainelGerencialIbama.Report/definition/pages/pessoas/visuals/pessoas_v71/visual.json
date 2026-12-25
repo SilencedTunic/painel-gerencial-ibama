@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "pessoas_v71",
   "position": {
-    "x": 756,
-    "y": 540,
+    "x": 236,
+    "y": 198,
     "z": 71000,
-    "height": 310,
-    "width": 508,
+    "height": 330,
+    "width": 1028,
     "tabOrder": 71000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "columnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -41,11 +41,29 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Ingressos no mês"
+                  "Property": "Pessoas no Ibama (mês)"
                 }
               },
-              "queryRef": "Medidas.Ingressos no mês",
-              "nativeQueryRef": "Ingressos no mês"
+              "queryRef": "Medidas.Pessoas no Ibama (mês)",
+              "nativeQueryRef": "Pessoas no Ibama (mês)"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pessoas"
+                    }
+                  },
+                  "Property": "categoria"
+                }
+              },
+              "queryRef": "Pessoas.categoria",
+              "nativeQueryRef": "categoria"
             }
           ]
         }
@@ -114,7 +132,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -129,6 +147,13 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
                 }
               }
             }
@@ -152,26 +177,6 @@
                 }
               }
             }
-          }
-        }
-      ],
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#16316F'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Ingressos no mês"
           }
         }
       ],
@@ -203,7 +208,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quantos entram a cada mês?'"
+                  "Value": "'Como se compõe a força de trabalho, mês a mês?'"
                 }
               }
             },
@@ -248,7 +253,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Ingressos no Ibama por mês, todas as categorias'"
+                  "Value": "'Pessoas em exercício por categoria'"
                 }
               }
             },

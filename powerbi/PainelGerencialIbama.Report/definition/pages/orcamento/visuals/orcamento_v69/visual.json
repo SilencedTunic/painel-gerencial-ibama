@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "orcamento_v69",
   "position": {
-    "x": 756,
-    "y": 540,
+    "x": 236,
+    "y": 198,
     "z": 69000,
-    "height": 310,
-    "width": 508,
+    "height": 330,
+    "width": 1028,
     "tabOrder": 69000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "Calendário"
                     }
                   },
-                  "Property": "mes_nome"
+                  "Property": "mes_ref"
                 }
               },
-              "queryRef": "Calendário.mes_nome",
-              "nativeQueryRef": "mes_nome"
+              "queryRef": "Calendário.mes_ref",
+              "nativeQueryRef": "mes_ref"
             }
           ]
         },
@@ -41,12 +41,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Empenhado acumulado (ano de referência)"
+                  "Property": "Liquidado (12 meses móveis)"
                 }
               },
-              "queryRef": "Medidas.Empenhado acumulado (ano de referência)",
-              "nativeQueryRef": "Empenhado acumulado (ano de referência)",
-              "displayName": "Este ano"
+              "queryRef": "Medidas.Liquidado (12 meses móveis)",
+              "nativeQueryRef": "Liquidado (12 meses móveis)",
+              "displayName": "Liquidado"
             },
             {
               "field": {
@@ -56,12 +56,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Empenhado acumulado (ano anterior)"
+                  "Property": "Pago (12 meses móveis)"
                 }
               },
-              "queryRef": "Medidas.Empenhado acumulado (ano anterior)",
-              "nativeQueryRef": "Empenhado acumulado (ano anterior)",
-              "displayName": "Ano anterior"
+              "queryRef": "Medidas.Pago (12 meses móveis)",
+              "nativeQueryRef": "Pago (12 meses móveis)",
+              "displayName": "Pago"
             }
           ]
         }
@@ -76,7 +76,7 @@
                     "Entity": "Calendário"
                   }
                 },
-                "Property": "mes_nome"
+                "Property": "mes_ref"
               }
             },
             "direction": "Ascending"
@@ -201,7 +201,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Empenhado acumulado (ano de referência)"
+            "metadata": "Medidas.Liquidado (12 meses móveis)"
           }
         },
         {
@@ -211,7 +211,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#595959'"
+                      "Value": "'#0093DD'"
                     }
                   }
                 }
@@ -219,7 +219,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Empenhado acumulado (ano anterior)"
+            "metadata": "Medidas.Pago (12 meses móveis)"
           }
         }
       ],
@@ -271,7 +271,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'O ano está à frente do anterior?'"
+                  "Value": "'Quanto se liquida e paga em 12 meses?'"
                 }
               }
             },
@@ -316,7 +316,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Empenhado acumulado de janeiro a cada mês'"
+                  "Value": "'Cada ponto soma os 12 meses até aquele mês, desde dez/2014. O empenho, concentrado no início do exercício, está nos gráficos por ano e no acumulado'"
                 }
               }
             },

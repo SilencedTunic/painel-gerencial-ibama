@@ -3,11 +3,15 @@
 from __future__ import annotations
 
 import json
+import shutil
 from pathlib import Path
 
 from .base import FUNDO, NOME, SCHEMA, V_PAGE, V_REPORT, V_VISUAL, cor, lit
 from .paginas import paginas
 from .tema import regua, tema
+from .visuais import ARQ_MAPA
+
+RECURSOS = Path(__file__).resolve().parent.parent / "recursos"
 
 
 def gerar_relatorio(destino: Path, logo: Path | None) -> list[Path]:
@@ -32,6 +36,8 @@ def gerar_relatorio(destino: Path, logo: Path | None) -> list[Path]:
     regua(recursos / "regua_ibama.png")
     itens = [{"name": "Ibama.json", "path": "Ibama.json", "type": "CustomTheme"},
              {"name": "regua_ibama.png", "path": "regua_ibama.png", "type": "Image"}]
+    shutil.copyfile(RECURSOS / ARQ_MAPA, recursos / ARQ_MAPA)
+    itens.append({"name": ARQ_MAPA, "path": ARQ_MAPA, "type": "ShapeMap"})
     if logo:
         from PIL import Image
         im = Image.open(logo)

@@ -3,14 +3,14 @@
   "name": "desmatamento_v96",
   "position": {
     "x": 236,
-    "y": 3682,
+    "y": 3204,
     "z": 96000,
-    "height": 424,
-    "width": 508,
+    "height": 330,
+    "width": 1028,
     "tabOrder": 96000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "columnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Autos"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "tipo_infracao"
+                  "Property": "ano"
                 }
               },
-              "queryRef": "Autos.tipo_infracao",
-              "nativeQueryRef": "tipo_infracao"
+              "queryRef": "Calendário.ano",
+              "nativeQueryRef": "ano"
             }
           ]
         },
@@ -41,11 +41,29 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Autos no ano"
+                  "Property": "Desmatamento PRODES (km²)"
                 }
               },
-              "queryRef": "Medidas.Autos no ano",
-              "nativeQueryRef": "Autos no ano"
+              "queryRef": "Medidas.Desmatamento PRODES (km²)",
+              "nativeQueryRef": "Desmatamento PRODES (km²)"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Bioma"
+                    }
+                  },
+                  "Property": "bioma"
+                }
+              },
+              "queryRef": "Bioma.bioma",
+              "nativeQueryRef": "bioma"
             }
           ]
         }
@@ -54,16 +72,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Medidas"
+                    "Entity": "Calendário"
                   }
                 },
-                "Property": "Autos no ano"
+                "Property": "ano"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ],
         "isDefaultSort": false
@@ -76,7 +94,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -104,31 +122,6 @@
                   "Value": "1D"
                 }
               }
-            },
-            "enableBackground": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "backgroundColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "backgroundTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
-                }
-              }
             }
           }
         }
@@ -139,7 +132,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -154,6 +147,13 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
                 }
               }
             }
@@ -180,26 +180,6 @@
           }
         }
       ],
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1DA838'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Autos no ano"
-          }
-        }
-      ],
       "categoryAxis": [
         {
           "properties": {
@@ -210,10 +190,10 @@
                 }
               }
             },
-            "maxMarginFactor": {
+            "axisType": {
               "expr": {
                 "Literal": {
-                  "Value": "50D"
+                  "Value": "'Categorical'"
                 }
               }
             }
@@ -235,7 +215,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'De que tipo, neste ano?'"
+                  "Value": "'Quanto o PRODES mapeou por ano?'"
                 }
               }
             },
@@ -280,7 +260,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Autos do ano por tipo de infração'"
+                  "Value": "'Km² de desmatamento mapeado em cada ano PRODES (agosto a julho), por bioma; nos primeiros anos, alguns biomas têm dado só a cada dois anos'"
                 }
               }
             },

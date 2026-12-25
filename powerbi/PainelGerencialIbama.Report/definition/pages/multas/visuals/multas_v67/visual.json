@@ -1,0 +1,126 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "multas_v67",
+  "position": {
+    "x": 236,
+    "y": 2516,
+    "z": 67000,
+    "height": 115,
+    "width": 1028,
+    "tabOrder": 67000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "* Soma dos últimos cinco anos, corrigida pelo IPCA. Fontes: PAMGIA (autos de infração do Ibama), Portal da Transparência (receitas do órgão 20701) e Relatórios de Gestão do Ibama. A razão compara valores: não é o percentual de multas pagas, porque não há dado público que ligue cada pagamento ao seu auto. Multa lavrada pode ser cancelada, reduzida, convertida em serviço ambiental ou estar em recurso. O Portal mostra menos que o Relatório de Gestão (cerca de R$ 509 milhões contra R$ 860 milhões em 2024), que soma também a cobrança pela AGU; a causa exata da diferença está a confirmar. A rubrica \"multas previstas em legislação específica\" em dívida ativa entra como multa do Ibama, também a confirmar. Os relatórios não formam série: de cada um entra só o número do seu próprio exercício, e o sistema de extração mudou (os de 2018 e 2019 contam o que estava pago na data da extração, no início do ano seguinte ou no fim do ano). O número de autos difere um pouco do da base pública. A arrecadação é toda lançada na Matriz: a página não responde a UF, região nem área. Os quadros dos Relatórios de Gestão não respondem ao filtro de ano.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "8pt",
+                      "color": "#595959"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

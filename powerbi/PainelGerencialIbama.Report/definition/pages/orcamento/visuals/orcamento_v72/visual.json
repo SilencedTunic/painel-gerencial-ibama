@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "orcamento_v72",
   "position": {
-    "x": 756,
-    "y": 1204,
+    "x": 236,
+    "y": 862,
     "z": 72000,
-    "height": 226,
-    "width": 508,
+    "height": 330,
+    "width": 1028,
     "tabOrder": 72000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Execução"
+                      "Entity": "Orçamento anual"
                     }
                   },
-                  "Property": "grupo_nome"
+                  "Property": "ano"
                 }
               },
-              "queryRef": "Execução.grupo_nome",
-              "nativeQueryRef": "grupo_nome"
+              "queryRef": "Orçamento anual.ano",
+              "nativeQueryRef": "ano"
             }
           ]
         },
@@ -41,11 +41,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Empenhado no ano"
+                  "Property": "Pago (a preços de hoje)"
                 }
               },
-              "queryRef": "Medidas.Empenhado no ano",
-              "nativeQueryRef": "Empenhado no ano"
+              "queryRef": "Medidas.Pago (a preços de hoje)",
+              "nativeQueryRef": "Pago (a preços de hoje)",
+              "displayName": "Pago a preços de hoje"
             }
           ]
         }
@@ -54,16 +55,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Medidas"
+                    "Entity": "Orçamento anual"
                   }
                 },
-                "Property": "Empenhado no ano"
+                "Property": "ano"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ],
         "isDefaultSort": false
@@ -101,7 +102,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000.0D"
+                  "Value": "1000000000.0D"
                 }
               }
             },
@@ -173,7 +174,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000.0D"
+                  "Value": "1000000000.0D"
                 }
               }
             },
@@ -201,9 +202,24 @@
                 }
               }
             }
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#16316F'"
+                    }
+                  }
+                }
+              }
+            }
           },
           "selector": {
-            "metadata": "Medidas.Empenhado no ano"
+            "metadata": "Medidas.Pago (a preços de hoje)"
           }
         }
       ],
@@ -217,10 +233,10 @@
                 }
               }
             },
-            "maxMarginFactor": {
+            "axisType": {
               "expr": {
                 "Literal": {
-                  "Value": "50D"
+                  "Value": "'Categorical'"
                 }
               }
             }
@@ -242,7 +258,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Em que grupo de despesa?'"
+                  "Value": "'Quanto se pagou por ano, a preços de hoje?'"
                 }
               }
             },
@@ -287,7 +303,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Empenhado no ano por grupo de despesa'"
+                  "Value": "'Pago de cada ano corrigido pelo IPCA até hoje'"
                 }
               }
             },

@@ -3,17 +3,53 @@
   "name": "viagens_v62",
   "position": {
     "x": 236,
-    "y": 862,
+    "y": 540,
     "z": 62000,
     "height": 310,
-    "width": 1028,
+    "width": 508,
     "tabOrder": 62000
   },
   "visual": {
-    "visualType": "hundredPercentStackedColumnChart",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
         "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Calendário"
+                    }
+                  },
+                  "Property": "mes_nome"
+                }
+              },
+              "queryRef": "Calendário.mes_nome",
+              "nativeQueryRef": "mes_nome"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Viagens (mês)"
+                }
+              },
+              "queryRef": "Medidas.Viagens (mês)",
+              "nativeQueryRef": "Viagens (mês)"
+            }
+          ]
+        },
+        "Series": {
           "projections": [
             {
               "field": {
@@ -30,42 +66,6 @@
               "nativeQueryRef": "ano"
             }
           ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Viagens com passagem (mês)"
-                }
-              },
-              "queryRef": "Medidas.Viagens com passagem (mês)",
-              "nativeQueryRef": "Viagens com passagem (mês)"
-            }
-          ]
-        },
-        "Series": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Viagens"
-                    }
-                  },
-                  "Property": "antecedencia"
-                }
-              },
-              "queryRef": "Viagens.antecedencia",
-              "nativeQueryRef": "antecedencia"
-            }
-          ]
         }
       },
       "sortDefinition": {
@@ -78,7 +78,7 @@
                     "Entity": "Calendário"
                   }
                 },
-                "Property": "ano"
+                "Property": "mes_nome"
               }
             },
             "direction": "Ascending"
@@ -189,11 +189,24 @@
                   "Value": "9D"
                 }
               }
-            },
-            "axisType": {
+            }
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "strokeWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "'Categorical'"
+                  "Value": "2D"
+                }
+              }
+            },
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -215,7 +228,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Com quanta antecedência se compra?'"
+                  "Value": "'Em que meses se viaja mais?'"
                 }
               }
             },
@@ -260,7 +273,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Só viagens com passagem emitida (a maioria viaja sem passagem), pela antecedência da 1ª emissão; em 2019 o Portal não traz a data de emissão'"
+                  "Value": "'Uma linha por ano'"
                 }
               }
             },

@@ -3,7 +3,7 @@
   "name": "visao_v95",
   "position": {
     "x": 756,
-    "y": 752,
+    "y": 430,
     "z": 95000,
     "height": 310,
     "width": 508,
@@ -23,11 +23,11 @@
                       "Entity": "Calendário"
                     }
                   },
-                  "Property": "mes_ref"
+                  "Property": "mes_nome"
                 }
               },
-              "queryRef": "Calendário.mes_ref",
-              "nativeQueryRef": "mes_ref"
+              "queryRef": "Calendário.mes_nome",
+              "nativeQueryRef": "mes_nome"
             }
           ]
         },
@@ -41,12 +41,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Viagens (mês)"
+                  "Property": "Arrecadado acumulado (ano de referência)"
                 }
               },
-              "queryRef": "Medidas.Viagens (mês)",
-              "nativeQueryRef": "Viagens (mês)",
-              "displayName": "No mês"
+              "queryRef": "Medidas.Arrecadado acumulado (ano de referência)",
+              "nativeQueryRef": "Arrecadado acumulado (ano de referência)",
+              "displayName": "Este ano"
             },
             {
               "field": {
@@ -56,12 +56,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Viagens (média 12 meses)"
+                  "Property": "Arrecadado acumulado (ano anterior)"
                 }
               },
-              "queryRef": "Medidas.Viagens (média 12 meses)",
-              "nativeQueryRef": "Viagens (média 12 meses)",
-              "displayName": "Média de 12 meses"
+              "queryRef": "Medidas.Arrecadado acumulado (ano anterior)",
+              "nativeQueryRef": "Arrecadado acumulado (ano anterior)",
+              "displayName": "Ano anterior"
             }
           ]
         }
@@ -76,7 +76,7 @@
                     "Entity": "Calendário"
                   }
                 },
-                "Property": "mes_ref"
+                "Property": "mes_nome"
               }
             },
             "direction": "Ascending"
@@ -115,6 +115,13 @@
               }
             },
             "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000000.0D"
+                }
+              }
+            },
+            "labelPrecision": {
               "expr": {
                 "Literal": {
                   "Value": "1D"
@@ -164,7 +171,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1D"
+                  "Value": "1000000.0D"
                 }
               }
             },
@@ -194,7 +201,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Viagens (mês)"
+            "metadata": "Medidas.Arrecadado acumulado (ano de referência)"
           }
         },
         {
@@ -212,7 +219,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Viagens (média 12 meses)"
+            "metadata": "Medidas.Arrecadado acumulado (ano anterior)"
           }
         }
       ],
@@ -247,27 +254,6 @@
               }
             }
           }
-        },
-        {
-          "properties": {
-            "strokeWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "2D"
-                }
-              }
-            },
-            "lineStyle": {
-              "expr": {
-                "Literal": {
-                  "Value": "'dashed'"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Viagens (média 12 meses)"
-          }
         }
       ]
     },
@@ -285,7 +271,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quanto se viaja?'"
+                  "Value": "'E a arrecadação?'"
                 }
               }
             },
@@ -330,7 +316,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Viagens a serviço por mês de início; a linha tracejada é a média dos 12 meses até cada mês'"
+                  "Value": "'Receitas próprias acumuladas de janeiro a cada mês (só a Matriz)'"
                 }
               }
             },

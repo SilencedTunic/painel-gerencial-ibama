@@ -89,3 +89,9 @@ def test_brigadistas_so_contagem_e_contratos_pelo_maior_retrato(tmp_path):
 def test_meses_de_brigada_ausentes():
     faltam = pessoas.meses_de_brigada_ausentes({"2013-02", "2013-04"}, "201304")
     assert faltam == ["201303", "201301"]
+
+
+def test_mes_sem_brigadista_fica_registrado():
+    linhas = pessoas.completar_brigadas(pessoas.linhas_brigadas([], "201703"))
+    assert [(l["mes_ref"], l["brigadistas"], l["brigada"]) for l in linhas] == [("2017-03", 0, "")]
+    assert pessoas.contratos_brigada(linhas) == []

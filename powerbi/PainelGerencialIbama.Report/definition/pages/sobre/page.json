@@ -3,7 +3,7 @@
   "name": "sobre",
   "displayName": "Sobre os dados",
   "displayOption": "FitToWidth",
-  "height": 950,
+  "height": 1070,
   "width": 1280,
   "objects": {
     "background": [
