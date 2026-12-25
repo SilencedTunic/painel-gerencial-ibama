@@ -129,15 +129,41 @@ def test_forca_de_trabalho_sem_nivel_da_funcao():
     assert linhas == [base | {"nivel_funcao": "", "pessoas": 3}]
 
 
+def _retrato(n):
+    return {"efetivos": n, "cedidos": 9, "nas_supes": 5, "com_local": 8, "mais_30_anos": 1, "com_tempo": 8}
+
+
 def test_efetivos_de_junho_usam_a_serie_e_param_na_primeira_recusa(monkeypatch):
     pedidos = []
 
-    def falso(mes):
+    def falso(mes, areas):
         pedidos.append(mes)
-        return (None, "HTTP 405") if mes == "202206" else (2000 + int(mes[2:4]), "")
+        return (None, "HTTP 405") if mes == "202206" else (_retrato(2000 + int(mes[2:4])), "")
     monkeypatch.setattr(pessoas, "efetivos_do_mes", falso)
-    serie = [{"mes": "202506", "categoria": "Efetivo", "pessoas": "2763"}, {"mes": "202506", "categoria": "Outros", "pessoas": "1"}]
-    linhas, avisos = pessoas.completar_efetivos([{"ano": "2024", "efetivos": "2875"}], serie, "202605")
+
+    def linhas_de(campos, *linhas):
+        return [{"mes": "202506", **dict(zip(campos, l))} for l in linhas]
+    forca = linhas_de(("categoria", "faixa_tempo_servico_publico", "pessoas"), ("Efetivo", "7. mais de 30 anos", "10"),
+                      ("Efetivo", "1. até 5 anos", "20"), ("Efetivo", "Sem informação", "3"),
+                      ("Cedido a outro órgão", "1. até 5 anos", "4"), ("Temporário: brigadista", "1. até 5 anos", "50"))
+    unidades = linhas_de(("categoria", "uorg", "area_sigla", "pessoas"), ("Efetivo", "DITEC-PA", "Supes-PA", "10"),
+                         ("Efetivo", "DIPRO", "Dipro", "20"), ("Efetivo", "NUCLEO X", "Não identificada", "3"),
+                         ("Cedido a outro órgão", "X", "Dipro", "4"))
+    antigos = [{"ano": "2024", **_retrato(2875)}, {"ano": "2021", "efetivos": "2497"}]   # 2021: publicado sem as colunas novas
+    linhas, avisos = pessoas.completar_efetivos(antigos, forca, unidades, "202605", areas=object())
     assert pedidos == ["202306", "202206"]          # 06/2026 ainda não existe; depois da recusa, nada mais é pedido
-    assert linhas == [{"ano": 2023, "efetivos": 2023}, {"ano": 2024, "efetivos": 2875}, {"ano": 2025, "efetivos": 2763}]
+    por_ano = {l["ano"]: l for l in linhas}
+    assert sorted(por_ano) == [2021, 2023, 2024, 2025]
+    assert por_ano[2025] == {"ano": 2025, "efetivos": 33, "cedidos": 4, "nas_supes": 10, "com_local": 30, "mais_30_anos": 10,
+                             "com_tempo": 30}
+    assert por_ano[2021]["efetivos"] == 2497 and por_ano[2021]["nas_supes"] == ""
     assert len(avisos) == 1 and "06/2022" in avisos[0]
+
+
+def test_local_da_unidade_so_o_inequivoco():
+    ni = "Não identificada"
+    assert pessoas.local_da_unidade("SUPERINTENDENCIA DO IBAMA EM TOCANTIS", ni) == "Supes"
+    assert pessoas.local_da_unidade("UNIDADE TECNICA 46", ni) == "Supes"
+    assert pessoas.local_da_unidade("SUPERINTENDENCIA DE APUR. DE INFR. AMBIE", ni) == "Nacional"
+    assert pessoas.local_da_unidade("COORD. DE OPERACOES DE FISCALIZACAO", ni) == "Nacional"
+    assert pessoas.local_da_unidade("NUCLEO FINANCAS, ARRECADACAO E CONTRATOS", ni) == ""

@@ -60,8 +60,10 @@ ARQ_SERIE = "historico/pessoas_serie.csv"
 ARQ_BRIGADAS = "atividade_fim/brigadistas.csv"
 ARQ_CONTRATOS_BRIGADA = "atividade_fim/brigadistas_contratos.csv"
 
-ARQ_EFETIVOS = "historico/efetivos_junho.csv"   # um retrato por ano, para comparar anos (indicador de autos por servidor)
-COLUNAS_EFETIVOS = ["ano", "efetivos"]
+ARQ_EFETIVOS = "historico/efetivos_junho.csv"   # um retrato por ano, para comparar anos nos indicadores
+# só contagens nacionais; `com_local` e `com_tempo` dizem de quantos se conhece o local e o tempo de serviço
+COLUNAS_EFETIVOS = ["ano", "efetivos", "cedidos", "nas_supes", "com_local", "mais_30_anos", "com_tempo"]
+CEDIDO, MAIS_DE_30 = "Cedido a outro órgão", "7. mais de 30 anos"
 
 COLUNAS_FORCA = ["mes", "categoria", "em_exercicio_no_ibama", "situacao_vinculo", "grupo_cargo", "uf_exercicio",
                  "uf_unidade", "area_sigla",
@@ -104,7 +106,7 @@ def faixa_anos(inicio: date | None, ref: date) -> str:
     for limite, rotulo in FAIXAS_ANOS:
         if anos <= limite:
             return rotulo
-    return "7. mais de 30 anos"
+    return MAIS_DE_30
 
 
 def grupo_cargo(cargo: str) -> str:
@@ -292,8 +294,36 @@ def meses_de_brigada_ausentes(publicados: set[str], ultimo: str) -> list[str]:
     return saida
 
 
-def efetivos_do_mes(mes: str) -> tuple[int | None, str]:
-    """Efetivos num mês antigo, com a mesma classificação da série mensal: (quantos ou None, erro)."""
+def local_da_unidade(uorg: str, area: str) -> str:
+    """"Supes", "Nacional" ou "" (não dá para saber). A área resolve quase tudo; nos anos antigos sobram nomes abreviados,
+    e deles só se aproveita o que é inequívoco. "SUPERINTENDENCIA DE APUR. DE INFR. AMBIE" (2022) é nacional."""
+    n = norm(uorg)
+    if area.startswith("Supes-") or (n.startswith("SUPERIN") and " IBAMA " in n) or n.startswith("UNIDADE TEC"):
+        return "Supes"
+    if area not in ("", NAO_IDENTIFICADA) or n.startswith(("COORD", "CENTRO", "DIRET", "GABINETE", "SUPERINTENDENCIA DE APUR")):
+        return "Nacional"
+    return ""
+
+
+def retrato_efetivos(vinculos) -> dict[str, int]:
+    """Uma linha de ARQ_EFETIVOS, a partir de (categoria, local ou None, faixa de tempo ou None, pessoas); None = não se sabe
+    nesta tabela, e a contagem vem da outra."""
+    r = dict.fromkeys(COLUNAS_EFETIVOS[1:], 0)
+    for categoria_, local, faixa, n in vinculos:
+        if faixa is not None:
+            r["cedidos"] += n * (categoria_ == CEDIDO)
+            r["efetivos"] += n * (categoria_ == "Efetivo")
+            r["mais_30_anos"] += n * (categoria_ == "Efetivo" and faixa == MAIS_DE_30)
+            r["com_tempo"] += n * (categoria_ == "Efetivo" and faixa != "Sem informação")
+        if local is not None and categoria_ == "Efetivo":
+            r["nas_supes"] += n * (local == "Supes")
+            r["com_local"] += n * (local != "")
+    return r
+
+
+def efetivos_do_mes(mes: str, areas: Areas) -> tuple[dict[str, int] | None, str]:
+    """Retrato dos efetivos num mês antigo, com a mesma classificação da série mensal: (retrato ou None, erro)."""
+    ref = date(int(mes[:4]), int(mes[4:]), 1)
     with tempfile.TemporaryDirectory() as tmp:
         try:
             caminho = baixar(mes, Path(tmp))
@@ -304,24 +334,32 @@ def efetivos_do_mes(mes: str) -> tuple[int | None, str]:
             return None, str(e)
     if len(pessoas) < 1000:
         return None, f"só {len(pessoas)} pessoas do Ibama; recorte ou layout mudou"
-    return sum(p["categoria"] == "Efetivo" for p in pessoas), ""
+    return retrato_efetivos((p["categoria"], local_da_unidade(p["uorg"], areas.de_uorg(p["uorg"])[0]),
+                             faixa_anos(p["servico_publico"], ref), 1) for p in pessoas), ""
 
 
-def completar_efetivos(publicados: list[dict], serie: list[dict], ultimo: str) -> tuple[list[dict], list[str]]:
-    """Efetivos em junho de cada ano desde 2013: os da série mensal valem; os que faltam são baixados, um por vez."""
-    anos = {int(l["ano"]): int(l["efetivos"]) for l in publicados}
-    anos.update({int(str(l["mes"])[:4]): int(l["pessoas"]) for l in serie
-                 if str(l["mes"]).endswith("06") and l["categoria"] == "Efetivo"})
-    faltam = [a for a in range(int(ultimo[:4]), int(INICIO_BRIGADAS[:4]) - 1, -1) if a not in anos and f"{a}06" <= ultimo]
+def completar_efetivos(publicados: list[dict], forca: list[dict], unidades: list[dict], ultimo: str,
+                       areas: Areas | None) -> tuple[list[dict], list[str]]:
+    """Retrato de junho de cada ano desde 2013: os da série mensal valem; os que faltam são baixados, um por vez."""
+    anos = {int(l["ano"]): {c: int(l[c]) for c in COLUNAS_EFETIVOS[1:] if l.get(c)} for l in publicados}
+    de_junho = defaultdict(list)
+    for linhas, chave in ((forca, lambda l: (None, l["faixa_tempo_servico_publico"])),
+                          (unidades, lambda l: (local_da_unidade(l["uorg"], l["area_sigla"]), None))):
+        for l in linhas:
+            if str(l["mes"]).endswith("06"):
+                de_junho[int(str(l["mes"])[:4])].append((l["categoria"], *chave(l), int(l["pessoas"])))
+    anos.update({a: retrato_efetivos(g) for a, g in de_junho.items()})
+    faltam = [a for a in range(int(ultimo[:4]), int(INICIO_BRIGADAS[:4]) - 1, -1)
+              if len(anos.get(a, {})) < len(COLUNAS_EFETIVOS) - 1 and f"{a}06" <= ultimo]
     avisos = []
-    for ano in faltam:
-        n, erro = efetivos_do_mes(f"{ano}06")
-        if n is None:   # o Portal recusa em sequência depois de muitos pedidos: o resto fica para a próxima execução
+    for ano in faltam if areas else []:
+        r, erro = efetivos_do_mes(f"{ano}06", areas)
+        if r is None:   # o Portal recusa em sequência depois de muitos pedidos: o resto fica para a próxima execução
             avisos.append(f"aviso: efetivos de 06/{ano} não lidos ({erro})")
             break
-        anos[ano] = n
-        print(f"  efetivos 06/{ano}: {n}", flush=True)
-    return [{"ano": a, "efetivos": n} for a, n in sorted(anos.items())], avisos
+        anos[ano] = r
+        print(f"  efetivos 06/{ano}: {r}", flush=True)
+    return [{"ano": a, **dict.fromkeys(COLUNAS_EFETIVOS[1:], ""), **r} for a, r in sorted(anos.items())], avisos
 
 
 def processar(caminho: Path, mes: str, areas: Areas | None = None) -> tuple[list, list, list, dict]:
@@ -487,7 +525,8 @@ def coletar(contexto: dict) -> list[Saida]:
         mantidas = [l for l in ler_csv(dir_dados / arq) if l.get("mes") not in meses_ok]
         return sorted(mantidas + linhas, key=lambda l: tuple(str(v) for v in l.values()))
 
-    efetivos, avisos = completar_efetivos(ler_csv(dir_dados / ARQ_EFETIVOS), juntar(ARQ_SERIE, novos["serie"]), meses_ok[0])
+    efetivos, avisos = completar_efetivos(ler_csv(dir_dados / ARQ_EFETIVOS), juntar(ARQ_FORCA, novos["forca"]),
+                                          juntar(ARQ_UNIDADE, novos["unidade"]), meses_ok[0], areas)
     obs += avisos
 
     referencia = f"{meses_ok[0][:4]}-{meses_ok[0][4:]}"
