@@ -170,6 +170,7 @@ raw.githubusercontent.com, Publicar; no Service, atualização agendada às 08:0
   denominador separados. Aparece no Power BI sem republicar. Um teste falha se uma fonte não tiver indicador nem justificativa
   em `FONTES_SEM_INDICADOR`. Pequenos quadros aceitam até 6 linhas de 3: por isso a gestão vai em três blocos (`evolucao`).
 - Fiscalização = ações 214N, 21EK e 168N (a 21BS fica fora: repasses a estados).
+- Recalcular no ar: disparar o workflow com uma fonte leve (`-f fontes=prodes`); `indicadores` não é fonte, roda ao fim de qualquer coleta.
 - Tabela retirada de propósito entra em `RETIRADAS` (`contrato.py`): sem isso, o contrato bloqueia a publicação.
 - Modelo com compatibilidade 1601, por causa do formato dinâmico (`formatStringDefinition`).
 
