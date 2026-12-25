@@ -3,7 +3,7 @@
 Saídas (formato longo, lidas por visuais genéricos do painel):
 - indicadores/valores.csv: indicador, nível (Total ou UF), ano, numerador e denominador. O valor é a razão entre os dois,
   por isso continua certo quando se somam UFs;
-- indicadores/catalogo.csv e indicadores/cobertura.csv: textos do catálogo.
+- indicadores/catalogo.csv: textos do catálogo.
 
 Regra de comparação: o ano corrente só vai até o último mês encerrado e todos os anos são cortados no mesmo mês
 (`numerador`, `denominador`); o ano inteiro fica em `numerador_ano`, `denominador_ano`, vazio no ano em curso.
@@ -19,21 +19,25 @@ from pathlib import Path
 
 from coletores.comum import ErroFonte, Saida, agora_iso, ler_csv
 
-from .catalogo import DIMENSOES, INDICADORES, LACUNAS, MAIOR, MENOR
+from .catalogo import INDICADORES, MAIOR, MENOR, ORDEM_GRUPOS
 
-ARQ_VALORES, ARQ_CATALOGO, ARQ_COBERTURA = ("indicadores/valores.csv", "indicadores/catalogo.csv",
-                                            "indicadores/cobertura.csv")
+ARQ_VALORES, ARQ_CATALOGO = "indicadores/valores.csv", "indicadores/catalogo.csv"
 COLUNAS_VALORES = ["indicador", "nivel", "uf", "ano", "data_ref", "periodo", "numerador", "denominador",
                    "numerador_ano", "denominador_ano"]
-COLUNAS_CATALOGO = ["indicador", "ordem", "nome", "pergunta", "dimensao", "ordem_dimensao", "pergunta_dimensao", "tema",
-                    "formula", "limites", "fonte", "sentido", "sinal", "prefixo", "sufixo", "casas", "por_uf", "maturidade"]
-COLUNAS_COBERTURA = ["ordem", "tema", "assunto", "situacao", "motivo"]
+COLUNAS_CATALOGO = ["indicador", "ordem", "nome", "pergunta", "area", "grupo", "ordem_grupo", "formula", "limites", "fonte",
+                    "sentido", "sinal", "prefixo", "sufixo", "casas", "por_uf"]
 MESES = ("jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez")
 FISCALIZACAO = {"214N", "21EK", "168N"}   # a 21BS fica fora: em 2020 repassou R$ 230 mi a estados
-UO_IBAMA, RESERVA = "44201", "9"
+UO_IBAMA, RESERVA, PESSOAL, INVESTIMENTOS = "44201", "9", "1", "4"   # unidade orçamentária e grupos de despesa
+SERVICOS_TI = "40"        # elemento de despesa, usado desde 2018
+ADMINISTRACAO = "2000"
+GESTAO_INTERNA = {ADMINISTRACAO, "20U9", "4572", "2674", "20W9"}   # administração, capacitação, defesa judicial, modernização
+BENEFICIOS = {"0536", "00M1", "2004", "2010", "2011", "2012", "212B", "216H"}   # aos servidores, fora do grupo de pessoal
+LOCAL_MINIMO = 0.9        # abaixo disso, o nome das unidades do ano não diz quantos efetivos estão nas Superintendências
 MULTAS = {"Multas ambientais", "Multas (legislação específica)"}   # os mesmos grupos da página Multas
 PRODES_MINIMO_KM2 = 100   # abaixo disso, a razão de autos por área dispara e não diz nada
 BIOMAS = 6
+LAI_DECIDIDOS = ("Acesso Concedido", "Acesso Parcialmente Concedido", "Acesso Negado", "Informação Inexistente")
 
 
 def fim_do_mes(ano: int, mes: int) -> str:
@@ -198,16 +202,56 @@ def brigada_julho(d: Dados) -> list[dict]:
     return saida
 
 
-def autos_servidor(d: Dados) -> list[dict]:
-    s = autos(d)
-    efetivos = {int(l["ano"]): float(l["efetivos"]) for l in d.ler("historico/efetivos_junho.csv")}
-    linhas = [l for l in anual(d.fechado("autos", meses(s)), min(efetivos), s) if l["nivel"] == "Total"]
-    ultimo = max(efetivos)
+def retratos_de_junho(d: Dados) -> dict[int, dict[str, float]]:
+    """ano -> contagens nacionais dos efetivos em junho (coletores/pessoas.py); coluna ainda não coletada fica de fora."""
+    return {int(l["ano"]): {c: float(v) for c, v in l.items() if c != "ano" and v not in ("", None)}
+            for l in d.ler("historico/efetivos_junho.csv")}
+
+
+def por_efetivo(d: Dados, linhas: list[dict]) -> list[dict]:
+    """Troca o denominador pelos efetivos de junho do ano."""
+    efetivos = {a: r["efetivos"] for a, r in retratos_de_junho(d).items()}
+    linhas, ultimo = [l for l in linhas if l["nivel"] == "Total"], max(efetivos)
     for l in linhas:   # antes de sair o arquivo de junho, vale o do ano anterior
         q = efetivos.get(l["ano"]) or (efetivos[ultimo] if l["ano"] == ultimo + 1 else None)
         l["denominador"] = q
         l["denominador_ano"] = q if l["numerador_ano"] != "" else ""
     return [l for l in linhas if l["denominador"]]
+
+
+def autos_servidor(d: Dados) -> list[dict]:
+    s = autos(d)
+    return por_efetivo(d, anual(d.fechado("autos", meses(s)), min(retratos_de_junho(d)), s))
+
+
+def de_junho(d: Dados, conta) -> list[dict]:
+    """Uma linha por ano a partir do retrato de junho; `conta` devolve (numerador, denominador) ou None."""
+    saida = []
+    for ano, r in sorted(retratos_de_junho(d).items()):
+        try:
+            par = conta(r)
+        except KeyError:   # ano publicado antes das colunas novas
+            continue
+        if par and par[1]:
+            saida.append(linha("", ano, f"{ano}-06-30", f"jun/{ano}", *par, *par))
+    return saida
+
+
+def efetivos(d: Dados) -> list[dict]:
+    return de_junho(d, lambda r: (r["efetivos"], 1))
+
+
+def efetivos_supes(d: Dados) -> list[dict]:
+    return de_junho(d, lambda r: (100 * r["nas_supes"], r["com_local"])
+                    if r["com_local"] >= LOCAL_MINIMO * r["efetivos"] else None)
+
+
+def efetivos_30_anos(d: Dados) -> list[dict]:
+    return de_junho(d, lambda r: (100 * r["mais_30_anos"], r["com_tempo"]))
+
+
+def cedidos(d: Dados) -> list[dict]:
+    return de_junho(d, lambda r: (100 * r["cedidos"], r["cedidos"] + r["efetivos"]))
 
 
 def multas_arrecadadas(d: Dados) -> list[dict]:
@@ -241,15 +285,30 @@ def execucao(d: Dados, valor: str, se=lambda l: True) -> dict:
     return somar(d.ler("orcamento/execucao_mensal.csv"), valor, se, mes="mes")
 
 
-def autos_gasto(d: Dados) -> list[dict]:
-    def fiscalizacao(l):
-        return l["acao_codigo"] in FISCALIZACAO
-    gasto = execucao(d, "pago", fiscalizacao)
-    for k, v in execucao(d, "rap_pagos", fiscalizacao).items():
-        gasto[k] += v
-    s = {k: v for k, v in autos(d).items() if not k[0]}
-    fechado = min(d.fechado("autos", meses(s)), d.fechado("orcamento_mensal", meses(gasto)))
-    return anual(fechado, 2016, s, {k: v / 1e6 for k, v in gasto.items()}, fator=d.ipca(), fator_no_den=True)
+def sem_pessoal(l: dict) -> bool:
+    return l["grupo_codigo"] != PESSOAL
+
+
+def pago_com_restos(d: Dados, se=lambda l: True) -> dict:
+    s = execucao(d, "pago", se)
+    for k, v in execucao(d, "rap_pagos", se).items():
+        s[k] += v
+    return s
+
+
+def fechado_execucao(d: Dados) -> tuple[int, int]:
+    return d.fechado("orcamento_mensal", {l["mes"] for l in d.ler("orcamento/execucao_mensal.csv")})
+
+
+def parte_do_gasto(d: Dados, desde: int, se, base=sem_pessoal) -> list[dict]:
+    """Percentual do pago (com restos a pagar) que atende a `se`, sobre o pago que atende a `base`."""
+    return anual(fechado_execucao(d), desde, pago_com_restos(d, lambda l: base(l) and se(l)), pago_com_restos(d, base), escala=100)
+
+
+def gasto_fiscalizacao_alerta(d: Dados) -> list[dict]:
+    gasto = pago_com_restos(d, lambda l: l["acao_codigo"] in FISCALIZACAO)
+    area = somar(d.ler("atividade_fim/deter_alertas.csv"), "area_km2", lambda l: l["grupo"] == "Desmatamento")
+    return anual(min(fechado_execucao(d), d.fechado("deter", meses(area))), 2019, gasto, area, escala=1e-3, fator=d.ipca())
 
 
 def dotacao_empenhada(d: Dados) -> list[dict]:
@@ -266,8 +325,77 @@ def dotacao_empenhada(d: Dados) -> list[dict]:
 
 
 def pago_empenhado(d: Dados) -> list[dict]:
-    emp = execucao(d, "empenhado")
-    return anual(d.fechado("orcamento_mensal", meses(emp)), 2014, execucao(d, "pago"), emp, escala=100)
+    return anual(fechado_execucao(d), 2014, execucao(d, "pago"), execucao(d, "empenhado"), escala=100)
+
+
+def liquidado_empenhado(d: Dados) -> list[dict]:
+    return anual(fechado_execucao(d), 2014, execucao(d, "liquidado", sem_pessoal), execucao(d, "empenhado", sem_pessoal),
+                 escala=100)
+
+
+def restos_pagos(d: Dados) -> list[dict]:
+    emp, pago = execucao(d, "empenhado"), execucao(d, "pago")
+    linhas = anual(fechado_execucao(d), 2015, execucao(d, "rap_pagos"), escala=100)
+    for l in linhas:
+        l["denominador"] = round(no_ano(emp, "", l["ano"] - 1) - no_ano(pago, "", l["ano"] - 1), 2)
+        l["denominador_ano"] = l["denominador"] if l["numerador_ano"] != "" else ""
+    return [l for l in linhas if l["denominador"] > 0]
+
+
+def acoes_finalisticas(d: Dados) -> list[dict]:
+    return parte_do_gasto(d, 2014, lambda l: l["acao_codigo"] not in GESTAO_INTERNA,
+                          lambda l: sem_pessoal(l) and l["acao_codigo"] not in BENEFICIOS)
+
+
+def investimento(d: Dados) -> list[dict]:
+    return anual(fechado_execucao(d), 2014, execucao(d, "empenhado", lambda l: l["grupo_codigo"] == INVESTIMENTOS),
+                 execucao(d, "empenhado", sem_pessoal), escala=100)
+
+
+def gasto_ti(d: Dados) -> list[dict]:
+    return parte_do_gasto(d, 2019, lambda l: l["elemento_codigo"] == SERVICOS_TI)
+
+
+def execucao_supes(d: Dados) -> list[dict]:
+    supes = {l["codigo_uasg"] for l in d.ler("cadastro/uasgs.csv") if l["area_sigla"].startswith("Supes-")}
+    return parte_do_gasto(d, 2014, lambda l: l["codigo_ug"] in supes)
+
+
+def custo_administrativo(d: Dados) -> list[dict]:
+    gasto = pago_com_restos(d, lambda l: sem_pessoal(l) and l["acao_codigo"] == ADMINISTRACAO)
+    return por_efetivo(d, anual(fechado_execucao(d), 2014, gasto, escala=1e-3, fator=d.ipca()))
+
+
+# ------------------------------------------------------------------------------------------------ arrecadação
+def receita(d: Dados, valor: str = "realizado", se=lambda l: True) -> dict:
+    return somar(d.ler("receitas/arrecadacao_mensal.csv"), valor, se, mes="mes")
+
+
+def fechado_receita(d: Dados) -> tuple[int, int]:
+    return d.fechado("receitas", {l["mes"] for l in d.ler("receitas/arrecadacao_mensal.csv")})
+
+
+def receita_prevista(d: Dados) -> list[dict]:
+    """A previsão entra de uma vez, num mês só: o divisor é sempre a do ano inteiro. Até 2015 a receita vem toda em dezembro."""
+    prevista = receita(d, "previsto")
+    linhas = anual(fechado_receita(d), 2016, receita(d), escala=100)
+    for l in linhas:
+        l["denominador"] = round(no_ano(prevista, "", l["ano"]), 2)
+        l["denominador_ano"] = l["denominador"] if l["numerador_ano"] != "" else ""
+    return [l for l in linhas if l["denominador"] > 0]
+
+
+def tcfa(d: Dados) -> list[dict]:
+    def taxa(l):
+        return l["grupo"] == "TCFA"
+    s = receita(d, se=taxa)
+    for k, v in somar(d.ler("receitas/arrecadacao_outros_orgaos.csv"), "realizado", taxa, mes="mes").items():
+        s[k] += v
+    return anual(fechado_receita(d), 2016, s, escala=1e-6, fator=d.ipca())
+
+
+def arrecadacao_gasto(d: Dados) -> list[dict]:
+    return anual(min(fechado_receita(d), fechado_execucao(d)), 2016, receita(d), pago_com_restos(d, sem_pessoal), escala=100)
 
 
 # ------------------------------------------------------------------------------------------------ viagens, compras e LAI
@@ -289,6 +417,12 @@ def custo_viagem(d: Dados) -> list[dict]:
     return anual(d.fechado("viagens", meses(n)), 2019, somar(v, "valor_total"), n, fator=d.ipca())
 
 
+def viagens_urgentes(d: Dados) -> list[dict]:
+    v = [l for l in viagens(d) if l["urgente"] in ("Sim", "Não")]
+    todas = somar(v, "viagens")
+    return anual(d.fechado("viagens", meses(todas)), 2020, somar(v, "viagens", lambda l: l["urgente"] == "Sim"), todas, escala=100)
+
+
 def compras(d: Dados) -> list[dict]:
     return [{**l, "mes_ref": l["data_publicacao"][:7], "um": 1} for l in d.ler("licitacoes/contratacoes_14133.csv")]
 
@@ -298,6 +432,25 @@ def contratacao_direta(d: Dados) -> list[dict]:
     todas = somar(c, "um")
     return anual(d.fechado("licitacoes", meses(todas)), 2023,
                  somar(c, "um", lambda l: l["contratacao_direta"].lower() == "true"), todas, escala=100)
+
+
+def direta_valor(d: Dados) -> list[dict]:
+    c = [l for l in compras(d) if not l["alerta_qualidade"]]
+    return anual(d.fechado("licitacoes", {l["mes_ref"] for l in c if l["mes_ref"]}), 2023,
+                 somar(c, "valor_homologado", lambda l: l["contratacao_direta"].lower() == "true"),
+                 somar(c, "valor_homologado"), escala=100)
+
+
+def pca_fim_de_ano(d: Dados) -> list[dict]:
+    """Itens de cada plano, do ano inteiro: o plano do ano seguinte, ainda em montagem, fica de fora."""
+    itens, no_fim = defaultdict(int), defaultdict(int)
+    for l in d.ler("pca/pca_itens.csv"):
+        if l["data_prevista_formalizacao"]:
+            itens[int(l["ano_pca"])] += 1
+            no_fim[int(l["ano_pca"])] += l["data_prevista_formalizacao"][5:7] in ("10", "11", "12")
+    coleta = int((d.status.get("pca", {}).get("ultima_coleta_ok") or agora_iso())[:4])
+    return [linha("", a, f"{a}-12-31", f"plano de {a}", 100 * no_fim[a], n, 100 * no_fim[a], n)
+            for a, n in sorted(itens.items()) if a <= coleta]
 
 
 def desconto_pregao(d: Dados) -> list[dict]:
@@ -335,14 +488,26 @@ def lai_dias(d: Dados) -> list[dict]:
     return anual(d.fechado("lai", meses(todos)), 2013, somar(v, "dias_resposta", mes="mes"), todos)
 
 
+def lai_concedido(d: Dados) -> list[dict]:
+    v = [l for l in d.ler("atividade_fim/lai_pedidos.csv") if l["decisao"] in LAI_DECIDIDOS]
+    todos = somar(v, "pedidos", mes="mes")
+    return anual(d.fechado("lai", meses(todos)), 2013, somar(v, "pedidos", lambda l: l["decisao"] == LAI_DECIDIDOS[0], mes="mes"),
+                 todos, escala=100)
+
+
+def lai_prorrogado(d: Dados) -> list[dict]:
+    v = d.ler("atividade_fim/lai_pedidos.csv")
+    todos = somar(v, "pedidos", mes="mes")
+    return anual(d.fechado("lai", meses(todos)), 2013, somar(v, "pedidos", lambda l: l["prorrogado"] == "Sim", mes="mes"), todos,
+                 escala=100)
+
+
 # ------------------------------------------------------------------------------------------------ saídas
 def linhas_catalogo() -> list[dict]:
-    dims = list(DIMENSOES)
-    return [{"indicador": i.id, "ordem": n, "nome": i.nome, "pergunta": i.pergunta, "dimensao": i.dimensao,
-             "ordem_dimensao": dims.index(i.dimensao) + 1, "pergunta_dimensao": DIMENSOES[i.dimensao], "tema": i.tema,
-             "formula": i.formula, "limites": i.limites, "fonte": i.fonte, "sentido": i.sentido,
-             "sinal": {MAIOR: 1, MENOR: -1}.get(i.sentido, 0), "prefixo": i.prefixo, "sufixo": i.sufixo, "casas": i.casas,
-             "por_uf": "Sim" if i.por_uf else "Não", "maturidade": i.maturidade}
+    return [{"indicador": i.id, "ordem": n, "nome": i.nome, "pergunta": i.pergunta, "area": i.area, "grupo": i.grupo,
+             "ordem_grupo": ORDEM_GRUPOS.index(i.grupo) + 1, "formula": i.formula, "limites": i.limites, "fonte": i.fonte,
+             "sentido": i.sentido, "sinal": {MAIOR: 1, MENOR: -1}.get(i.sentido, 0), "prefixo": i.prefixo, "sufixo": i.sufixo,
+             "casas": i.casas, "por_uf": "Sim" if i.por_uf else "Não"}
             for n, i in enumerate(INDICADORES, 1)]
 
 
@@ -363,14 +528,14 @@ def calcular(d: Dados, anteriores: list[dict]) -> tuple[list[dict], list[str]]:
 
 def coletar(contexto: dict) -> list[Saida]:
     dir_dados = Path(contexto["dir_dados"])
+    (dir_dados / "indicadores/cobertura.csv").unlink(missing_ok=True)   # tabela retirada em 25/12/2026
     status = contexto.get("status") or {l["fonte"]: l for l in ler_csv(dir_dados / "_status.csv")}
     valores, avisos = calcular(Dados(dir_dados, status), ler_csv(dir_dados / ARQ_VALORES))
     for a in avisos:
         print(f"  {a}", flush=True)
-    ref = max((l["data_ref"] for l in valores), default="")
-    cobertura = [dict(zip(COLUNAS_COBERTURA, (n, *l))) for n, l in enumerate(LACUNAS, 1)]
+    hoje = agora_iso()[:10]   # o plano de compras vale até 31/12: data futura não é referência da fonte
+    ref = max((l["data_ref"] for l in valores if l["data_ref"] <= hoje), default="")
     return [
         Saida(ARQ_VALORES, valores, COLUNAS_VALORES, minimo_linhas=50, referencia=ref, observacao="; ".join(avisos)),
         Saida(ARQ_CATALOGO, linhas_catalogo(), COLUNAS_CATALOGO, minimo_linhas=5, tolerancia_queda=None, referencia=ref),
-        Saida(ARQ_COBERTURA, cobertura, COLUNAS_COBERTURA, minimo_linhas=1, tolerancia_queda=None, referencia=ref),
     ]

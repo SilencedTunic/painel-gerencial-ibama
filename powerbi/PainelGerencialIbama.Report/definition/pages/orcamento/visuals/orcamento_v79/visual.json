@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "orcamento_v79",
   "position": {
-    "x": 236,
-    "y": 870,
+    "x": 756,
+    "y": 548,
     "z": 79000,
-    "height": 330,
-    "width": 1028,
+    "height": 310,
+    "width": 508,
     "tabOrder": 79000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
         "Category": {
@@ -23,11 +23,11 @@
                       "Entity": "Calendário"
                     }
                   },
-                  "Property": "ano"
+                  "Property": "mes_nome"
                 }
               },
-              "queryRef": "Calendário.ano",
-              "nativeQueryRef": "ano",
+              "queryRef": "Calendário.mes_nome",
+              "nativeQueryRef": "mes_nome",
               "active": true
             }
           ]
@@ -42,12 +42,27 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Pago (a preços de hoje)"
+                  "Property": "Empenhado acumulado (ano de referência)"
                 }
               },
-              "queryRef": "Medidas.Pago (a preços de hoje)",
-              "nativeQueryRef": "Pago (a preços de hoje)",
-              "displayName": "Pago a preços de hoje"
+              "queryRef": "Medidas.Empenhado acumulado (ano de referência)",
+              "nativeQueryRef": "Empenhado acumulado (ano de referência)",
+              "displayName": "Este ano"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Empenhado acumulado (ano anterior)"
+                }
+              },
+              "queryRef": "Medidas.Empenhado acumulado (ano anterior)",
+              "nativeQueryRef": "Empenhado acumulado (ano anterior)",
+              "displayName": "Ano anterior"
             }
           ]
         }
@@ -62,7 +77,7 @@
                     "Entity": "Calendário"
                   }
                 },
-                "Property": "ano"
+                "Property": "mes_nome"
               }
             },
             "direction": "Ascending"
@@ -77,7 +92,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -102,32 +117,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000000.0D"
-                }
-              }
-            },
-            "enableBackground": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "backgroundColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "backgroundTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
+                  "Value": "1000000.0D"
                 }
               }
             },
@@ -147,7 +137,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -164,6 +154,13 @@
                   "Value": "false"
                 }
               }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
             }
           }
         }
@@ -174,7 +171,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000000.0D"
+                  "Value": "1000000.0D"
                 }
               }
             },
@@ -202,6 +199,9 @@
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "Medidas.Empenhado acumulado (ano de referência)"
           }
         },
         {
@@ -211,7 +211,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#16316F'"
+                      "Value": "'#595959'"
                     }
                   }
                 }
@@ -219,7 +219,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Pago (a preços de hoje)"
+            "metadata": "Medidas.Empenhado acumulado (ano anterior)"
           }
         }
       ],
@@ -232,11 +232,24 @@
                   "Value": "9D"
                 }
               }
-            },
-            "axisType": {
+            }
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "strokeWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "'Categorical'"
+                  "Value": "2D"
+                }
+              }
+            },
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -258,7 +271,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quanto se pagou por ano, a preços de hoje?'"
+                  "Value": "'O ano está à frente do anterior?'"
                 }
               }
             },
@@ -303,7 +316,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Pago de cada ano corrigido pelo IPCA até hoje'"
+                  "Value": "'Empenhado acumulado de janeiro a cada mês'"
                 }
               }
             },

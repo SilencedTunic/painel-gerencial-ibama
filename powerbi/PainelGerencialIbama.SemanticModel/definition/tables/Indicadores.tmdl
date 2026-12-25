@@ -36,37 +36,29 @@ table Indicadores
 
 		annotation SummarizationSetBy = Automatic
 
-	column dimensao
+	column area
 		dataType: string
-		lineageTag: 239f534f-5637-52d5-9d07-7d9a9d6ad21f
+		lineageTag: c9978db4-7c54-54b0-a62d-5d10f3da1cbd
 		summarizeBy: none
-		sourceColumn: dimensao
-		sortByColumn: ordem_dimensao
+		sourceColumn: area
 
 		annotation SummarizationSetBy = Automatic
 
-	column ordem_dimensao
+	column grupo
+		dataType: string
+		lineageTag: d0e579b4-eb42-52e8-84a4-e34ee3e5bf42
+		summarizeBy: none
+		sourceColumn: grupo
+		sortByColumn: ordem_grupo
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordem_grupo
 		dataType: int64
 		formatString: #,0
-		lineageTag: 05012cfc-140c-58df-8154-b93d5348b623
+		lineageTag: 9dc48030-e170-5809-94b5-2ac1ef0c4e3b
 		summarizeBy: none
-		sourceColumn: ordem_dimensao
-
-		annotation SummarizationSetBy = Automatic
-
-	column pergunta_dimensao
-		dataType: string
-		lineageTag: 536bfa73-0852-5ec8-9faf-76a0a47ca9c4
-		summarizeBy: none
-		sourceColumn: pergunta_dimensao
-
-		annotation SummarizationSetBy = Automatic
-
-	column tema
-		dataType: string
-		lineageTag: 02451a8b-1370-58a2-9458-c1184767e40b
-		summarizeBy: none
-		sourceColumn: tema
+		sourceColumn: ordem_grupo
 
 		annotation SummarizationSetBy = Automatic
 
@@ -144,14 +136,6 @@ table Indicadores
 
 		annotation SummarizationSetBy = Automatic
 
-	column maturidade
-		dataType: string
-		lineageTag: 5699c6f6-d8ef-5d3d-b408-6e44ea77ae8c
-		summarizeBy: none
-		sourceColumn: maturidade
-
-		annotation SummarizationSetBy = Automatic
-
 	column nome_na_lista
 		dataType: string
 		lineageTag: 750f84dd-7391-5418-9e5f-5c9018b4a908
@@ -168,8 +152,8 @@ table Indicadores
 				    Fonte = Csv.Document(Web.Contents("https://raw.githubusercontent.com/SilencedTunic/painel-gerencial-ibama/dados/indicadores/catalogo.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
 				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
 				    SemVazio = Table.TransformColumns(Cabecalho, List.Transform(Table.ColumnNames(Cabecalho), (c) => {c, each if _ = "" then null else _})),
-				    Tipos = Table.TransformColumnTypes(SemVazio, {{"indicador", type text}, {"ordem", Int64.Type}, {"nome", type text}, {"pergunta", type text}, {"dimensao", type text}, {"ordem_dimensao", Int64.Type}, {"pergunta_dimensao", type text}, {"tema", type text}, {"formula", type text}, {"limites", type text}, {"fonte", type text}, {"sentido", type text}, {"sinal", Int64.Type}, {"prefixo", type text}, {"sufixo", type text}, {"casas", Int64.Type}, {"por_uf", type text}, {"maturidade", type text}}, "en-US"),
-				    D0 = Table.AddColumn(Tipos, "nome_na_lista", each if [maturidade] = "Experimental" then [nome] & " (experimental)" else [nome], type text)
+				    Tipos = Table.TransformColumnTypes(SemVazio, {{"indicador", type text}, {"ordem", Int64.Type}, {"nome", type text}, {"pergunta", type text}, {"area", type text}, {"grupo", type text}, {"ordem_grupo", Int64.Type}, {"formula", type text}, {"limites", type text}, {"fonte", type text}, {"sentido", type text}, {"sinal", Int64.Type}, {"prefixo", type text}, {"sufixo", type text}, {"casas", Int64.Type}, {"por_uf", type text}}, "en-US"),
+				    D0 = Table.AddColumn(Tipos, "nome_na_lista", each [grupo] & " · " & [nome], type text)
 				in
 				    D0
 

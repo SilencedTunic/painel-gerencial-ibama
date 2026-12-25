@@ -3,10 +3,10 @@
   "name": "desmatamento_v118",
   "position": {
     "x": 236,
-    "y": 6188,
+    "y": 6282,
     "z": 118000,
     "height": 260,
-    "width": 1028,
+    "width": 508,
     "tabOrder": 118000
   },
   "visual": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "UF"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "uf"
+                  "Property": "ano"
                 }
               },
-              "queryRef": "UF.uf",
-              "nativeQueryRef": "uf",
+              "queryRef": "Calendário.ano",
+              "nativeQueryRef": "ano",
               "active": true
             }
           ]
@@ -42,11 +42,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Embargos por UF"
+                  "Property": "Embargos (mês)"
                 }
               },
-              "queryRef": "Medidas.Embargos por UF",
-              "nativeQueryRef": "Embargos por UF"
+              "queryRef": "Medidas.Embargos (mês)",
+              "nativeQueryRef": "Embargos (mês)"
             }
           ]
         }
@@ -55,16 +55,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Medidas"
+                    "Entity": "Calendário"
                   }
                 },
-                "Property": "Embargos por UF"
+                "Property": "ano"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ]
       }
@@ -76,7 +76,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -102,31 +102,6 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
-                }
-              }
-            },
-            "enableBackground": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "backgroundColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "backgroundTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
                 }
               }
             }
@@ -211,7 +186,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Embargos por UF"
+            "metadata": "Medidas.Embargos (mês)"
           }
         }
       ],
@@ -222,6 +197,13 @@
               "expr": {
                 "Literal": {
                   "Value": "9D"
+                }
+              }
+            },
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Categorical'"
                 }
               }
             }
@@ -243,7 +225,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Em que UF se embarga?'"
+                  "Value": "'Quantos embargos por ano?'"
                 }
               }
             },
@@ -288,7 +270,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Embargos do ano por UF'"
+                  "Value": "'Termos por ano; anos antigos podem estar subestimados'"
                 }
               }
             },

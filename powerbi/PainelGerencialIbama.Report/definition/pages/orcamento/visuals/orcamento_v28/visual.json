@@ -42,7 +42,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Ficha do indicador'"
+                  "Value": "'Desempenho: gestão'"
                 }
               }
             },
@@ -266,7 +266,7 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'ficha'"
+                  "Value": "'desempenho_gestao'"
                 }
               }
             }

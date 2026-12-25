@@ -6,7 +6,7 @@
     "y": 206,
     "z": 76000,
     "height": 330,
-    "width": 1028,
+    "width": 508,
     "tabOrder": 76000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "Calendário"
                     }
                   },
-                  "Property": "mes_ref"
+                  "Property": "mes_nome"
                 }
               },
-              "queryRef": "Calendário.mes_ref",
-              "nativeQueryRef": "mes_ref",
+              "queryRef": "Calendário.mes_nome",
+              "nativeQueryRef": "mes_nome",
               "active": true
             }
           ]
@@ -42,12 +42,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Liquidado (12 meses móveis)"
+                  "Property": "% liquidado até o mês (ano de referência)"
                 }
               },
-              "queryRef": "Medidas.Liquidado (12 meses móveis)",
-              "nativeQueryRef": "Liquidado (12 meses móveis)",
-              "displayName": "Liquidado"
+              "queryRef": "Medidas.% liquidado até o mês (ano de referência)",
+              "nativeQueryRef": "% liquidado até o mês (ano de referência)",
+              "displayName": "Este ano"
             },
             {
               "field": {
@@ -57,12 +57,27 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Pago (12 meses móveis)"
+                  "Property": "% liquidado até o mês (ano anterior)"
                 }
               },
-              "queryRef": "Medidas.Pago (12 meses móveis)",
-              "nativeQueryRef": "Pago (12 meses móveis)",
-              "displayName": "Pago"
+              "queryRef": "Medidas.% liquidado até o mês (ano anterior)",
+              "nativeQueryRef": "% liquidado até o mês (ano anterior)",
+              "displayName": "Ano anterior"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "% liquidado até o mês (média de 5 anos)"
+                }
+              },
+              "queryRef": "Medidas.% liquidado até o mês (média de 5 anos)",
+              "nativeQueryRef": "% liquidado até o mês (média de 5 anos)",
+              "displayName": "Média dos 5 anteriores"
             }
           ]
         }
@@ -77,7 +92,7 @@
                     "Entity": "Calendário"
                   }
                 },
-                "Property": "mes_ref"
+                "Property": "mes_nome"
               }
             },
             "direction": "Ascending"
@@ -115,13 +130,6 @@
               }
             },
             "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1000000.0D"
-                }
-              }
-            },
-            "labelPrecision": {
               "expr": {
                 "Literal": {
                   "Value": "1D"
@@ -171,7 +179,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000.0D"
+                  "Value": "1D"
                 }
               }
             },
@@ -179,6 +187,20 @@
               "expr": {
                 "Literal": {
                   "Value": "8D"
+                }
+              }
+            },
+            "start": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "end": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }
@@ -201,7 +223,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Liquidado (12 meses móveis)"
+            "metadata": "Medidas.% liquidado até o mês (ano de referência)"
           }
         },
         {
@@ -219,7 +241,25 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Pago (12 meses móveis)"
+            "metadata": "Medidas.% liquidado até o mês (ano anterior)"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#595959'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.% liquidado até o mês (média de 5 anos)"
           }
         }
       ],
@@ -254,6 +294,27 @@
               }
             }
           }
+        },
+        {
+          "properties": {
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "lineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dashed'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.% liquidado até o mês (média de 5 anos)"
+          }
         }
       ]
     },
@@ -271,7 +332,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quanto se liquida e paga em 12 meses?'"
+                  "Value": "'Quanto do empenhado já foi liquidado?'"
                 }
               }
             },
@@ -316,7 +377,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cada ponto soma os 12 meses até aquele mês, desde dez/2014. O empenho, concentrado no início do exercício, está nos gráficos por ano e no acumulado'"
+                  "Value": "'Liquidado sobre empenhado, de janeiro a cada mês. Sem pessoal, salvo se filtrado'"
                 }
               }
             },

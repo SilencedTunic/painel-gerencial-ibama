@@ -3,14 +3,14 @@
   "name": "orcamento_v83",
   "position": {
     "x": 756,
-    "y": 1688,
+    "y": 1450,
     "z": 83000,
     "height": 226,
     "width": 508,
     "tabOrder": 83000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Execução"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "emenda"
+                  "Property": "ano"
                 }
               },
-              "queryRef": "Execução.emenda",
-              "nativeQueryRef": "emenda",
+              "queryRef": "Calendário.ano",
+              "nativeQueryRef": "ano",
               "active": true
             }
           ]
@@ -42,11 +42,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Empenhado no ano"
+                  "Property": "RAP pagos (mês)"
                 }
               },
-              "queryRef": "Medidas.Empenhado no ano",
-              "nativeQueryRef": "Empenhado no ano"
+              "queryRef": "Medidas.RAP pagos (mês)",
+              "nativeQueryRef": "RAP pagos (mês)",
+              "displayName": "Restos a pagar pagos"
             }
           ]
         }
@@ -55,16 +56,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Medidas"
+                    "Entity": "Calendário"
                   }
                 },
-                "Property": "Empenhado no ano"
+                "Property": "ano"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ]
       }
@@ -76,7 +77,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -102,31 +103,6 @@
               "expr": {
                 "Literal": {
                   "Value": "1000000.0D"
-                }
-              }
-            },
-            "enableBackground": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "backgroundColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "backgroundTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
                 }
               }
             },
@@ -195,7 +171,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#16316F'"
+                      "Value": "'#9E441D'"
                     }
                   }
                 }
@@ -210,7 +186,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#16316F'"
+                      "Value": "'#9E441D'"
                     }
                   }
                 }
@@ -218,7 +194,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Empenhado no ano"
+            "metadata": "Medidas.RAP pagos (mês)"
           }
         }
       ],
@@ -232,10 +208,10 @@
                 }
               }
             },
-            "maxMarginFactor": {
+            "axisType": {
               "expr": {
                 "Literal": {
-                  "Value": "45D"
+                  "Value": "'Categorical'"
                 }
               }
             }
@@ -257,7 +233,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quanto vem de emenda parlamentar?'"
+                  "Value": "'Quanto de restos a pagar se pagou?'"
                 }
               }
             },
@@ -302,7 +278,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Empenhado no ano, com e sem emenda'"
+                  "Value": "'Restos a pagar pagos em cada ano'"
                 }
               }
             },

@@ -42,7 +42,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'O que ainda não se mede'"
+                  "Value": "'Ficha do indicador'"
                 }
               }
             },
@@ -266,7 +266,7 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'lacunas'"
+                  "Value": "'ficha'"
                 }
               }
             }

@@ -3,7 +3,7 @@
   "name": "desmatamento_v115",
   "position": {
     "x": 756,
-    "y": 5602,
+    "y": 5670,
     "z": 115000,
     "height": 260,
     "width": 508,
@@ -42,11 +42,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Área embargada (mês)"
+                  "Property": "% dos autos de Flora com embargo"
                 }
               },
-              "queryRef": "Medidas.Área embargada (mês)",
-              "nativeQueryRef": "Área embargada (mês)"
+              "queryRef": "Medidas.% dos autos de Flora com embargo",
+              "nativeQueryRef": "% dos autos de Flora com embargo"
             }
           ]
         }
@@ -151,6 +151,20 @@
                   "Value": "8D"
                 }
               }
+            },
+            "start": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "end": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
             }
           }
         }
@@ -186,7 +200,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Área embargada (mês)"
+            "metadata": "Medidas.% dos autos de Flora com embargo"
           }
         }
       ],
@@ -225,7 +239,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Que área se embarga?'"
+                  "Value": "'Quantos autos de Flora vêm com embargo?'"
                 }
               }
             },
@@ -270,7 +284,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Km² por ano, só dos termos que informam a área'"
+                  "Value": "'Parte dos autos de Flora de cada ano que cita termo de embargo'"
                 }
               }
             },

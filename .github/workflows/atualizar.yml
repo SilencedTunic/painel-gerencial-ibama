@@ -2,7 +2,7 @@ name: Atualizar dados
 
 # Coleta diária em oito tentativas, das 04:23 às 17:49 de Brasília, porque o GitHub atrasa ou descarta agendamentos
 # (em 25/12/2026, dois de três não dispararam): cada uma roda só as fontes ainda sem coleta boa no dia (--pendentes),
-# e a que não tem o que fazer termina em segundos. Um agendamento do hub, na Vercel, dispara a mesma coisa por fora.
+# e a que não tem o que fazer termina em segundos.
 # O e-mail de falha sai só a partir das 15h de Brasília; antes, o erro fica no resumo e a tentativa seguinte resolve.
 # Publica as tabelas no branch órfão `dados` (sem histórico: cada execução substitui a anterior), que é o que o
 # Power BI lê, e só se elas cumprirem o contrato com o relatório (contrato.py).

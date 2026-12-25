@@ -3,7 +3,7 @@
   "name": "desmatamento_v114",
   "position": {
     "x": 236,
-    "y": 5602,
+    "y": 5670,
     "z": 114000,
     "height": 260,
     "width": 508,
@@ -42,11 +42,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Embargos (mês)"
+                  "Property": "Multas em Flora (mês)"
                 }
               },
-              "queryRef": "Medidas.Embargos (mês)",
-              "nativeQueryRef": "Embargos (mês)"
+              "queryRef": "Medidas.Multas em Flora (mês)",
+              "nativeQueryRef": "Multas em Flora (mês)"
             }
           ]
         }
@@ -101,6 +101,13 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
+                  "Value": "1000000000.0D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
                   "Value": "1D"
                 }
               }
@@ -141,7 +148,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1D"
+                  "Value": "1000000000.0D"
                 }
               }
             },
@@ -186,7 +193,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Embargos (mês)"
+            "metadata": "Medidas.Multas em Flora (mês)"
           }
         }
       ],
@@ -225,7 +232,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quantos embargos por ano?'"
+                  "Value": "'Quanto se multa em Flora?'"
                 }
               }
             },
@@ -270,7 +277,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Termos por ano; anos antigos podem estar subestimados'"
+                  "Value": "'Multas aplicadas por ano, em R$ bilhões, em valores da época'"
                 }
               }
             },

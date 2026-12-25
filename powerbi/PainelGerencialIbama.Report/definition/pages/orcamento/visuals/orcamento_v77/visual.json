@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "orcamento_v77",
   "position": {
-    "x": 236,
-    "y": 548,
+    "x": 756,
+    "y": 206,
     "z": 77000,
-    "height": 310,
+    "height": 330,
     "width": 508,
     "tabOrder": 77000
   },
@@ -42,42 +42,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Empenhado (mês)"
+                  "Property": "% liquidado no próprio ano"
                 }
               },
-              "queryRef": "Medidas.Empenhado (mês)",
-              "nativeQueryRef": "Empenhado (mês)",
-              "displayName": "Empenhado"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Liquidado (mês)"
-                }
-              },
-              "queryRef": "Medidas.Liquidado (mês)",
-              "nativeQueryRef": "Liquidado (mês)",
+              "queryRef": "Medidas.% liquidado no próprio ano",
+              "nativeQueryRef": "% liquidado no próprio ano",
               "displayName": "Liquidado"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Pago (mês)"
-                }
-              },
-              "queryRef": "Medidas.Pago (mês)",
-              "nativeQueryRef": "Pago (mês)",
-              "displayName": "Pago"
             }
           ]
         }
@@ -107,7 +77,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -132,14 +102,32 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000000.0D"
+                  "Value": "1D"
                 }
               }
             },
-            "labelPrecision": {
+            "enableBackground": {
               "expr": {
                 "Literal": {
-                  "Value": "1D"
+                  "Value": "true"
+                }
+              }
+            },
+            "backgroundColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backgroundTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
                 }
               }
             }
@@ -152,7 +140,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -169,13 +157,6 @@
                   "Value": "false"
                 }
               }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
-                }
-              }
             }
           }
         }
@@ -186,7 +167,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000000.0D"
+                  "Value": "1D"
                 }
               }
             },
@@ -194,6 +175,20 @@
               "expr": {
                 "Literal": {
                   "Value": "8D"
+                }
+              }
+            },
+            "start": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "end": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }
@@ -214,9 +209,6 @@
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "Medidas.Empenhado (mês)"
           }
         },
         {
@@ -226,7 +218,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0093DD'"
+                      "Value": "'#16316F'"
                     }
                   }
                 }
@@ -234,25 +226,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Liquidado (mês)"
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#8EA0C8'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Pago (mês)"
+            "metadata": "Medidas.% liquidado no próprio ano"
           }
         }
       ],
@@ -291,7 +265,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quanto se executou em cada ano?'"
+                  "Value": "'E em cada ano?'"
                 }
               }
             },
@@ -336,7 +310,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Soma dos lançamentos do ano, em valores correntes'"
+                  "Value": "'Todos os anos até o último mês encerrado. Sem pessoal, salvo se filtrado'"
                 }
               }
             },

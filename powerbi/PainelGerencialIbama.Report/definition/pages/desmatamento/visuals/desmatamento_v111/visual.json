@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "desmatamento_v111",
   "position": {
-    "x": 756,
-    "y": 4990,
+    "x": 236,
+    "y": 4962,
     "z": 111000,
     "height": 260,
-    "width": 508,
+    "width": 1028,
     "tabOrder": 111000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "columnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -42,11 +42,29 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "% dos autos de Flora com embargo"
+                  "Property": "Autos (mês)"
                 }
               },
-              "queryRef": "Medidas.% dos autos de Flora com embargo",
-              "nativeQueryRef": "% dos autos de Flora com embargo"
+              "queryRef": "Medidas.Autos (mês)",
+              "nativeQueryRef": "Autos (mês)"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Autos"
+                    }
+                  },
+                  "Property": "tipo_grupo"
+                }
+              },
+              "queryRef": "Autos.tipo_grupo",
+              "nativeQueryRef": "tipo_grupo"
             }
           ]
         }
@@ -114,7 +132,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -129,6 +147,13 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
                 }
               }
             }
@@ -151,56 +176,7 @@
                   "Value": "8D"
                 }
               }
-            },
-            "start": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
-                }
-              }
-            },
-            "end": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
             }
-          }
-        }
-      ],
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1DA838'"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1DA838'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.% dos autos de Flora com embargo"
           }
         }
       ],
@@ -239,7 +215,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quantos autos de Flora vêm com embargo?'"
+                  "Value": "'Quantos autos, e de que tipo?'"
                 }
               }
             },
@@ -284,7 +260,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Parte dos autos de Flora de cada ano que cita termo de embargo'"
+                  "Value": "'Autos por ano e tipo de infração; em 2008, quase metade dos autos não informa o tipo e cai em \"Demais tipos\"'"
                 }
               }
             },

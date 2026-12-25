@@ -293,6 +293,171 @@ def conferir_indicadores(b: Base) -> tuple[int, int]:
     return difere, total
 
 
+def recalcular(b: Base) -> dict[str, dict[int, float]]:
+    """Os indicadores de 25/12/2026 em pandas, direto das tabelas, sem usar indicadores/calcular.py: {id: {ano: valor}}."""
+    status = b.ler("_status.csv").set_index("fonte").ultima_coleta_ok.str[:7]
+    ipca = b.ler("orcamento/serie_anual.csv")
+    ipca = pd.to_numeric(ipca[ipca.ipca_fator != ""].set_index("ano").ipca_fator)
+    ipca.index = ipca.index.astype(int)
+
+    def fato(arq, mes, valores):
+        d = b.ler(arq).copy()
+        for v in valores:
+            d[v] = pd.to_numeric(d[v]).fillna(0)
+        d["m"] = mes(d)
+        d = d[d.m != ""]
+        return d.assign(ano=d.m.str[:4].astype(int), n=d.m.str[5:7].astype(int))
+
+    def fim(d, *fontes):
+        return min(d[d.m < status[f]].m.max() for f in fontes)
+
+    def ate(d, col, corte, se=None):
+        """ano -> soma de janeiro ao mês do corte."""
+        d = d if se is None else d[se]
+        d = d[(d.n <= int(corte[5:7])) & (d.ano <= int(corte[:4]))]
+        return d.groupby("ano")[col].sum()
+
+    x = fato("orcamento/execucao_mensal.csv", lambda d: d.mes, ("empenhado", "liquidado", "pago", "rap_pagos"))
+    x["gasto"] = x.pago + x.rap_pagos
+    c, livre = fim(x, "orcamento_mensal"), x.grupo_codigo != "1"
+    gasto = ate(x, "gasto", c, livre)
+    supes = set(b.ler("cadastro/uasgs.csv").query("area_sigla.str.startswith('Supes-')", engine="python").codigo_uasg)
+    beneficios = x.acao_codigo.isin(["0536", "00M1", "2004", "2010", "2011", "2012", "212B", "216H"])
+    interna = x.acao_codigo.isin(["2000", "20U9", "4572", "2674", "20W9"])
+    ano_todo = x.groupby("ano")[["empenhado", "pago"]].sum()
+    sobra = (ano_todo.empenhado - ano_todo.pago).rename(lambda a: a + 1)
+    j = b.ler("historico/efetivos_junho.csv").set_index("ano").apply(pd.to_numeric)
+    j.index = j.index.astype(int)
+    r = {"liquidado_empenhado": 100 * ate(x, "liquidado", c, livre) / ate(x, "empenhado", c, livre),
+         "restos_pagos": 100 * ate(x, "rap_pagos", c) / sobra,
+         "acoes_finalisticas": 100 * ate(x, "gasto", c, livre & ~beneficios & ~interna) / ate(x, "gasto", c, livre & ~beneficios),
+         "investimento": 100 * ate(x, "empenhado", c, x.grupo_codigo == "4") / ate(x, "empenhado", c, livre),
+         "gasto_ti": 100 * ate(x, "gasto", c, livre & (x.elemento_codigo == "40")) / gasto,
+         "execucao_supes": 100 * ate(x, "gasto", c, livre & x.codigo_ug.isin(supes)) / gasto,
+         "custo_administrativo": ate(x, "gasto", c, livre & (x.acao_codigo == "2000")) * ipca / j.efetivos / 1e3,
+         "efetivos": j.efetivos, "efetivos_supes": (100 * j.nas_supes / j.com_local)[j.com_local / j.efetivos >= 0.9],
+         "efetivos_30_anos": 100 * j.mais_30_anos / j.com_tempo, "cedidos": 100 * j.cedidos / (j.cedidos + j.efetivos)}
+    dt = fato("atividade_fim/deter_alertas.csv", lambda d: d.mes_ref, ("area_km2",))
+    cd = min(c, fim(dt, "deter"))
+    r["gasto_fiscalizacao_alerta"] = ate(x, "gasto", cd, x.acao_codigo.isin(["214N", "21EK", "168N"])) * ipca / 1e3 / ate(
+        dt, "area_km2", cd, dt.grupo == "Desmatamento")
+    a = fato("receitas/arrecadacao_mensal.csv", lambda d: d.mes, ("realizado", "previsto"))
+    o = fato("receitas/arrecadacao_outros_orgaos.csv", lambda d: d.mes, ("realizado",))
+    ca = fim(a, "receitas")
+    r["receita_prevista"] = 100 * ate(a, "realizado", ca) / a.groupby("ano").previsto.sum()
+    r["tcfa"] = ate(a, "realizado", ca, a.grupo == "TCFA").add(ate(o, "realizado", ca, o.grupo == "TCFA"), fill_value=0) * ipca / 1e6
+    r["arrecadacao_gasto"] = 100 * ate(a, "realizado", min(ca, c)) / ate(x, "gasto", min(ca, c), livre)
+    li = fato("licitacoes/contratacoes_14133.csv", lambda d: d.data_publicacao.str[:7], ("valor_homologado",))
+    li = li[li.alerta_qualidade == ""]
+    cl = fim(li, "licitacoes")
+    r["direta_valor"] = 100 * ate(li, "valor_homologado", cl, li.contratacao_direta == "True") / ate(li, "valor_homologado", cl)
+    pc = b.ler("pca/pca_itens.csv")
+    pc = pc[(pc.data_prevista_formalizacao != "") & (pc.ano_pca <= status["pca"][:4])]
+    r["pca_fim_de_ano"] = 100 * (pc.data_prevista_formalizacao.str[5:7] >= "10").groupby(pc.ano_pca.astype(int)).mean()
+    v = fato("viagens/viagens_resumo.csv", lambda d: d.ano + "-" + d.mes.str.zfill(2), ("viagens",))
+    v = v[v.urgente.isin(["Sim", "Não"])]
+    cv = fim(v, "viagens")
+    r["viagens_urgentes"] = 100 * ate(v, "viagens", cv, v.urgente == "Sim") / ate(v, "viagens", cv)
+    q = fato("atividade_fim/lai_pedidos.csv", lambda d: d.mes, ("pedidos",))
+    cq = fim(q, "lai")
+    com = q.decisao == "Acesso Concedido"
+    decididos = com | q.decisao.isin(["Acesso Parcialmente Concedido", "Acesso Negado", "Informação Inexistente"])
+    r["lai_concedido"] = 100 * ate(q, "pedidos", cq, com) / ate(q, "pedidos", cq, decididos)
+    r["lai_prorrogado"] = 100 * ate(q, "pedidos", cq, q.prorrogado == "Sim") / ate(q, "pedidos", cq)
+    return {i: s.dropna().to_dict() for i, s in r.items()}
+
+
+def conferir_calculo(b: Base) -> tuple[int, int]:
+    """Cada ano publicado dos indicadores novos contra o recálculo em pandas."""
+    v = b.ler("indicadores/valores.csv")
+    v = v[v.nivel == "Total"]
+    difere = total = 0
+    for i, anos in recalcular(b).items():
+        d = v[v.indicador == i]
+        if d.empty:
+            difere, total = difere + 1, total + 1
+            print(f"    {i}: não está nos valores publicados")
+        for ano, x in zip(d.ano.astype(int), pd.to_numeric(d.numerador) / pd.to_numeric(d.denominador)):
+            total += 1
+            y = anos.get(ano)
+            if y is None or abs(x - y) > max(1e-5 * abs(x), 1e-4):
+                difere += 1
+                print(f"    {i} {ano}: publicado {x} x recálculo {y}")
+    print(f"cálculo dos indicadores: {total - difere}/{total} iguais")
+    return difere, total
+
+
+def conferir_series(b: Base) -> tuple[int, int]:
+    """As linhas novas, ponto a ponto: % liquidado por mês e por ano, e gasto em fiscalização ao lado do DETER em 12 meses."""
+    status = b.ler("_status.csv").set_index("fonte").ultima_coleta_ok.str[:7]
+    ipca = b.ler("orcamento/serie_anual.csv")
+    ipca = pd.to_numeric(ipca[ipca.ipca_fator != ""].set_index("ano").ipca_fator)
+    x = b.fato("orcamento/execucao_mensal.csv", "mes", ("empenhado", "liquidado", "pago", "rap_pagos"), local="codigo_ug")
+    dt = b.fato("atividade_fim/deter_alertas.csv", "mes_ref", ("alertas", "area_km2"), uf="uf")
+    fisc = x[x.acao_codigo.isin(["214N", "21EK", "168N"])]
+    fisc = fisc.assign(v=(fisc.pago + fisc.rap_pagos) * fisc.mes.str[:4].map(ipca))
+    cen_grupo = "'Execução'[grupo_nome]"
+    consultas, esperados = {}, {}
+    nomes = dict(b.ler("orcamento/execucao_mensal.csv")[["grupo_codigo", "grupo_nome"]].drop_duplicates().values)
+    pessoal = dax({"g": "EVALUATE SUMMARIZECOLUMNS('Execução'[grupo_codigo], 'Execução'[grupo_nome])"})["g"]
+    pessoal = next(n for c, n in pessoal if c == "1") if pessoal else nomes["1"]
+    for rot, cen in {**CENARIOS, "só pessoal": {cen_grupo: pessoal}}.items():
+        r = b.recortar(x, cen)
+        s = r[r.grupo_codigo == "1"] if cen_grupo in cen else r[r.grupo_codigo != "1"]
+        ref = referencia(s if cen_grupo in cen else r, cen)
+        fechado = lambda ref, f: min(ref, pd.Timestamp(status[f] + "-01") - pd.DateOffset(months=1))
+        u = fechado(ref, "orcamento_mensal")
+
+        def pct(ano, mes, s=s):
+            k = s[(s._data.dt.year == ano) & (s._data.dt.month <= mes)]
+            return k.liquidado.sum() / k.empenhado.sum() if k.empenhado.sum() else None
+        for mes in ([cen[T_MES]] if T_MES in cen else range(1, 13)):
+            esperados[rot, "mes", mes] = [pct(u.year, mes) if mes <= u.month else None, pct(u.year - 1, mes)]
+            antes = [p for p in (pct(a, mes) for a in range(u.year - 5, u.year)) if p is not None]
+            esperados[rot, "mes", mes].append(sum(antes) / len(antes) if len(antes) >= 3 else None)
+        for ano in ([cen[T_ANO]] if T_ANO in cen else range(2014, u.year + 1)):
+            esperados[rot, "ano", ano] = [pct(ano, u.month)]
+        d = b.recortar(dt[dt.grupo == "Desmatamento"], {k: v for k, v in cen.items() if k in (T_UF, T_REG)})
+        # os totais de 12 meses param no último mês encerrado dentro da seleção; o gasto não segue o local
+        fim_g = fechado(referencia(r, cen), "orcamento_mensal")
+        fim_d = fechado(referencia(b.recortar(dt, cen), cen), "deter")
+        for m in pd.date_range("2018-01-01", "2026-12-01", freq="MS"):
+            if cen_grupo in cen:   # filtro que só existe na página Orçamento, sem estas séries
+                break
+            if (T_ANO in cen and m.year != cen[T_ANO]) or (T_MES in cen and m.month != cen[T_MES]):
+                continue
+            pontos = []
+            for base, col, ate in ((fisc, "v", fim_g), (d, "area_km2", fim_d)):
+                k = base[(base._data > m - pd.DateOffset(months=12)) & (base._data <= m)]
+                pontos.append(k[col].sum() if pd.Timestamp("2019-04-01") <= m <= ate else None)
+            esperados[rot, "movel", m.strftime("%Y-%m")] = pontos
+        aspas = lambda v: f'"{v}"' if isinstance(v, str) else v
+        filtros = "".join(f"TREATAS({{{aspas(v)}}}, {c}), " for c, v in cen.items())
+        for eixo, coluna, medidas in (
+                ("mes", "'Calendário'[mes]", ["% liquidado até o mês (ano de referência)", "% liquidado até o mês (ano anterior)",
+                                              "% liquidado até o mês (média de 5 anos)"]),
+                ("ano", T_ANO, ["% liquidado no próprio ano"]),
+                ("movel", "'Calendário'[mes_ref]", ["Gasto em fiscalização (12 meses móveis)",
+                                                    "Área desmatada DETER (12 meses móveis)"])):
+            consultas[f"{rot}|{eixo}"] = (f"EVALUATE SUMMARIZECOLUMNS({coluna}, {filtros}" + ", ".join(
+                f'"m{i}", [{m}]' for i, m in enumerate(medidas)) + ")")
+    painel = {}
+    for chave, linhas in dax(consultas).items():
+        rot, eixo = chave.split("|")
+        if isinstance(linhas, dict):
+            raise SystemExit(f"{chave}: {linhas['erro'][:300]}")
+        painel |= {(rot, eixo, str(l[0])[:7] if eixo == "movel" else int(l[0])): l[1:] for l in linhas}
+    difere = total = 0
+    for k, xs in esperados.items():
+        for i, (e, y) in enumerate(zip(xs, painel.get(k, [None] * len(xs)))):
+            total += 1
+            if abs((e or 0) - (y or 0)) > max(1e-6 * abs(e or 0), 1e-6 if k[1] != "movel" else 0.006):
+                difere += 1
+                print(f"    {k} coluna {i}: CSV {e} x painel {y}")
+    print(f"séries novas: {total - difere}/{total} iguais")
+    return difere, total
+
+
 def main(pasta: Path) -> int:
     b = Base(pasta)
     esp = {nome: esperado(b, cen) for nome, cen in CENARIOS.items()}
@@ -316,6 +481,9 @@ def main(pasta: Path) -> int:
         print("\n".join(ruins)) if ruins else None
     d, t = conferir_indicadores(b)
     difere, total = difere + d, total + t
+    for conferencia in (conferir_calculo, conferir_series):
+        d, t = conferencia(b)
+        difere, total = difere + d, total + t
     print(f"{total - difere}/{total} iguais")
     return bool(difere)
 

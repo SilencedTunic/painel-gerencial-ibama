@@ -101,6 +101,9 @@ def conferir_tabela(arquivo: str, linhas: list[dict], colunas: list[str]) -> lis
     return problemas
 
 
+RETIRADAS = {"indicadores/cobertura.csv"}   # tabelas tiradas do ar de propósito: o relatório nunca as leu
+
+
 def conferir_pasta(pasta: Path, anterior: Path | None = None) -> tuple[list[str], list[str]]:
     """(problemas que impedem publicar, avisos). O que já estava assim na versão publicada vira aviso: publicar não
     piora, e travar impediria a chegada da primeira coleta de uma tabela que o relatório ainda vai ler."""
@@ -111,7 +114,7 @@ def conferir_pasta(pasta: Path, anterior: Path | None = None) -> tuple[list[str]
 
     def publicados(p: Path) -> set[str]:
         return {f.relative_to(p).as_posix() for f in p.rglob("*.csv")}
-    sumidos = [f"{a}: estava publicado e sumiu" for a in sorted(publicados(anterior) - publicados(pasta))]
+    sumidos = [f"{a}: estava publicado e sumiu" for a in sorted(publicados(anterior) - publicados(pasta) - RETIRADAS)]
     return [p for p in problemas if p not in antigos] + sumidos, [p for p in problemas if p in antigos]
 
 

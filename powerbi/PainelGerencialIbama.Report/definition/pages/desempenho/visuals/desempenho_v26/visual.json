@@ -42,7 +42,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Desempenho institucional'"
+                  "Value": "'Desempenho: atividade-fim'"
                 }
               }
             },

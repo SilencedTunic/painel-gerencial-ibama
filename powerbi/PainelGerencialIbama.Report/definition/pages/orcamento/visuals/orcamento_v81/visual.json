@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "orcamento_v81",
   "position": {
-    "x": 756,
+    "x": 236,
     "y": 1212,
     "z": 81000,
-    "height": 226,
+    "height": 702,
     "width": 508,
     "tabOrder": 81000
   },
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Execução"
+                      "Entity": "Área"
                     }
                   },
-                  "Property": "grupo_nome"
+                  "Property": "area_sigla"
                 }
               },
-              "queryRef": "Execução.grupo_nome",
-              "nativeQueryRef": "grupo_nome",
+              "queryRef": "Área.area_sigla",
+              "nativeQueryRef": "area_sigla",
               "active": true
             }
           ]
@@ -235,7 +235,7 @@
             "maxMarginFactor": {
               "expr": {
                 "Literal": {
-                  "Value": "50D"
+                  "Value": "40D"
                 }
               }
             }
@@ -257,7 +257,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Em que grupo de despesa?'"
+                  "Value": "'Onde se empenha?'"
                 }
               }
             },
@@ -302,7 +302,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Empenhado no ano por grupo de despesa'"
+                  "Value": "'Empenhado no ano por Sede e Superintendência (pela unidade gestora)'"
                 }
               }
             },

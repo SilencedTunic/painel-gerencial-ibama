@@ -19,6 +19,7 @@ import json
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from indicadores.calcular import FISCALIZACAO
 from indicadores.catalogo import JANELA, MINIMO_ANOS
 
 from .base import CINZA_ESCURO, NAVY, NOME, SCHEMA, TERRA, URL, q, tag
@@ -47,6 +48,9 @@ class Tabela:
     def todas(self) -> list[tuple[str, str]]:
         base = [(s.split(":")[0], s.split(":")[1] if ":" in s else "txt") for s in self.colunas]
         return base + [(c, t) for c, t, _ in self.derivadas]
+
+
+NA_LISTA = " · "   # separa o assunto do nome na lista da Ficha
 
 
 def competencia_aaaamm(col: str) -> tuple[str, str, str]:
@@ -97,11 +101,11 @@ NOMES_FONTES = ("Record.FieldOrDefault([" + ", ".join(f'{k} = "{v}"' for k, v in
 
 # de que fontes vive cada página (chave = subtítulo da página): o aviso de atraso só aparece onde o dado atrasou
 FONTES_DA_PAGINA = {
-    "visão": list(NOMES), "desempenho": ["indicadores"], "ficha": ["indicadores"], "lacunas": [], "arrecadação": ["receitas"], "orçamento": ["orcamento_mensal", "orcamento"],
+    "visão": list(NOMES), "desempenho": ["indicadores"], "desempenho gestão": ["indicadores"], "ficha": ["indicadores"], "arrecadação": ["receitas"], "orçamento": ["orcamento_mensal", "orcamento"],
     "pessoas": ["pessoas"], "contratos": ["contratos"], "licitações": ["licitacoes"], "pca": ["pca"],
     "viagens": ["viagens"], "estrutura": ["siorg"], "lai": ["lai"], "sinaflor": ["sinaflor"],
     "focos": ["focos", "pessoas"], "multas": ["autos", "receitas"],
-    "desmatamento": ["prodes", "deter", "autos", "embargos"], "sobre": [],
+    "desmatamento": ["prodes", "deter", "autos", "embargos", "orcamento_mensal", "orcamento"], "sobre": [],
 }
 FONTE_DO_FATO = {"execução": "orcamento_mensal", "arrecadação": "receitas", "licitações": "licitacoes", "viagens": "viagens",
                  "LAI": "lai", "Sinaflor": "sinaflor", "focos": "focos", "DETER": "deter", "autos": "autos",
@@ -344,15 +348,13 @@ TABELAS: list[Tabela] = [
            ordenar={"tipo_grupo": "ordem_tipo"}, ocultas={"ordem_tipo"}),
     # indicadores institucionais: formato longo e textos do catálogo; indicador novo aparece sem mudar o relatório
     Tabela("Indicadores", "indicadores/catalogo.csv",
-           ["indicador", "ordem:int", "nome", "pergunta", "dimensao", "ordem_dimensao:int", "pergunta_dimensao", "tema",
-            "formula", "limites", "fonte", "sentido", "sinal:int", "prefixo", "sufixo", "casas:int", "por_uf", "maturidade"],
-           derivadas=[("nome_na_lista", "txt", 'each if [maturidade] = "Experimental" then [nome] & " (experimental)" '
-                                               'else [nome]')],
-           chave="indicador", ordenar={"nome": "ordem", "nome_na_lista": "ordem", "dimensao": "ordem_dimensao"}),
+           ["indicador", "ordem:int", "nome", "pergunta", "area", "grupo", "ordem_grupo:int", "formula", "limites", "fonte",
+            "sentido", "sinal:int", "prefixo", "sufixo", "casas:int", "por_uf"],
+           derivadas=[("nome_na_lista", "txt", f'each [grupo] & "{NA_LISTA}" & [nome]')],
+           chave="indicador", ordenar={"nome": "ordem", "nome_na_lista": "ordem", "grupo": "ordem_grupo"}),
     Tabela("Valores", "indicadores/valores.csv",
            ["indicador", "nivel", "uf", "ano:int", "data_ref:data", "periodo", "numerador:num", "denominador:num",
             "numerador_ano:num", "denominador_ano:num"]),
-    Tabela("Lacunas", "indicadores/cobertura.csv", ["ordem:int", "tema", "assunto", "situacao", "motivo"]),
     Tabela("Embargos", "atividade_fim/embargos.csv",
            ["mes_ref", "uf", "bioma", "objeto", "desmatamento", "termos:int", "termos_com_area:int", "area_ha:num"],
            derivadas=[competencia_texto("mes_ref")]),
@@ -590,7 +592,10 @@ def kf(filtros: str) -> str:
     return ", ".join(f"KEEPFILTERS({f.strip()})" for f in partes if f.strip())
 
 
-DESTAQUES = {"desmatamento_prodes": "Desmatamento", "alertas_deter": "Alertas DETER", "focos_calor": "Focos"}
+# cartões do alto das páginas de desempenho: indicador -> nome curto das medidas
+DESTAQUES = {"desmatamento_prodes": "Desmatamento", "alertas_deter": "Alertas DETER", "focos_calor": "Focos",
+             "liquidado_empenhado": "Liquidado", "tcfa": "TCFA", "efetivos": "Quadro", "contratacao_direta": "Compra direta",
+             "passagem_antecedencia": "Passagem", "lai_prazo": "LAI"}
 
 
 def medidas_indicadores() -> None:
@@ -601,8 +606,8 @@ def medidas_indicadores() -> None:
 
     def do_catalogo(col):
         return f"VAR i = [Ind atual] RETURN CALCULATE(MAX(Indicadores[{col}]), ALL(Indicadores), Indicadores[indicador] = i)"
-    for col in ("nome", "pergunta", "dimensao", "formula", "limites", "fonte", "sentido", "sinal", "prefixo", "sufixo",
-                "casas", "por_uf", "maturidade"):
+    for col in ("nome", "pergunta", "grupo", "formula", "limites", "fonte", "sentido", "sinal", "prefixo", "sufixo",
+                "casas", "por_uf"):
         m(f"Ind {col}", do_catalogo(col))
     total = "ALL(Indicadores), Valores[indicador] = i, Valores[nivel] = \"Total\", REMOVEFILTERS(UF)"
     m("Ind ano", f"VAR i = [Ind atual] RETURN CALCULATE(MAX(Valores[ano]), ALLSELECTED({CAL}), {total}, "
@@ -643,8 +648,8 @@ def medidas_indicadores() -> None:
     m("Ind cor", base + f'VAR s = [Ind sinal] RETURN IF(ISBLANK(v) || ISBLANK(b) || s = 0 || v = b, "{CINZA_ESCURO}", '
                         f'IF((v - b) * s > 0, "{NAVY}", "{TERRA}"))')
     # ficha
-    m("Ficha nome", '[Ind nome] & IF([Ind maturidade] = "Experimental", " (experimental)", "")')
-    m("Ficha pergunta", '[Ind dimensao] & " · " & [Ind pergunta]')
+    m("Ficha nome", "[Ind nome]")
+    m("Ficha pergunta", '[Ind grupo] & " · " & [Ind pergunta]')
     m("Ficha comparação", 'IF(ISBLANK([Ind média anterior]), "Ainda sem 3 anos anteriores para comparar", [Ind variação] & '
                           '" sobre a média dos " & [Ind anos comparados] & " anos anteriores (" & [Ind média (texto)] & ")")')
     m("Ficha período", '"Período: " & [Ind período] & ". " & [Ind sentido] & "."')
@@ -656,7 +661,7 @@ def medidas_indicadores() -> None:
                     f"CALCULATE(DIVIDE(SUM(Valores[numerador]), SUM(Valores[denominador])), ALL(Indicadores), Valores[indicador] = i, "
                     f"Valores[nivel] = \"UF\", REMOVEFILTERS({CAL}), Valores[ano] = a))", CASAS)
     m("Ficha UF", 'IF([Ind por_uf] = "Sim", "Contexto, não ranking · " & [Ind período], "Este indicador não se divide por UF")')
-    # cartões do topo: os três de efetividade
+    # cartões do topo
     for i, rot in DESTAQUES.items():
         em = f'CALCULATE([{{}}], ALL(Indicadores), Indicadores[indicador] = "{i}")'
         m(f"Ind {rot} (texto)", em.format("Ind valor (texto)"))
@@ -710,9 +715,6 @@ def montar_medidas() -> None:
         texto(f"{rot} no ano", "moeda")
         variacao(rot, f"{rot} no ano", f"{rot} no ano anterior", "+", ano=(f"{rot} (mês)", "execução"))
         m(f"{rot} (12 meses)", ultimos_12(f"{rot} (mês)", "Ref execução"), MOEDA)
-        if rot in ("Liquidado", "Pago"):   # o empenho fica de fora: ver o gráfico em paginas.orcamento
-            m(f"{rot} (12 meses móveis)", movel_12(f"{rot} (mês)", "Ref execução", "Execução", "competencia"),
-              MOEDA)
     sem_local = "REMOVEFILTERS('Unidade'), REMOVEFILTERS('UF'), REMOVEFILTERS('Área')"
     # numerador e dotação no mesmo recorte: a dotação segue os filtros de ação e de grupo (que são colunas da Execução), sai
     # em branco com o de emenda (a fonte não a separa) e não conta a reserva de contingência (grupo 9), que não se executa; o
@@ -748,6 +750,25 @@ def montar_medidas() -> None:
         m(f"Empenhado acumulado ({rot})",
           f"VAR u = [Ref execução] VAR a = YEAR(u) - {delta} VAR mm = MAX({CAL}[mes]) RETURN {corte}"
           f"CALCULATE([Empenhado (mês)], REMOVEFILTERS({CAL}), {CAL}[ano] = a, {CAL}[mes] <= mm))", MOEDA)
+    # quanto do empenhado se liquidou: sem pessoal, que se liquida quase inteiro e esconde o resto; escolhido um grupo de
+    # despesa, vale ele. Sempre até o último mês encerrado, para o mês em curso não parecer queda
+    for rot in ("Empenhado", "Liquidado"):
+        m(f"{rot} sem pessoal (mês)", f"IF(ISFILTERED('Execução'[grupo_nome]), [{rot} (mês)], CALCULATE([{rot} (mês)], "
+                                      "KEEPFILTERS('Execução'[grupo_codigo] <> \"1\")))", MOEDA)
+
+    def liquidado(ano, mes):
+        return "DIVIDE(" + ", ".join(f"CALCULATE([{r} sem pessoal (mês)], REMOVEFILTERS({CAL}), {CAL}[ano] = {ano}, "
+                                     f"{CAL}[mes] <= {mes})" for r in ("Liquidado", "Empenhado")) + ")"
+    eixo = f"VAR u = [Fechado execução] VAR mm = MAX({CAL}[mes]) "
+    m("% liquidado até o mês (ano de referência)",
+      f"{eixo}VAR a = YEAR(u) RETURN IF(mm <= MONTH(u), {liquidado('a', 'mm')})", PCT)
+    m("% liquidado até o mês (ano anterior)", f"{eixo}VAR a = YEAR(u) - 1 RETURN {liquidado('a', 'mm')}", PCT)
+    m("% liquidado até o mês (média de 5 anos)",
+      f"{eixo}VAR t = FILTER(ADDCOLUMNS(CALCULATETABLE(VALUES({CAL}[ano]), REMOVEFILTERS({CAL}), {CAL}[ano] >= YEAR(u) - 5 && "
+      f"{CAL}[ano] < YEAR(u)), \"@v\", VAR a = {CAL}[ano] RETURN "
+      f"{liquidado('a', 'mm')}), NOT ISBLANK([@v])) RETURN IF(COUNTROWS(t) >= 3, AVERAGEX(t, [@v]))", PCT)
+    m("% liquidado no próprio ano", f"VAR u = [Fechado execução] VAR a = MAX({CAL}[ano]) VAR mm = MONTH(u) RETURN "
+                                    f"IF(a <= YEAR(u), {liquidado('a', 'mm')})", "0%")   # sem casa decimal, os 13 rótulos cabem
     # pela execução mensal (soma igual à série anual), para responder aos filtros de UF, área, ação, grupo e emenda
     m("Pago (a preços de hoje)", f"SUMX(VALUES({CAL}[ano]), VAR y = {CAL}[ano] RETURN [Pago (mês)] * "
       f"CALCULATE(MAX('Orçamento anual'[ipca_fator]), REMOVEFILTERS({CAL}), 'Orçamento anual'[ano] = y))", MOEDA)
@@ -1128,6 +1149,19 @@ def montar_medidas() -> None:
         m(f"{rot} (12 meses)", ultimos_12(f"{rot} (mês)", "Ref DETER"), fmt)
     m("Área desmatada DETER (média 12 meses)",
       movel_12("Área desmatada DETER (mês)", "Ref DETER", "DETER", "competencia", True), "#,0.0")
+    # gasto em fiscalização ao lado dos alertas: soma de 12 meses dos dois, desde que o DETER cobre também o Cerrado. O gasto
+    # é nacional (ações de fiscalização, com restos a pagar, a preços de hoje) e não segue UF nem bioma
+    desde = "DATE(2018, 5, 1)"
+    m("Área desmatada DETER (12 meses móveis)",
+      movel_12("Área desmatada DETER (mês)", "Ref DETER", "DETER", "competencia", inicio=desde), "#,0")
+    acoes = ", ".join(f'"{a}"' for a in sorted(FISCALIZACAO))
+    m("Gasto em fiscalização (mês)",
+      f"CALCULATE(SUMX(VALUES({CAL}[ano]), VAR y = {CAL}[ano] RETURN ([Pago (mês)] + [RAP pagos (mês)]) * "
+      f"CALCULATE(MAX('Orçamento anual'[ipca_fator]), REMOVEFILTERS({CAL}), 'Orçamento anual'[ano] = y)), "
+      f"'Execução'[acao_codigo] IN {{{acoes}}})", MOEDA)
+    m("Gasto em fiscalização (12 meses móveis)",
+      f"CALCULATE({movel_12('Gasto em fiscalização (mês)', 'Ref execução', 'Execução', 'competencia', inicio=desde)}, "
+      f"{sem_local})", MOEDA)
     m("Área desmatada DETER por UF", "IF(NOT ISBLANK(SELECTEDVALUE(UF[uf])), [Área desmatada DETER no ano])",
       "#,0.0")
 
@@ -1302,8 +1336,8 @@ def montar_medidas() -> None:
                          '"autos até " & FORMAT([Ref autos], "mmm/yyyy", "pt-BR") & IF([Ref autos] > [Fechado autos], " (em curso)") & " e embargos até " & '
                          'FORMAT([Ref embargos], "mmm/yyyy", "pt-BR") & IF([Ref embargos] > [Fechado embargos], " (em curso)")', "[Período]"],
         "desempenho": ['"Cada indicador contra a média dos até 5 anos anteriores, no mesmo período do ano"', "[Período]"],
+        "desempenho gestão": ['"Cada indicador contra a média dos até 5 anos anteriores, no mesmo período do ano"', "[Período]"],
         "ficha": ['"Escolha um indicador para ver a história, a conta e os limites dele"', "[Período]"],
-        "lacunas": ['"O que falta para o painel falar do Ibama inteiro"'],
         "sobre": ['"Como o painel é feito e o que cada número quer dizer"', '"Coleta de " & [Coleta em]'],
     }
     for pagina, partes in subt.items():

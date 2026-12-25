@@ -9,7 +9,7 @@ from coletores.comum import gravar_csv
 from gerador.modelo import FONTES_DA_PAGINA, NOMES
 from gerador.paginas import SOBRE
 from indicadores import calcular
-from indicadores.catalogo import DIMENSOES, FONTES_SEM_INDICADOR, INDICADORES, LACUNAS
+from indicadores.catalogo import FONTES_SEM_INDICADOR, GRUPOS, INDICADORES, ORDEM_GRUPOS
 
 STATUS = {f: {"ultima_coleta_ok": "2026-12-10T05:00:00-03:00"} for f in atualizar.FONTES}
 
@@ -34,11 +34,12 @@ def test_catalogo_completo_e_sem_travessao():
     assert len({i.id for i in INDICADORES}) == len(INDICADORES)
     for i in INDICADORES:
         assert callable(getattr(calcular, i.id)), i.id
-        assert i.dimensao in DIMENSOES and all((i.nome, i.pergunta, i.formula, i.limites, i.fonte, i.tema))
-    ordem = [list(DIMENSOES).index(i.dimensao) for i in INDICADORES]
-    assert ordem == sorted(ordem) and set(ordem) == set(range(len(DIMENSOES)))
-    texto = " ".join([str(i) for i in INDICADORES] + [" ".join(l) for l in LACUNAS] + [t for _, t in SOBRE])
+        assert i.area in GRUPOS and all((i.nome, i.pergunta, i.formula, i.limites, i.fonte))
+    ordem = [ORDEM_GRUPOS.index(i.grupo) for i in INDICADORES]
+    assert ordem == sorted(ordem) and set(ordem) == set(range(len(ORDEM_GRUPOS)))
+    texto = " ".join([str(i) for i in INDICADORES] + [t for _, t in SOBRE])
     assert not re.search("[\u2013\u2014]", texto)
+    assert "experimental" not in texto.lower() and "a confirmar" not in texto.lower()   # decisão de Adriano, 25/12/2026
 
 
 def test_todos_os_anos_cortados_no_ultimo_mes_encerrado(tmp_path):
@@ -83,3 +84,33 @@ def test_indicador_que_falha_mantem_a_versao_anterior(tmp_path):
 @pytest.mark.parametrize("mes, texto", [(1, "jan/2026"), (11, "jan a nov/2026"), (12, "2026")])
 def test_periodo(mes, texto):
     assert calcular.periodo(2026, mes) == texto
+
+
+def execucao(mes, empenhado=0, liquidado=0, pago=0, rap_pagos=0, grupo="3"):
+    return {"mes": mes, "codigo_uo": "44201", "codigo_ug": "193099", "acao_codigo": "214N", "grupo_codigo": grupo,
+            "elemento_codigo": "39", "empenhado": empenhado, "liquidado": liquidado, "pago": pago, "rap_pagos": rap_pagos}
+
+
+def test_liquidado_sem_pessoal_e_restos_sobre_o_que_ficou_do_ano_anterior(tmp_path):
+    d = dados(tmp_path, orcamento__execucao_mensal=[
+        execucao("2025-03", 100, 80, 60), execucao("2026-03", 200, 50, 40, 30), execucao("2026-03", 900, 900, 900, grupo="1"),
+        execucao("2026-12", 0, 100, 100, 5)])   # coleta em 10/12: dezembro ainda corria
+    liquidado = {l["ano"]: (l["numerador"], l["denominador"]) for l in calcular.liquidado_empenhado(d)}
+    assert liquidado == {2025: (8000, 100), 2026: (5000, 200)}
+    restos = {l["ano"]: (l["numerador"], l["denominador"]) for l in calcular.restos_pagos(d)}
+    assert restos[2026] == (3000, 40)   # empenhado 100 menos pago 60 em 2025
+
+
+def test_superintendencias_so_com_local_de_90_por_cento_dos_efetivos(tmp_path):
+    base = {"cedidos": 10, "nas_supes": 60, "mais_30_anos": 20, "com_tempo": 100}
+    d = dados(tmp_path, historico__efetivos_junho=[
+        {"ano": 2023, "efetivos": 100, **base, "com_local": 66}, {"ano": 2024, "efetivos": 100, **base, "com_local": 90}])
+    assert [(l["ano"], l["numerador"], l["denominador"]) for l in calcular.efetivos_supes(d)] == [(2024, 6000, 90)]
+    assert [l["ano"] for l in calcular.cedidos(d)] == [2023, 2024]
+    assert calcular.cedidos(d)[0]["denominador"] == 110
+
+
+def test_pca_fim_de_ano_deixa_de_fora_o_plano_do_ano_seguinte(tmp_path):
+    d = dados(tmp_path, pca__pca_itens=[{"ano_pca": a, "data_prevista_formalizacao": x} for a, x in (
+        (2026, "2026-03-01"), (2026, "2026-11-01"), (2026, ""), (2027, "2027-12-01"))])
+    assert [(l["ano"], l["numerador"], l["denominador"]) for l in calcular.pca_fim_de_ano(d)] == [(2026, 100, 2)]

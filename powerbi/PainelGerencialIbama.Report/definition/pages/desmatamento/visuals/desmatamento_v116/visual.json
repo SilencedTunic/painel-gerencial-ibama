@@ -3,14 +3,14 @@
   "name": "desmatamento_v116",
   "position": {
     "x": 236,
-    "y": 5874,
+    "y": 5942,
     "z": 116000,
-    "height": 302,
-    "width": 508,
+    "height": 260,
+    "width": 1028,
     "tabOrder": 116000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Bioma"
+                      "Entity": "UF"
                     }
                   },
-                  "Property": "bioma_grupo"
+                  "Property": "uf"
                 }
               },
-              "queryRef": "Bioma.bioma_grupo",
-              "nativeQueryRef": "bioma_grupo",
+              "queryRef": "UF.uf",
+              "nativeQueryRef": "uf",
               "active": true
             }
           ]
@@ -42,11 +42,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Embargos no ano"
+                  "Property": "Autos de Flora por UF"
                 }
               },
-              "queryRef": "Medidas.Embargos no ano",
-              "nativeQueryRef": "Embargos no ano"
+              "queryRef": "Medidas.Autos de Flora por UF",
+              "nativeQueryRef": "Autos de Flora por UF"
             }
           ]
         }
@@ -61,7 +61,7 @@
                     "Entity": "Medidas"
                   }
                 },
-                "Property": "Embargos no ano"
+                "Property": "Autos de Flora por UF"
               }
             },
             "direction": "Descending"
@@ -211,7 +211,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Embargos no ano"
+            "metadata": "Medidas.Autos de Flora por UF"
           }
         }
       ],
@@ -222,13 +222,6 @@
               "expr": {
                 "Literal": {
                   "Value": "9D"
-                }
-              }
-            },
-            "maxMarginFactor": {
-              "expr": {
-                "Literal": {
-                  "Value": "50D"
                 }
               }
             }
@@ -250,7 +243,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Em que bioma?'"
+                  "Value": "'Em que UF se autua em Flora?'"
                 }
               }
             },
@@ -295,7 +288,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Embargos do ano por bioma'"
+                  "Value": "'Autos de Flora do ano por UF'"
                 }
               }
             },

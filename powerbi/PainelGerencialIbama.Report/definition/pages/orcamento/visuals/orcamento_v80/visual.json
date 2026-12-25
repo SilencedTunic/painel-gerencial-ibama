@@ -3,14 +3,14 @@
   "name": "orcamento_v80",
   "position": {
     "x": 236,
-    "y": 1212,
+    "y": 870,
     "z": 80000,
-    "height": 702,
-    "width": 508,
+    "height": 330,
+    "width": 1028,
     "tabOrder": 80000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Área"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "area_sigla"
+                  "Property": "ano"
                 }
               },
-              "queryRef": "Área.area_sigla",
-              "nativeQueryRef": "area_sigla",
+              "queryRef": "Calendário.ano",
+              "nativeQueryRef": "ano",
               "active": true
             }
           ]
@@ -42,11 +42,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Empenhado no ano"
+                  "Property": "Pago (a preços de hoje)"
                 }
               },
-              "queryRef": "Medidas.Empenhado no ano",
-              "nativeQueryRef": "Empenhado no ano"
+              "queryRef": "Medidas.Pago (a preços de hoje)",
+              "nativeQueryRef": "Pago (a preços de hoje)",
+              "displayName": "Pago a preços de hoje"
             }
           ]
         }
@@ -55,16 +56,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Medidas"
+                    "Entity": "Calendário"
                   }
                 },
-                "Property": "Empenhado no ano"
+                "Property": "ano"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ]
       }
@@ -101,7 +102,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000.0D"
+                  "Value": "1000000000.0D"
                 }
               }
             },
@@ -173,7 +174,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000.0D"
+                  "Value": "1000000000.0D"
                 }
               }
             },
@@ -218,7 +219,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Empenhado no ano"
+            "metadata": "Medidas.Pago (a preços de hoje)"
           }
         }
       ],
@@ -232,10 +233,10 @@
                 }
               }
             },
-            "maxMarginFactor": {
+            "axisType": {
               "expr": {
                 "Literal": {
-                  "Value": "40D"
+                  "Value": "'Categorical'"
                 }
               }
             }
@@ -257,7 +258,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Onde se empenha?'"
+                  "Value": "'Quanto se pagou por ano, a preços de hoje?'"
                 }
               }
             },
@@ -302,7 +303,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Empenhado no ano por Sede e Superintendência (pela unidade gestora)'"
+                  "Value": "'Pago de cada ano corrigido pelo IPCA até hoje'"
                 }
               }
             },

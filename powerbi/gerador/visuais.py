@@ -10,7 +10,7 @@ Grade da página (1280 de largura; a altura cresce com o conteúdo, mínimo 720,
 from __future__ import annotations
 
 from .base import (AGUA, BORDA, BRANCO, CINZA_ESCURO, FAMILIAS, FONTE, NAVY, NAVY_CLARO, PRETO, SCHEMA, TERRA,
-                   V_VISUAL, VERDE, coluna, cor, cor_medida, lit, medida, ref_medida, texto_medida)
+                   V_VISUAL, VERDE, coluna, cor, cor_medida, lit, medida, ref_medida, tag, texto_medida)
 from .modelo import CALENDARIO
 
 LARGURA, ALTURA = 1280, 740   # ALTURA: mínima; cresce até o fim da coluna lateral e com o conteúdo
@@ -30,8 +30,8 @@ NAVEGACAO = [
                 ("viagens", "Viagens"), ("estrutura", "Estrutura"), ("lai", "Acesso à informação")]),
     ("fim", [("sinaflor", "Sinaflor"), ("focos", "Focos e combate a incêndios"),
              ("desmatamento", "Desmatamento e fiscalização"), ("multas", "Multas: lavradas e pagas")]),
-    ("indicadores", [("desempenho", "Desempenho institucional"), ("ficha", "Ficha do indicador"),
-                     ("lacunas", "O que ainda não se mede")]),
+    ("indicadores", [("desempenho", "Desempenho: atividade-fim"), ("desempenho_gestao", "Desempenho: gestão"),
+                     ("ficha", "Ficha do indicador")]),
     (None, [("sobre", "Sobre os dados")]),
 ]
 FAMILIA_DA_PAGINA = {nome: fam for fam, itens in NAVEGACAO for nome, _ in itens}
@@ -58,8 +58,9 @@ FILTROS_DA_PAGINA = {   # página -> (campos, explicação do que falta)
     "desmatamento": (TEMPO + LOCAL, "Sem área: a origem só informa a UF."),
     "multas": (("ano",), "Só o ano: a arrecadação não tem UF nem área."),
     "desempenho": (("ano",), "Sem mês e UF: o período é o mesmo em todos os anos comparados."),
+    "desempenho_gestao": (("ano",), "Sem mês e UF: o período é o mesmo em todos os anos comparados."),
     "ficha": (("ano",), "Sem mês e UF: o mapa mostra as UFs, quando há."),
-    "lacunas": ((), None), "sobre": ((), None),
+    "sobre": ((), None),
 }
 
 PAPEIS_ATIVOS = {"slicer": ["Values"], "scatterChart": ["Category", "X"], "pivotTable": ["Rows", "Columns"],
@@ -390,7 +391,7 @@ class Pagina:
 
     def grafico(self, tipo, x, y, w, h, texto, categoria, medidas, serie=None, subtitulo=None, ordem=None,
                 rotulos=True, unidades=None, cores=None, legenda=None, empilhar_series=False, margem=40,
-                tracejadas=(), eixo_max=None, quadros=None):
+                tracejadas=(), eixo_max=None, quadros=None, do_zero=False):
         """quadros: (tabela, coluna) que divide o gráfico em pequenos quadros, um por valor. categoria: (tabela, coluna); medidas: lista de nomes; serie: (tabela, coluna) opcional;
         tracejadas: medidas de linha em traço fino (média de 12 meses sobre a série mensal)."""
         rotulos_medidas = {}
@@ -418,6 +419,8 @@ class Pagina:
         objetos["valueAxis"] = [{"properties": {"labelDisplayUnits": lit(unidades or 1), "fontSize": lit(8)}}]
         if eixo_max is not None:   # percentual perto do topo: sem teto fixo, o rótulo da barra alta some
             objetos["valueAxis"][0]["properties"].update({"start": lit(0), "end": lit(eixo_max)})
+        elif do_zero:   # linhas comparadas em gráficos alinhados: eixo cortado exageraria a variação
+            objetos["valueAxis"][0]["properties"]["start"] = lit(0)
         if not serie:
             if self.familia == "fim":
                 paleta = cores or ([VERDE] if len(medidas) == 1 else [VERDE, NAVY, AGUA, TERRA])
@@ -550,6 +553,16 @@ class Pagina:
     def aviso_vazio(self, x, y, w, h, nome_medida):
         """Mensagem dentro de um visual que pode vir vazio (ex.: tabela sem alterações)."""
         return self.texto_dinamico(x, y, w, h, nome_medida, tamanho=9, cor_texto=CINZA_ESCURO)
+
+
+def so_com(visual: dict, tabela: str, campo: str, valores: tuple[str, ...]) -> dict:
+    """Filtro fixo do visual, que o leitor não vê nem muda: só as linhas com um dos valores."""
+    visual["filterConfig"] = {"filters": [{
+        "name": tag("filtro", visual["name"], campo)[:20], "field": coluna(tabela, campo)["field"], "type": "Categorical",
+        "filter": {"Version": 2, "From": [{"Name": "t", "Entity": tabela, "Type": 0}], "Where": [{"Condition": {"In": {
+            "Expressions": [{"Column": {"Expression": {"SourceRef": {"Source": "t"}}, "Property": campo}}],
+            "Values": [[{"Literal": {"Value": f"'{v}'"}}] for v in valores]}}}]}}]}
+    return visual
 
 
 def altura_barras(n: int, por_item: int = 22) -> int:

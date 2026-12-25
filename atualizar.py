@@ -179,7 +179,7 @@ def main() -> int:
         "carga_inicial": args.carga_inicial,
         "fontes_executadas": ordem,
         "status": {f: status[f]["situacao"] for f in ordem},
-        "aviso": "Painel experimental da Assessoria da Presidência do Ibama, a partir de dados públicos; "
+        "aviso": "Painel gerencial da Assessoria da Presidência do Ibama, a partir de dados públicos; "
                  "não substitui as fontes oficiais.",
     }, ensure_ascii=False, indent=2), encoding="utf-8")
 

@@ -7,11 +7,11 @@ em largura inteira, tabela com quebra de linha, contagem sem "Mil".
 
 from __future__ import annotations
 
-from indicadores.catalogo import INDICADORES, LACUNAS
+from indicadores.catalogo import FIM, GESTAO, GRUPOS, INDICADORES
 
 from .base import AGUA, CINZA_ESCURO, NAVY, NAVY_CLARO, TERRA, VERDE, coluna, medida
-from .modelo import CALENDARIO as CAL, INICIO_INTEGRADO
-from .visuais import ORDEM_PAGINAS, VAO, X0, X1, Pagina, altura_barras, colunas_grade
+from .modelo import CALENDARIO as CAL, DESTAQUES, INICIO_INTEGRADO, NA_LISTA
+from .visuais import ORDEM_PAGINAS, VAO, X0, X1, Pagina, altura_barras, colunas_grade, so_com
 
 MI, BI = 1e6, 1e9
 W = X1 - X0          # largura útil
@@ -101,8 +101,8 @@ def visao() -> Pagina:
              subtitulo="Em dia: coletada hoje ou ontem. A data do dado de origem é a que a própria fonte publica. Não muda "
                        "com os filtros")
     return p.fechar("Dados públicos (Portal da Transparência, Compras.gov.br, PNCP, Siorg, Banco Central, CGU/Fala.BR, "
-                    "PAMGIA/Ibama, INPE). Painel "
-                    "experimental da Assessoria da Presidência do Ibama; não substitui as fontes oficiais. " + LEITURA)
+                    "PAMGIA/Ibama, INPE). Painel gerencial da Assessoria da Presidência do Ibama; não substitui as fontes "
+                    "oficiais. " + LEITURA)
 
 
 def orcamento() -> Pagina:
@@ -115,14 +115,17 @@ def orcamento() -> Pagina:
                    ("Pago no ano", "Pago no ano (texto)", "Pago", "Pago (12 meses)"),
                    ("Empenhado / dotação", "% empenhado (texto)", "% empenhado", None),
                    ("Restos a pagar pagos", "RAP pagos no ano (texto)", "RAP pagos", "RAP pagos (12 meses)")])
-    y = p.linha(H_LINHA)
-    # sem o empenho: ele se concentra no 1º ou 2º mês do exercício e, quando muda de mês de um ano para o outro, a
-    # janela de 12 meses pega dois empenhos grandes ou nenhum (salto falso); o empenho fica no acumulado e no anual
-    p.grafico("lineChart", X0, y, W, H_LINHA, "Quanto se liquida e paga em 12 meses?", (CAL, "mes_ref"),
-              [("Liquidado (12 meses móveis)", "Liquidado"), ("Pago (12 meses móveis)", "Pago")],
-              subtitulo="Cada ponto soma os 12 meses até aquele mês, desde dez/2014. O empenho, concentrado no início "
-                        "do exercício, está nos gráficos por ano e no acumulado", rotulos=False, unidades=MI,
-              cores=[NAVY, AGUA])
+    # sem pessoal: a folha se liquida quase inteira e esconde o resto
+    duas(p, H_LINHA,
+         lambda x, y, w, h: p.grafico(
+             "lineChart", x, y, w, h, "Quanto do empenhado já foi liquidado?", (CAL, "mes_nome"),
+             [("% liquidado até o mês (ano de referência)", "Este ano"), ("% liquidado até o mês (ano anterior)", "Ano anterior"),
+              ("% liquidado até o mês (média de 5 anos)", "Média dos 5 anteriores")],
+             subtitulo="Liquidado sobre empenhado, de janeiro a cada mês. Sem pessoal, salvo se filtrado", rotulos=False,
+             cores=[NAVY, AGUA, CINZA_ESCURO], tracejadas=["% liquidado até o mês (média de 5 anos)"], eixo_max=1),
+         lambda x, y, w, h: p.grafico(
+             "clusteredColumnChart", x, y, w, h, "E em cada ano?", (CAL, "ano"), [("% liquidado no próprio ano", "Liquidado")],
+             subtitulo="Todos os anos até o último mês encerrado. Sem pessoal, salvo se filtrado", eixo_max=1))
     duas(p, H_MEIA,
          lambda x, y, w, h: p.grafico(
              "clusteredColumnChart", x, y, w, h, "Quanto se executou em cada ano?", (CAL, "ano"),
@@ -813,13 +816,13 @@ def multas() -> Pagina:
                     "FNMA; a parte do fundo inclui a das multas do ICMBio, que o Portal não separa. A razão compara valores: não é o percentual de multas pagas, porque não há dado público que "
                     "ligue cada pagamento ao seu auto. Multa lavrada pode ser cancelada, reduzida, convertida em serviço ambiental ou "
                     "estar em recurso. Somados Ibama e FNMA, o Portal chega perto do Relatório de Gestão em 2023 (R$ 212 milhões contra "
-                    "R$ 216 milhões), mas fica abaixo em 2024 (R$ 778 milhões contra R$ 860 milhões); a causa dessa diferença está a "
-                    "confirmar. A rubrica "
-                    "\"multas previstas em legislação específica\" em dívida ativa entra como multa do Ibama, também a confirmar. Os "
+                    "R$ 216 milhões), mas fica abaixo em 2024 (R$ 778 milhões contra R$ 860 milhões); a "
+                    "fonte pública não explica a diferença. A rubrica "
+                    "\"multas previstas em legislação específica\" em dívida ativa entra como multa do Ibama, porque é na receita dele que está lançada. Os "
                     "relatórios não formam série: de cada um entra só o número do seu próprio exercício, e o sistema de extração mudou "
                     "(os de 2018 e 2019 contam o que estava pago na data da extração, no início do ano seguinte ou no fim do ano). O "
                     "número de autos difere um pouco do da base pública e o valor lavrado, mais: autos cancelados depois da extração saem da base "
-                    "(2018 e 2019) e, em 2020, o relatório informa R$ 1,39 bilhão contra R$ 2,19 bilhões na base, diferença a confirmar; em 2025, a base já tem 6% mais autos do que o relatório, publicado em abril de 2026. A arrecadação é toda lançada na Matriz, por isso a página não tem filtro de UF nem de área.")
+                    "(2018 e 2019) e, em 2020, o relatório informa R$ 1,39 bilhão contra R$ 2,19 bilhões na base, diferença que a fonte pública não explica; em 2025, a base já tem 6% mais autos do que o relatório, publicado em abril de 2026. A arrecadação é toda lançada na Matriz, por isso a página não tem filtro de UF nem de área.")
 
 
 def desmatamento() -> Pagina:
@@ -867,6 +870,20 @@ def desmatamento() -> Pagina:
                                                                        "Média de 12 meses")],
               subtitulo="Autos de Flora por mês, em todo o país; a linha tracejada é a média dos 12 meses até cada mês",
               rotulos=False, cores=[NAVY, CINZA_ESCURO], tracejadas=["Autos de Flora (média 12 meses)"])
+    p.secao("Gasto em fiscalização e alertas", "Desde 2023, o gasto está no patamar mais alto da série e os alertas do país caem. "
+                                               "Isso não prova que um causa o outro: clima, preços e outras políticas também "
+                                               "pesam")
+    y = p.linha(H_BAIXA)
+    p.grafico("lineChart", X0, y, W, H_BAIXA, "Quanto se gasta em fiscalização?", (CAL, "mes_ref"),
+              [("Gasto em fiscalização (12 meses móveis)", "Gasto em 12 meses")],
+              subtitulo="R$ milhões pagos nos 12 meses até cada mês, a preços de hoje, nas ações 214N, 21EK e 168N. É do Ibama "
+                        "inteiro: não muda com UF ou bioma", rotulos=False, unidades=MI, cores=[NAVY], legenda=False, do_zero=True)
+    y = p.linha(H_BAIXA)
+    p.grafico("lineChart", X0, y, W, H_BAIXA, "E quanto o DETER alerta?", (CAL, "mes_ref"),
+              [("Área desmatada DETER (12 meses móveis)", "Alertas em 12 meses")],
+              subtitulo="Km² em alertas de desmatamento nos 12 meses até cada mês, na Amazônia Legal e no Cerrado, desde que o "
+                        "DETER cobre os dois", rotulos=False, cores=[VERDE], legenda=False, do_zero=True)
+    p.secao("Por UF", "Tudo no último ano PRODES (agosto a julho)")
     mapas = (("Onde se desmata?", "Desmatamento PRODES por UF", "Km² do PRODES", VERDE),
              ("Onde se autua?", "Autos de Flora no último ano PRODES", "Autos de Flora", NAVY),
              ("Onde se embarga?", "Embargos no último ano PRODES", "Termos de embargo", NAVY),
@@ -964,8 +981,9 @@ def desmatamento() -> Pagina:
     y = p.linha(H_BAIXA)
     p.grafico("clusteredColumnChart", X0, y, W, H_BAIXA, "Em que UF se embarga?", ("UF", "uf"), ["Embargos por UF"],
               subtitulo="Embargos do ano por UF", ordem="valor")
-    return p.fechar("Fontes: INPE, TerraBrasilis (PRODES e DETER), e PAMGIA (Ibama), camadas públicas de autos de infração "
-                    "e de embargos, agregadas no servidor, sem dado do autuado. O PRODES mapeia o desmatamento anual (ano "
+    return p.fechar("Fontes: INPE, TerraBrasilis (PRODES e DETER); PAMGIA (Ibama), camadas públicas de autos de infração "
+                    "e de embargos, agregadas no servidor, sem dado do autuado; Portal da Transparência (gasto em fiscalização: pago e "
+                    "restos a pagar pagos, corrigidos pelo IPCA). O PRODES mapeia o desmatamento anual (ano "
                     "de agosto a julho); a página soma os polígonos mapeados, que diferem da taxa oficial estimada pelo "
                     "INPE. O DETER é alerta para a fiscalização, não medição de área: cobre a Amazônia Legal e o Cerrado "
                     "e conta como desmatamento o corte raso e a mineração. PRODES e DETER incluem desmatamento "
@@ -977,50 +995,85 @@ def desmatamento() -> Pagina:
                     "INPE e o bioma Amazônia dos autos e embargos, que não coincidem por inteiro. " + LEITURA)
 
 
-COMO_LER = [
-    ("Como ler", {"tamanho": 11, "cor": NAVY, "negrito": True}),
-    ("Cada número é comparado com a própria história: a média dos até 5 anos anteriores, no mesmo período do ano. Não há meta, "
-     "nota nem ranking. A situação ambiental depende de muitos atores: os indicadores de efetividade mostram onde o Ibama "
-     "contribui, não o que ele causa sozinho. Azul: melhor que a média; marrom: pior; cinza: o sentido não é único, ou não há com "
-     "que comparar.", {"tamanho": 9.5, "cor": CINZA_ESCURO}),
-]
-N_INDICADORES = len(INDICADORES)   # só para reservar altura: a tabela e os quadros leem o catálogo publicado
+def como_ler(cores: str, extra: str = "") -> list:
+    return [("Como ler", {"tamanho": 11, "cor": NAVY, "negrito": True}),
+            ("Cada número é comparado com a própria história: a média dos até 5 anos anteriores, no mesmo período do ano. Não há "
+             f"meta, nota nem ranking. {extra}Azul: melhor que a média; marrom: pior; cinza: {cores}, ou não há com que comparar.",
+             {"tamanho": 9.5, "cor": CINZA_ESCURO})]
+
+
+def do_grupo(*grupos) -> int:
+    return sum(i.grupo in grupos for i in INDICADORES)   # só para reservar altura: os visuais leem o catálogo publicado
+
+
+def cartoes(p: Pagina, area: str) -> None:
+    """Os destaques da área, três por linha, com o nome que está no catálogo."""
+    nomes = {i.id: i.nome for i in INDICADORES if i.area == area}
+    specs = [(nomes[i], f"Ind {rot} (texto)", f"Ind {rot}", None) for i, rot in DESTAQUES.items() if i in nomes]
+    for k in range(0, len(specs), 3):
+        p.indicadores(specs[k:k + 3])
+
+
+def quadro_indicadores(p: Pagina, area: str, subtitulo: str) -> None:
+    h = 112 + 20 * (do_grupo(*GRUPOS[area]) + 1)   # folga de uma linha para o próximo indicador
+    y = p.linha(h)
+    so_com(p.tabela(X0, y, W, h,
+                    [coluna("Indicadores", "grupo", "Assunto" if area == GESTAO else "Dimensão"),
+                     coluna("Indicadores", "nome", "Indicador"),
+                     medida("Ind período", "Período"), medida("Ind valor (texto)", "Valor"),
+                     medida("Ind média (texto)", "Média dos anos anteriores"), medida("Ind variação", "Variação"),
+                     medida("Ind posição", "Frente aos anos anteriores")],
+                    "Como está cada indicador?", ordenar=(coluna("Indicadores", "nome"), "Ascending"), totais=False,
+                    subtitulo=subtitulo, larguras=[98, 298, 130, 100, 108, 84, 178], cores={"Ind variação": "Ind cor"}),
+           "Indicadores", "area", (area,))
+
+
+def evolucao(p: Pagina, texto: str, *grupos) -> None:
+    """Pequenos quadros, um por indicador. O Power BI aceita até 6 linhas: a gestão vai em um bloco por assunto."""
+    linhas_q = -(-do_grupo(*grupos) // 3)
+    h = 110 + 130 * linhas_q
+    y = p.linha(h)
+    so_com(p.grafico("lineChart", X0, y, W, h, texto, ("Valores", "ano"),
+                     [("Ind índice", "Indicador"), ("Ind índice da média", "Média dos anos anteriores = 100")],
+                     subtitulo="Os anos comparados e o mais recente, com a média anterior = 100: 120 é 20% acima dela. A série "
+                               "longa está na Ficha", rotulos=False,
+                     tracejadas=["Ind índice da média"], quadros=("Indicadores", "nome", 3, linhas_q)),
+           "Indicadores", "grupo", grupos)
+
+
+NOTA_PERIODO = ("O período vai de janeiro até o último mês encerrado, e os anos anteriores são cortados no mesmo mês, por isso os "
+                "valores podem diferir dos totais anuais das outras páginas. ")
 
 
 def desempenho() -> Pagina:
-    p = Pagina("desempenho", "Desempenho institucional", "Subtítulo desempenho")
-    p.caixa_texto(X0, p.linha(92), W, 92, COMO_LER, fundo=True)
-    p.secao("Efetividade: a situação ambiental melhorou?", "Os três retratos do país para os quais a ação do Ibama contribui")
-    p.indicadores([("Desmatamento mapeado (PRODES)", "Ind Desmatamento (texto)", "Ind Desmatamento", None),
-                   ("Alertas de desmatamento (DETER)", "Ind Alertas DETER (texto)", "Ind Alertas DETER", None),
-                   ("Focos de calor", "Ind Focos (texto)", "Ind Focos", None)])
-    h = 112 + 23 * (N_INDICADORES + 1)   # folga de uma linha para o próximo indicador
-    y = p.linha(h)
-    p.tabela(X0, y, W, h,
-             [coluna("Indicadores", "dimensao", "Dimensão"), coluna("Indicadores", "nome_na_lista", "Indicador"),
-              medida("Ind período", "Período"), medida("Ind valor (texto)", "Valor"),
-              medida("Ind média (texto)", "Média dos anos anteriores"), medida("Ind variação", "Variação"),
-              medida("Ind posição", "Frente aos anos anteriores")],
-             "Como está cada indicador?", ordenar=(coluna("Indicadores", "nome_na_lista"), "Ascending"), totais=False,
-             subtitulo="Efetividade, eficácia, eficiência, economicidade, excelência e execução. A conta, a fonte e os limites de "
-                       "cada um estão na Ficha do indicador",
-             larguras=[98, 298, 130, 100, 108, 84, 178], cores={"Ind variação": "Ind cor"})
-    linhas_q = -(-N_INDICADORES // 3)
-    h = 110 + 130 * linhas_q
-    y = p.linha(h)
-    p.grafico("lineChart", X0, y, W, h, "Como cada um evoluiu?", ("Valores", "ano"),
-              [("Ind índice", "Indicador"), ("Ind índice da média", "Média dos anos anteriores = 100")],
-              subtitulo="Os anos comparados e o mais recente, com a média anterior = 100: 120 é 20% acima dela. A série longa está na Ficha", rotulos=False,
-              tracejadas=["Ind índice da média"], quadros=("Indicadores", "nome", 3, linhas_q))
-    return p.fechar("Indicador experimental: série curta ou conta ainda em discussão; não use para decidir sozinho. O período vai de "
-                    "janeiro até o último mês encerrado, e os anos anteriores são cortados no mesmo mês, por isso os valores podem "
-                    "diferir dos totais anuais das outras páginas.")
+    p = Pagina("desempenho", "Desempenho na atividade-fim", "Subtítulo desempenho")
+    p.caixa_texto(X0, p.linha(92), W, 92, como_ler(
+        "o sentido não é único", "A situação ambiental depende de muitos atores: os indicadores de efetividade mostram onde o "
+                                 "Ibama contribui, não o que ele causa sozinho. "), fundo=True)
+    p.secao("A situação ambiental melhorou?", "Os três retratos do país para os quais a ação do Ibama contribui")
+    cartoes(p, FIM)
+    quadro_indicadores(p, FIM, "Efetividade (a situação), eficácia (a resposta do Ibama) e eficiência (o custo dela). A conta, a "
+                               "fonte e os limites de cada um estão na Ficha do indicador")
+    evolucao(p, "Como cada um evoluiu?", *GRUPOS[FIM])
+    return p.fechar(NOTA_PERIODO)
+
+
+def desempenho_gestao() -> Pagina:
+    p = Pagina("desempenho_gestao", "Desempenho da gestão", "Subtítulo desempenho gestão")
+    p.caixa_texto(X0, p.linha(76), W, 76, como_ler("subir ou cair não é, por si, bom ou ruim"), fundo=True)
+    cartoes(p, GESTAO)
+    quadro_indicadores(p, GESTAO, "Do orçamento à transparência. A conta, a fonte e os limites de cada um estão na Ficha do "
+                                  "indicador")
+    evolucao(p, "Orçamento: como cada um evoluiu?", "Orçamento")
+    evolucao(p, "Arrecadação e pessoas: como cada um evoluiu?", "Arrecadação", "Pessoas")
+    evolucao(p, "Compras, viagens e transparência: como cada um evoluiu?", "Compras", "Viagens", "Transparência")
+    return p.fechar(NOTA_PERIODO + "Os indicadores de servidores comparam o mês de junho de cada ano.")
 
 
 def ficha() -> Pagina:
     p = Pagina("ficha", "Ficha do indicador", "Subtítulo ficha")
     y = p.linha(64)
-    p.filtro(X0, y, 500, 60, "Indicadores", "nome_na_lista", "Indicador", fundo=True, unico=INDICADORES[0].nome)
+    p.filtro(X0, y, 500, 60, "Indicadores", "nome_na_lista", "Indicador", fundo=True, unico=f"{INDICADORES[0].grupo}{NA_LISTA}{INDICADORES[0].nome}")
     p.filtros_pagina.append(("Indicador", "Indicadores", "nome_na_lista"))
     y = p.linha(160)
     p.cartao(X0, y, W, 160)
@@ -1050,24 +1103,8 @@ def ficha() -> Pagina:
     return p.fechar()
 
 
-def lacunas() -> Pagina:
-    p = Pagina("lacunas", "O que ainda não se mede", "Subtítulo lacunas")
-    p.caixa_texto(X0, p.linha(76), W, 76, [
-        ("Por que esta página existe", {"tamanho": 11, "cor": NAVY, "negrito": True}),
-        ("O painel só mede o que tem fonte pública viva. Boa parte do trabalho do Ibama fica de fora, e a ausência aqui não quer "
-         "dizer que ele não é feito. Quando uma fonte entra, o indicador aparece na página de desempenho.",
-         {"tamanho": 9.5, "cor": CINZA_ESCURO})], fundo=True)
-    h = 80 + 36 * (len(LACUNAS) + 1)
-    y = p.linha(h)
-    p.tabela(X0, y, W, h, [coluna("Lacunas", "tema", "Tema"), coluna("Lacunas", "assunto", "O que falta medir"),
-                           coluna("Lacunas", "situacao", "Situação"), coluna("Lacunas", "motivo", "Por quê")],
-             "O que falta?", ordenar=(coluna("Lacunas", "tema"), "Ascending"), totais=False,
-             larguras=[180, 240, 180, 400])
-    return p.fechar()
-
-
 SOBRE = [
-    ("O que é", "Painel experimental da Assessoria da Presidência do Ibama, feito só com dados públicos. Não substitui "
+    ("O que é", "Painel gerencial da Assessoria da Presidência do Ibama, feito só com dados públicos. Não substitui "
                 "as fontes oficiais."),
     ("Atualização", "Todo dia de manhã, por programas automáticos, sem interpretação humana ou de inteligência "
                     "artificial; se uma fonte falha, há novas tentativas ao longo do dia e o painel mantém o último dado "
@@ -1077,7 +1114,7 @@ SOBRE = [
                 "têm o mesmo filtro. Quando um número não muda com algum deles, o próprio cartão ou gráfico avisa. Sem filtro de período, cada "
                 "indicador usa o dado mais recente; \"no ano\" soma de janeiro até o último mês disponível. O mês em "
                 "curso é parcial: a variação compara só os meses já encerrados com os mesmos meses do ano anterior."),
-    ("Séries no tempo", "Onde há lançamentos pontuais (liquidação e pagamento, valor de licitações), a linha mostra a "
+    ("Séries no tempo", "Onde há lançamentos pontuais (valor de licitações, gasto em fiscalização), a linha mostra a "
                         "soma dos 12 meses até cada mês. Onde só há sazonalidade (viagens, pedidos de LAI, Sinaflor, "
                         "brigada, focos de calor, alertas DETER), a linha tracejada é a média dos 12 meses até cada "
                         "mês. As duas começam quando a fonte já tem 12 meses de dado. A arrecadação aparece por ano."),
@@ -1089,8 +1126,9 @@ SOBRE = [
               "da página. Nas páginas de gestão, os mapas mostram só as Superintendências."),
     ("Famílias de páginas", "Gestão (faixa azul-escura), Atividade-fim (verde) e Indicadores (azul-clara), como na navegação."),
     ("Indicadores", "Calculados com as mesmas fontes das outras páginas e comparados com a média dos até 5 anos anteriores, no "
-                    "mesmo período do ano. Sem meta, nota ou ranking. As seis dimensões são as do Guia Referencial para Medição "
-                    "de Desempenho da administração pública (2009). A ficha de cada um traz a conta, a fonte e os limites."),
+                    "mesmo período do ano. Sem meta, nota ou ranking. Uma página para a atividade-fim, por "
+                    "dimensão (as do Guia Referencial para Medição de Desempenho da administração pública, 2009), e outra para a "
+                    "gestão, por assunto. A ficha de cada um traz a conta, a fonte e os limites."),
     ("Área", "É aproximada. Compras, contratos, execução e viagens só distinguem Sede e Superintendências (as diretorias "
              "não têm unidade gestora própria). Em pessoas, a área sai do nome da unidade no SIAPE (cerca de 3% "
              "\"Não identificada\"); brigadas contam na Dipro, por causa do Prevfogo."),
@@ -1147,6 +1185,6 @@ def sobre() -> Pagina:
 
 def paginas() -> list[Pagina]:
     todas = {p.nome: p for p in (visao(), orcamento(), arrecadacao(), pessoas(), contratos(), licitacoes(), pca(),
-                                 viagens(), estrutura(), lai(), sinaflor(), focos(), desmatamento(), multas(), desempenho(), ficha(),
-                                 lacunas(), sobre())}
+                                 viagens(), estrutura(), lai(), sinaflor(), focos(), desmatamento(), multas(), desempenho(),
+                                 desempenho_gestao(), ficha(), sobre())}
     return [todas[n] for n in ORDEM_PAGINAS]   # a ordem do relatório é a da navegação

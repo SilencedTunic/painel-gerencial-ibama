@@ -3,14 +3,14 @@
   "name": "desmatamento_v112",
   "position": {
     "x": 236,
-    "y": 5262,
+    "y": 5234,
     "z": 112000,
-    "height": 260,
-    "width": 1028,
+    "height": 424,
+    "width": 508,
     "tabOrder": 112000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "clusteredBarChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "UF"
+                      "Entity": "Autos"
                     }
                   },
-                  "Property": "uf"
+                  "Property": "tipo_infracao"
                 }
               },
-              "queryRef": "UF.uf",
-              "nativeQueryRef": "uf",
+              "queryRef": "Autos.tipo_infracao",
+              "nativeQueryRef": "tipo_infracao",
               "active": true
             }
           ]
@@ -42,11 +42,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Autos de Flora por UF"
+                  "Property": "Autos no ano"
                 }
               },
-              "queryRef": "Medidas.Autos de Flora por UF",
-              "nativeQueryRef": "Autos de Flora por UF"
+              "queryRef": "Medidas.Autos no ano",
+              "nativeQueryRef": "Autos no ano"
             }
           ]
         }
@@ -61,7 +61,7 @@
                     "Entity": "Medidas"
                   }
                 },
-                "Property": "Autos de Flora por UF"
+                "Property": "Autos no ano"
               }
             },
             "direction": "Descending"
@@ -211,7 +211,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Autos de Flora por UF"
+            "metadata": "Medidas.Autos no ano"
           }
         }
       ],
@@ -222,6 +222,13 @@
               "expr": {
                 "Literal": {
                   "Value": "9D"
+                }
+              }
+            },
+            "maxMarginFactor": {
+              "expr": {
+                "Literal": {
+                  "Value": "50D"
                 }
               }
             }
@@ -243,7 +250,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Em que UF se autua em Flora?'"
+                  "Value": "'De que tipo, neste ano?'"
                 }
               }
             },
@@ -288,7 +295,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Autos de Flora do ano por UF'"
+                  "Value": "'Autos do ano por tipo de infração'"
                 }
               }
             },

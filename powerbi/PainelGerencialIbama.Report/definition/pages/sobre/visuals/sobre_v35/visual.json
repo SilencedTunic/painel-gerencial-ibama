@@ -32,7 +32,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Painel experimental da Assessoria da Presidência do Ibama, feito só com dados públicos. Não substitui as fontes oficiais.",
+                    "value": "Painel gerencial da Assessoria da Presidência do Ibama, feito só com dados públicos. Não substitui as fontes oficiais.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9.5pt",
@@ -143,7 +143,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Onde há lançamentos pontuais (liquidação e pagamento, valor de licitações), a linha mostra a soma dos 12 meses até cada mês. Onde só há sazonalidade (viagens, pedidos de LAI, Sinaflor, brigada, focos de calor, alertas DETER), a linha tracejada é a média dos 12 meses até cada mês. As duas começam quando a fonte já tem 12 meses de dado. A arrecadação aparece por ano.",
+                    "value": "Onde há lançamentos pontuais (valor de licitações, gasto em fiscalização), a linha mostra a soma dos 12 meses até cada mês. Onde só há sazonalidade (viagens, pedidos de LAI, Sinaflor, brigada, focos de calor, alertas DETER), a linha tracejada é a média dos 12 meses até cada mês. As duas começam quando a fonte já tem 12 meses de dado. A arrecadação aparece por ano.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9.5pt",
@@ -291,7 +291,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Calculados com as mesmas fontes das outras páginas e comparados com a média dos até 5 anos anteriores, no mesmo período do ano. Sem meta, nota ou ranking. As seis dimensões são as do Guia Referencial para Medição de Desempenho da administração pública (2009). A ficha de cada um traz a conta, a fonte e os limites.",
+                    "value": "Calculados com as mesmas fontes das outras páginas e comparados com a média dos até 5 anos anteriores, no mesmo período do ano. Sem meta, nota ou ranking. Uma página para a atividade-fim, por dimensão (as do Guia Referencial para Medição de Desempenho da administração pública, 2009), e outra para a gestão, por assunto. A ficha de cada um traz a conta, a fonte e os limites.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9.5pt",
