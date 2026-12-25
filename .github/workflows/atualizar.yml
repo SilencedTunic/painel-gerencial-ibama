@@ -1,14 +1,22 @@
 name: Atualizar dados
 
-# Coleta diária em três tentativas (05:17, 06:43 e 12:41 de Brasília), porque o GitHub atrasa ou descarta
-# agendamentos: cada uma roda só as fontes ainda sem coleta boa no dia (--pendentes). O e-mail de falha sai só na
-# última; as anteriores deixam o erro no resumo. Publica as tabelas no branch órfão `dados`
-# (sem histórico: cada execução substitui a anterior), que é o que o Power BI lê.
+# Coleta diária em oito tentativas, das 04:23 às 17:49 de Brasília, porque o GitHub atrasa ou descarta agendamentos
+# (em 25/12/2026, dois de três não dispararam): cada uma roda só as fontes ainda sem coleta boa no dia (--pendentes),
+# e a que não tem o que fazer termina em segundos. Um agendamento do hub, na Vercel, dispara a mesma coisa por fora.
+# O e-mail de falha sai só a partir das 15h de Brasília; antes, o erro fica no resumo e a tentativa seguinte resolve.
+# Publica as tabelas no branch órfão `dados` (sem histórico: cada execução substitui a anterior), que é o que o
+# Power BI lê, e só se elas cumprirem o contrato com o relatório (contrato.py).
 on:
   schedule:
-    - cron: "17 8 * * *"   # minuto quebrado: na hora cheia o GitHub descarta agendamentos sob carga
+    # minutos quebrados: na hora cheia o GitHub descarta agendamentos sob carga
+    - cron: "23 7 * * *"
+    - cron: "17 8 * * *"
     - cron: "43 9 * * *"
-    - cron: "41 15 * * *"  # última tentativa: se mudar, mudar também no passo "Falhar"
+    - cron: "11 11 * * *"
+    - cron: "38 13 * * *"
+    - cron: "41 15 * * *"
+    - cron: "26 18 * * *"
+    - cron: "49 20 * * *"
   workflow_dispatch:
     inputs:
       carga_inicial:
@@ -26,6 +34,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # só para manter este agendamento ativo (último passo)
 
 concurrency:
   group: atualizar-dados
@@ -48,16 +57,29 @@ jobs:
       - name: Instalar dependências
         run: pip install -r requirements.txt
 
+      # se esta base falhar, nada é coletado nem publicado: sem ela, os históricos que só existem no branch
+      # `dados` (retratos de orçamento, contratos e Siorg) seriam apagados pela publicação
       - name: Baixar a versão publicada (base da validação e dos anos mantidos)
+        id: base
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if git ls-remote --exit-code --heads origin dados > /dev/null; then
-            git clone --depth 1 --branch dados \
+          for espera in 0 20 60; do
+            sleep $espera
+            codigo=0
+            git ls-remote --exit-code --heads origin dados > /dev/null || codigo=$?
+            if [ $codigo -eq 0 ] || [ $codigo -eq 2 ]; then break; fi
+          done
+          if [ $codigo -eq 0 ]; then
+            git clone -q --depth 1 --branch dados \
               "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" dados
             rm -rf dados/.git
-          else
+            cp -r dados dados_anterior
+          elif [ $codigo -eq 2 ]; then   # 2 = o branch não existe (primeira execução); outro código = falha de rede
             mkdir -p dados
+          else
+            echo "Não consegui ler o branch dados (código $codigo); nada será coletado nem publicado."
+            exit 1
           fi
 
       - name: Coletar
@@ -70,7 +92,11 @@ jobs:
           if [ "${{ inputs.carga_inicial }}" = "true" ]; then ARGS="$ARGS --carga-inicial"; fi
           if [ -n "${{ inputs.fontes }}" ]; then ARGS="$ARGS --fontes ${{ inputs.fontes }}"; fi
           if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.pendentes }}" = "true" ]; then ARGS="$ARGS --pendentes"; fi
-          python atualizar.py --dir-dados dados $ARGS
+          codigo=0
+          python atualizar.py --dir-dados dados $ARGS || codigo=$?
+          # sem pendência, o _status.csv não muda e não há o que publicar
+          if ! cmp -s dados/_status.csv dados_anterior/_status.csv; then echo "coletou=sim" >> "$GITHUB_OUTPUT"; fi
+          exit $codigo
 
       - name: Resumo
         if: always()
@@ -81,8 +107,23 @@ jobs:
             python -c "import csv;r=list(csv.DictReader(open('dados/_status.csv',encoding='utf-8')));print('| Fonte | Situação | Linhas | Segundos | Mensagem |');print('|---|---|---|---|---|');[print(f\"| {x['fonte']} | {x['situacao']} | {x['linhas']} | {x['segundos']} | {x['mensagem'][:200]} |\") for x in r]"
           } >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Conferir o contrato com o relatório
+        id: contrato
+        if: always() && steps.base.outcome == 'success'
+        run: python contrato.py dados --anterior dados_anterior
+
+      # a versão que sai do ar fica guardada 30 dias: o branch não tem histórico
+      - name: Guardar a versão anterior
+        if: always() && steps.contrato.outcome == 'success' && steps.coleta.outputs.coletou == 'sim'
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: dados-anteriores
+          path: dados_anterior
+          retention-days: 30
+
       - name: Publicar no branch dados
-        if: always()
+        if: always() && steps.contrato.outcome == 'success' && steps.coleta.outputs.coletou == 'sim'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -94,8 +135,22 @@ jobs:
           git commit -q -m "Dados de $(date +%Y-%m-%d) (execução ${{ github.run_id }})"
           git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" HEAD:dados
 
+      # em repositório público, o GitHub desliga agendamentos depois de 60 dias sem atividade
+      - name: Manter o agendamento ativo
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/atualizar.yml/enable"
+
       - name: Falhar se alguma fonte não atualizou (o GitHub avisa por e-mail)
-        if: steps.coleta.outcome == 'failure' && (github.event_name != 'schedule' || github.event.schedule == '41 15 * * *')
+        if: steps.coleta.outcome == 'failure'
+        env:
+          AUTOMATICA: ${{ github.event_name == 'schedule' || inputs.pendentes }}
         run: |
           echo "Uma ou mais fontes ficaram desatualizadas ou deram erro; ver o resumo."
+          if [ "$AUTOMATICA" = "true" ] && [ "$(date +%-H)" -lt 15 ]; then
+            echo "Ainda há tentativas hoje: sem e-mail por enquanto."
+            exit 0
+          fi
           exit 1
