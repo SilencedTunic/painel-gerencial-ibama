@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "lai_v33",
   "position": {
-    "x": 248,
-    "y": 20,
+    "x": 16,
+    "y": 628,
     "z": 33000,
-    "height": 44,
-    "width": 608,
+    "height": 20,
+    "width": 190,
     "tabOrder": 33000
   },
   "visual": {
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Acesso à informação",
+                    "value": "FILTROS",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "18pt",
-                      "color": "#16316F",
+                      "fontSize": "8pt",
+                      "color": "#595959",
                       "fontWeight": "bold"
                     }
                   }

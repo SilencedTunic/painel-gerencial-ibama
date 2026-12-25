@@ -2,38 +2,18 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "focos_v80",
   "position": {
-    "x": 236,
-    "y": 3242,
+    "x": 756,
+    "y": 934,
     "z": 80000,
-    "height": 680,
-    "width": 620,
+    "height": 310,
+    "width": 508,
     "tabOrder": 80000
   },
   "visual": {
-    "visualType": "pivotTable",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
-        "Rows": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Calendário"
-                    }
-                  },
-                  "Property": "ano"
-                }
-              },
-              "queryRef": "Calendário.ano",
-              "nativeQueryRef": "ano",
-              "displayName": "Ano",
-              "active": true
-            }
-          ]
-        },
-        "Columns": {
+        "Category": {
           "projections": [
             {
               "field": {
@@ -52,7 +32,7 @@
             }
           ]
         },
-        "Values": {
+        "Y": {
           "projections": [
             {
               "field": {
@@ -62,11 +42,27 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Focos (mês)"
+                  "Property": "Brigadistas: ano de referência"
                 }
               },
-              "queryRef": "Medidas.Focos (mês)",
-              "nativeQueryRef": "Focos (mês)"
+              "queryRef": "Medidas.Brigadistas: ano de referência",
+              "nativeQueryRef": "Brigadistas: ano de referência",
+              "displayName": "Este ano"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Brigadistas: média dos 5 anos anteriores"
+                }
+              },
+              "queryRef": "Medidas.Brigadistas: média dos 5 anos anteriores",
+              "nativeQueryRef": "Brigadistas: média dos 5 anos anteriores",
+              "displayName": "Média dos 5 anteriores"
             }
           ]
         }
@@ -81,77 +77,97 @@
                     "Entity": "Calendário"
                   }
                 },
-                "Property": "ano"
+                "Property": "mes_nome"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ]
       }
     },
     "objects": {
-      "values": [
+      "labels": [
         {
           "properties": {
-            "backColor": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "color": {
               "solid": {
                 "color": {
                   "expr": {
-                    "FillRule": {
-                      "Input": {
-                        "Measure": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "Medidas"
-                            }
-                          },
-                          "Property": "Focos (mês)"
-                        }
-                      },
-                      "FillRule": {
-                        "linearGradient2": {
-                          "min": {
-                            "color": {
-                              "Literal": {
-                                "Value": "'#FFFFFF'"
-                              }
-                            }
-                          },
-                          "max": {
-                            "color": {
-                              "Literal": {
-                                "Value": "'#7CCB8B'"
-                              }
-                            }
-                          },
-                          "nullColoringStrategy": {
-                            "strategy": {
-                              "Literal": {
-                                "Value": "'noColor'"
-                              }
-                            }
-                          }
-                        }
-                      }
+                    "Literal": {
+                      "Value": "'#595959'"
                     }
                   }
                 }
               }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
                 }
               }
-            ],
-            "metadata": "Medidas.Focos (mês)"
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
           }
-        },
+        }
+      ],
+      "legend": [
         {
           "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
+                }
+              }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
             "fontSize": {
               "expr": {
                 "Literal": {
@@ -162,48 +178,10 @@
           }
         }
       ],
-      "columnHeaders": [
+      "dataPoint": [
         {
           "properties": {
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#16316F'"
-                    }
-                  }
-                }
-              }
-            },
-            "alignment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Right'"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "rowHeaders": [
-        {
-          "properties": {
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
-                }
-              }
-            },
-            "fontColor": {
+            "fill": {
               "solid": {
                 "color": {
                   "expr": {
@@ -214,39 +192,81 @@
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "Medidas.Brigadistas: ano de referência"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#595959'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Brigadistas: média dos 5 anos anteriores"
           }
         }
       ],
-      "subTotals": [
+      "categoryAxis": [
         {
           "properties": {
-            "rowSubtotals": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "showMarker": {
               "expr": {
                 "Literal": {
                   "Value": "false"
                 }
               }
-            },
-            "columnSubtotals": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
             }
           }
-        }
-      ],
-      "grid": [
+        },
         {
           "properties": {
-            "rowPadding": {
+            "strokeWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "3D"
+                  "Value": "2D"
+                }
+              }
+            },
+            "lineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dashed'"
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "Medidas.Brigadistas: média dos 5 anos anteriores"
           }
         }
       ]
@@ -265,7 +285,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Em que meses o fogo se concentra?'"
+                  "Value": "'E a brigada?'"
                 }
               }
             },
@@ -310,7 +330,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Focos por ano e mês; quanto mais escura a célula, mais focos'"
+                  "Value": "'Brigadistas em campo em cada mês, contra a mesma média; não muda com o bioma'"
                 }
               }
             },

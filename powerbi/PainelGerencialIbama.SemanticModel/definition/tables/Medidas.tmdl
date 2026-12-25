@@ -62,17 +62,35 @@ table Medidas
 	measure 'Coleta em' = FORMAT(MAX(Fontes[ultima_coleta_ok]), "dd/mm/yyyy hh:nn")
 		lineageTag: 90c66cc1-7188-55c3-a899-5c07a86b707d
 
-	measure 'Fontes em dia' = FORMAT(COUNTROWS(FILTER(Fontes, (INT(UTCNOW() - TIME(3, 0, 0)) - INT(Fontes[ultima_coleta_ok])) <= 1)) + 0, "0") & " de " & FORMAT(COUNTROWS(Fontes), "0") & " fontes em dia"
+	measure 'Fontes em dia' = FORMAT(COUNTROWS(FILTER(Fontes, (INT(UTCNOW() - TIME(3, 0, 0)) - INT(Fontes[ultima_coleta_ok])) <= 1 && Fontes[fonte] <> "indicadores")) + 0, "0") & " de " & FORMAT(COUNTROWS(FILTER(Fontes, Fontes[fonte] <> "indicadores")), "0") & " fontes em dia"
 		lineageTag: dbb5d067-0a26-55f2-adf7-e109eb4916f5
 
 	measure 'Situação da fonte' = VAR n = MAXX(Fontes, (INT(UTCNOW() - TIME(3, 0, 0)) - INT(Fontes[ultima_coleta_ok]))) RETURN IF(HASONEVALUE(Fontes[fonte]), IF(ISBLANK(MAX(Fontes[ultima_coleta_ok])), "Sem coleta", IF(n <= 1, "Em dia", "Há " & n & " dias")))
 		lineageTag: 935cd8d1-943b-53be-9066-eff58388ce70
 
-	measure 'Atraso visão' = VAR t = FILTER(ALL(Fontes), Fontes[fonte] IN {"cadastro", "contratos", "licitacoes", "pca", "orcamento", "orcamento_mensal", "receitas", "siorg", "viagens", "pessoas", "lai", "sinaflor", "focos", "deter", "prodes", "autos", "embargos"} && (INT(UTCNOW() - TIME(3, 0, 0)) - INT(Fontes[ultima_coleta_ok])) > 2) VAR n = COUNTROWS(t) RETURN IF(n > 0, "Atenção: " & IF(n > 3, n & " fontes", CONCATENATEX(t, Fontes[fonte_nome], ", ")) & " sem coleta nova há " & MAXX(t, (INT(UTCNOW() - TIME(3, 0, 0)) - INT(Fontes[ultima_coleta_ok]))) & " dias")
+	measure 'Atraso visão' = VAR t = FILTER(ALL(Fontes), Fontes[fonte] IN {"cadastro", "contratos", "licitacoes", "pca", "orcamento", "orcamento_mensal", "receitas", "siorg", "viagens", "pessoas", "lai", "sinaflor", "focos", "deter", "prodes", "autos", "embargos", "indicadores"} && (INT(UTCNOW() - TIME(3, 0, 0)) - INT(Fontes[ultima_coleta_ok])) > 2) VAR n = COUNTROWS(t) RETURN IF(n > 0, "Atenção: " & IF(n > 3, n & " fontes", CONCATENATEX(t, Fontes[fonte_nome], ", ")) & " sem coleta nova há " & MAXX(t, (INT(UTCNOW() - TIME(3, 0, 0)) - INT(Fontes[ultima_coleta_ok]))) & " dias")
 		lineageTag: f32b639d-4b2d-50c6-bd0a-09cd4b870cad
 
 	measure 'Cor do subtítulo visão' = IF(ISBLANK([Atraso visão]), "#595959", "#9E441D")
 		lineageTag: 95dc423d-7a13-59bd-831a-48ec97fa0370
+
+	measure 'Atraso desempenho' = VAR t = FILTER(ALL(Fontes), Fontes[fonte] IN {"indicadores"} && (INT(UTCNOW() - TIME(3, 0, 0)) - INT(Fontes[ultima_coleta_ok])) > 2) VAR n = COUNTROWS(t) RETURN IF(n > 0, "Atenção: " & IF(n > 3, n & " fontes", CONCATENATEX(t, Fontes[fonte_nome], ", ")) & " sem coleta nova há " & MAXX(t, (INT(UTCNOW() - TIME(3, 0, 0)) - INT(Fontes[ultima_coleta_ok]))) & " dias")
+		lineageTag: f9719c4f-5405-5770-b2ac-b63fa1e5d813
+
+	measure 'Cor do subtítulo desempenho' = IF(ISBLANK([Atraso desempenho]), "#595959", "#9E441D")
+		lineageTag: eee87c60-a6e9-5642-a550-79fe18e5e682
+
+	measure 'Atraso ficha' = VAR t = FILTER(ALL(Fontes), Fontes[fonte] IN {"indicadores"} && (INT(UTCNOW() - TIME(3, 0, 0)) - INT(Fontes[ultima_coleta_ok])) > 2) VAR n = COUNTROWS(t) RETURN IF(n > 0, "Atenção: " & IF(n > 3, n & " fontes", CONCATENATEX(t, Fontes[fonte_nome], ", ")) & " sem coleta nova há " & MAXX(t, (INT(UTCNOW() - TIME(3, 0, 0)) - INT(Fontes[ultima_coleta_ok]))) & " dias")
+		lineageTag: f370ff09-3936-5fd5-bd86-dc49effdfb51
+
+	measure 'Cor do subtítulo ficha' = IF(ISBLANK([Atraso ficha]), "#595959", "#9E441D")
+		lineageTag: 19f23fe7-ded0-5432-8d92-1d0e31fae171
+
+	measure 'Atraso lacunas' = VAR t = FILTER(ALL(Fontes), Fontes[fonte] IN {""} && (INT(UTCNOW() - TIME(3, 0, 0)) - INT(Fontes[ultima_coleta_ok])) > 2) VAR n = COUNTROWS(t) RETURN IF(n > 0, "Atenção: " & IF(n > 3, n & " fontes", CONCATENATEX(t, Fontes[fonte_nome], ", ")) & " sem coleta nova há " & MAXX(t, (INT(UTCNOW() - TIME(3, 0, 0)) - INT(Fontes[ultima_coleta_ok]))) & " dias")
+		lineageTag: e955eb10-0982-50e1-92a2-17e91fd37efd
+
+	measure 'Cor do subtítulo lacunas' = IF(ISBLANK([Atraso lacunas]), "#595959", "#9E441D")
+		lineageTag: c777c916-386b-5dc0-8489-1a17c4f157de
 
 	measure 'Atraso arrecadação' = VAR t = FILTER(ALL(Fontes), Fontes[fonte] IN {"receitas"} && (INT(UTCNOW() - TIME(3, 0, 0)) - INT(Fontes[ultima_coleta_ok])) > 2) VAR n = COUNTROWS(t) RETURN IF(n > 0, "Atenção: " & IF(n > 3, n & " fontes", CONCATENATEX(t, Fontes[fonte_nome], ", ")) & " sem coleta nova há " & MAXX(t, (INT(UTCNOW() - TIME(3, 0, 0)) - INT(Fontes[ultima_coleta_ok]))) & " dias")
 		lineageTag: e16c638f-04c4-56d3-b533-cb60ae5e898e
@@ -2293,6 +2311,174 @@ table Medidas
 		formatString: #,0
 		lineageTag: f16655af-0924-521e-8443-2532fca09725
 
+	measure 'Ind atual' = VAR o = MIN(Indicadores[ordem]) RETURN CALCULATE(MAX(Indicadores[indicador]), ALL(Indicadores), Indicadores[ordem] = o)
+		lineageTag: de60787e-be95-5668-a63d-7f1afa75a628
+
+	measure 'Ind nome' = VAR i = [Ind atual] RETURN CALCULATE(MAX(Indicadores[nome]), ALL(Indicadores), Indicadores[indicador] = i)
+		lineageTag: d7e1cf51-a54e-5106-985b-4b1313103442
+
+	measure 'Ind pergunta' = VAR i = [Ind atual] RETURN CALCULATE(MAX(Indicadores[pergunta]), ALL(Indicadores), Indicadores[indicador] = i)
+		lineageTag: 7fd61d77-5545-5b95-ae12-e808d61219cc
+
+	measure 'Ind dimensao' = VAR i = [Ind atual] RETURN CALCULATE(MAX(Indicadores[dimensao]), ALL(Indicadores), Indicadores[indicador] = i)
+		lineageTag: cd9c7553-53c9-5d1f-8774-7e85ee6c03fc
+
+	measure 'Ind formula' = VAR i = [Ind atual] RETURN CALCULATE(MAX(Indicadores[formula]), ALL(Indicadores), Indicadores[indicador] = i)
+		lineageTag: 9476667a-7251-504b-88ac-0d0939bea323
+
+	measure 'Ind limites' = VAR i = [Ind atual] RETURN CALCULATE(MAX(Indicadores[limites]), ALL(Indicadores), Indicadores[indicador] = i)
+		lineageTag: f1425a3a-e307-5ab3-bbbb-845ffd1a4d51
+
+	measure 'Ind fonte' = VAR i = [Ind atual] RETURN CALCULATE(MAX(Indicadores[fonte]), ALL(Indicadores), Indicadores[indicador] = i)
+		lineageTag: 960282eb-0c79-564e-826f-0dbb4f98385c
+
+	measure 'Ind sentido' = VAR i = [Ind atual] RETURN CALCULATE(MAX(Indicadores[sentido]), ALL(Indicadores), Indicadores[indicador] = i)
+		lineageTag: cd16db3d-f8f4-5447-bfd9-e1daa66d8cbb
+
+	measure 'Ind sinal' = VAR i = [Ind atual] RETURN CALCULATE(MAX(Indicadores[sinal]), ALL(Indicadores), Indicadores[indicador] = i)
+		lineageTag: bfa100bf-02cc-5e8d-9e99-19c91afb837b
+
+	measure 'Ind prefixo' = VAR i = [Ind atual] RETURN CALCULATE(MAX(Indicadores[prefixo]), ALL(Indicadores), Indicadores[indicador] = i)
+		lineageTag: 26a6a124-387a-559c-bebe-d8284ce655fb
+
+	measure 'Ind sufixo' = VAR i = [Ind atual] RETURN CALCULATE(MAX(Indicadores[sufixo]), ALL(Indicadores), Indicadores[indicador] = i)
+		lineageTag: f6d20390-ebaa-5f10-b3bb-70ed7cc6dfd3
+
+	measure 'Ind casas' = VAR i = [Ind atual] RETURN CALCULATE(MAX(Indicadores[casas]), ALL(Indicadores), Indicadores[indicador] = i)
+		lineageTag: 5a2d7b6f-1c66-5f0a-bbef-95b04b43b5da
+
+	measure 'Ind por_uf' = VAR i = [Ind atual] RETURN CALCULATE(MAX(Indicadores[por_uf]), ALL(Indicadores), Indicadores[indicador] = i)
+		lineageTag: e0a6d3da-aa42-5395-a20d-60ac8e019745
+
+	measure 'Ind maturidade' = VAR i = [Ind atual] RETURN CALCULATE(MAX(Indicadores[maturidade]), ALL(Indicadores), Indicadores[indicador] = i)
+		lineageTag: fd93ebc8-ce74-581b-bb76-c741defe0912
+
+	measure 'Ind ano' = VAR i = [Ind atual] RETURN CALCULATE(MAX(Valores[ano]), ALLSELECTED('Calendário'), ALL(Indicadores), Valores[indicador] = i, Valores[nivel] = "Total", REMOVEFILTERS(UF), REMOVEFILTERS(Valores[ano]))
+		formatString: 0
+		lineageTag: 10daf259-f426-5b43-87af-58b145a5b011
+
+	measure 'Ind valor (série)' = VAR i = [Ind atual] VAR a = MAX(Valores[ano]) RETURN IF(a <= [Ind ano], CALCULATE(DIVIDE(SUM(Valores[numerador]), SUM(Valores[denominador])), ALL(Indicadores), Valores[indicador] = i, Valores[nivel] = "Total", REMOVEFILTERS(UF), REMOVEFILTERS('Calendário'), Valores[ano] = a))
+		lineageTag: 2c7e5663-7cf7-504c-8480-36fd0d59c475
+
+		formatStringDefinition = SWITCH([Ind casas], 0, "#,0", 1, "#,0.0", "#,0.00")
+
+	measure 'Ind ano inteiro (série)' = VAR i = [Ind atual] VAR a = MAX(Valores[ano]) RETURN IF(a <= [Ind ano], CALCULATE(DIVIDE(SUM(Valores[numerador_ano]), SUM(Valores[denominador_ano])), ALL(Indicadores), Valores[indicador] = i, Valores[nivel] = "Total", REMOVEFILTERS(UF), REMOVEFILTERS('Calendário'), Valores[ano] = a))
+		lineageTag: 917b769e-e5fb-51b7-9b29-ea3be47c5d49
+
+		formatStringDefinition = SWITCH([Ind casas], 0, "#,0", 1, "#,0.0", "#,0.00")
+
+	measure 'Ind valor' = VAR i = [Ind atual] VAR a = [Ind ano] RETURN IF(NOT ISBLANK(a), CALCULATE(DIVIDE(SUM(Valores[numerador]), SUM(Valores[denominador])), ALL(Indicadores), Valores[indicador] = i, Valores[nivel] = "Total", REMOVEFILTERS(UF), REMOVEFILTERS('Calendário'), Valores[ano] = a))
+		formatString: #,0.0
+		lineageTag: a71bf6b0-1750-58a0-90c8-afaca264c041
+
+	measure 'Ind anos comparados' = VAR i = [Ind atual] VAR a = [Ind ano] VAR t = ADDCOLUMNS(CALCULATETABLE(VALUES(Valores[ano]), ALL(Indicadores), Valores[indicador] = i, Valores[nivel] = "Total", REMOVEFILTERS(UF), REMOVEFILTERS('Calendário'), Valores[ano] >= a - 5 && Valores[ano] < a), "@v", VAR y = Valores[ano] RETURN CALCULATE(DIVIDE(SUM(Valores[numerador]), SUM(Valores[denominador])), ALL(Indicadores), Valores[indicador] = i, Valores[nivel] = "Total", REMOVEFILTERS(UF), REMOVEFILTERS('Calendário'), Valores[ano] = y)) VAR n = COUNTROWS(t) RETURN n + 0
+		formatString: 0
+		lineageTag: f7908153-30c5-5950-bfd7-ba3e829d6861
+
+	measure 'Ind média anterior' = VAR i = [Ind atual] VAR a = [Ind ano] VAR t = ADDCOLUMNS(CALCULATETABLE(VALUES(Valores[ano]), ALL(Indicadores), Valores[indicador] = i, Valores[nivel] = "Total", REMOVEFILTERS(UF), REMOVEFILTERS('Calendário'), Valores[ano] >= a - 5 && Valores[ano] < a), "@v", VAR y = Valores[ano] RETURN CALCULATE(DIVIDE(SUM(Valores[numerador]), SUM(Valores[denominador])), ALL(Indicadores), Valores[indicador] = i, Valores[nivel] = "Total", REMOVEFILTERS(UF), REMOVEFILTERS('Calendário'), Valores[ano] = y)) VAR n = COUNTROWS(t) RETURN IF(n >= 3, AVERAGEX(t, [@v]))
+		formatString: #,0.0
+		lineageTag: 158596d9-00c8-5eed-b224-69121a0ed8a0
+
+	measure 'Ind menor anterior' = VAR i = [Ind atual] VAR a = [Ind ano] VAR t = ADDCOLUMNS(CALCULATETABLE(VALUES(Valores[ano]), ALL(Indicadores), Valores[indicador] = i, Valores[nivel] = "Total", REMOVEFILTERS(UF), REMOVEFILTERS('Calendário'), Valores[ano] >= a - 5 && Valores[ano] < a), "@v", VAR y = Valores[ano] RETURN CALCULATE(DIVIDE(SUM(Valores[numerador]), SUM(Valores[denominador])), ALL(Indicadores), Valores[indicador] = i, Valores[nivel] = "Total", REMOVEFILTERS(UF), REMOVEFILTERS('Calendário'), Valores[ano] = y)) VAR n = COUNTROWS(t) RETURN IF(n >= 3, MINX(t, [@v]))
+		formatString: #,0.0
+		lineageTag: a9fe2c60-b635-5463-9d85-a4497311a2d7
+
+	measure 'Ind maior anterior' = VAR i = [Ind atual] VAR a = [Ind ano] VAR t = ADDCOLUMNS(CALCULATETABLE(VALUES(Valores[ano]), ALL(Indicadores), Valores[indicador] = i, Valores[nivel] = "Total", REMOVEFILTERS(UF), REMOVEFILTERS('Calendário'), Valores[ano] >= a - 5 && Valores[ano] < a), "@v", VAR y = Valores[ano] RETURN CALCULATE(DIVIDE(SUM(Valores[numerador]), SUM(Valores[denominador])), ALL(Indicadores), Valores[indicador] = i, Valores[nivel] = "Total", REMOVEFILTERS(UF), REMOVEFILTERS('Calendário'), Valores[ano] = y)) VAR n = COUNTROWS(t) RETURN IF(n >= 3, MAXX(t, [@v]))
+		formatString: #,0.0
+		lineageTag: 773a6d89-61f3-50ea-85ac-a09b6189ce8f
+
+	measure 'Ind média (linha)' = VAR y = MAX(Valores[ano]) VAR a = [Ind ano] RETURN IF(y >= a - 5 && y <= a, [Ind média anterior])
+		formatString: #,0.0
+		lineageTag: 119e21e7-077e-59db-8319-83eb5aff863d
+
+	measure 'Ind índice' = VAR y = MAX(Valores[ano]) VAR a = [Ind ano] VAR b = [Ind média anterior] RETURN IF(y >= a - 5 && y <= a, 100 * DIVIDE([Ind valor (série)], b))
+		formatString: #,0
+		lineageTag: 56d18c26-4a6e-53f2-b039-207de93d327d
+
+	measure 'Ind índice da média' = VAR y = MAX(Valores[ano]) VAR a = [Ind ano] RETURN IF(y >= a - 5 && y <= a && NOT ISBLANK([Ind média anterior]), 100)
+		formatString: #,0
+		lineageTag: dd04b454-ee33-5d03-95ac-203a6f5c9878
+
+	measure 'Ind valor (texto)' = VAR v = [Ind valor] RETURN IF(ISBLANK(v), "sem dado", IF([Ind prefixo] <> "", [Ind prefixo] & " ") & FORMAT(v, SWITCH([Ind casas], 0, "#,0", 1, "#,0.0", "#,0.00"), "pt-BR") & [Ind sufixo])
+		lineageTag: eb7141dc-069f-5459-bd31-c0fce5e039b9
+
+	measure 'Ind média (texto)' = VAR v = [Ind média anterior] RETURN IF(ISBLANK(v), "menos de 3 anos", IF([Ind prefixo] <> "", [Ind prefixo] & " ") & FORMAT(v, SWITCH([Ind casas], 0, "#,0", 1, "#,0.0", "#,0.00"), "pt-BR") & [Ind sufixo])
+		lineageTag: 7db94f9c-a8ba-557a-aa97-246f83ff1782
+
+	measure 'Ind período' = VAR i = [Ind atual] VAR a = [Ind ano] RETURN CALCULATE(MAX(Valores[periodo]), ALL(Indicadores), Valores[indicador] = i, Valores[nivel] = "Total", REMOVEFILTERS(UF), REMOVEFILTERS('Calendário'), Valores[ano] = a)
+		lineageTag: 9069e26b-bc8e-5056-957c-425d4e136669
+
+	measure 'Ind variação' = VAR v = [Ind valor] VAR b = [Ind média anterior] VAR x = IF([Ind sufixo] = "%", v - b, DIVIDE(v - b, b) * 100) RETURN IF(ISBLANK(v) || ISBLANK(b), "sem base", IF(ABS(x) < 0.05, "= ", IF(x > 0, "▲ ", "▼ ")) & FORMAT(ABS(x), "0.0", "pt-BR") & IF([Ind sufixo] = "%", " p.p.", "%"))
+		lineageTag: 6ffa3a7d-ee9e-53b8-b40c-941de7216246
+
+	measure 'Ind posição' = VAR v = [Ind valor] VAR b = [Ind média anterior] VAR n = [Ind anos comparados] RETURN IF(ISBLANK(v) || ISBLANK(b), "Série curta", IF(v > [Ind maior anterior], "Acima de todos os " & n & " anos", IF(v < [Ind menor anterior], "Abaixo de todos os " & n & " anos", "Dentro da faixa dos " & n & " anos")))
+		lineageTag: 87f1a448-121f-5a08-bcb8-b8d1bf5b13ed
+
+	measure 'Ind cor' = VAR v = [Ind valor] VAR b = [Ind média anterior] VAR s = [Ind sinal] RETURN IF(ISBLANK(v) || ISBLANK(b) || s = 0 || v = b, "#595959", IF((v - b) * s > 0, "#16316F", "#9E441D"))
+		lineageTag: 2b13a946-9c49-59b6-a430-f8338e47a162
+
+	measure 'Ficha nome' = [Ind nome] & IF([Ind maturidade] = "Experimental", " (experimental)", "")
+		lineageTag: ecc5ce44-e1a4-57af-9f6b-0e3f51e39112
+
+	measure 'Ficha pergunta' = [Ind dimensao] & " · " & [Ind pergunta]
+		lineageTag: 1f8e1dc5-1a83-573b-b091-d84f90282967
+
+	measure 'Ficha comparação' = IF(ISBLANK([Ind média anterior]), "Ainda sem 3 anos anteriores para comparar", [Ind variação] & " sobre a média dos " & [Ind anos comparados] & " anos anteriores (" & [Ind média (texto)] & ")")
+		lineageTag: 4795f568-f3ce-5ff3-ad6d-493f72756ee7
+
+	measure 'Ficha período' = "Período: " & [Ind período] & ". " & [Ind sentido] & "."
+		lineageTag: 5b211227-d578-5a45-bf41-73a08e1ee1b0
+
+	measure 'Ficha recorte' = "Um valor por ano, sempre no mesmo recorte. O mais recente: " & [Ind período]
+		lineageTag: 6d507eb5-3271-577c-b9d2-f52d2f2bc074
+
+	measure 'Ficha posição' = [Ind posição] & IF(ISBLANK([Ind média anterior]), "", " anteriores")
+		lineageTag: a80877ce-e65e-55b6-bcbe-e03757c4b05f
+
+	measure 'Ficha formula' = "Como se calcula: " & [Ind formula]
+		lineageTag: a31f4075-82d0-56c4-915d-5cbfefafd07c
+
+	measure 'Ficha limites' = "O que ele não diz: " & [Ind limites]
+		lineageTag: 533d5153-244d-5e9e-86aa-4208cbbfe14a
+
+	measure 'Ficha fonte' = "Fonte: " & [Ind fonte]
+		lineageTag: 9a3bf28c-1df9-56cb-9bf0-25083ed4911d
+
+	measure 'Ind por UF' = VAR i = [Ind atual] VAR a = [Ind ano] RETURN IF([Ind por_uf] = "Sim" && HASONEVALUE(UF[uf]), CALCULATE(DIVIDE(SUM(Valores[numerador]), SUM(Valores[denominador])), ALL(Indicadores), Valores[indicador] = i, Valores[nivel] = "UF", REMOVEFILTERS('Calendário'), Valores[ano] = a))
+		lineageTag: 85feb074-47cf-54e2-8031-fe860df82d6c
+
+		formatStringDefinition = SWITCH([Ind casas], 0, "#,0", 1, "#,0.0", "#,0.00")
+
+	measure 'Ficha UF' = IF([Ind por_uf] = "Sim", "Contexto, não ranking · " & [Ind período], "Este indicador não se divide por UF")
+		lineageTag: 02211e09-428c-5b06-8b03-f92c2551475c
+
+	measure 'Ind Desmatamento (texto)' = CALCULATE([Ind valor (texto)], ALL(Indicadores), Indicadores[indicador] = "desmatamento_prodes")
+		lineageTag: af57fb7e-17e4-5aad-ad7b-3888a9499b60
+
+	measure 'Var Ind Desmatamento (texto)' = CALCULATE([Ind variação], ALL(Indicadores), Indicadores[indicador] = "desmatamento_prodes") & " sobre a média anterior · " & CALCULATE([Ind período], ALL(Indicadores), Indicadores[indicador] = "desmatamento_prodes")
+		lineageTag: ff9ac53c-f67f-5110-89e4-dbabda52ef96
+
+	measure 'Var Ind Desmatamento (cor)' = CALCULATE([Ind cor], ALL(Indicadores), Indicadores[indicador] = "desmatamento_prodes")
+		lineageTag: 967d1117-3639-5903-b4bc-ef552b9cddbf
+
+	measure 'Ind Alertas DETER (texto)' = CALCULATE([Ind valor (texto)], ALL(Indicadores), Indicadores[indicador] = "alertas_deter")
+		lineageTag: aac5b539-7160-5d8c-b0fd-76de6a07a9c5
+
+	measure 'Var Ind Alertas DETER (texto)' = CALCULATE([Ind variação], ALL(Indicadores), Indicadores[indicador] = "alertas_deter") & " sobre a média anterior · " & CALCULATE([Ind período], ALL(Indicadores), Indicadores[indicador] = "alertas_deter")
+		lineageTag: 25dbf8f6-066b-57b9-97e6-3be4bdfd8557
+
+	measure 'Var Ind Alertas DETER (cor)' = CALCULATE([Ind cor], ALL(Indicadores), Indicadores[indicador] = "alertas_deter")
+		lineageTag: d916946a-c326-59f5-bfa3-5d6e073517c2
+
+	measure 'Ind Focos (texto)' = CALCULATE([Ind valor (texto)], ALL(Indicadores), Indicadores[indicador] = "focos_calor")
+		lineageTag: 0767db47-ea6f-5a47-9f65-47269e651c12
+
+	measure 'Var Ind Focos (texto)' = CALCULATE([Ind variação], ALL(Indicadores), Indicadores[indicador] = "focos_calor") & " sobre a média anterior · " & CALCULATE([Ind período], ALL(Indicadores), Indicadores[indicador] = "focos_calor")
+		lineageTag: 3df829e9-22db-5ca5-82d4-bf0c2a64a5a9
+
+	measure 'Var Ind Focos (cor)' = CALCULATE([Ind cor], ALL(Indicadores), Indicadores[indicador] = "focos_calor")
+		lineageTag: c6929b5e-34d5-504f-8b20-9e980166251c
+
 	measure 'Subtítulo visão' = IF(ISBLANK([Atraso visão]), "Coleta de " & [Coleta em] & " · " & [Fontes em dia] & IF(LEN([Período]) > 0, " · " & [Período]), [Atraso visão] & " · " & "Coleta de " & [Coleta em])
 		lineageTag: 735fc2d1-00a7-5949-b721-3b1b57a8c011
 
@@ -2334,6 +2520,15 @@ table Medidas
 
 	measure 'Subtítulo desmatamento' = IF(ISBLANK([Atraso desmatamento]), "PRODES até o ano " & YEAR([Ref PRODES]) & " e alertas DETER até " & FORMAT([Ref DETER], "mmm/yyyy", "pt-BR") & IF([Ref DETER] > [Fechado DETER], " (em curso)") & " · " & "autos até " & FORMAT([Ref autos], "mmm/yyyy", "pt-BR") & IF([Ref autos] > [Fechado autos], " (em curso)") & " e embargos até " & FORMAT([Ref embargos], "mmm/yyyy", "pt-BR") & IF([Ref embargos] > [Fechado embargos], " (em curso)") & IF(LEN([Período]) > 0, " · " & [Período]), [Atraso desmatamento] & " · " & "PRODES até o ano " & YEAR([Ref PRODES]) & " e alertas DETER até " & FORMAT([Ref DETER], "mmm/yyyy", "pt-BR") & IF([Ref DETER] > [Fechado DETER], " (em curso)"))
 		lineageTag: 8e3774e3-57f1-5aaf-b6ac-fb36def398ec
+
+	measure 'Subtítulo desempenho' = IF(ISBLANK([Atraso desempenho]), "Cada indicador contra a média dos até 5 anos anteriores, no mesmo período do ano" & IF(LEN([Período]) > 0, " · " & [Período]), [Atraso desempenho] & " · " & "Cada indicador contra a média dos até 5 anos anteriores, no mesmo período do ano")
+		lineageTag: b75c4c64-32eb-5503-9da4-a071ed49c76b
+
+	measure 'Subtítulo ficha' = IF(ISBLANK([Atraso ficha]), "Escolha um indicador para ver a história, a conta e os limites dele" & IF(LEN([Período]) > 0, " · " & [Período]), [Atraso ficha] & " · " & "Escolha um indicador para ver a história, a conta e os limites dele")
+		lineageTag: b09caeda-0f47-5587-b75f-4355064e67b8
+
+	measure 'Subtítulo lacunas' = IF(ISBLANK([Atraso lacunas]), "O que falta para o painel falar do Ibama inteiro", [Atraso lacunas] & " · " & "O que falta para o painel falar do Ibama inteiro")
+		lineageTag: d14a7845-e79b-553c-92f7-75ca9b036933
 
 	measure 'Subtítulo sobre' = IF(ISBLANK([Atraso sobre]), "Como o painel é feito e o que cada número quer dizer" & " · " & "Coleta de " & [Coleta em], [Atraso sobre] & " · " & "Como o painel é feito e o que cada número quer dizer")
 		lineageTag: a8143450-657e-59ad-a0d6-51d8a45f12a9

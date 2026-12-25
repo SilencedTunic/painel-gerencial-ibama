@@ -3,10 +3,10 @@
   "name": "focos_v90",
   "position": {
     "x": 236,
-    "y": 5968,
+    "y": 4256,
     "z": 90000,
-    "height": 446,
-    "width": 1028,
+    "height": 324,
+    "width": 508,
     "tabOrder": 90000
   },
   "visual": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Brigadistas"
+                      "Entity": "Bioma"
                     }
                   },
-                  "Property": "brigada"
+                  "Property": "bioma"
                 }
               },
-              "queryRef": "Brigadistas.brigada",
-              "nativeQueryRef": "brigada",
+              "queryRef": "Bioma.bioma",
+              "nativeQueryRef": "bioma",
               "active": true
             }
           ]
@@ -42,11 +42,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Brigadas (15 maiores)"
+                  "Property": "Focos no ano"
                 }
               },
-              "queryRef": "Medidas.Brigadas (15 maiores)",
-              "nativeQueryRef": "Brigadas (15 maiores)"
+              "queryRef": "Medidas.Focos no ano",
+              "nativeQueryRef": "Focos no ano"
             }
           ]
         }
@@ -61,7 +61,7 @@
                     "Entity": "Medidas"
                   }
                 },
-                "Property": "Brigadas (15 maiores)"
+                "Property": "Focos no ano"
               }
             },
             "direction": "Descending"
@@ -188,7 +188,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#16316F'"
+                      "Value": "'#1DA838'"
                     }
                   }
                 }
@@ -203,7 +203,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#16316F'"
+                      "Value": "'#1DA838'"
                     }
                   }
                 }
@@ -211,7 +211,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Brigadas (15 maiores)"
+            "metadata": "Medidas.Focos no ano"
           }
         }
       ],
@@ -228,7 +228,7 @@
             "maxMarginFactor": {
               "expr": {
                 "Literal": {
-                  "Value": "40D"
+                  "Value": "50D"
                 }
               }
             }
@@ -250,7 +250,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quais são as maiores brigadas?'"
+                  "Value": "'Em que bioma, neste ano?'"
                 }
               }
             },
@@ -295,7 +295,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'As unidades com mais brigadistas em campo no mês de referência; não muda com o bioma'"
+                  "Value": "'Focos do ano por bioma'"
                 }
               }
             },

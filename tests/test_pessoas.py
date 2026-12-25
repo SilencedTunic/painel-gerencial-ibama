@@ -127,3 +127,17 @@ def test_forca_de_trabalho_sem_nivel_da_funcao():
     linhas = pessoas.sem_nivel_da_funcao([base | {"nivel_funcao": "0107", "pessoas": "1"},
                                           base | {"nivel_funcao": "0110", "pessoas": 2}])
     assert linhas == [base | {"nivel_funcao": "", "pessoas": 3}]
+
+
+def test_efetivos_de_junho_usam_a_serie_e_param_na_primeira_recusa(monkeypatch):
+    pedidos = []
+
+    def falso(mes):
+        pedidos.append(mes)
+        return (None, "HTTP 405") if mes == "202206" else (2000 + int(mes[2:4]), "")
+    monkeypatch.setattr(pessoas, "efetivos_do_mes", falso)
+    serie = [{"mes": "202506", "categoria": "Efetivo", "pessoas": "2763"}, {"mes": "202506", "categoria": "Outros", "pessoas": "1"}]
+    linhas, avisos = pessoas.completar_efetivos([{"ano": "2024", "efetivos": "2875"}], serie, "202605")
+    assert pedidos == ["202306", "202206"]          # 06/2026 ainda não existe; depois da recusa, nada mais é pedido
+    assert linhas == [{"ano": 2023, "efetivos": 2023}, {"ano": 2024, "efetivos": 2875}, {"ano": 2025, "efetivos": 2763}]
+    assert len(avisos) == 1 and "06/2022" in avisos[0]

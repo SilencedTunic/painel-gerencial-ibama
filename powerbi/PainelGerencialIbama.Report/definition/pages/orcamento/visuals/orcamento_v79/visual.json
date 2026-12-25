@@ -3,33 +3,37 @@
   "name": "orcamento_v79",
   "position": {
     "x": 236,
-    "y": 2618,
+    "y": 870,
     "z": 79000,
-    "height": 620,
+    "height": 330,
     "width": 1028,
     "tabOrder": 79000
   },
   "visual": {
-    "visualType": "tableEx",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
-        "Values": {
+        "Category": {
           "projections": [
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Execução"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "acao_rotulo"
+                  "Property": "ano"
                 }
               },
-              "queryRef": "Execução.acao_rotulo",
-              "nativeQueryRef": "acao_rotulo",
-              "displayName": "Ação orçamentária"
-            },
+              "queryRef": "Calendário.ano",
+              "nativeQueryRef": "ano",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
             {
               "field": {
                 "Measure": {
@@ -38,42 +42,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Empenhado no ano"
+                  "Property": "Pago (a preços de hoje)"
                 }
               },
-              "queryRef": "Medidas.Empenhado no ano",
-              "nativeQueryRef": "Empenhado no ano",
-              "displayName": "Empenhado no ano"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Liquidado no ano"
-                }
-              },
-              "queryRef": "Medidas.Liquidado no ano",
-              "nativeQueryRef": "Liquidado no ano",
-              "displayName": "Liquidado no ano"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Pago no ano"
-                }
-              },
-              "queryRef": "Medidas.Pago no ano",
-              "nativeQueryRef": "Pago no ano",
-              "displayName": "Pago no ano"
+              "queryRef": "Medidas.Pago (a preços de hoje)",
+              "nativeQueryRef": "Pago (a preços de hoje)",
+              "displayName": "Pago a preços de hoje"
             }
           ]
         }
@@ -82,109 +56,190 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Medidas"
+                    "Entity": "Calendário"
                   }
                 },
-                "Property": "Empenhado no ano"
+                "Property": "ano"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ]
       }
     },
     "objects": {
-      "values": [
+      "labels": [
         {
           "properties": {
-            "wordWrap": {
+            "show": {
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#595959'"
+                    }
+                  }
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "8D"
                 }
               }
-            }
-          }
-        }
-      ],
-      "columnHeaders": [
-        {
-          "properties": {
-            "wordWrap": {
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000000000.0D"
+                }
+              }
+            },
+            "enableBackground": {
               "expr": {
                 "Literal": {
                   "Value": "true"
                 }
               }
+            },
+            "backgroundColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backgroundTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
             }
           }
         }
       ],
-      "columnWidth": [
+      "legend": [
         {
           "properties": {
-            "value": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "560D"
+                  "Value": "false"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
+                }
+              }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "Execução.acao_rotulo"
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000000000.0D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#16316F'"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         {
           "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "140D"
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#16316F'"
+                    }
+                  }
                 }
               }
             }
           },
           "selector": {
-            "metadata": "Medidas.Empenhado no ano"
+            "metadata": "Medidas.Pago (a preços de hoje)"
           }
-        },
+        }
+      ],
+      "categoryAxis": [
         {
           "properties": {
-            "value": {
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "140D"
+                  "Value": "9D"
+                }
+              }
+            },
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Categorical'"
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "Medidas.Liquidado no ano"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "140D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Pago no ano"
           }
         }
       ]
@@ -203,7 +258,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quais ações concentram o empenho?'"
+                  "Value": "'Quanto se pagou por ano, a preços de hoje?'"
                 }
               }
             },
@@ -248,7 +303,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Execução no ano por ação, da maior para a menor'"
+                  "Value": "'Pago de cada ano corrigido pelo IPCA até hoje'"
                 }
               }
             },

@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "desmatamento_v89",
   "position": {
-    "x": 756,
-    "y": 1206,
+    "x": 1202,
+    "y": 234,
     "z": 89000,
-    "height": 420,
-    "width": 508,
+    "height": 42,
+    "width": 52,
     "tabOrder": 89000
   },
   "visual": {
-    "visualType": "shapeMap",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,18 +20,19 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "UF"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "uf"
+                  "Property": "mes_ref"
                 }
               },
-              "queryRef": "UF.uf",
-              "nativeQueryRef": "uf"
+              "queryRef": "Calendário.mes_ref",
+              "nativeQueryRef": "mes_ref",
+              "active": true
             }
           ]
         },
-        "Value": {
+        "Y": {
           "projections": [
             {
               "field": {
@@ -41,154 +42,61 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Autos de Flora no último ano PRODES"
+                  "Property": "Área embargada (12 meses)"
                 }
               },
-              "queryRef": "Medidas.Autos de Flora no último ano PRODES",
-              "nativeQueryRef": "Autos de Flora no último ano PRODES",
-              "displayName": "Autos de Flora"
+              "queryRef": "Medidas.Área embargada (12 meses)",
+              "nativeQueryRef": "Área embargada (12 meses)"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Calendário"
+                  }
+                },
+                "Property": "mes_ref"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
       }
     },
     "objects": {
-      "shape": [
+      "categoryAxis": [
         {
           "properties": {
-            "map": {
-              "geoJson": {
-                "type": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'packaged'"
-                    }
-                  }
-                },
-                "name": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'brasil_uf.json'"
-                    }
-                  }
-                },
-                "content": {
-                  "expr": {
-                    "ResourcePackageItem": {
-                      "PackageName": "RegisteredResources",
-                      "PackageType": 1,
-                      "ItemName": "brasil_uf.json"
-                    }
-                  }
-                }
-              }
-            },
-            "projectionEnum": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "'mercator'"
+                  "Value": "false"
                 }
               }
             }
           }
         }
       ],
-      "dataPoint": [
+      "valueAxis": [
         {
           "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "FillRule": {
-                      "Input": {
-                        "Measure": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "Medidas"
-                            }
-                          },
-                          "Property": "Autos de Flora no último ano PRODES"
-                        }
-                      },
-                      "FillRule": {
-                        "linearGradient2": {
-                          "min": {
-                            "color": {
-                              "Literal": {
-                                "Value": "'#DDE4F3'"
-                              }
-                            }
-                          },
-                          "max": {
-                            "color": {
-                              "Literal": {
-                                "Value": "'#16316F'"
-                              }
-                            }
-                          },
-                          "nullColoringStrategy": {
-                            "strategy": {
-                              "Literal": {
-                                "Value": "'noColor'"
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
-                }
-              }
-            ]
-          }
-        }
-      ],
-      "defaultColors": [
-        {
-          "properties": {
-            "defaultShow": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
-            "defaultColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#ECEEF2'"
-                    }
-                  }
-                }
-              }
-            },
-            "borderColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#A6AEBD'"
-                    }
-                  }
-                }
-              }
-            },
-            "borderThickness": {
+            "gridlineShow": {
               "expr": {
                 "Literal": {
-                  "Value": "1D"
+                  "Value": "false"
                 }
               }
             }
@@ -208,24 +116,34 @@
           }
         }
       ],
-      "zoom": [
+      "dataPoint": [
         {
           "properties": {
-            "autoZoom": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1DA838'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "strokeWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "2D"
                 }
               }
             },
-            "selectionZoom": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "manualZoom": {
+            "showMarker": {
               "expr": {
                 "Literal": {
                   "Value": "false"
@@ -237,83 +155,86 @@
       ]
     },
     "visualContainerObjects": {
-      "title": [
+      "background": [
         {
           "properties": {
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Onde se autua?'"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#16316F'"
-                    }
-                  }
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "11D"
-                }
-              }
-            },
-            "bold": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }
           }
         }
       ],
-      "subTitle": [
+      "border": [
         {
           "properties": {
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
-            },
-            "text": {
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
               "expr": {
                 "Literal": {
-                  "Value": "'Autos de Flora por UF, no último ano PRODES'"
+                  "Value": "0D"
                 }
               }
             },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#595959'"
-                    }
-                  }
-                }
-              }
-            },
-            "fontSize": {
+            "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

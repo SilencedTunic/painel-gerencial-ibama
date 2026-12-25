@@ -3,7 +3,7 @@
   "name": "multas_v59",
   "position": {
     "x": 236,
-    "y": 1880,
+    "y": 214,
     "z": 59000,
     "height": 48,
     "width": 1028,
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "E as multas do próprio ano?",
+                    "value": "Quanto se lavra e quanto entra",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "13pt",
@@ -32,7 +32,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Números oficiais que o Ibama informa ao TCU nos Relatórios de Gestão (Acórdão 1.970/2017)",
+                    "value": "O que se paga num ano vem quase todo de autos de anos anteriores: por isso a razão usa cinco anos, e não um",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9pt",

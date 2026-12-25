@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "viagens_v69",
   "position": {
-    "x": 756,
-    "y": 1856,
+    "x": 236,
+    "y": 548,
     "z": 69000,
-    "height": 680,
+    "height": 310,
     "width": 508,
     "tabOrder": 69000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "UF"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "uf"
+                  "Property": "mes_nome"
                 }
               },
-              "queryRef": "UF.uf",
-              "nativeQueryRef": "uf",
+              "queryRef": "Calendário.mes_nome",
+              "nativeQueryRef": "mes_nome",
               "active": true
             }
           ]
@@ -42,12 +42,29 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Viagens das Superintendências"
+                  "Property": "Viagens (mês)"
                 }
               },
-              "queryRef": "Medidas.Viagens das Superintendências",
-              "nativeQueryRef": "Viagens das Superintendências",
-              "displayName": "Viagens"
+              "queryRef": "Medidas.Viagens (mês)",
+              "nativeQueryRef": "Viagens (mês)"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Calendário"
+                    }
+                  },
+                  "Property": "ano"
+                }
+              },
+              "queryRef": "Calendário.ano",
+              "nativeQueryRef": "ano"
             }
           ]
         }
@@ -56,16 +73,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Medidas"
+                    "Entity": "Calendário"
                   }
                 },
-                "Property": "Viagens das Superintendências"
+                "Property": "mes_nome"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ]
       }
@@ -77,7 +94,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -105,31 +122,6 @@
                   "Value": "1D"
                 }
               }
-            },
-            "enableBackground": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "backgroundColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "backgroundTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
-                }
-              }
             }
           }
         }
@@ -140,7 +132,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -155,6 +147,13 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
                 }
               }
             }
@@ -181,41 +180,6 @@
           }
         }
       ],
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#16316F'"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#16316F'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Viagens das Superintendências"
-          }
-        }
-      ],
       "categoryAxis": [
         {
           "properties": {
@@ -225,11 +189,24 @@
                   "Value": "9D"
                 }
               }
-            },
-            "maxMarginFactor": {
+            }
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "strokeWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "40D"
+                  "Value": "2D"
+                }
+              }
+            },
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -251,7 +228,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quantas viagens em cada uma?'"
+                  "Value": "'Em que meses se viaja mais?'"
                 }
               }
             },
@@ -296,7 +273,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Viagens no ano por UF da Superintendência'"
+                  "Value": "'Uma linha por ano'"
                 }
               }
             },

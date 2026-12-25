@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "pessoas_v80",
   "position": {
-    "x": 236,
-    "y": 3104,
+    "x": 756,
+    "y": 548,
     "z": 80000,
-    "height": 346,
+    "height": 310,
     "width": 508,
     "tabOrder": 80000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Pessoas"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "grupo_cargo"
+                  "Property": "mes_ref"
                 }
               },
-              "queryRef": "Pessoas.grupo_cargo",
-              "nativeQueryRef": "grupo_cargo",
+              "queryRef": "Calendário.mes_ref",
+              "nativeQueryRef": "mes_ref",
               "active": true
             }
           ]
@@ -42,11 +42,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Pessoas no Ibama"
+                  "Property": "Ingressos no mês"
                 }
               },
-              "queryRef": "Medidas.Pessoas no Ibama",
-              "nativeQueryRef": "Pessoas no Ibama"
+              "queryRef": "Medidas.Ingressos no mês",
+              "nativeQueryRef": "Ingressos no mês"
             }
           ]
         }
@@ -55,16 +55,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Medidas"
+                    "Entity": "Calendário"
                   }
                 },
-                "Property": "Pessoas no Ibama"
+                "Property": "mes_ref"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ]
       }
@@ -76,7 +76,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -102,31 +102,6 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
-                }
-              }
-            },
-            "enableBackground": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "backgroundColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "backgroundTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
                 }
               }
             }
@@ -211,7 +186,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Pessoas no Ibama"
+            "metadata": "Medidas.Ingressos no mês"
           }
         }
       ],
@@ -222,13 +197,6 @@
               "expr": {
                 "Literal": {
                   "Value": "9D"
-                }
-              }
-            },
-            "maxMarginFactor": {
-              "expr": {
-                "Literal": {
-                  "Value": "45D"
                 }
               }
             }
@@ -250,7 +218,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Que cargos?'"
+                  "Value": "'Quantos entram a cada mês?'"
                 }
               }
             },
@@ -295,7 +263,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Em exercício por grupo de cargo'"
+                  "Value": "'Todas as categorias, Ibama inteiro: não muda com UF, área, categoria, cargo ou função'"
                 }
               }
             },

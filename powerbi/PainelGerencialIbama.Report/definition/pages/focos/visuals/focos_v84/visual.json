@@ -2,52 +2,33 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "focos_v84",
   "position": {
-    "x": 756,
-    "y": 4256,
+    "x": 236,
+    "y": 2150,
     "z": 84000,
-    "height": 324,
-    "width": 508,
+    "height": 670,
+    "width": 1028,
     "tabOrder": 84000
   },
   "visual": {
-    "visualType": "lineChart",
+    "visualType": "tableEx",
     "query": {
       "queryState": {
-        "Category": {
+        "Values": {
           "projections": [
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Calendário"
+                      "Entity": "UF"
                     }
                   },
-                  "Property": "mes_nome"
+                  "Property": "uf"
                 }
               },
-              "queryRef": "Calendário.mes_nome",
-              "nativeQueryRef": "mes_nome",
-              "active": true
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Focos acumulados (ano de referência)"
-                }
-              },
-              "queryRef": "Medidas.Focos acumulados (ano de referência)",
-              "nativeQueryRef": "Focos acumulados (ano de referência)",
-              "displayName": "Este ano"
+              "queryRef": "UF.uf",
+              "nativeQueryRef": "uf",
+              "displayName": "UF"
             },
             {
               "field": {
@@ -57,12 +38,117 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Focos acumulados (ano anterior)"
+                  "Property": "Focos no ano"
                 }
               },
-              "queryRef": "Medidas.Focos acumulados (ano anterior)",
-              "nativeQueryRef": "Focos acumulados (ano anterior)",
-              "displayName": "Ano anterior"
+              "queryRef": "Medidas.Focos no ano",
+              "nativeQueryRef": "Focos no ano",
+              "displayName": "Focos no ano"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Focos no ano anterior"
+                }
+              },
+              "queryRef": "Medidas.Focos no ano anterior",
+              "nativeQueryRef": "Focos no ano anterior",
+              "displayName": "Focos no ano anterior"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Focos: variação no ano"
+                }
+              },
+              "queryRef": "Medidas.Focos: variação no ano",
+              "nativeQueryRef": "Focos: variação no ano",
+              "displayName": "Variação"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Brigadistas em campo"
+                }
+              },
+              "queryRef": "Medidas.Brigadistas em campo",
+              "nativeQueryRef": "Brigadistas em campo",
+              "displayName": "Brigadistas em campo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Pico de brigadistas no ano"
+                }
+              },
+              "queryRef": "Medidas.Pico de brigadistas no ano",
+              "nativeQueryRef": "Pico de brigadistas no ano",
+              "displayName": "Pico no ano"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Brigadistas contratados no ano"
+                }
+              },
+              "queryRef": "Medidas.Brigadistas contratados no ano",
+              "nativeQueryRef": "Brigadistas contratados no ano",
+              "displayName": "Contratados no ano"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Brigadas em campo"
+                }
+              },
+              "queryRef": "Medidas.Brigadas em campo",
+              "nativeQueryRef": "Brigadas em campo",
+              "displayName": "Brigadas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Focos por brigadista"
+                }
+              },
+              "queryRef": "Medidas.Focos por brigadista",
+              "nativeQueryRef": "Focos por brigadista",
+              "displayName": "Focos por brigadista"
             }
           ]
         }
@@ -71,83 +157,31 @@
         "sort": [
           {
             "field": {
-              "Column": {
+              "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Calendário"
+                    "Entity": "Medidas"
                   }
                 },
-                "Property": "mes_nome"
+                "Property": "Focos no ano"
               }
             },
-            "direction": "Ascending"
+            "direction": "Descending"
           }
         ]
       }
     },
     "objects": {
-      "labels": [
+      "values": [
         {
           "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#595959'"
-                    }
-                  }
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "8D"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "legend": [
-        {
-          "properties": {
-            "show": {
+            "wordWrap": {
               "expr": {
                 "Literal": {
                   "Value": "true"
                 }
               }
             },
-            "position": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Top'"
-                }
-              }
-            },
-            "showTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
             "fontSize": {
               "expr": {
                 "Literal": {
@@ -158,94 +192,144 @@
           }
         }
       ],
-      "valueAxis": [
+      "columnHeaders": [
         {
           "properties": {
-            "labelDisplayUnits": {
+            "wordWrap": {
               "expr": {
                 "Literal": {
-                  "Value": "1D"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "8D"
+                  "Value": "true"
                 }
               }
             }
           }
         }
       ],
-      "dataPoint": [
+      "columnWidth": [
         {
           "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1DA838'"
-                    }
-                  }
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "50D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "Medidas.Focos acumulados (ano de referência)"
+            "metadata": "UF.uf"
           }
         },
         {
           "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#595959'"
-                    }
-                  }
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "110D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "Medidas.Focos acumulados (ano anterior)"
+            "metadata": "Medidas.Focos no ano"
           }
-        }
-      ],
-      "categoryAxis": [
+        },
         {
           "properties": {
-            "fontSize": {
+            "value": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "120D"
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "Medidas.Focos no ano anterior"
           }
-        }
-      ],
-      "lineStyles": [
+        },
         {
           "properties": {
-            "strokeWidth": {
+            "value": {
               "expr": {
                 "Literal": {
-                  "Value": "2D"
-                }
-              }
-            },
-            "showMarker": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
+                  "Value": "90D"
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "Medidas.Focos: variação no ano"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "120D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Brigadistas em campo"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "100D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Pico de brigadistas no ano"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "120D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Brigadistas contratados no ano"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Brigadas em campo"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "130D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Focos por brigadista"
           }
         }
       ]
@@ -264,7 +348,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'O ano está acima do anterior?'"
+                  "Value": "'Quadro por UF'"
                 }
               }
             },
@@ -309,7 +393,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Focos acumulados de janeiro a cada mês'"
+                  "Value": "'Ano anterior: mesmos meses; a variação só conta meses já encerrados. O pico do total é o do país num mesmo mês, não a soma dos picos das UFs. A brigada não muda com o bioma'"
                 }
               }
             },

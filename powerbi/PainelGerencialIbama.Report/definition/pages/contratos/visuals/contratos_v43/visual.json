@@ -3,10 +3,10 @@
   "name": "contratos_v43",
   "position": {
     "x": 248,
-    "y": 158,
+    "y": 62,
     "z": 43000,
-    "height": 34,
-    "width": 172,
+    "height": 26,
+    "width": 1016,
     "tabOrder": 43000
   },
   "visual": {
@@ -134,7 +134,7 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Var Contratos vigentes (texto)"
+                  "Property": "Subtítulo contratos"
                 }
               }
             },
@@ -148,7 +148,7 @@
                           "Entity": "Medidas"
                         }
                       },
-                      "Property": "Var Contratos vigentes (cor)"
+                      "Property": "Cor do subtítulo contratos"
                     }
                   }
                 }
@@ -157,7 +157,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "9D"
                 }
               }
             },

@@ -1,0 +1,176 @@
+table Indicadores
+	lineageTag: 3e760dbf-1a3d-5aa6-b581-8cd60c89a8b1
+
+	column indicador
+		dataType: string
+		isKey
+		lineageTag: 6d414ca6-ea9c-5dc6-926a-038f92b0b642
+		summarizeBy: none
+		sourceColumn: indicador
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordem
+		dataType: int64
+		formatString: #,0
+		lineageTag: b4df9f43-1cdd-5219-8141-648b92fe9d57
+		summarizeBy: none
+		sourceColumn: ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome
+		dataType: string
+		lineageTag: 184b685d-7138-5483-b192-74a7ee120f63
+		summarizeBy: none
+		sourceColumn: nome
+		sortByColumn: ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column pergunta
+		dataType: string
+		lineageTag: d884fdfc-eb27-57e7-a8f2-8f3ca66e24f6
+		summarizeBy: none
+		sourceColumn: pergunta
+
+		annotation SummarizationSetBy = Automatic
+
+	column dimensao
+		dataType: string
+		lineageTag: 239f534f-5637-52d5-9d07-7d9a9d6ad21f
+		summarizeBy: none
+		sourceColumn: dimensao
+		sortByColumn: ordem_dimensao
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordem_dimensao
+		dataType: int64
+		formatString: #,0
+		lineageTag: 05012cfc-140c-58df-8154-b93d5348b623
+		summarizeBy: none
+		sourceColumn: ordem_dimensao
+
+		annotation SummarizationSetBy = Automatic
+
+	column pergunta_dimensao
+		dataType: string
+		lineageTag: 536bfa73-0852-5ec8-9faf-76a0a47ca9c4
+		summarizeBy: none
+		sourceColumn: pergunta_dimensao
+
+		annotation SummarizationSetBy = Automatic
+
+	column tema
+		dataType: string
+		lineageTag: 02451a8b-1370-58a2-9458-c1184767e40b
+		summarizeBy: none
+		sourceColumn: tema
+
+		annotation SummarizationSetBy = Automatic
+
+	column formula
+		dataType: string
+		lineageTag: ff9c3560-020c-5485-abef-cfe36825a028
+		summarizeBy: none
+		sourceColumn: formula
+
+		annotation SummarizationSetBy = Automatic
+
+	column limites
+		dataType: string
+		lineageTag: 174c696e-4afd-53ca-92a2-15cd8f7148b4
+		summarizeBy: none
+		sourceColumn: limites
+
+		annotation SummarizationSetBy = Automatic
+
+	column fonte
+		dataType: string
+		lineageTag: 702aa716-f102-57a0-8a3c-7a57305b4d24
+		summarizeBy: none
+		sourceColumn: fonte
+
+		annotation SummarizationSetBy = Automatic
+
+	column sentido
+		dataType: string
+		lineageTag: 62e54ea4-5b7a-54e8-a564-acb0d1dca81b
+		summarizeBy: none
+		sourceColumn: sentido
+
+		annotation SummarizationSetBy = Automatic
+
+	column sinal
+		dataType: int64
+		formatString: #,0
+		lineageTag: 1e58fe2b-ebab-56f2-9eab-9ccffa575616
+		summarizeBy: none
+		sourceColumn: sinal
+
+		annotation SummarizationSetBy = Automatic
+
+	column prefixo
+		dataType: string
+		lineageTag: 3568ce93-3408-52bd-9d68-781527637c57
+		summarizeBy: none
+		sourceColumn: prefixo
+
+		annotation SummarizationSetBy = Automatic
+
+	column sufixo
+		dataType: string
+		lineageTag: 37f24720-c765-56e2-b63d-8fe59e8497b3
+		summarizeBy: none
+		sourceColumn: sufixo
+
+		annotation SummarizationSetBy = Automatic
+
+	column casas
+		dataType: int64
+		formatString: #,0
+		lineageTag: ed692eae-e100-5290-a101-3ed49fe99c77
+		summarizeBy: none
+		sourceColumn: casas
+
+		annotation SummarizationSetBy = Automatic
+
+	column por_uf
+		dataType: string
+		lineageTag: 4a38d25d-919a-5428-a6f9-d9aa95859927
+		summarizeBy: none
+		sourceColumn: por_uf
+
+		annotation SummarizationSetBy = Automatic
+
+	column maturidade
+		dataType: string
+		lineageTag: 5699c6f6-d8ef-5d3d-b408-6e44ea77ae8c
+		summarizeBy: none
+		sourceColumn: maturidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_na_lista
+		dataType: string
+		lineageTag: 750f84dd-7391-5418-9e5f-5c9018b4a908
+		summarizeBy: none
+		sourceColumn: nome_na_lista
+		sortByColumn: ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Indicadores = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://raw.githubusercontent.com/SilencedTunic/painel-gerencial-ibama/dados/indicadores/catalogo.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    SemVazio = Table.TransformColumns(Cabecalho, List.Transform(Table.ColumnNames(Cabecalho), (c) => {c, each if _ = "" then null else _})),
+				    Tipos = Table.TransformColumnTypes(SemVazio, {{"indicador", type text}, {"ordem", Int64.Type}, {"nome", type text}, {"pergunta", type text}, {"dimensao", type text}, {"ordem_dimensao", Int64.Type}, {"pergunta_dimensao", type text}, {"tema", type text}, {"formula", type text}, {"limites", type text}, {"fonte", type text}, {"sentido", type text}, {"sinal", Int64.Type}, {"prefixo", type text}, {"sufixo", type text}, {"casas", Int64.Type}, {"por_uf", type text}, {"maturidade", type text}}, "en-US"),
+				    D0 = Table.AddColumn(Tipos, "nome_na_lista", each if [maturidade] = "Experimental" then [nome] & " (experimental)" else [nome], type text)
+				in
+				    D0
+
+	annotation PBI_ResultType = Table

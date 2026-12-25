@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "orcamento_v76",
   "position": {
-    "x": 756,
-    "y": 1688,
+    "x": 236,
+    "y": 206,
     "z": 76000,
-    "height": 226,
-    "width": 508,
+    "height": 330,
+    "width": 1028,
     "tabOrder": 76000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Execução"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "emenda"
+                  "Property": "mes_ref"
                 }
               },
-              "queryRef": "Execução.emenda",
-              "nativeQueryRef": "emenda",
+              "queryRef": "Calendário.mes_ref",
+              "nativeQueryRef": "mes_ref",
               "active": true
             }
           ]
@@ -42,11 +42,27 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Empenhado no ano"
+                  "Property": "Liquidado (12 meses móveis)"
                 }
               },
-              "queryRef": "Medidas.Empenhado no ano",
-              "nativeQueryRef": "Empenhado no ano"
+              "queryRef": "Medidas.Liquidado (12 meses móveis)",
+              "nativeQueryRef": "Liquidado (12 meses móveis)",
+              "displayName": "Liquidado"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Pago (12 meses móveis)"
+                }
+              },
+              "queryRef": "Medidas.Pago (12 meses móveis)",
+              "nativeQueryRef": "Pago (12 meses móveis)",
+              "displayName": "Pago"
             }
           ]
         }
@@ -55,16 +71,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Medidas"
+                    "Entity": "Calendário"
                   }
                 },
-                "Property": "Empenhado no ano"
+                "Property": "mes_ref"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ]
       }
@@ -76,7 +92,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -105,31 +121,6 @@
                 }
               }
             },
-            "enableBackground": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "backgroundColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "backgroundTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
-                }
-              }
-            },
             "labelPrecision": {
               "expr": {
                 "Literal": {
@@ -146,7 +137,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -161,6 +152,13 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
                 }
               }
             }
@@ -201,6 +199,9 @@
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "Medidas.Liquidado (12 meses móveis)"
           }
         },
         {
@@ -210,7 +211,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#16316F'"
+                      "Value": "'#0093DD'"
                     }
                   }
                 }
@@ -218,7 +219,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Empenhado no ano"
+            "metadata": "Medidas.Pago (12 meses móveis)"
           }
         }
       ],
@@ -231,11 +232,24 @@
                   "Value": "9D"
                 }
               }
-            },
-            "maxMarginFactor": {
+            }
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "strokeWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "45D"
+                  "Value": "2D"
+                }
+              }
+            },
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -257,7 +271,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quanto vem de emenda parlamentar?'"
+                  "Value": "'Quanto se liquida e paga em 12 meses?'"
                 }
               }
             },
@@ -302,7 +316,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Empenhado no ano, com e sem emenda'"
+                  "Value": "'Cada ponto soma os 12 meses até aquele mês, desde dez/2014. O empenho, concentrado no início do exercício, está nos gráficos por ano e no acumulado'"
                 }
               }
             },

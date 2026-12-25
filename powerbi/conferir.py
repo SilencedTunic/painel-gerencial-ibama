@@ -259,6 +259,35 @@ def consulta(medidas: list[str], cen: dict) -> str:
     return "EVALUATE SUMMARIZECOLUMNS(" + filtros + ", ".join(f'"m{i}", [{m}]' for i, m in enumerate(medidas)) + ")"
 
 
+def conferir_indicadores(b: Base) -> tuple[int, int]:
+    """Valor, média anterior e valor por UF de cada indicador, sem filtro e com ano escolhido. Devolve (diferenças, total)."""
+    v = b.ler("indicadores/valores.csv").copy()
+    v["x"] = pd.to_numeric(v.numerador) / pd.to_numeric(v.denominador)
+    v["ano"], v["calendario"] = v.ano.astype(int), v.data_ref.str[:4].astype(int)
+    difere = total = 0
+    for rotulo, ano in (("sem filtro", None), ("ano 2025", 2025), ("ano 2022", 2022)):
+        filtro = f"TREATAS({{{ano}}}, {T_ANO}), " if ano else ""
+        r = dax({"t": f"EVALUATE SUMMARIZECOLUMNS(Indicadores[indicador], {filtro}\"v\", [Ind valor], \"m\", "
+                      "[Ind média anterior])",
+                 "uf": f"EVALUATE SUMMARIZECOLUMNS(Indicadores[indicador], UF[uf], {filtro}\"v\", [Ind por UF])"})
+        painel = {(l[0], ""): l[1:] for l in r["t"]} | {(l[0], l[1]): l[2:] for l in r["uf"] if l[2] is not None}
+        for i, d in v.groupby("indicador"):
+            t = d[d.nivel == "Total"].set_index("ano").x
+            validos = d[(d.nivel == "Total") & ((d.calendario == ano) if ano else True)].ano
+            ref = validos.max() if len(validos) else None
+            antes = [t[a] for a in range(ref - 5, ref) if a in t.index] if ref else []
+            esperados = {(i, ""): [t[ref] if ref else None, sum(antes) / len(antes) if len(antes) >= 3 else None]}
+            esperados |= {(i, l.uf): [l.x] for l in d[(d.nivel == "UF") & (d.ano == ref)].itertuples() if l.uf in b.regiao}
+            for k, xs in esperados.items():
+                for x, y in zip(xs, painel.get(k, [None] * len(xs))):
+                    total += 1
+                    if abs((x or 0) - (y or 0)) > max(1e-6 * abs(x or 0), 1e-4):
+                        difere += 1
+                        print(f"    {rotulo}, {k}: CSV {x} x painel {y}")
+    print(f"indicadores: {total - difere}/{total} iguais")
+    return difere, total
+
+
 def main(pasta: Path) -> int:
     b = Base(pasta)
     esp = {nome: esperado(b, cen) for nome, cen in CENARIOS.items()}
@@ -280,6 +309,8 @@ def main(pasta: Path) -> int:
         difere += len(ruins)
         print(f"{n}: {len(e) - len(ruins)}/{len(e)} iguais")
         print("\n".join(ruins)) if ruins else None
+    d, t = conferir_indicadores(b)
+    difere, total = difere + d, total + t
     print(f"{total - difere}/{total} iguais")
     return bool(difere)
 

@@ -4,7 +4,7 @@
 - modelo.py: tabelas, dimensões, relações e medidas (TMDL);
 - tema.py: tema do relatório e régua de cinco cores;
 - visuais.py: página com coluna lateral, indicadores, gráficos, tabelas e filtros (PBIR);
-- paginas.py: as quinze páginas, em duas famílias (gestão e atividade-fim);
+- paginas.py: as dezoito páginas, em três famílias (gestão, atividade-fim e indicadores);
 - relatorio.py: grava o relatório.
 """
 
@@ -12,7 +12,10 @@ from __future__ import annotations
 
 import json
 import shutil
+import sys
 from pathlib import Path
+
+sys.path.insert(1, str(Path(__file__).resolve().parent.parent.parent))   # raiz do projeto: o catálogo de indicadores
 
 from .base import NOME, SCHEMA
 from .modelo import MEDIDAS, TABELAS, gerar_modelo

@@ -3,33 +3,37 @@
   "name": "multas_v62",
   "position": {
     "x": 236,
-    "y": 2262,
+    "y": 818,
     "z": 62000,
-    "height": 250,
+    "height": 330,
     "width": 1028,
     "tabOrder": 62000
   },
   "visual": {
-    "visualType": "tableEx",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
-        "Values": {
+        "Category": {
           "projections": [
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Relatório de Gestão"
+                      "Entity": "Calendário"
                     }
                   },
                   "Property": "ano"
                 }
               },
-              "queryRef": "Relatório de Gestão.ano",
+              "queryRef": "Calendário.ano",
               "nativeQueryRef": "ano",
-              "displayName": "Ano"
-            },
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
             {
               "field": {
                 "Measure": {
@@ -38,87 +42,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "RG autos lavrados"
+                  "Property": "Arrecadado a cada R$ 100 lavrados (5 anos)"
                 }
               },
-              "queryRef": "Medidas.RG autos lavrados",
-              "nativeQueryRef": "RG autos lavrados",
-              "displayName": "Autos lavrados"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "RG valor lavrado"
-                }
-              },
-              "queryRef": "Medidas.RG valor lavrado",
-              "nativeQueryRef": "RG valor lavrado",
-              "displayName": "Valor lavrado"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "RG pagos no próprio ano"
-                }
-              },
-              "queryRef": "Medidas.RG pagos no próprio ano",
-              "nativeQueryRef": "RG pagos no próprio ano",
-              "displayName": "Pagos no próprio ano"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "RG valor pago no próprio ano"
-                }
-              },
-              "queryRef": "Medidas.RG valor pago no próprio ano",
-              "nativeQueryRef": "RG valor pago no próprio ano",
-              "displayName": "Valor pago no próprio ano"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "RG valor recolhido"
-                }
-              },
-              "queryRef": "Medidas.RG valor recolhido",
-              "nativeQueryRef": "RG valor recolhido",
-              "displayName": "Recolhido no ano, de autos de qualquer ano"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Relatório de Gestão"
-                    }
-                  },
-                  "Property": "fonte"
-                }
-              },
-              "queryRef": "Relatório de Gestão.fonte",
-              "nativeQueryRef": "fonte",
-              "displayName": "Fonte"
+              "queryRef": "Medidas.Arrecadado a cada R$ 100 lavrados (5 anos)",
+              "nativeQueryRef": "Arrecadado a cada R$ 100 lavrados (5 anos)",
+              "displayName": "Arrecadado a cada R$ 100 lavrados"
             }
           ]
         }
@@ -130,55 +59,99 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Relatório de Gestão"
+                    "Entity": "Calendário"
                   }
                 },
                 "Property": "ano"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ]
       }
     },
     "objects": {
-      "values": [
+      "labels": [
         {
           "properties": {
-            "wordWrap": {
+            "show": {
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#595959'"
+                    }
+                  }
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "8D"
                 }
               }
-            }
-          }
-        }
-      ],
-      "columnHeaders": [
-        {
-          "properties": {
-            "wordWrap": {
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "enableBackground": {
               "expr": {
                 "Literal": {
                   "Value": "true"
                 }
               }
+            },
+            "backgroundColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backgroundTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
+                }
+              }
             }
           }
         }
       ],
-      "total": [
+      "legend": [
         {
           "properties": {
-            "totals": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
+                }
+              }
+            },
+            "showTitle": {
               "expr": {
                 "Literal": {
                   "Value": "false"
@@ -188,103 +161,78 @@
           }
         }
       ],
-      "columnWidth": [
+      "valueAxis": [
         {
           "properties": {
-            "value": {
+            "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "50D"
+                  "Value": "1D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "Relatório de Gestão.ano"
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1DA838'"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         {
           "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "90D"
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1DA838'"
+                    }
+                  }
                 }
               }
             }
           },
           "selector": {
-            "metadata": "Medidas.RG autos lavrados"
+            "metadata": "Medidas.Arrecadado a cada R$ 100 lavrados (5 anos)"
           }
-        },
+        }
+      ],
+      "categoryAxis": [
         {
           "properties": {
-            "value": {
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "140D"
+                  "Value": "9D"
+                }
+              }
+            },
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Categorical'"
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "Medidas.RG valor lavrado"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "100D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.RG pagos no próprio ano"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "140D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.RG valor pago no próprio ano"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "180D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.RG valor recolhido"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "270D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Relatório de Gestão.fonte"
           }
         }
       ]
@@ -303,7 +251,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'O que os Relatórios de Gestão informam'"
+                  "Value": "'A cada R$ 100 lavrados, quanto foi arrecadado?'"
                 }
               }
             },
@@ -348,7 +296,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Em branco: não informado. O relatório de 2025 não traz esses números. Não muda com o ano'"
+                  "Value": "'Soma dos cinco anos até cada ano, corrigida pelo IPCA: arrecadado (Ibama e FNMA) dividido pelo lavrado'"
                 }
               }
             },

@@ -1,0 +1,126 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "focos_v98",
+  "position": {
+    "x": 236,
+    "y": 6426,
+    "z": 98000,
+    "height": 100,
+    "width": 1028,
+    "tabOrder": 98000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Fontes: INPE, Programa Queimadas (dados abertos), e Portal da Transparência (servidores, SIAPE), só com contagens, sem nome nem CPF. Focos: contexto do Brasil inteiro, só do satélite de referência (AQUA, passagem da tarde), que o INPE usa para comparar anos. Um foco é um pixel quente na imagem, não um incêndio: um incêndio grande gera vários focos. Datas em horário de Greenwich. Brigadistas: temporários lotados em unidades de brigada ou do Prevfogo; a UF é a da unidade, não a de onde a brigada atuou. As brigadas do Ibama não são as únicas: ICMBio, estados e bombeiros ficam fora. Contratados: contratos, não pessoas (quem foi contratado duas vezes no ano conta duas), pelo maior número visto num mesmo mês, o que pode ficar um pouco abaixo do total exato. \"Focos por brigadista\" compara UFs, não mede desempenho. Brigadistas não têm bioma. Sem filtro de ano ou mês, cada indicador usa o mês mais recente da fonte; \"no ano\" soma de janeiro até ele, com o mês em curso ainda parcial, e a variação compara só os meses já encerrados com os mesmos meses do ano anterior.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "8pt",
+                      "color": "#595959"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

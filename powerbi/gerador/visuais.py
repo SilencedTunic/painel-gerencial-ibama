@@ -19,7 +19,7 @@ TRILHO = 220                # coluna lateral
 X0, X1 = 236, 1264          # área de conteúdo
 VAO = 12
 ARQ_MAPA = "brasil_uf.json"   # contornos das UFs (malha do IBGE, com a sigla em cada UF); fonte em powerbi/recursos/
-CLARA_ESCURA = {"fim": ("#DDF3E1", "#0B6B20"), "gestao": ("#DDE4F3", NAVY)}   # pontas do degradê dos mapas
+CLARA_ESCURA = {"fim": ("#DDF3E1", "#0B6B20"), "gestao": ("#DDE4F3", NAVY), "indicadores": ("#D9EDFA", "#005B8A")}   # pontas do degradê dos mapas
 MEIO_TOM = {"#DDF3E1": "#7CCB8B", "#DDE4F3": "#8EA0C8"}   # fundo mais forte das matrizes: o número preto segue legível
 PASSO_FILTRO = 198          # filtro da página no cabeçalho (190 de largura: o rótulo cabe inteiro)
 
@@ -30,6 +30,8 @@ NAVEGACAO = [
                 ("viagens", "Viagens"), ("estrutura", "Estrutura"), ("lai", "Acesso à informação")]),
     ("fim", [("sinaflor", "Sinaflor"), ("focos", "Focos e combate a incêndios"),
              ("desmatamento", "Desmatamento e fiscalização"), ("multas", "Multas: lavradas e pagas")]),
+    ("indicadores", [("desempenho", "Desempenho institucional"), ("ficha", "Ficha do indicador"),
+                     ("lacunas", "O que ainda não se mede")]),
     (None, [("sobre", "Sobre os dados")]),
 ]
 FAMILIA_DA_PAGINA = {nome: fam for fam, itens in NAVEGACAO for nome, _ in itens}
@@ -55,7 +57,9 @@ FILTROS_DA_PAGINA = {   # página -> (campos, explicação do que falta)
     "focos": (TEMPO + LOCAL, "Sem área: foco e brigada só têm UF."),
     "desmatamento": (TEMPO + LOCAL, "Sem área: a origem só informa a UF."),
     "multas": (("ano",), "Só o ano: a arrecadação não tem UF nem área."),
-    "sobre": ((), None),
+    "desempenho": (("ano",), "Sem mês e UF: o período é o mesmo em todos os anos comparados."),
+    "ficha": (("ano",), "Sem mês e UF: o mapa mostra as UFs, quando há."),
+    "lacunas": ((), None), "sobre": ((), None),
 }
 
 PAPEIS_ATIVOS = {"slicer": ["Values"], "scatterChart": ["Category", "X"], "pivotTable": ["Rows", "Columns"],
@@ -69,13 +73,22 @@ SEM_MOLDURA = {"background": [{"properties": {"show": lit(False)}}],
                "dropShadow": [{"properties": {"show": lit(False)}}]}
 
 
+def escrita(texto: str) -> dict:
+    """Texto fixo, ou o de uma medida quando vem entre colchetes: "[Ficha nome]"."""
+    return texto_medida(texto[1:-1]) if texto.startswith("[") and texto.endswith("]") else lit(texto)
+
+
 def titulo(texto: str, subtitulo: str | None = None) -> dict:
-    c = {"title": [{"properties": {"show": lit(True), "text": lit(texto), "fontColor": cor(NAVY),
+    c = {"title": [{"properties": {"show": lit(True), "text": escrita(texto), "fontColor": cor(NAVY),
                                    "fontSize": lit(11), "bold": lit(True)}}]}
     if subtitulo:
-        c["subTitle"] = [{"properties": {"show": lit(True), "text": lit(subtitulo), "fontColor": cor(CINZA_ESCURO),
+        c["subTitle"] = [{"properties": {"show": lit(True), "text": escrita(subtitulo), "fontColor": cor(CINZA_ESCURO),
                                          "fontSize": lit(9)}}]
     return c
+
+
+def inteiro(n: int) -> dict:
+    return {"expr": {"Literal": {"Value": f"{n}L"}}}
 
 
 def imagem(nome: str) -> dict:
@@ -302,17 +315,33 @@ class Pagina:
             self.filtro(x, 12, PASSO_FILTRO - 8, 52, tabela, campo, rotulo, fundo=True)
 
     # ------------------------------------------------------------------------------- componentes
-    def filtro(self, x, y, w, h, tabela, campo, rotulo, sync=None, fundo=False):
+    def cartao(self, x, y, w, h):
+        """Fundo branco com borda, para textos de medida."""
+        self.add("shape", x, y, w, h, objetos={
+            "shape": [{"properties": {"tileShape": lit("rectangleRounded"), "rectangleRoundedCurve": lit(8)}}],
+            "fill": [{"properties": {"show": lit(True), "fillColor": cor(BRANCO), "transparency": lit(0)}}],
+            "outline": [{"properties": {"show": lit(True), "lineColor": cor(BORDA), "weight": lit(1)}}]},
+            container=SEM_MOLDURA)
+        self.faixa(x + 1, y + 10, 4, h - 20, self.acento)
+
+    def filtro(self, x, y, w, h, tabela, campo, rotulo, sync=None, fundo=False, unico=None):
+        """unico: valor já escolhido ao abrir, num filtro que só aceita um."""
         cont = dict(SEM_MOLDURA)
         if fundo:
             cont = {"padding": [{"properties": {"top": lit(4), "bottom": lit(4), "left": lit(8), "right": lit(8)}}],
                     "title": [{"properties": {"show": lit(False)}}]}
+        inicial = {} if not unico else {"general": [{"properties": {"filter": {"filter": {
+            "Version": 2, "From": [{"Name": "t", "Entity": tabela, "Type": 0}], "Where": [{"Condition": {"In": {
+                "Expressions": [{"Column": {"Expression": {"SourceRef": {"Source": "t"}}, "Property": campo}}],
+                "Values": [[{"Literal": {"Value": f"'{unico}'"}}]]}}}]}}}}]}
         return self.add("slicer", x, y, w, h, query={"Values": [coluna(tabela, campo, rotulo)]}, objetos={
+            **inicial,
             "data": [{"properties": {"mode": lit("Dropdown")}}],
             "header": [{"properties": {"show": lit(True), "text": lit(rotulo), "fontColor": cor(CINZA_ESCURO),
                                        "textSize": lit(8), "fontFamily": lit(FONTE)}}],   # no filtro é textSize
             "items": [{"properties": {"fontColor": cor(PRETO), "textSize": lit(9), "fontFamily": lit(FONTE)}}],
-            "selection": [{"properties": {"selectAllCheckboxEnabled": lit(True)}}]},
+            "selection": [{"properties": {"singleSelect": lit(True)} if unico else
+                           {"selectAllCheckboxEnabled": lit(True)}}]},
             container=cont, sync=sync)
 
     def indicador(self, x, y, w, h, rotulo: str, valor: str, variacao: str | None, serie: str | None,
@@ -324,7 +353,7 @@ class Pagina:
             "fill": [{"properties": {"show": lit(True), "fillColor": cor(BRANCO), "transparency": lit(0)}}],
             "outline": [{"properties": {"show": lit(True), "lineColor": cor(BORDA), "weight": lit(1)}}]},
             container=SEM_MOLDURA)
-        if self.familia == "fim":
+        if self.familia in ("fim", "indicadores"):
             self.faixa(x + 1, y + 10, 4, h - 20, self.acento)
         self.caixa_texto(x + 12, y + 6, w - 24, 21, [(rotulo, {"tamanho": 9, "cor": CINZA_ESCURO})])
         largo = w >= 220
@@ -361,8 +390,8 @@ class Pagina:
 
     def grafico(self, tipo, x, y, w, h, texto, categoria, medidas, serie=None, subtitulo=None, ordem=None,
                 rotulos=True, unidades=None, cores=None, legenda=None, empilhar_series=False, margem=40,
-                tracejadas=(), eixo_max=None):
-        """categoria: (tabela, coluna); medidas: lista de nomes; serie: (tabela, coluna) opcional;
+                tracejadas=(), eixo_max=None, quadros=None):
+        """quadros: (tabela, coluna) que divide o gráfico em pequenos quadros, um por valor. categoria: (tabela, coluna); medidas: lista de nomes; serie: (tabela, coluna) opcional;
         tracejadas: medidas de linha em traço fino (média de 12 meses sobre a série mensal)."""
         rotulos_medidas = {}
         if any(isinstance(mm, tuple) for mm in medidas):   # (medida, rótulo na legenda)
@@ -371,6 +400,8 @@ class Pagina:
         query = {"Category": [coluna(*categoria)], "Y": [medida(mm, rotulos_medidas.get(mm)) for mm in medidas]}
         if serie:
             query["Series"] = [coluna(*serie)]
+        if quadros:
+            query["Rows"] = [coluna(*quadros[:2])]
         rot = {"show": lit(rotulos), "color": cor(CINZA_ESCURO), "fontSize": lit(8)}
         # contagem e percentual sem unidade automática (o Power BI escreveria "5 Mil" para 5.743)
         rot["labelDisplayUnits"] = lit(unidades or 1)
@@ -390,6 +421,8 @@ class Pagina:
         if not serie:
             if self.familia == "fim":
                 paleta = cores or ([VERDE] if len(medidas) == 1 else [VERDE, NAVY, AGUA, TERRA])
+            elif self.familia == "indicadores":
+                paleta = cores or [AGUA, CINZA_ESCURO, NAVY]
             else:
                 paleta = cores or ([NAVY] if len(medidas) == 1 else [NAVY, AGUA, NAVY_CLARO, TERRA])
             objetos["dataPoint"] = [{"properties": {"fill": cor(c)}, "selector": {"metadata": f"Medidas.{mm}"}}
@@ -408,6 +441,12 @@ class Pagina:
             objetos["lineStyles"] = [{"properties": {"strokeWidth": lit(2), "showMarker": lit(False)}}]
             objetos["lineStyles"] += [{"properties": {"strokeWidth": lit(2), "lineStyle": lit("dashed")},
                                        "selector": {"metadata": f"Medidas.{mm}"}} for mm in tracejadas]
+        if quadros:   # (tabela, coluna, colunas da grade, linhas da grade)
+            objetos["smallMultiplesLayout"] = [{"properties": {"gridLineType": lit("inner"), "gridLineColor": cor(BORDA),
+                                                               "columnCount": inteiro(quadros[2]),
+                                                               "rowCount": inteiro(quadros[3])}}]
+            objetos["subheader"] = [{"properties": {"fontSize": lit(9), "fontColor": cor(NAVY), "bold": lit(True),
+                                                    "wordWrap": lit(True)}}]
         if ordem == "valor":
             ordenar = (medida(medidas[0]), "Descending")
         else:
@@ -441,7 +480,7 @@ class Pagina:
         dicas: medida ou (medida, rótulo). Degradê de uma cor só; UF sem dado fica cinza. O mapa não escreve valores
         sobre as UFs: vai sempre acompanhado de barras ou de um quadro por UF."""
         valor = valor if isinstance(valor, tuple) else (valor, None)
-        clara_padrao, forte = CLARA_ESCURA["fim" if self.familia == "fim" else "gestao"]
+        clara_padrao, forte = CLARA_ESCURA[self.familia or "gestao"]
         def ponta(c):
             return {"color": {"Literal": {"Value": f"'{c}'"}}}
         degrade = {"solid": {"color": {"expr": {"FillRule": {
@@ -491,11 +530,14 @@ class Pagina:
                         container=titulo(texto, subtitulo), ordenar=(medida(valor), "Descending"))
 
     def tabela(self, x, y, w, h, campos: list[dict], texto, ordenar=None, subtitulo=None, larguras=None, quebra=True,
-               totais=True):
-        """larguras: largura de cada coluna em px (None = automática); com quebra, texto longo vai para a linha
+               totais=True, cores=None):
+        """cores: {medida da coluna: medida que dá a cor do texto}. larguras: largura de cada coluna em px (None = automática); com quebra, texto longo vai para a linha
         de baixo em vez de ser cortado."""
         objetos = {"values": [{"properties": {"wordWrap": lit(quebra), "fontSize": lit(9)}}],
                    "columnHeaders": [{"properties": {"wordWrap": lit(True)}}]}
+        for nome_coluna, nome_cor in (cores or {}).items():
+            objetos["values"].append({"properties": {"fontColor": cor_medida(nome_cor)}, "selector": {
+                "data": [{"dataViewWildcard": {"matchingOption": 1}}], "metadata": f"Medidas.{nome_coluna}"}})
         if not totais:
             objetos["total"] = [{"properties": {"totals": lit(False)}}]
         if larguras:

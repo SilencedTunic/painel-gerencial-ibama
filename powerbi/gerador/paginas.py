@@ -7,6 +7,8 @@ em largura inteira, tabela com quebra de linha, contagem sem "Mil".
 
 from __future__ import annotations
 
+from indicadores.catalogo import INDICADORES, LACUNAS
+
 from .base import AGUA, CINZA_ESCURO, NAVY, NAVY_CLARO, TERRA, VERDE, coluna, medida
 from .modelo import CALENDARIO as CAL, INICIO_INTEGRADO
 from .visuais import ORDEM_PAGINAS, VAO, X0, X1, Pagina, altura_barras, colunas_grade
@@ -974,6 +976,95 @@ def desmatamento() -> Pagina:
                     "INPE e o bioma Amazônia dos autos e embargos, que não coincidem por inteiro. " + LEITURA)
 
 
+COMO_LER = [
+    ("Como ler", {"tamanho": 11, "cor": NAVY, "negrito": True}),
+    ("Cada número é comparado com a própria história: a média dos até 5 anos anteriores, no mesmo período do ano. Não há meta, "
+     "nota nem ranking. A situação ambiental depende de muitos atores: os indicadores de efetividade mostram onde o Ibama "
+     "contribui, não o que ele causa sozinho. Azul: melhor que a média; marrom: pior; cinza: o sentido não é único, ou não há com "
+     "que comparar.", {"tamanho": 9.5, "cor": CINZA_ESCURO}),
+]
+N_INDICADORES = len(INDICADORES)   # só para reservar altura: a tabela e os quadros leem o catálogo publicado
+
+
+def desempenho() -> Pagina:
+    p = Pagina("desempenho", "Desempenho institucional", "Subtítulo desempenho")
+    p.caixa_texto(X0, p.linha(92), W, 92, COMO_LER, fundo=True)
+    p.secao("Efetividade: a situação ambiental melhorou?", "Os três retratos do país para os quais a ação do Ibama contribui")
+    p.indicadores([("Desmatamento mapeado (PRODES)", "Ind Desmatamento (texto)", "Ind Desmatamento", None),
+                   ("Alertas de desmatamento (DETER)", "Ind Alertas DETER (texto)", "Ind Alertas DETER", None),
+                   ("Focos de calor", "Ind Focos (texto)", "Ind Focos", None)])
+    h = 112 + 23 * (N_INDICADORES + 1)   # folga de uma linha para o próximo indicador
+    y = p.linha(h)
+    p.tabela(X0, y, W, h,
+             [coluna("Indicadores", "dimensao", "Dimensão"), coluna("Indicadores", "nome_na_lista", "Indicador"),
+              medida("Ind período", "Período"), medida("Ind valor (texto)", "Valor"),
+              medida("Ind média (texto)", "Média dos anos anteriores"), medida("Ind variação", "Variação"),
+              medida("Ind posição", "Frente aos anos anteriores")],
+             "Como está cada indicador?", ordenar=(coluna("Indicadores", "nome_na_lista"), "Ascending"), totais=False,
+             subtitulo="Efetividade, eficácia, eficiência, economicidade, excelência e execução. A conta, a fonte e os limites de "
+                       "cada um estão na Ficha do indicador",
+             larguras=[98, 298, 130, 100, 108, 84, 178], cores={"Ind variação": "Ind cor"})
+    linhas_q = -(-N_INDICADORES // 3)
+    h = 110 + 130 * linhas_q
+    y = p.linha(h)
+    p.grafico("lineChart", X0, y, W, h, "Como cada um evoluiu?", ("Valores", "ano"),
+              [("Ind índice", "Indicador"), ("Ind índice da média", "Média dos anos anteriores = 100")],
+              subtitulo="Os anos comparados e o mais recente, com a média anterior = 100: 120 é 20% acima dela. A série longa está na Ficha", rotulos=False,
+              tracejadas=["Ind índice da média"], quadros=("Indicadores", "nome", 3, linhas_q))
+    return p.fechar("Indicador experimental: série curta ou conta ainda em discussão; não use para decidir sozinho. O período vai de "
+                    "janeiro até o último mês encerrado, e os anos anteriores são cortados no mesmo mês, por isso os valores podem "
+                    "diferir dos totais anuais das outras páginas.")
+
+
+def ficha() -> Pagina:
+    p = Pagina("ficha", "Ficha do indicador", "Subtítulo ficha")
+    y = p.linha(64)
+    p.filtro(X0, y, 500, 60, "Indicadores", "nome_na_lista", "Indicador", fundo=True, unico=INDICADORES[0].nome)
+    p.filtros_pagina.append(("Indicador", "Indicadores", "nome_na_lista"))
+    y = p.linha(160)
+    p.cartao(X0, y, W, 160)
+    p.texto_medida_esquerda(X0 + 18, y + 10, W - 36, 24, "Ficha pergunta", tamanho=10)
+    p.texto_medida_esquerda(X0 + 18, y + 36, W - 36, 44, "Ind valor (texto)", tamanho=24, cor_texto=NAVY, negrito=True)
+    p.texto_medida_esquerda(X0 + 18, y + 84, W - 36, 24, "Ficha comparação", tamanho=11, cor_texto="Ind cor", negrito=True)
+    p.texto_medida_esquerda(X0 + 18, y + 108, W - 36, 22, "Ficha posição", tamanho=9.5)
+    p.texto_medida_esquerda(X0 + 18, y + 130, W - 36, 22, "Ficha período", tamanho=9.5)
+    y = p.linha(H_LINHA)
+    p.grafico("clusteredColumnChart", X0, y, W, H_LINHA, "[Ficha nome]", ("Valores", "ano"),
+              [("Ind valor (série)", "Indicador")], legenda=False,
+              subtitulo="[Ficha recorte]")
+    y = p.linha(170)
+    p.cartao(X0, y, W, 170)
+    for i, nome in enumerate(("Ficha formula", "Ficha limites", "Ficha fonte")):
+        p.texto_medida_esquerda(X0 + 18, y + 10 + 56 * i, W - 36, 54, nome, tamanho=10, quebra=True)
+    duas(p, H_MAPA,
+         lambda x, y, w, h: p.mapa(x, y, w, h, "Como está em cada UF?", ("Ind por UF", "Valor"), subtitulo="[Ficha UF]"),
+         lambda x, y, w, h: p.grafico("clusteredBarChart", x, y, w, h, "Valor por UF", ("UF", "uf"),
+                                      [("Ind por UF", "Valor")], legenda=False,
+                                      subtitulo="Em ordem alfabética"))
+    y = p.linha(H_LINHA)
+    p.tabela(X0, y, W, H_LINHA, [coluna("Valores", "ano", "Ano"), medida("Ind valor (série)", "No mesmo recorte"),
+                                 medida("Ind ano inteiro (série)", "Ano inteiro")],
+             "Os números", ordenar=(coluna("Valores", "ano"), "Descending"), totais=False, larguras=[120, 220, 220],
+             subtitulo="O ano em curso não tem valor de ano inteiro")
+    return p.fechar()
+
+
+def lacunas() -> Pagina:
+    p = Pagina("lacunas", "O que ainda não se mede", "Subtítulo lacunas")
+    p.caixa_texto(X0, p.linha(76), W, 76, [
+        ("Por que esta página existe", {"tamanho": 11, "cor": NAVY, "negrito": True}),
+        ("O painel só mede o que tem fonte pública viva. Boa parte do trabalho do Ibama fica de fora, e a ausência aqui não quer "
+         "dizer que ele não é feito. Quando uma fonte entra, o indicador aparece na página de desempenho.",
+         {"tamanho": 9.5, "cor": CINZA_ESCURO})], fundo=True)
+    h = 80 + 36 * (len(LACUNAS) + 1)
+    y = p.linha(h)
+    p.tabela(X0, y, W, h, [coluna("Lacunas", "tema", "Tema"), coluna("Lacunas", "assunto", "O que falta medir"),
+                           coluna("Lacunas", "situacao", "Situação"), coluna("Lacunas", "motivo", "Por quê")],
+             "O que falta?", ordenar=(coluna("Lacunas", "tema"), "Ascending"), totais=False,
+             larguras=[180, 240, 180, 400])
+    return p.fechar()
+
+
 SOBRE = [
     ("O que é", "Painel experimental da Assessoria da Presidência do Ibama, feito só com dados públicos. Não substitui "
                 "as fontes oficiais."),
@@ -995,7 +1086,10 @@ SOBRE = [
                 "embargos e brigadistas são só os do Ibama."),
     ("Mapas", "Contornos das UFs do IBGE. Passe o mouse para ver os valores e clique numa UF para filtrar os outros gráficos "
               "da página. Nas páginas de gestão, os mapas mostram só as Superintendências."),
-    ("Famílias de páginas", "Gestão (faixa azul) e Atividade-fim (faixa verde), como na navegação."),
+    ("Famílias de páginas", "Gestão (faixa azul-escura), Atividade-fim (verde) e Indicadores (azul-clara), como na navegação."),
+    ("Indicadores", "Calculados com as mesmas fontes das outras páginas e comparados com a média dos até 5 anos anteriores, no "
+                    "mesmo período do ano. Sem meta, nota ou ranking. As seis dimensões são as do Guia Referencial para Medição "
+                    "de Desempenho da administração pública (2009). A ficha de cada um traz a conta, a fonte e os limites."),
     ("Área", "É aproximada. Compras, contratos, execução e viagens só distinguem Sede e Superintendências (as diretorias "
              "não têm unidade gestora própria). Em pessoas, a área sai do nome da unidade no SIAPE (cerca de 3% "
              "\"Não identificada\"); brigadas contam na Dipro, por causa do Prevfogo."),
@@ -1052,5 +1146,6 @@ def sobre() -> Pagina:
 
 def paginas() -> list[Pagina]:
     todas = {p.nome: p for p in (visao(), orcamento(), arrecadacao(), pessoas(), contratos(), licitacoes(), pca(),
-                                 viagens(), estrutura(), lai(), sinaflor(), focos(), desmatamento(), multas(), sobre())}
+                                 viagens(), estrutura(), lai(), sinaflor(), focos(), desmatamento(), multas(), desempenho(), ficha(),
+                                 lacunas(), sobre())}
     return [todas[n] for n in ORDEM_PAGINAS]   # a ordem do relatório é a da navegação

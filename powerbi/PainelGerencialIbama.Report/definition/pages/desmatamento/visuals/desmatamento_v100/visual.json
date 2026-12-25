@@ -3,37 +3,33 @@
   "name": "desmatamento_v100",
   "position": {
     "x": 236,
-    "y": 4282,
+    "y": 2462,
     "z": 100000,
-    "height": 260,
+    "height": 670,
     "width": 1028,
     "tabOrder": 100000
   },
   "visual": {
-    "visualType": "columnChart",
+    "visualType": "tableEx",
     "query": {
       "queryState": {
-        "Category": {
+        "Values": {
           "projections": [
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Calendário"
+                      "Entity": "UF"
                     }
                   },
-                  "Property": "ano"
+                  "Property": "uf"
                 }
               },
-              "queryRef": "Calendário.ano",
-              "nativeQueryRef": "ano",
-              "active": true
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
+              "queryRef": "UF.uf",
+              "nativeQueryRef": "uf",
+              "displayName": "UF"
+            },
             {
               "field": {
                 "Measure": {
@@ -42,29 +38,102 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Autos (mês)"
+                  "Property": "Desmatamento PRODES no ano"
                 }
               },
-              "queryRef": "Medidas.Autos (mês)",
-              "nativeQueryRef": "Autos (mês)"
-            }
-          ]
-        },
-        "Series": {
-          "projections": [
+              "queryRef": "Medidas.Desmatamento PRODES no ano",
+              "nativeQueryRef": "Desmatamento PRODES no ano",
+              "displayName": "PRODES (km²)"
+            },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Autos"
+                      "Entity": "Medidas"
                     }
                   },
-                  "Property": "tipo_grupo"
+                  "Property": "Área desmatada DETER no último ano PRODES"
                 }
               },
-              "queryRef": "Autos.tipo_grupo",
-              "nativeQueryRef": "tipo_grupo"
+              "queryRef": "Medidas.Área desmatada DETER no último ano PRODES",
+              "nativeQueryRef": "Área desmatada DETER no último ano PRODES",
+              "displayName": "Alertas DETER (km²)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Autos de Flora no último ano PRODES"
+                }
+              },
+              "queryRef": "Medidas.Autos de Flora no último ano PRODES",
+              "nativeQueryRef": "Autos de Flora no último ano PRODES",
+              "displayName": "Autos de Flora"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Multas em Flora no último ano PRODES"
+                }
+              },
+              "queryRef": "Medidas.Multas em Flora no último ano PRODES",
+              "nativeQueryRef": "Multas em Flora no último ano PRODES",
+              "displayName": "Multas em Flora"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Embargos no último ano PRODES"
+                }
+              },
+              "queryRef": "Medidas.Embargos no último ano PRODES",
+              "nativeQueryRef": "Embargos no último ano PRODES",
+              "displayName": "Embargos"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Área embargada no último ano PRODES"
+                }
+              },
+              "queryRef": "Medidas.Área embargada no último ano PRODES",
+              "nativeQueryRef": "Área embargada no último ano PRODES",
+              "displayName": "Área embargada (km²)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Autos de Flora por 100 km²"
+                }
+              },
+              "queryRef": "Medidas.Autos de Flora por 100 km²",
+              "nativeQueryRef": "Autos de Flora por 100 km²",
+              "displayName": "Autos por 100 km² desmatados"
             }
           ]
         }
@@ -73,83 +142,31 @@
         "sort": [
           {
             "field": {
-              "Column": {
+              "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Calendário"
+                    "Entity": "Medidas"
                   }
                 },
-                "Property": "ano"
+                "Property": "Desmatamento PRODES no ano"
               }
             },
-            "direction": "Ascending"
+            "direction": "Descending"
           }
         ]
       }
     },
     "objects": {
-      "labels": [
+      "values": [
         {
           "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#595959'"
-                    }
-                  }
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "8D"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "legend": [
-        {
-          "properties": {
-            "show": {
+            "wordWrap": {
               "expr": {
                 "Literal": {
                   "Value": "true"
                 }
               }
             },
-            "position": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Top'"
-                }
-              }
-            },
-            "showTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
             "fontSize": {
               "expr": {
                 "Literal": {
@@ -160,43 +177,130 @@
           }
         }
       ],
-      "valueAxis": [
+      "columnHeaders": [
         {
           "properties": {
-            "labelDisplayUnits": {
+            "wordWrap": {
               "expr": {
                 "Literal": {
-                  "Value": "1D"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "8D"
+                  "Value": "true"
                 }
               }
             }
           }
         }
       ],
-      "categoryAxis": [
+      "columnWidth": [
         {
           "properties": {
-            "fontSize": {
+            "value": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
-                }
-              }
-            },
-            "axisType": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Categorical'"
+                  "Value": "60D"
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "UF.uf"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "120D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Desmatamento PRODES no ano"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "130D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Área desmatada DETER no último ano PRODES"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "110D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Autos de Flora no último ano PRODES"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "170D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Multas em Flora no último ano PRODES"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "110D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Embargos no último ano PRODES"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "140D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Área embargada no último ano PRODES"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "150D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Autos de Flora por 100 km²"
           }
         }
       ]
@@ -215,7 +319,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quantos autos, e de que tipo?'"
+                  "Value": "'Quadro por UF'"
                 }
               }
             },
@@ -260,7 +364,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Autos por ano e tipo de infração; em 2008, quase metade dos autos não informa o tipo e cai em \"Demais tipos\"'"
+                  "Value": "'Tudo no último ano PRODES (agosto a julho); o DETER só cobre a Amazônia Legal e o Cerrado. A razão sai em branco abaixo de 100 km² desmatados'"
                 }
               }
             },

@@ -61,19 +61,23 @@ def validar_esquemas(pasta: Path) -> list[str]:
     return erros
 
 
-def campos(no, achados):
+def campos(no, achados, apelidos=None):
+    """apelidos: {"t": "Tabela"} do "From" de um filtro; dentro dele a coluna cita a tabela pelo apelido."""
     if isinstance(no, dict):
+        if isinstance(no.get("From"), list):
+            apelidos = {f["Name"]: f["Entity"] for f in no["From"]}
         if "Column" in no and isinstance(no["Column"], dict):
             c = no["Column"]
-            achados.append(("coluna", c["Expression"]["SourceRef"]["Entity"], c["Property"]))
+            origem = c["Expression"]["SourceRef"]
+            achados.append(("coluna", origem.get("Entity") or (apelidos or {}).get(origem.get("Source")), c["Property"]))
         if "Measure" in no and isinstance(no["Measure"], dict):
             mm = no["Measure"]
             achados.append(("medida", mm["Expression"]["SourceRef"]["Entity"], mm["Property"]))
         for v in no.values():
-            campos(v, achados)
+            campos(v, achados, apelidos)
     elif isinstance(no, list):
         for v in no:
-            campos(v, achados)
+            campos(v, achados, apelidos)
 
 
 def validar_referencias(pasta: Path) -> list[str]:

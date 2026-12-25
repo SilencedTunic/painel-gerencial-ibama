@@ -19,7 +19,7 @@ FUNDO, BORDA, NAVY_CLARO = "#F4F6FA", "#E3E8F0", "#8EA0C8"
 # famílias de páginas (decisão de Adriano, 23/12/2026): gestão em Navy, atividade-fim em Verde. A cor da família
 # só entra em preenchimento (faixa, marcador, série de gráfico), nunca em texto: verde em texto pequeno não tem
 # contraste (regra da skill); a família também vem escrita (rótulo do grupo e do cabeçalho), não só na cor
-FAMILIAS = {"gestao": (NAVY, "GESTÃO"), "fim": (VERDE, "ATIVIDADE-FIM")}
+FAMILIAS = {"gestao": (NAVY, "GESTÃO"), "fim": (VERDE, "ATIVIDADE-FIM"), "indicadores": (AGUA, "INDICADORES")}
 FONTE = "Segoe UI"  # Rawline não existe no Power BI Service: substituta humanista sem serifa
 
 SCHEMA = "https://developer.microsoft.com/json-schemas/fabric/"

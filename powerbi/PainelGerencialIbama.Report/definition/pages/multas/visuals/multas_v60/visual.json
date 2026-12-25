@@ -3,10 +3,10 @@
   "name": "multas_v60",
   "position": {
     "x": 236,
-    "y": 1940,
+    "y": 274,
     "z": 60000,
-    "height": 310,
-    "width": 508,
+    "height": 260,
+    "width": 1028,
     "tabOrder": 60000
   },
   "visual": {
@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Relatório de Gestão"
+                      "Entity": "Calendário"
                     }
                   },
                   "Property": "ano"
                 }
               },
-              "queryRef": "Relatório de Gestão.ano",
+              "queryRef": "Calendário.ano",
               "nativeQueryRef": "ano",
               "active": true
             }
@@ -42,12 +42,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "RG % dos autos pagos no próprio ano"
+                  "Property": "Multas lavradas (por ano)"
                 }
               },
-              "queryRef": "Medidas.RG % dos autos pagos no próprio ano",
-              "nativeQueryRef": "RG % dos autos pagos no próprio ano",
-              "displayName": "Autos pagos no próprio ano"
+              "queryRef": "Medidas.Multas lavradas (por ano)",
+              "nativeQueryRef": "Multas lavradas (por ano)",
+              "displayName": "Multas lavradas"
             }
           ]
         }
@@ -59,7 +59,7 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Relatório de Gestão"
+                    "Entity": "Calendário"
                   }
                 },
                 "Property": "ano"
@@ -102,7 +102,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1D"
+                  "Value": "1000000000.0D"
                 }
               }
             },
@@ -128,6 +128,13 @@
               "expr": {
                 "Literal": {
                   "Value": "15D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }
@@ -167,7 +174,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1D"
+                  "Value": "1000000000.0D"
                 }
               }
             },
@@ -189,7 +196,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1DA838'"
+                      "Value": "'#16316F'"
                     }
                   }
                 }
@@ -204,7 +211,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1DA838'"
+                      "Value": "'#16316F'"
                     }
                   }
                 }
@@ -212,7 +219,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.RG % dos autos pagos no próprio ano"
+            "metadata": "Medidas.Multas lavradas (por ano)"
           }
         }
       ],
@@ -251,7 +258,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quantos autos são pagos no próprio ano?'"
+                  "Value": "'Quanto se lavra em multas?'"
                 }
               }
             },
@@ -296,7 +303,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'% dos autos lavrados no ano; o critério mudou entre 2019 e 2023. Não muda com o ano'"
+                  "Value": "'R$ bilhões por ano, autos não cancelados de todos os tipos, em valores da época'"
                 }
               }
             },

@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "desmatamento_v102",
   "position": {
-    "x": 756,
-    "y": 4554,
+    "x": 236,
+    "y": 3212,
     "z": 102000,
-    "height": 424,
-    "width": 508,
+    "height": 330,
+    "width": 1028,
     "tabOrder": 102000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "columnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Autos"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "tipo_infracao"
+                  "Property": "ano"
                 }
               },
-              "queryRef": "Autos.tipo_infracao",
-              "nativeQueryRef": "tipo_infracao",
+              "queryRef": "Calendário.ano",
+              "nativeQueryRef": "ano",
               "active": true
             }
           ]
@@ -42,11 +42,29 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Multas aplicadas no ano"
+                  "Property": "Desmatamento PRODES (série)"
                 }
               },
-              "queryRef": "Medidas.Multas aplicadas no ano",
-              "nativeQueryRef": "Multas aplicadas no ano"
+              "queryRef": "Medidas.Desmatamento PRODES (série)",
+              "nativeQueryRef": "Desmatamento PRODES (série)"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Bioma"
+                    }
+                  },
+                  "Property": "bioma"
+                }
+              },
+              "queryRef": "Bioma.bioma",
+              "nativeQueryRef": "bioma"
             }
           ]
         }
@@ -55,16 +73,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Medidas"
+                    "Entity": "Calendário"
                   }
                 },
-                "Property": "Multas aplicadas no ano"
+                "Property": "ano"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ]
       }
@@ -76,7 +94,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -101,38 +119,6 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000.0D"
-                }
-              }
-            },
-            "enableBackground": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "backgroundColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "backgroundTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
                   "Value": "1D"
                 }
               }
@@ -146,7 +132,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -163,6 +149,13 @@
                   "Value": "false"
                 }
               }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
             }
           }
         }
@@ -173,7 +166,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000.0D"
+                  "Value": "1D"
                 }
               }
             },
@@ -187,41 +180,6 @@
           }
         }
       ],
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1DA838'"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1DA838'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Multas aplicadas no ano"
-          }
-        }
-      ],
       "categoryAxis": [
         {
           "properties": {
@@ -232,10 +190,10 @@
                 }
               }
             },
-            "maxMarginFactor": {
+            "axisType": {
               "expr": {
                 "Literal": {
-                  "Value": "50D"
+                  "Value": "'Categorical'"
                 }
               }
             }
@@ -257,7 +215,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quanto se multa em cada tipo?'"
+                  "Value": "'Quanto o PRODES mapeou por ano?'"
                 }
               }
             },
@@ -302,7 +260,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Multas aplicadas no ano, em R$ milhões'"
+                  "Value": "'Km² por ano PRODES (agosto a julho), nos anos com os seis biomas; com um bioma escolhido, a série dele inteira (nos primeiros anos, a barra junta mais de um ano)'"
                 }
               }
             },

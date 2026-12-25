@@ -3,14 +3,14 @@
   "name": "focos_v86",
   "position": {
     "x": 236,
-    "y": 4660,
+    "y": 2900,
     "z": 86000,
-    "height": 310,
+    "height": 330,
     "width": 1028,
     "tabOrder": 86000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
         "Category": {
@@ -23,11 +23,11 @@
                       "Entity": "Calendário"
                     }
                   },
-                  "Property": "ano"
+                  "Property": "mes_ref"
                 }
               },
-              "queryRef": "Calendário.ano",
-              "nativeQueryRef": "ano",
+              "queryRef": "Calendário.mes_ref",
+              "nativeQueryRef": "mes_ref",
               "active": true
             }
           ]
@@ -42,12 +42,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Contratos de brigada (mês)"
+                  "Property": "Focos (mês)"
                 }
               },
-              "queryRef": "Medidas.Contratos de brigada (mês)",
-              "nativeQueryRef": "Contratos de brigada (mês)",
-              "displayName": "Contratados no ano"
+              "queryRef": "Medidas.Focos (mês)",
+              "nativeQueryRef": "Focos (mês)",
+              "displayName": "No mês"
             },
             {
               "field": {
@@ -57,12 +57,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Pico de brigadistas (por ano)"
+                  "Property": "Focos (média 12 meses)"
                 }
               },
-              "queryRef": "Medidas.Pico de brigadistas (por ano)",
-              "nativeQueryRef": "Pico de brigadistas (por ano)",
-              "displayName": "Pico em campo"
+              "queryRef": "Medidas.Focos (média 12 meses)",
+              "nativeQueryRef": "Focos (média 12 meses)",
+              "displayName": "Média de 12 meses"
             }
           ]
         }
@@ -77,7 +77,7 @@
                     "Entity": "Calendário"
                   }
                 },
-                "Property": "ano"
+                "Property": "mes_ref"
               }
             },
             "direction": "Ascending"
@@ -92,7 +92,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -118,31 +118,6 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
-                }
-              }
-            },
-            "enableBackground": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "backgroundColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "backgroundTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
                 }
               }
             }
@@ -211,7 +186,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#16316F'"
+                      "Value": "'#1DA838'"
                     }
                   }
                 }
@@ -219,7 +194,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Contratos de brigada (mês)"
+            "metadata": "Medidas.Focos (mês)"
           }
         },
         {
@@ -229,7 +204,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0093DD'"
+                      "Value": "'#595959'"
                     }
                   }
                 }
@@ -237,7 +212,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Pico de brigadistas (por ano)"
+            "metadata": "Medidas.Focos (média 12 meses)"
           }
         }
       ],
@@ -250,14 +225,48 @@
                   "Value": "9D"
                 }
               }
-            },
-            "axisType": {
+            }
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "strokeWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "'Categorical'"
+                  "Value": "2D"
+                }
+              }
+            },
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
+          }
+        },
+        {
+          "properties": {
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "lineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dashed'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Focos (média 12 meses)"
           }
         }
       ]
@@ -276,7 +285,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quantos são contratados por ano?'"
+                  "Value": "'Quando há mais fogo?'"
                 }
               }
             },
@@ -321,7 +330,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Contratos iniciados em cada ano e o maior número de brigadistas em campo num mesmo mês; não muda com o bioma'"
+                  "Value": "'Focos por mês, desde 2003; a linha tracejada é a média dos 12 meses até cada mês'"
                 }
               }
             },

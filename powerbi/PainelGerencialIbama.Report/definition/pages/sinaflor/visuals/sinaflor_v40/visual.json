@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "sinaflor_v40",
   "position": {
-    "x": 237,
-    "y": 100,
+    "x": 236,
+    "y": 14,
     "z": 40000,
-    "height": 84,
+    "height": 40,
     "width": 4,
     "tabOrder": 40000
   },

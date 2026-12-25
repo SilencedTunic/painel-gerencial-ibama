@@ -3,10 +3,10 @@
   "name": "sinaflor_v43",
   "position": {
     "x": 248,
-    "y": 164,
+    "y": 62,
     "z": 43000,
-    "height": 28,
-    "width": 224,
+    "height": 26,
+    "width": 1016,
     "tabOrder": 43000
   },
   "visual": {
@@ -134,7 +134,7 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Var Autorizações (texto)"
+                  "Property": "Subtítulo sinaflor"
                 }
               }
             },
@@ -148,7 +148,7 @@
                           "Entity": "Medidas"
                         }
                       },
-                      "Property": "Var Autorizações (cor)"
+                      "Property": "Cor do subtítulo sinaflor"
                     }
                   }
                 }
@@ -157,7 +157,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "9D"
                 }
               }
             },

@@ -3,10 +3,10 @@
   "name": "viagens_v42",
   "position": {
     "x": 248,
-    "y": 96,
+    "y": 7,
     "z": 42000,
-    "height": 21,
-    "width": 224,
+    "height": 20,
+    "width": 240,
     "tabOrder": 42000
   },
   "visual": {
@@ -19,11 +19,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "Viagens no ano",
+                    "value": "GESTÃO",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
-                      "color": "#595959"
+                      "fontSize": "7pt",
+                      "color": "#595959",
+                      "fontWeight": "bold"
                     }
                   }
                 ]

@@ -3,14 +3,14 @@
   "name": "desmatamento_v107",
   "position": {
     "x": 236,
-    "y": 5602,
+    "y": 4282,
     "z": 107000,
     "height": 260,
-    "width": 508,
+    "width": 1028,
     "tabOrder": 107000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "columnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -42,11 +42,29 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Embargos (mês)"
+                  "Property": "Autos (mês)"
                 }
               },
-              "queryRef": "Medidas.Embargos (mês)",
-              "nativeQueryRef": "Embargos (mês)"
+              "queryRef": "Medidas.Autos (mês)",
+              "nativeQueryRef": "Autos (mês)"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Autos"
+                    }
+                  },
+                  "Property": "tipo_grupo"
+                }
+              },
+              "queryRef": "Autos.tipo_grupo",
+              "nativeQueryRef": "tipo_grupo"
             }
           ]
         }
@@ -114,7 +132,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -129,6 +147,13 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
                 }
               }
             }
@@ -152,41 +177,6 @@
                 }
               }
             }
-          }
-        }
-      ],
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1DA838'"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1DA838'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Embargos (mês)"
           }
         }
       ],
@@ -225,7 +215,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quantos embargos por ano?'"
+                  "Value": "'Quantos autos, e de que tipo?'"
                 }
               }
             },
@@ -270,7 +260,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Termos por ano; anos antigos podem estar subestimados'"
+                  "Value": "'Autos por ano e tipo de infração; em 2008, quase metade dos autos não informa o tipo e cai em \"Demais tipos\"'"
                 }
               }
             },

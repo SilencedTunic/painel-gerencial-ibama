@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "licitacoes_v52",
   "position": {
-    "x": 1016,
+    "x": 496,
     "y": 90,
     "z": 52000,
     "height": 104,

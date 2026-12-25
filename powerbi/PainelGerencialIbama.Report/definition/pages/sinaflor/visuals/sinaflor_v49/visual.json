@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "sinaflor_v49",
   "position": {
-    "x": 508,
-    "y": 164,
+    "x": 248,
+    "y": 116,
     "z": 49000,
-    "height": 28,
-    "width": 224,
+    "height": 36,
+    "width": 172,
     "tabOrder": 49000
   },
   "visual": {
@@ -134,7 +134,7 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Var Área autorizada (texto)"
+                  "Property": "Autorizações no ano (texto)"
                 }
               }
             },
@@ -142,13 +142,8 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Medidas"
-                        }
-                      },
-                      "Property": "Var Área autorizada (cor)"
+                    "Literal": {
+                      "Value": "'#16316F'"
                     }
                   }
                 }
@@ -157,7 +152,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "19D"
                 }
               }
             },
@@ -171,7 +166,7 @@
             "bold": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -185,7 +180,7 @@
             "titleWrap": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }

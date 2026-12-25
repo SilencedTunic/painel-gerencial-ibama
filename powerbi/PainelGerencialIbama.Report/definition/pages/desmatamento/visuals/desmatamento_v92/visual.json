@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "desmatamento_v92",
   "position": {
-    "x": 236,
-    "y": 2070,
+    "x": 756,
+    "y": 390,
     "z": 92000,
-    "height": 380,
-    "width": 1028,
+    "height": 260,
+    "width": 508,
     "tabOrder": 92000
   },
   "visual": {
-    "visualType": "scatterChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,34 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "UF"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "uf"
+                  "Property": "ano_prodes"
                 }
               },
-              "queryRef": "UF.uf",
-              "nativeQueryRef": "uf",
-              "active": true
-            }
-          ]
-        },
-        "X": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Desmatamento PRODES por UF"
-                }
-              },
-              "queryRef": "Medidas.Desmatamento PRODES por UF",
-              "nativeQueryRef": "Desmatamento PRODES por UF",
-              "displayName": "Desmatamento PRODES (km²)",
+              "queryRef": "Calendário.ano_prodes",
+              "nativeQueryRef": "ano_prodes",
               "active": true
             }
           ]
@@ -62,17 +42,13 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Autos de Flora no último ano PRODES"
+                  "Property": "Autos de Flora (ano PRODES)"
                 }
               },
-              "queryRef": "Medidas.Autos de Flora no último ano PRODES",
-              "nativeQueryRef": "Autos de Flora no último ano PRODES",
+              "queryRef": "Medidas.Autos de Flora (ano PRODES)",
+              "nativeQueryRef": "Autos de Flora (ano PRODES)",
               "displayName": "Autos de Flora"
-            }
-          ]
-        },
-        "Size": {
-          "projections": [
+            },
             {
               "field": {
                 "Measure": {
@@ -81,144 +57,42 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Área embargada no último ano PRODES"
+                  "Property": "Embargos (ano PRODES)"
                 }
               },
-              "queryRef": "Medidas.Área embargada no último ano PRODES",
-              "nativeQueryRef": "Área embargada no último ano PRODES",
-              "displayName": "Área embargada (km²)"
+              "queryRef": "Medidas.Embargos (ano PRODES)",
+              "nativeQueryRef": "Embargos (ano PRODES)",
+              "displayName": "Embargos"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Calendário"
+                  }
+                },
+                "Property": "ano_prodes"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
       }
     },
     "objects": {
-      "categoryAxis": [
-        {
-          "properties": {
-            "end": {
-              "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Limite do eixo X (UF)"
-                }
-              }
-            },
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "showAxisTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "titleText": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Desmatamento PRODES (km²)'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "8D"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "valueAxis": [
-        {
-          "properties": {
-            "end": {
-              "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Limite do eixo Y (UF)"
-                }
-              }
-            },
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "showAxisTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "titleText": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Autos de Flora'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "8D"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "bubbles": [
-        {
-          "properties": {
-            "bubbleSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "-15D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "categoryLabels": [
+      "labels": [
         {
           "properties": {
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -236,7 +110,14 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "8D"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }
@@ -249,7 +130,48 @@
             "show": {
               "expr": {
                 "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
+                }
+              }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
                 }
               }
             }
@@ -264,9 +186,50 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1DA838'"
+                      "Value": "'#16316F'"
                     }
                   }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Autos de Flora (ano PRODES)"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0093DD'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Embargos (ano PRODES)"
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Categorical'"
                 }
               }
             }
@@ -288,7 +251,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Em que UFs se desmata e se autua mais?'"
+                  "Value": "'Quantos autos e embargos no mesmo período?'"
                 }
               }
             },
@@ -333,7 +296,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cada bolha é uma UF, no último ano PRODES; o tamanho é a área embargada pelo Ibama'"
+                  "Value": "'Autos de Flora não cancelados e termos de embargo, também de ago a jul'"
                 }
               }
             },

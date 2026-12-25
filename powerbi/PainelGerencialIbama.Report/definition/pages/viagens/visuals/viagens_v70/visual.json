@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "viagens_v70",
   "position": {
-    "x": 236,
-    "y": 2548,
+    "x": 756,
+    "y": 548,
     "z": 70000,
     "height": 310,
-    "width": 1028,
+    "width": 508,
     "tabOrder": 70000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "columnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "UF"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "uf"
+                  "Property": "ano"
                 }
               },
-              "queryRef": "UF.uf",
-              "nativeQueryRef": "uf",
+              "queryRef": "Calendário.ano",
+              "nativeQueryRef": "ano",
               "active": true
             }
           ]
@@ -42,11 +42,27 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Viagens por UF"
+                  "Property": "Diárias (mês)"
                 }
               },
-              "queryRef": "Medidas.Viagens por UF",
-              "nativeQueryRef": "Viagens por UF"
+              "queryRef": "Medidas.Diárias (mês)",
+              "nativeQueryRef": "Diárias (mês)",
+              "displayName": "Diárias"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Passagens (mês)"
+                }
+              },
+              "queryRef": "Medidas.Passagens (mês)",
+              "nativeQueryRef": "Passagens (mês)",
+              "displayName": "Passagens"
             }
           ]
         }
@@ -55,16 +71,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Medidas"
+                    "Entity": "Calendário"
                   }
                 },
-                "Property": "Viagens por UF"
+                "Property": "ano"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ]
       }
@@ -76,7 +92,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -101,32 +117,14 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
+                  "Value": "1000000.0D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
                   "Value": "1D"
-                }
-              }
-            },
-            "enableBackground": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "backgroundColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "backgroundTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
                 }
               }
             }
@@ -139,7 +137,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -156,6 +154,13 @@
                   "Value": "false"
                 }
               }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
             }
           }
         }
@@ -166,7 +171,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1D"
+                  "Value": "1000000.0D"
                 }
               }
             },
@@ -194,6 +199,9 @@
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "Medidas.Diárias (mês)"
           }
         },
         {
@@ -203,7 +211,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#16316F'"
+                      "Value": "'#0093DD'"
                     }
                   }
                 }
@@ -211,7 +219,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Viagens por UF"
+            "metadata": "Medidas.Passagens (mês)"
           }
         }
       ],
@@ -222,6 +230,13 @@
               "expr": {
                 "Literal": {
                   "Value": "9D"
+                }
+              }
+            },
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Categorical'"
                 }
               }
             }
@@ -243,7 +258,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'De onde se viaja, com a Sede?'"
+                  "Value": "'Com o que se gasta?'"
                 }
               }
             },
@@ -288,7 +303,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Viagens no ano pela UF da unidade solicitante; as de unidades protegidas por sigilo, sem UF, ficam fora'"
+                  "Value": "'Diárias e passagens por ano'"
                 }
               }
             },

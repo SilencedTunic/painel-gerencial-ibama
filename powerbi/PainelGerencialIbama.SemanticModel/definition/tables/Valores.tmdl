@@ -1,0 +1,101 @@
+table Valores
+	lineageTag: a993c5cf-c291-5723-87b9-a2bb15811852
+
+	column indicador
+		dataType: string
+		lineageTag: 96497e6b-0071-5b9c-a405-41aa2f4b15fd
+		summarizeBy: none
+		sourceColumn: indicador
+
+		annotation SummarizationSetBy = Automatic
+
+	column nivel
+		dataType: string
+		lineageTag: f6e40c52-4385-5b04-a63a-9bd693a342e1
+		summarizeBy: none
+		sourceColumn: nivel
+
+		annotation SummarizationSetBy = Automatic
+
+	column uf
+		dataType: string
+		lineageTag: d8fca5b0-0b3d-53a0-b8fb-43aa41457693
+		summarizeBy: none
+		sourceColumn: uf
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 8e786352-7398-58a2-ac1a-b97752f79bcb
+		summarizeBy: none
+		sourceColumn: ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_ref
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: ad77205e-e160-5f79-a0bc-e34660b49ad3
+		summarizeBy: none
+		sourceColumn: data_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column periodo
+		dataType: string
+		lineageTag: 6f797899-f1c3-5d5b-a3cd-7ebe2aff915e
+		summarizeBy: none
+		sourceColumn: periodo
+
+		annotation SummarizationSetBy = Automatic
+
+	column numerador
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 2d3e777f-1450-5f9e-a943-d4ac1487884e
+		summarizeBy: sum
+		sourceColumn: numerador
+
+		annotation SummarizationSetBy = Automatic
+
+	column denominador
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 2302c7e6-90cb-5d38-a689-cd10eddadb54
+		summarizeBy: sum
+		sourceColumn: denominador
+
+		annotation SummarizationSetBy = Automatic
+
+	column numerador_ano
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d43b7ca1-a5ab-52ee-874b-8751781289af
+		summarizeBy: sum
+		sourceColumn: numerador_ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column denominador_ano
+		dataType: double
+		formatString: #,0.00
+		lineageTag: bdbf9281-2bfe-597d-b3ca-05fb6a99c149
+		summarizeBy: sum
+		sourceColumn: denominador_ano
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Valores = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://raw.githubusercontent.com/SilencedTunic/painel-gerencial-ibama/dados/indicadores/valores.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    SemVazio = Table.TransformColumns(Cabecalho, List.Transform(Table.ColumnNames(Cabecalho), (c) => {c, each if _ = "" then null else _})),
+				    Tipos = Table.TransformColumnTypes(SemVazio, {{"indicador", type text}, {"nivel", type text}, {"uf", type text}, {"ano", Int64.Type}, {"data_ref", type date}, {"periodo", type text}, {"numerador", type number}, {"denominador", type number}, {"numerador_ano", type number}, {"denominador_ano", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

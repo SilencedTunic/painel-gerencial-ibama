@@ -3,14 +3,14 @@
   "name": "desmatamento_v103",
   "position": {
     "x": 236,
-    "y": 4990,
+    "y": 3554,
     "z": 103000,
-    "height": 260,
+    "height": 326,
     "width": 508,
     "tabOrder": 103000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "clusteredBarChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Calendário"
+                      "Entity": "DETER"
                     }
                   },
-                  "Property": "ano"
+                  "Property": "classe"
                 }
               },
-              "queryRef": "Calendário.ano",
-              "nativeQueryRef": "ano",
+              "queryRef": "DETER.classe",
+              "nativeQueryRef": "classe",
               "active": true
             }
           ]
@@ -42,11 +42,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Multas em Flora (mês)"
+                  "Property": "Área em alertas no ano"
                 }
               },
-              "queryRef": "Medidas.Multas em Flora (mês)",
-              "nativeQueryRef": "Multas em Flora (mês)"
+              "queryRef": "Medidas.Área em alertas no ano",
+              "nativeQueryRef": "Área em alertas no ano"
             }
           ]
         }
@@ -55,16 +55,16 @@
         "sort": [
           {
             "field": {
-              "Column": {
+              "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Calendário"
+                    "Entity": "Medidas"
                   }
                 },
-                "Property": "ano"
+                "Property": "Área em alertas no ano"
               }
             },
-            "direction": "Ascending"
+            "direction": "Descending"
           }
         ]
       }
@@ -76,7 +76,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -101,14 +101,32 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000000.0D"
+                  "Value": "1D"
                 }
               }
             },
-            "labelPrecision": {
+            "enableBackground": {
               "expr": {
                 "Literal": {
-                  "Value": "1D"
+                  "Value": "true"
+                }
+              }
+            },
+            "backgroundColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backgroundTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
                 }
               }
             }
@@ -148,7 +166,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000000.0D"
+                  "Value": "1D"
                 }
               }
             },
@@ -193,7 +211,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Multas em Flora (mês)"
+            "metadata": "Medidas.Área em alertas no ano"
           }
         }
       ],
@@ -207,10 +225,10 @@
                 }
               }
             },
-            "axisType": {
+            "maxMarginFactor": {
               "expr": {
                 "Literal": {
-                  "Value": "'Categorical'"
+                  "Value": "50D"
                 }
               }
             }
@@ -232,7 +250,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quanto se multa em Flora?'"
+                  "Value": "'De que tipo?'"
                 }
               }
             },
@@ -277,7 +295,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Multas aplicadas por ano, em R$ bilhões, em valores da época'"
+                  "Value": "'Km² em alertas do ano por classe'"
                 }
               }
             },

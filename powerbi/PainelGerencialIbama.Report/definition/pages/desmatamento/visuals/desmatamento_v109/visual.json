@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "desmatamento_v109",
   "position": {
-    "x": 236,
-    "y": 5874,
+    "x": 756,
+    "y": 4554,
     "z": 109000,
-    "height": 302,
+    "height": 424,
     "width": 508,
     "tabOrder": 109000
   },
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Bioma"
+                      "Entity": "Autos"
                     }
                   },
-                  "Property": "bioma_grupo"
+                  "Property": "tipo_infracao"
                 }
               },
-              "queryRef": "Bioma.bioma_grupo",
-              "nativeQueryRef": "bioma_grupo",
+              "queryRef": "Autos.tipo_infracao",
+              "nativeQueryRef": "tipo_infracao",
               "active": true
             }
           ]
@@ -42,11 +42,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Embargos no ano"
+                  "Property": "Multas aplicadas no ano"
                 }
               },
-              "queryRef": "Medidas.Embargos no ano",
-              "nativeQueryRef": "Embargos no ano"
+              "queryRef": "Medidas.Multas aplicadas no ano",
+              "nativeQueryRef": "Multas aplicadas no ano"
             }
           ]
         }
@@ -61,7 +61,7 @@
                     "Entity": "Medidas"
                   }
                 },
-                "Property": "Embargos no ano"
+                "Property": "Multas aplicadas no ano"
               }
             },
             "direction": "Descending"
@@ -101,7 +101,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1D"
+                  "Value": "1000000.0D"
                 }
               }
             },
@@ -127,6 +127,13 @@
               "expr": {
                 "Literal": {
                   "Value": "15D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }
@@ -166,7 +173,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1D"
+                  "Value": "1000000.0D"
                 }
               }
             },
@@ -211,7 +218,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Embargos no ano"
+            "metadata": "Medidas.Multas aplicadas no ano"
           }
         }
       ],
@@ -250,7 +257,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Em que bioma?'"
+                  "Value": "'Quanto se multa em cada tipo?'"
                 }
               }
             },
@@ -295,7 +302,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Embargos do ano por bioma'"
+                  "Value": "'Multas aplicadas no ano, em R$ milhões'"
                 }
               }
             },

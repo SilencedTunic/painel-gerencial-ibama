@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "arrecadacao_v60",
   "position": {
-    "x": 236,
-    "y": 1304,
+    "x": 1028,
+    "y": 96,
     "z": 60000,
-    "height": 48,
-    "width": 1028,
+    "height": 21,
+    "width": 224,
     "tabOrder": 60000
   },
   "visual": {
@@ -19,20 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "O que não fica no Ibama",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "13pt",
-                      "color": "#16316F",
-                      "fontWeight": "bold"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Parte das multas vai para o Fundo Nacional do Meio Ambiente e 30% da TCFA, para a União. Esses valores não entram nos totais desta página",
+                    "value": "Arrecadado sobre o previsto",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9pt",

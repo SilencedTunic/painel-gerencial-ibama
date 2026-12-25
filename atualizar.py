@@ -10,7 +10,8 @@ Cada fonte roda isolada: a falha de uma não derruba as outras. Toda tabela pass
 antes de substituir a versão publicada em dados/. O resultado de cada fonte vai para
 dados/_status.csv (alimenta a "saúde das fontes" no painel) e o resumo para dados/_meta.json.
 
-Código de saída: 0 se todas as fontes atualizaram; 1 se alguma ficou desatualizada ou deu erro
+Código de saída: 0 se todas as fontes atualizaram; 1 se alguma ficou desatualizada ou deu erro, ou se a conferência entre
+tabelas (conferencia.py) achou erro
 (o workflow publica o que deu certo e depois falha, para o GitHub avisar por e-mail).
 Sem IA: só requisições, transformações e regras fixas.
 """
@@ -27,6 +28,8 @@ from pathlib import Path
 from coletores import (autos, cadastro, contratos, deter, embargos, focos, lai, licitacoes, orcamento, orcamento_mensal,
                        pca, pessoas, prodes, receitas, sinaflor, siorg, viagens)
 from coletores.comum import agora_iso, gravar_csv, ler_csv
+from conferencia import conferir
+from indicadores import calcular
 from validacao import validar
 
 FONTES = {
@@ -48,6 +51,7 @@ FONTES = {
     "autos": autos.coletar,
     "embargos": embargos.coletar,
 }
+INDICADORES = "indicadores"   # não é fonte: é calculado com as tabelas das outras, ao fim de toda coleta
 COLUNAS_STATUS = ["fonte", "situacao", "ultima_tentativa", "ultima_coleta_ok", "referencia", "tabelas",
                   "linhas", "segundos", "mensagem"]
 
@@ -73,7 +77,7 @@ def conferir_cobertura(nome: str, saidas: list, contexto: dict) -> list[str]:
     Não descarta a linha: o recorte já é garantido na consulta (órgãos e CNPJs do Ibama). O aviso
     indica que o cadastro precisa ser revisto (ex.: Superintendência que migrou de órgão SIASG).
     """
-    if nome == "cadastro":
+    if nome in ("cadastro", INDICADORES):
         return []
     cadastro = {u["codigo_uasg"] for u in contexto.get("uasgs", [])}
     fora = {}
@@ -96,7 +100,7 @@ def rodar_fonte(nome: str, contexto: dict, dir_dados: Path, status_anterior: dic
     base = {"fonte": nome, "ultima_tentativa": agora,
             "ultima_coleta_ok": status_anterior.get("ultima_coleta_ok", "")}
     try:
-        funcao = FONTES[nome]
+        funcao = calcular.coletar if nome == INDICADORES else FONTES[nome]
         saidas = funcao(contexto)
     except Exception as e:
         traceback.print_exc()
@@ -143,7 +147,7 @@ def main() -> int:
     ordem = [f for f in FONTES if f in args.fontes]
     if args.pendentes:
         ordem = fontes_pendentes(ordem, status, agora_iso()[:10])
-        if not ordem:
+        if not ordem and not fontes_pendentes([INDICADORES], status, agora_iso()[:10]):
             print("Todas as fontes já foram atualizadas hoje; nada a fazer.", flush=True)
             return 0
     if "cadastro" not in ordem and not contexto["cnpjs"] and set(ordem) & {"contratos", "licitacoes", "pca", "viagens",
@@ -156,7 +160,20 @@ def main() -> int:
         print(f"   -> {status[nome]['situacao']} em {status[nome]['segundos']} s "
               f"{status[nome].get('mensagem', '')}", flush=True)
 
-    gravar_csv(dir_dados / "_status.csv", [status[f] for f in FONTES if f in status], COLUNAS_STATUS)
+    # o que só aparece ao comparar tabelas; o achado fica na mensagem da fonte e, se for erro, a execução termina em falha
+    achados = conferir(dir_dados, status)
+    for fonte, nivel, texto in achados:
+        print(f"CONFERÊNCIA, {nivel} [{fonte}]: {texto}", flush=True)
+        if fonte in ordem:   # as outras já levam o achado na mensagem da própria coleta
+            status[fonte]["mensagem"] = f"conferência, {nivel}: {texto}; {status[fonte].get('mensagem') or ''}"[:500]
+
+    contexto["status"] = status
+    print(f"== {INDICADORES}", flush=True)
+    status[INDICADORES] = rodar_fonte(INDICADORES, contexto, dir_dados, status.get(INDICADORES, {}))
+    print(f"   -> {status[INDICADORES]['situacao']} {status[INDICADORES].get('mensagem', '')}", flush=True)
+    ordem.append(INDICADORES)
+
+    gravar_csv(dir_dados / "_status.csv", [status[f] for f in (*FONTES, INDICADORES) if f in status], COLUNAS_STATUS)
     (dir_dados / "_meta.json").write_text(json.dumps({
         "gerado_em": agora_iso(),
         "carga_inicial": args.carga_inicial,
@@ -166,7 +183,8 @@ def main() -> int:
                  "não substitui as fontes oficiais.",
     }, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    return 0 if all(status[f]["situacao"] == "atualizado" for f in ordem) else 1
+    erro = any(nivel == "erro" for _, nivel, _ in achados)
+    return 1 if erro or any(status[f]["situacao"] != "atualizado" for f in ordem) else 0
 
 
 if __name__ == "__main__":

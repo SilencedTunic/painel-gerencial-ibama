@@ -3,14 +3,14 @@
   "name": "focos_v89",
   "position": {
     "x": 236,
-    "y": 5646,
+    "y": 3934,
     "z": 89000,
     "height": 310,
     "width": 1028,
     "tabOrder": 89000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "columnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "UF"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "uf"
+                  "Property": "ano"
                 }
               },
-              "queryRef": "UF.uf",
-              "nativeQueryRef": "uf",
+              "queryRef": "Calendário.ano",
+              "nativeQueryRef": "ano",
               "active": true
             }
           ]
@@ -42,27 +42,29 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Contratados por UF (ano de referência)"
+                  "Property": "Focos (mês)"
                 }
               },
-              "queryRef": "Medidas.Contratados por UF (ano de referência)",
-              "nativeQueryRef": "Contratados por UF (ano de referência)",
-              "displayName": "Este ano"
-            },
+              "queryRef": "Medidas.Focos (mês)",
+              "nativeQueryRef": "Focos (mês)"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
             {
               "field": {
-                "Measure": {
+                "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Medidas"
+                      "Entity": "Bioma"
                     }
                   },
-                  "Property": "Contratados por UF (ano anterior)"
+                  "Property": "bioma"
                 }
               },
-              "queryRef": "Medidas.Contratados por UF (ano anterior)",
-              "nativeQueryRef": "Contratados por UF (ano anterior)",
-              "displayName": "Ano anterior"
+              "queryRef": "Bioma.bioma",
+              "nativeQueryRef": "bioma"
             }
           ]
         }
@@ -71,16 +73,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Medidas"
+                    "Entity": "Calendário"
                   }
                 },
-                "Property": "Contratados por UF (ano de referência)"
+                "Property": "ano"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ]
       }
@@ -92,7 +94,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -118,31 +120,6 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
-                }
-              }
-            },
-            "enableBackground": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "backgroundColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "backgroundTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
                 }
               }
             }
@@ -203,44 +180,6 @@
           }
         }
       ],
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#16316F'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Contratados por UF (ano de referência)"
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#8EA0C8'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Contratados por UF (ano anterior)"
-          }
-        }
-      ],
       "categoryAxis": [
         {
           "properties": {
@@ -248,6 +187,13 @@
               "expr": {
                 "Literal": {
                   "Value": "9D"
+                }
+              }
+            },
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Categorical'"
                 }
               }
             }
@@ -269,7 +215,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Em que UF se contrata?'"
+                  "Value": "'Quantos por ano, e em que bioma?'"
                 }
               }
             },
@@ -314,7 +260,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Contratos iniciados no ano e no mesmo período do ano anterior, por UF da unidade; não muda com o bioma'"
+                  "Value": "'Focos em cada ano por bioma; o ano corrente vai até o último mês publicado'"
                 }
               }
             },

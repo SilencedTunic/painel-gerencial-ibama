@@ -206,3 +206,15 @@ relationship ed385f39-753d-55dc-85a3-7542d32e9498
 relationship 0a784845-33ba-53a9-9b57-63c470ffd8ad
 	fromColumn: Embargos.bioma
 	toColumn: Bioma.bioma
+
+relationship 9988615e-7632-5f9a-be65-b0d4b4c6c16a
+	fromColumn: Valores.indicador
+	toColumn: Indicadores.indicador
+
+relationship 8b46fe19-1f22-50cd-b177-5acedcc2a20a
+	fromColumn: Valores.data_ref
+	toColumn: 'Calendário'.data
+
+relationship ee8c6cc3-91e0-53ef-a749-5642a050d1b8
+	fromColumn: Valores.uf
+	toColumn: UF.uf

@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "desmatamento_v108",
   "position": {
-    "x": 756,
-    "y": 5602,
+    "x": 236,
+    "y": 4554,
     "z": 108000,
-    "height": 260,
+    "height": 424,
     "width": 508,
     "tabOrder": 108000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "clusteredBarChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Calendário"
+                      "Entity": "Autos"
                     }
                   },
-                  "Property": "ano"
+                  "Property": "tipo_infracao"
                 }
               },
-              "queryRef": "Calendário.ano",
-              "nativeQueryRef": "ano",
+              "queryRef": "Autos.tipo_infracao",
+              "nativeQueryRef": "tipo_infracao",
               "active": true
             }
           ]
@@ -42,11 +42,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Área embargada (mês)"
+                  "Property": "Autos no ano"
                 }
               },
-              "queryRef": "Medidas.Área embargada (mês)",
-              "nativeQueryRef": "Área embargada (mês)"
+              "queryRef": "Medidas.Autos no ano",
+              "nativeQueryRef": "Autos no ano"
             }
           ]
         }
@@ -55,16 +55,16 @@
         "sort": [
           {
             "field": {
-              "Column": {
+              "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Calendário"
+                    "Entity": "Medidas"
                   }
                 },
-                "Property": "ano"
+                "Property": "Autos no ano"
               }
             },
-            "direction": "Ascending"
+            "direction": "Descending"
           }
         ]
       }
@@ -76,7 +76,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -102,6 +102,31 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
+                }
+              }
+            },
+            "enableBackground": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "backgroundColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backgroundTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
                 }
               }
             }
@@ -186,7 +211,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Área embargada (mês)"
+            "metadata": "Medidas.Autos no ano"
           }
         }
       ],
@@ -200,10 +225,10 @@
                 }
               }
             },
-            "axisType": {
+            "maxMarginFactor": {
               "expr": {
                 "Literal": {
-                  "Value": "'Categorical'"
+                  "Value": "50D"
                 }
               }
             }
@@ -225,7 +250,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Que área se embarga?'"
+                  "Value": "'De que tipo, neste ano?'"
                 }
               }
             },
@@ -270,7 +295,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Km² por ano, só dos termos que informam a área'"
+                  "Value": "'Autos do ano por tipo de infração'"
                 }
               }
             },

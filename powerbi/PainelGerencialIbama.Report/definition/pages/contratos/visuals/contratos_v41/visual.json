@@ -3,10 +3,10 @@
   "name": "contratos_v41",
   "position": {
     "x": 248,
-    "y": 96,
+    "y": 7,
     "z": 41000,
-    "height": 21,
-    "width": 172,
+    "height": 20,
+    "width": 240,
     "tabOrder": 41000
   },
   "visual": {
@@ -19,11 +19,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "Contratos vigentes",
+                    "value": "GESTÃO",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
-                      "color": "#595959"
+                      "fontSize": "7pt",
+                      "color": "#595959",
+                      "fontWeight": "bold"
                     }
                   }
                 ]

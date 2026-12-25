@@ -19,6 +19,8 @@ import json
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from indicadores.catalogo import JANELA, MINIMO_ANOS
+
 from .base import CINZA_ESCURO, NAVY, NOME, SCHEMA, TERRA, URL, q, tag
 
 T = {"int": ("int64", "Int64.Type"), "num": ("double", "type number"), "data": ("dateTime", "type date"),
@@ -89,12 +91,13 @@ NOMES = {"cadastro": "Cadastro de unidades", "contratos": "Contratos", "licitaco
          "receitas": "Arrecadação", "siorg": "Estrutura (Siorg)", "viagens": "Viagens", "pessoas": "Pessoas",
          "lai": "Acesso à informação (LAI)", "sinaflor": "Sinaflor", "focos": "Focos de calor (INPE)",
          "deter": "Alertas DETER (INPE)", "prodes": "Desmatamento PRODES (INPE)",
-         "autos": "Autos de infração", "embargos": "Embargos"}
+         "autos": "Autos de infração", "embargos": "Embargos",
+         "indicadores": "Indicadores (calculados com as fontes acima)"}
 NOMES_FONTES = ("Record.FieldOrDefault([" + ", ".join(f'{k} = "{v}"' for k, v in NOMES.items()) + "], [fonte], [fonte])")
 
 # de que fontes vive cada página (chave = subtítulo da página): o aviso de atraso só aparece onde o dado atrasou
 FONTES_DA_PAGINA = {
-    "visão": list(NOMES), "arrecadação": ["receitas"], "orçamento": ["orcamento_mensal", "orcamento"],
+    "visão": list(NOMES), "desempenho": ["indicadores"], "ficha": ["indicadores"], "lacunas": [], "arrecadação": ["receitas"], "orçamento": ["orcamento_mensal", "orcamento"],
     "pessoas": ["pessoas"], "contratos": ["contratos"], "licitações": ["licitacoes"], "pca": ["pca"],
     "viagens": ["viagens"], "estrutura": ["siorg"], "lai": ["lai"], "sinaflor": ["sinaflor"],
     "focos": ["focos", "pessoas"], "multas": ["autos", "receitas"],
@@ -341,6 +344,17 @@ TABELAS: list[Tabela] = [
                       ("ordem_tipo", "int", "each let p = List.PositionOf({" + ", ".join(f'"{t}"' for t in TIPOS_INFRACAO)
                        + "}, [tipo_infracao]) in if p < 0 then 99 else p")],
            ordenar={"tipo_grupo": "ordem_tipo"}, ocultas={"ordem_tipo"}),
+    # indicadores institucionais: formato longo e textos do catálogo; indicador novo aparece sem mudar o relatório
+    Tabela("Indicadores", "indicadores/catalogo.csv",
+           ["indicador", "ordem:int", "nome", "pergunta", "dimensao", "ordem_dimensao:int", "pergunta_dimensao", "tema",
+            "formula", "limites", "fonte", "sentido", "sinal:int", "prefixo", "sufixo", "casas:int", "por_uf", "maturidade"],
+           derivadas=[("nome_na_lista", "txt", 'each if [maturidade] = "Experimental" then [nome] & " (experimental)" '
+                                               'else [nome]')],
+           chave="indicador", ordenar={"nome": "ordem", "nome_na_lista": "ordem", "dimensao": "ordem_dimensao"}),
+    Tabela("Valores", "indicadores/valores.csv",
+           ["indicador", "nivel", "uf", "ano:int", "data_ref:data", "periodo", "numerador:num", "denominador:num",
+            "numerador_ano:num", "denominador_ano:num"]),
+    Tabela("Lacunas", "indicadores/cobertura.csv", ["ordem:int", "tema", "assunto", "situacao", "motivo"]),
     Tabela("Embargos", "atividade_fim/embargos.csv",
            ["mes_ref", "uf", "bioma", "objeto", "desmatamento", "termos:int", "termos_com_area:int", "area_ha:num"],
            derivadas=[competencia_texto("mes_ref")]),
@@ -403,6 +417,9 @@ RELACOES = [
     ("Embargos", "competencia", CALENDARIO, "data", True),
     ("Embargos", "uf", "UF", "uf", True),
     ("Embargos", "bioma", "Bioma", "bioma", True),
+    ("Valores", "indicador", "Indicadores", "indicador", True),
+    ("Valores", "data_ref", CALENDARIO, "data", True),
+    ("Valores", "uf", "UF", "uf", True),
 ]
 
 # ------------------------------------------------------------------------------------------------ medidas
@@ -411,7 +428,11 @@ MEDIDAS: list[tuple[str, str, str | None]] = []
 CAL = q(CALENDARIO)
 
 
+CASAS = "SWITCH([Ind casas], 0, \"#,0\", 1, \"#,0.0\", \"#,0.00\")"   # formato conforme o indicador escolhido
+
+
 def m(nome: str, dax: str, fmt: str | None = None) -> str:
+    """fmt: formato fixo, ou expressão DAX que devolve o formato (começa por SWITCH)."""
     MEDIDAS.append((nome, dax, fmt))
     return nome
 
@@ -567,6 +588,80 @@ def kf(filtros: str) -> str:
     return ", ".join(f"KEEPFILTERS({f.strip()})" for f in partes if f.strip())
 
 
+DESTAQUES = {"desmatamento_prodes": "Desmatamento", "alertas_deter": "Alertas DETER", "focos_calor": "Focos"}
+
+
+def medidas_indicadores() -> None:
+    """Medidas genéricas: valem para qualquer linha do catálogo, inclusive as que ainda vão ser criadas. Sem indicador
+    escolhido (ficha), vale o primeiro da ordem. O nível Total não tem UF; só o mapa usa as linhas de UF."""
+    m("Ind atual", "VAR o = MIN(Indicadores[ordem]) RETURN CALCULATE(MAX(Indicadores[indicador]), ALL(Indicadores), "
+                   "Indicadores[ordem] = o)")
+
+    def do_catalogo(col):
+        return f"VAR i = [Ind atual] RETURN CALCULATE(MAX(Indicadores[{col}]), ALL(Indicadores), Indicadores[indicador] = i)"
+    for col in ("nome", "pergunta", "dimensao", "formula", "limites", "fonte", "sentido", "sinal", "prefixo", "sufixo",
+                "casas", "por_uf", "maturidade"):
+        m(f"Ind {col}", do_catalogo(col))
+    total = "ALL(Indicadores), Valores[indicador] = i, Valores[nivel] = \"Total\", REMOVEFILTERS(UF)"
+    m("Ind ano", f"VAR i = [Ind atual] RETURN CALCULATE(MAX(Valores[ano]), ALLSELECTED({CAL}), {total}, "
+                 "REMOVEFILTERS(Valores[ano]))", "0")
+    # valor no ano do contexto (eixo do gráfico), sem depender do filtro de ano da página
+    for rot, suf in (("Ind valor", ""), ("Ind ano inteiro", "_ano")):
+        m(f"{rot} (série)", f"VAR i = [Ind atual] VAR a = MAX(Valores[ano]) RETURN IF(a <= [Ind ano], CALCULATE(DIVIDE("
+                            f"SUM(Valores[numerador{suf}]), SUM(Valores[denominador{suf}])), {total}, REMOVEFILTERS({CAL}), "
+                            "Valores[ano] = a))", CASAS)
+    ano = f"CALCULATE(DIVIDE(SUM(Valores[numerador]), SUM(Valores[denominador])), {total}, REMOVEFILTERS({CAL}), "
+    m("Ind valor", f"VAR i = [Ind atual] VAR a = [Ind ano] RETURN IF(NOT ISBLANK(a), {ano}Valores[ano] = a))", "#,0.0")
+    anos = (f"VAR i = [Ind atual] VAR a = [Ind ano] VAR t = ADDCOLUMNS(CALCULATETABLE(VALUES(Valores[ano]), {total}, "
+            f"REMOVEFILTERS({CAL}), Valores[ano] >= a - {JANELA} && Valores[ano] < a), \"@v\", VAR y = Valores[ano] RETURN "
+            f"{ano}Valores[ano] = y)) VAR n = COUNTROWS(t) RETURN ")
+    m("Ind anos comparados", anos + "n + 0", "0")
+    for rot, f in (("média", "AVERAGEX"), ("menor", "MINX"), ("maior", "MAXX")):
+        m(f"Ind {rot} anterior", anos + f"IF(n >= {MINIMO_ANOS}, {f}(t, [@v]))", "#,0.0")
+    m("Ind média (linha)", f"VAR y = MAX(Valores[ano]) VAR a = [Ind ano] RETURN IF(y >= a - {JANELA} && y <= a, "
+                           "[Ind média anterior])", "#,0.0")
+    m("Ind índice", f"VAR y = MAX(Valores[ano]) VAR a = [Ind ano] VAR b = [Ind média anterior] RETURN IF(y >= a - {JANELA} && "
+                    "y <= a, 100 * DIVIDE([Ind valor (série)], b))", "#,0")
+    m("Ind índice da média", f"VAR y = MAX(Valores[ano]) VAR a = [Ind ano] RETURN IF(y >= a - {JANELA} && y <= a && NOT "
+                             "ISBLANK([Ind média anterior]), 100)", "#,0")
+
+    def escrito(v):
+        return (f'IF([Ind prefixo] <> "", [Ind prefixo] & " ") & FORMAT({v}, SWITCH([Ind casas], 0, "#,0", 1, "#,0.0", "#,0.00"), "pt-BR") & [Ind sufixo]')
+    m("Ind valor (texto)", f'VAR v = [Ind valor] RETURN IF(ISBLANK(v), "sem dado", {escrito("v")})')
+    m("Ind média (texto)", f'VAR v = [Ind média anterior] RETURN IF(ISBLANK(v), "menos de {MINIMO_ANOS} anos", {escrito("v")})')
+    m("Ind período", f"VAR i = [Ind atual] VAR a = [Ind ano] RETURN CALCULATE(MAX(Valores[periodo]), {total}, "
+                     f"REMOVEFILTERS({CAL}), Valores[ano] = a)")
+    base = 'VAR v = [Ind valor] VAR b = [Ind média anterior] '
+    m("Ind variação", base + 'VAR x = IF([Ind sufixo] = "%", v - b, DIVIDE(v - b, b) * 100) RETURN IF(ISBLANK(v) || '
+      'ISBLANK(b), "sem base", IF(ABS(x) < 0.05, "= ", IF(x > 0, "▲ ", "▼ ")) & FORMAT(ABS(x), "0.0", "pt-BR") & '
+      'IF([Ind sufixo] = "%", " p.p.", "%"))')
+    m("Ind posição", base + 'VAR n = [Ind anos comparados] RETURN IF(ISBLANK(v) || ISBLANK(b), "Série curta", '
+      'IF(v > [Ind maior anterior], "Acima de todos os " & n & " anos", IF(v < [Ind menor anterior], "Abaixo de todos os " & n '
+      '& " anos", "Dentro da faixa dos " & n & " anos")))')
+    m("Ind cor", base + f'VAR s = [Ind sinal] RETURN IF(ISBLANK(v) || ISBLANK(b) || s = 0 || v = b, "{CINZA_ESCURO}", '
+                        f'IF((v - b) * s > 0, "{NAVY}", "{TERRA}"))')
+    # ficha
+    m("Ficha nome", '[Ind nome] & IF([Ind maturidade] = "Experimental", " (experimental)", "")')
+    m("Ficha pergunta", '[Ind dimensao] & " · " & [Ind pergunta]')
+    m("Ficha comparação", 'IF(ISBLANK([Ind média anterior]), "Ainda sem 3 anos anteriores para comparar", [Ind variação] & '
+                          '" sobre a média dos " & [Ind anos comparados] & " anos anteriores (" & [Ind média (texto)] & ")")')
+    m("Ficha período", '"Período: " & [Ind período] & ". " & [Ind sentido] & "."')
+    m("Ficha recorte", '"Um valor por ano, sempre no mesmo recorte. O mais recente: " & [Ind período]')
+    m("Ficha posição", '[Ind posição] & IF(ISBLANK([Ind média anterior]), "", " anteriores")')
+    for col, rot in (("formula", "Como se calcula: "), ("limites", "O que ele não diz: "), ("fonte", "Fonte: ")):
+        m(f"Ficha {col}", f'"{rot}" & [Ind {col}]')
+    m("Ind por UF", 'VAR i = [Ind atual] VAR a = [Ind ano] RETURN IF([Ind por_uf] = "Sim" && HASONEVALUE(UF[uf]), '
+                    f"CALCULATE(DIVIDE(SUM(Valores[numerador]), SUM(Valores[denominador])), ALL(Indicadores), Valores[indicador] = i, "
+                    f"Valores[nivel] = \"UF\", REMOVEFILTERS({CAL}), Valores[ano] = a))", CASAS)
+    m("Ficha UF", 'IF([Ind por_uf] = "Sim", "Contexto, não ranking · " & [Ind período], "Este indicador não se divide por UF")')
+    # cartões do topo: os três de efetividade
+    for i, rot in DESTAQUES.items():
+        em = f'CALCULATE([{{}}], ALL(Indicadores), Indicadores[indicador] = "{i}")'
+        m(f"Ind {rot} (texto)", em.format("Ind valor (texto)"))
+        m(f"Var Ind {rot} (texto)", f'{em.format("Ind variação")} & " sobre a média anterior · " & {em.format("Ind período")}')
+        m(f"Var Ind {rot} (cor)", em.format("Ind cor"))
+
+
 def montar_medidas() -> None:
     MEDIDAS.clear()
     for tipo in ("periodo", "bioma", "uf"):
@@ -580,8 +675,9 @@ def montar_medidas() -> None:
     # "atualizado" e o painel diria para sempre que está em dia. UTCNOW - 3 h = Brasília (o Service roda em UTC)
     dias = "(INT(UTCNOW() - TIME(3, 0, 0)) - INT(Fontes[ultima_coleta_ok]))"
     m("Coleta em", 'FORMAT(MAX(Fontes[ultima_coleta_ok]), "dd/mm/yyyy hh:nn")')
-    m("Fontes em dia", f'FORMAT(COUNTROWS(FILTER(Fontes, {dias} <= {DIAS_EM_DIA})) + 0, "0") & " de " & '
-                       'FORMAT(COUNTROWS(Fontes), "0") & " fontes em dia"')
+    m("Fontes em dia", f'FORMAT(COUNTROWS(FILTER(Fontes, {dias} <= {DIAS_EM_DIA} && '
+                       'Fontes[fonte] <> "indicadores")) + 0, "0") & " de " & '
+                       'FORMAT(COUNTROWS(FILTER(Fontes, Fontes[fonte] <> "indicadores")), "0") & " fontes em dia"')
     m("Situação da fonte", f'VAR n = MAXX(Fontes, {dias}) RETURN IF(HASONEVALUE(Fontes[fonte]), '
                            f'IF(ISBLANK(MAX(Fontes[ultima_coleta_ok])), "Sem coleta", '
                            f'IF(n <= {DIAS_EM_DIA}, "Em dia", "Há " & n & " dias")))')
@@ -1173,6 +1269,8 @@ def montar_medidas() -> None:
         m(rot, f"IF(NOT ISBLANK(SELECTEDVALUE(UF[uf])), CALCULATE([{base}], {supes}))", fmt)
     m("Brigadistas por UF", "IF(NOT ISBLANK(SELECTEDVALUE(UF[uf])), [Brigadistas])", INTEIRO)
 
+    medidas_indicadores()
+
     # ---- subtítulos dinâmicos das páginas
     sep = ' & " · " & '
     subt = {
@@ -1202,6 +1300,9 @@ def montar_medidas() -> None:
                          'FORMAT([Ref DETER], "mmm/yyyy", "pt-BR") & IF([Ref DETER] > [Fechado DETER], " (em curso)")',
                          '"autos até " & FORMAT([Ref autos], "mmm/yyyy", "pt-BR") & IF([Ref autos] > [Fechado autos], " (em curso)") & " e embargos até " & '
                          'FORMAT([Ref embargos], "mmm/yyyy", "pt-BR") & IF([Ref embargos] > [Fechado embargos], " (em curso)")', "[Período]"],
+        "desempenho": ['"Cada indicador contra a média dos até 5 anos anteriores, no mesmo período do ano"', "[Período]"],
+        "ficha": ['"Escolha um indicador para ver a história, a conta e os limites dele"', "[Período]"],
+        "lacunas": ['"O que falta para o painel falar do Ibama inteiro"'],
         "sobre": ['"Como o painel é feito e o que cada número quer dizer"', '"Coleta de " & [Coleta em]'],
     }
     for pagina, partes in subt.items():
@@ -1279,9 +1380,12 @@ def tmdl_medidas() -> str:
     linhas = ["table Medidas", f"\tlineageTag: {tag('t', 'Medidas')}", ""]
     for nome, dax, fmt in MEDIDAS:
         linhas += [f"\tmeasure {q(nome)} = {dax}"]
-        if fmt:
+        dinamico = bool(fmt) and fmt.startswith("SWITCH")
+        if fmt and not dinamico:
             linhas.append(f"\t\tformatString: {fmt}")
         linhas += [f"\t\tlineageTag: {tag('m', nome)}", ""]
+        if dinamico:   # objeto filho: vem depois das propriedades
+            linhas += [f"\t\tformatStringDefinition = {fmt}", ""]
     linhas += ["\tcolumn Value", "\t\tisHidden", "\t\tlineageTag: " + tag("c", "Medidas", "Value"),
                "\t\tsummarizeBy: sum", "\t\tisNameInferred", "\t\tsourceColumn: [Value]", "",
                "\t\tannotation SummarizationSetBy = Automatic", "",
@@ -1307,7 +1411,7 @@ def gerar_modelo(destino: Path) -> None:
     (d / "definition.pbism").write_text(json.dumps({
         "$schema": SCHEMA + "item/semanticModel/definitionProperties/1.0.0/schema.json",
         "version": "4.2", "settings": {}}, indent=2), encoding="utf-8")
-    (d / "definition" / "database.tmdl").write_text("database\n\tcompatibilityLevel: 1600\n\n", encoding="utf-8")
+    (d / "definition" / "database.tmdl").write_text("database\n\tcompatibilityLevel: 1601\n\n", encoding="utf-8")
     refs = "\n".join(f"ref table {q(t.nome)}" for t in TABELAS) + "\nref table Medidas\n"
     ordem = json.dumps([t.nome for t in TABELAS], ensure_ascii=False)
     (d / "definition" / "model.tmdl").write_text(

@@ -3,10 +3,10 @@
   "name": "pessoas_v44",
   "position": {
     "x": 248,
-    "y": 158,
+    "y": 62,
     "z": 44000,
-    "height": 34,
-    "width": 137,
+    "height": 26,
+    "width": 1016,
     "tabOrder": 44000
   },
   "visual": {
@@ -134,7 +134,7 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Var Pessoas no Ibama (texto)"
+                  "Property": "Subtítulo pessoas"
                 }
               }
             },
@@ -148,7 +148,7 @@
                           "Entity": "Medidas"
                         }
                       },
-                      "Property": "Var Pessoas no Ibama (cor)"
+                      "Property": "Cor do subtítulo pessoas"
                     }
                   }
                 }
@@ -157,7 +157,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "9D"
                 }
               }
             },

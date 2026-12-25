@@ -3,14 +3,14 @@
   "name": "pessoas_v78",
   "position": {
     "x": 236,
-    "y": 2798,
+    "y": 206,
     "z": 78000,
-    "height": 294,
-    "width": 508,
+    "height": 330,
+    "width": 1028,
     "tabOrder": 78000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "columnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Pessoas"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "tempo_servico"
+                  "Property": "mes_ref"
                 }
               },
-              "queryRef": "Pessoas.tempo_servico",
-              "nativeQueryRef": "tempo_servico",
+              "queryRef": "Calendário.mes_ref",
+              "nativeQueryRef": "mes_ref",
               "active": true
             }
           ]
@@ -42,11 +42,29 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Efetivos"
+                  "Property": "Pessoas no Ibama (mês)"
                 }
               },
-              "queryRef": "Medidas.Efetivos",
-              "nativeQueryRef": "Efetivos"
+              "queryRef": "Medidas.Pessoas no Ibama (mês)",
+              "nativeQueryRef": "Pessoas no Ibama (mês)"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pessoas"
+                    }
+                  },
+                  "Property": "categoria"
+                }
+              },
+              "queryRef": "Pessoas.categoria",
+              "nativeQueryRef": "categoria"
             }
           ]
         }
@@ -58,10 +76,10 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Pessoas"
+                    "Entity": "Calendário"
                   }
                 },
-                "Property": "tempo_servico"
+                "Property": "mes_ref"
               }
             },
             "direction": "Ascending"
@@ -76,7 +94,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -104,31 +122,6 @@
                   "Value": "1D"
                 }
               }
-            },
-            "enableBackground": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "backgroundColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "backgroundTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
-                }
-              }
             }
           }
         }
@@ -139,7 +132,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -154,6 +147,13 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
                 }
               }
             }
@@ -180,41 +180,6 @@
           }
         }
       ],
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#16316F'"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#16316F'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Efetivos"
-          }
-        }
-      ],
       "categoryAxis": [
         {
           "properties": {
@@ -222,13 +187,6 @@
               "expr": {
                 "Literal": {
                   "Value": "9D"
-                }
-              }
-            },
-            "maxMarginFactor": {
-              "expr": {
-                "Literal": {
-                  "Value": "40D"
                 }
               }
             }
@@ -250,7 +208,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Há quanto tempo no serviço público?'"
+                  "Value": "'Como se compõe a força de trabalho, mês a mês?'"
                 }
               }
             },
@@ -295,7 +253,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Efetivos por tempo de serviço público'"
+                  "Value": "'Pessoas em exercício por categoria'"
                 }
               }
             },

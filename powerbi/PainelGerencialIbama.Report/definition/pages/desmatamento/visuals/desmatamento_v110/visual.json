@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "desmatamento_v110",
   "position": {
-    "x": 756,
-    "y": 5874,
+    "x": 236,
+    "y": 4990,
     "z": 110000,
-    "height": 302,
+    "height": 260,
     "width": 508,
     "tabOrder": 110000
   },
@@ -42,11 +42,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "% dos embargos com área"
+                  "Property": "Multas em Flora (mês)"
                 }
               },
-              "queryRef": "Medidas.% dos embargos com área",
-              "nativeQueryRef": "% dos embargos com área"
+              "queryRef": "Medidas.Multas em Flora (mês)",
+              "nativeQueryRef": "Multas em Flora (mês)"
             }
           ]
         }
@@ -101,6 +101,13 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
+                  "Value": "1000000000.0D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
                   "Value": "1D"
                 }
               }
@@ -141,7 +148,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1D"
+                  "Value": "1000000000.0D"
                 }
               }
             },
@@ -149,20 +156,6 @@
               "expr": {
                 "Literal": {
                   "Value": "8D"
-                }
-              }
-            },
-            "start": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
-                }
-              }
-            },
-            "end": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
                 }
               }
             }
@@ -200,7 +193,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.% dos embargos com área"
+            "metadata": "Medidas.Multas em Flora (mês)"
           }
         }
       ],
@@ -239,7 +232,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Em quantos termos a área é conhecida?'"
+                  "Value": "'Quanto se multa em Flora?'"
                 }
               }
             },
@@ -284,7 +277,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Abaixo de 100%, a área embargada real é maior que a mostrada'"
+                  "Value": "'Multas aplicadas por ano, em R$ bilhões, em valores da época'"
                 }
               }
             },

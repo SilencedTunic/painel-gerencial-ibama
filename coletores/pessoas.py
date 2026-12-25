@@ -60,6 +60,9 @@ ARQ_SERIE = "historico/pessoas_serie.csv"
 ARQ_BRIGADAS = "atividade_fim/brigadistas.csv"
 ARQ_CONTRATOS_BRIGADA = "atividade_fim/brigadistas_contratos.csv"
 
+ARQ_EFETIVOS = "historico/efetivos_junho.csv"   # um retrato por ano, para comparar anos (indicador de autos por servidor)
+COLUNAS_EFETIVOS = ["ano", "efetivos"]
+
 COLUNAS_FORCA = ["mes", "categoria", "em_exercicio_no_ibama", "situacao_vinculo", "grupo_cargo", "uf_exercicio",
                  "uf_unidade", "area_sigla",
                  "tipo_funcao", "nivel_funcao", "faixa_tempo_ibama", "faixa_tempo_servico_publico", "pessoas"]
@@ -289,6 +292,38 @@ def meses_de_brigada_ausentes(publicados: set[str], ultimo: str) -> list[str]:
     return saida
 
 
+def efetivos_do_mes(mes: str) -> tuple[int | None, str]:
+    """Efetivos num mês antigo, com a mesma classificação da série mensal: (quantos ou None, erro)."""
+    with tempfile.TemporaryDirectory() as tmp:
+        try:
+            caminho = baixar(mes, Path(tmp))
+            if not caminho:
+                return None, "não publicado"
+            pessoas = ler_pessoas(caminho, com_remuneracao=False)
+        except (ErroFonte, zipfile.BadZipFile) as e:
+            return None, str(e)
+    if len(pessoas) < 1000:
+        return None, f"só {len(pessoas)} pessoas do Ibama; recorte ou layout mudou"
+    return sum(p["categoria"] == "Efetivo" for p in pessoas), ""
+
+
+def completar_efetivos(publicados: list[dict], serie: list[dict], ultimo: str) -> tuple[list[dict], list[str]]:
+    """Efetivos em junho de cada ano desde 2013: os da série mensal valem; os que faltam são baixados, um por vez."""
+    anos = {int(l["ano"]): int(l["efetivos"]) for l in publicados}
+    anos.update({int(str(l["mes"])[:4]): int(l["pessoas"]) for l in serie
+                 if str(l["mes"]).endswith("06") and l["categoria"] == "Efetivo"})
+    faltam = [a for a in range(int(ultimo[:4]), int(INICIO_BRIGADAS[:4]) - 1, -1) if a not in anos and f"{a}06" <= ultimo]
+    avisos = []
+    for ano in faltam:
+        n, erro = efetivos_do_mes(f"{ano}06")
+        if n is None:   # o Portal recusa em sequência depois de muitos pedidos: o resto fica para a próxima execução
+            avisos.append(f"aviso: efetivos de 06/{ano} não lidos ({erro})")
+            break
+        anos[ano] = n
+        print(f"  efetivos 06/{ano}: {n}", flush=True)
+    return [{"ano": a, "efetivos": n} for a, n in sorted(anos.items())], avisos
+
+
 def processar(caminho: Path, mes: str, areas: Areas | None = None) -> tuple[list, list, list, dict]:
     ref = date(int(mes[:4]), int(mes[4:]), 1)
     pessoas = ler_pessoas(caminho)
@@ -452,6 +487,9 @@ def coletar(contexto: dict) -> list[Saida]:
         mantidas = [l for l in ler_csv(dir_dados / arq) if l.get("mes") not in meses_ok]
         return sorted(mantidas + linhas, key=lambda l: tuple(str(v) for v in l.values()))
 
+    efetivos, avisos = completar_efetivos(ler_csv(dir_dados / ARQ_EFETIVOS), juntar(ARQ_SERIE, novos["serie"]), meses_ok[0])
+    obs += avisos
+
     referencia = f"{meses_ok[0][:4]}-{meses_ok[0][4:]}"
     folha, serie = proteger_folha(juntar(ARQ_FOLHA, novos["folha"]), juntar(ARQ_SERIE, novos["serie"]))
     return [
@@ -466,4 +504,5 @@ def coletar(contexto: dict) -> list[Saida]:
         Saida(ARQ_BRIGADAS, brigadas, COLUNAS_BRIGADAS, minimo_linhas=20, referencia=referencia),
         Saida(ARQ_CONTRATOS_BRIGADA, contratos_brigada(brigadas), COLUNAS_CONTRATOS_BRIGADA, minimo_linhas=5,
               referencia=referencia),
+        Saida(ARQ_EFETIVOS, efetivos, COLUNAS_EFETIVOS, minimo_linhas=1, referencia=referencia),
     ]

@@ -3,7 +3,7 @@
   "name": "desmatamento_v106",
   "position": {
     "x": 236,
-    "y": 5542,
+    "y": 4222,
     "z": 106000,
     "height": 48,
     "width": 1028,
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Embargos",
+                    "value": "Autos de infração",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "13pt",
@@ -32,7 +32,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Termos de embargo que estão na base pública do Ibama",
+                    "value": "Autos lavrados pelo Ibama e não cancelados, de todos os tipos; multa aplicada não é multa paga (ver a página Multas)",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9pt",

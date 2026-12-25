@@ -3,14 +3,14 @@
   "name": "lai_v64",
   "position": {
     "x": 236,
-    "y": 2162,
+    "y": 206,
     "z": 64000,
-    "height": 346,
+    "height": 330,
     "width": 1028,
     "tabOrder": 64000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "LAI"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "assunto"
+                  "Property": "mes_ref"
                 }
               },
-              "queryRef": "LAI.assunto",
-              "nativeQueryRef": "assunto",
+              "queryRef": "Calendário.mes_ref",
+              "nativeQueryRef": "mes_ref",
               "active": true
             }
           ]
@@ -42,11 +42,27 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Assuntos LAI (10 maiores)"
+                  "Property": "Pedidos LAI (mês)"
                 }
               },
-              "queryRef": "Medidas.Assuntos LAI (10 maiores)",
-              "nativeQueryRef": "Assuntos LAI (10 maiores)"
+              "queryRef": "Medidas.Pedidos LAI (mês)",
+              "nativeQueryRef": "Pedidos LAI (mês)",
+              "displayName": "No mês"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Pedidos LAI (média 12 meses)"
+                }
+              },
+              "queryRef": "Medidas.Pedidos LAI (média 12 meses)",
+              "nativeQueryRef": "Pedidos LAI (média 12 meses)",
+              "displayName": "Média de 12 meses"
             }
           ]
         }
@@ -55,16 +71,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Medidas"
+                    "Entity": "Calendário"
                   }
                 },
-                "Property": "Assuntos LAI (10 maiores)"
+                "Property": "mes_ref"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ]
       }
@@ -76,7 +92,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -104,31 +120,6 @@
                   "Value": "1D"
                 }
               }
-            },
-            "enableBackground": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "backgroundColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "backgroundTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
-                }
-              }
             }
           }
         }
@@ -139,7 +130,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -154,6 +145,13 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
                 }
               }
             }
@@ -194,6 +192,9 @@
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "Medidas.Pedidos LAI (mês)"
           }
         },
         {
@@ -203,7 +204,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#16316F'"
+                      "Value": "'#595959'"
                     }
                   }
                 }
@@ -211,7 +212,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Assuntos LAI (10 maiores)"
+            "metadata": "Medidas.Pedidos LAI (média 12 meses)"
           }
         }
       ],
@@ -224,14 +225,48 @@
                   "Value": "9D"
                 }
               }
-            },
-            "maxMarginFactor": {
+            }
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "strokeWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "40D"
+                  "Value": "2D"
+                }
+              }
+            },
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
+          }
+        },
+        {
+          "properties": {
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "lineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dashed'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Pedidos LAI (média 12 meses)"
           }
         }
       ]
@@ -250,7 +285,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Sobre o que se pergunta?'"
+                  "Value": "'Quantos pedidos chegam?'"
                 }
               }
             },
@@ -295,7 +330,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Os mais frequentes no ano, como o Fala.BR os classifica'"
+                  "Value": "'Pedidos de acesso à informação por mês de registro, desde 2012; a linha tracejada é a média dos 12 meses até cada mês'"
                 }
               }
             },

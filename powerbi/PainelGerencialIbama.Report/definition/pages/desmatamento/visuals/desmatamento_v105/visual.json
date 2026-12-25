@@ -3,9 +3,9 @@
   "name": "desmatamento_v105",
   "position": {
     "x": 236,
-    "y": 5262,
+    "y": 3892,
     "z": 105000,
-    "height": 260,
+    "height": 310,
     "width": 1028,
     "tabOrder": 105000
   },
@@ -42,11 +42,27 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Autos de Flora por UF"
+                  "Property": "Desmatamento PRODES por UF"
                 }
               },
-              "queryRef": "Medidas.Autos de Flora por UF",
-              "nativeQueryRef": "Autos de Flora por UF"
+              "queryRef": "Medidas.Desmatamento PRODES por UF",
+              "nativeQueryRef": "Desmatamento PRODES por UF",
+              "displayName": "PRODES no último ano"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Área desmatada DETER por UF"
+                }
+              },
+              "queryRef": "Medidas.Área desmatada DETER por UF",
+              "nativeQueryRef": "Área desmatada DETER por UF",
+              "displayName": "Alertas DETER no ano"
             }
           ]
         }
@@ -61,7 +77,7 @@
                     "Entity": "Medidas"
                   }
                 },
-                "Property": "Autos de Flora por UF"
+                "Property": "Desmatamento PRODES por UF"
               }
             },
             "direction": "Descending"
@@ -76,7 +92,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -104,31 +120,6 @@
                   "Value": "1D"
                 }
               }
-            },
-            "enableBackground": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "backgroundColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "backgroundTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
-                }
-              }
             }
           }
         }
@@ -139,7 +130,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -154,6 +145,13 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
                 }
               }
             }
@@ -194,6 +192,9 @@
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "Medidas.Desmatamento PRODES por UF"
           }
         },
         {
@@ -203,7 +204,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1DA838'"
+                      "Value": "'#595959'"
                     }
                   }
                 }
@@ -211,7 +212,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Autos de Flora por UF"
+            "metadata": "Medidas.Área desmatada DETER por UF"
           }
         }
       ],
@@ -243,7 +244,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Em que UF se autua em Flora?'"
+                  "Value": "'Em que UF?'"
                 }
               }
             },
@@ -288,7 +289,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Autos de Flora do ano por UF'"
+                  "Value": "'Km² por UF'"
                 }
               }
             },

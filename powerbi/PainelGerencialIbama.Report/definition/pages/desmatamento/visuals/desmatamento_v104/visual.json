@@ -3,14 +3,14 @@
   "name": "desmatamento_v104",
   "position": {
     "x": 756,
-    "y": 4990,
+    "y": 3554,
     "z": 104000,
-    "height": 260,
+    "height": 326,
     "width": 508,
     "tabOrder": 104000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "clusteredBarChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Calendário"
+                      "Entity": "Bioma"
                     }
                   },
-                  "Property": "ano"
+                  "Property": "bioma"
                 }
               },
-              "queryRef": "Calendário.ano",
-              "nativeQueryRef": "ano",
+              "queryRef": "Bioma.bioma",
+              "nativeQueryRef": "bioma",
               "active": true
             }
           ]
@@ -42,11 +42,27 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "% dos autos de Flora com embargo"
+                  "Property": "Área desmatada DETER no ano"
                 }
               },
-              "queryRef": "Medidas.% dos autos de Flora com embargo",
-              "nativeQueryRef": "% dos autos de Flora com embargo"
+              "queryRef": "Medidas.Área desmatada DETER no ano",
+              "nativeQueryRef": "Área desmatada DETER no ano",
+              "displayName": "Alertas DETER no ano"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Desmatamento PRODES no ano"
+                }
+              },
+              "queryRef": "Medidas.Desmatamento PRODES no ano",
+              "nativeQueryRef": "Desmatamento PRODES no ano",
+              "displayName": "PRODES no último ano"
             }
           ]
         }
@@ -55,16 +71,16 @@
         "sort": [
           {
             "field": {
-              "Column": {
+              "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Calendário"
+                    "Entity": "Medidas"
                   }
                 },
-                "Property": "ano"
+                "Property": "Área desmatada DETER no ano"
               }
             },
-            "direction": "Ascending"
+            "direction": "Descending"
           }
         ]
       }
@@ -76,7 +92,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -104,6 +120,31 @@
                   "Value": "1D"
                 }
               }
+            },
+            "enableBackground": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "backgroundColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backgroundTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
+                }
+              }
             }
           }
         }
@@ -114,7 +155,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -129,6 +170,13 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
                 }
               }
             }
@@ -151,20 +199,6 @@
                   "Value": "8D"
                 }
               }
-            },
-            "start": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
-                }
-              }
-            },
-            "end": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
             }
           }
         }
@@ -183,6 +217,9 @@
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "Medidas.Área desmatada DETER no ano"
           }
         },
         {
@@ -192,7 +229,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1DA838'"
+                      "Value": "'#16316F'"
                     }
                   }
                 }
@@ -200,7 +237,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.% dos autos de Flora com embargo"
+            "metadata": "Medidas.Desmatamento PRODES no ano"
           }
         }
       ],
@@ -214,10 +251,10 @@
                 }
               }
             },
-            "axisType": {
+            "maxMarginFactor": {
               "expr": {
                 "Literal": {
-                  "Value": "'Categorical'"
+                  "Value": "40D"
                 }
               }
             }
@@ -239,7 +276,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quantos autos de Flora vêm com embargo?'"
+                  "Value": "'Em que bioma?'"
                 }
               }
             },
@@ -284,7 +321,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Parte dos autos de Flora de cada ano que cita termo de embargo'"
+                  "Value": "'Km² no ano por bioma (o DETER só cobre a Amazônia Legal e o Cerrado)'"
                 }
               }
             },
