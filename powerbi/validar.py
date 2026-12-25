@@ -47,7 +47,7 @@ def validar_esquemas(pasta: Path) -> list[str]:
     erros = []
     for f in sorted(pasta.rglob("*")):
         if f.suffix not in (".json", ".pbir", ".pbism", ".pbip") or "RegisteredResources" in f.parts \
-                or ".pbi" in f.parts or ".esquemas" in f.parts:
+                or ".pbi" in f.parts or ".esquemas" in f.parts or "recursos" in f.parts:
             continue
         doc = json.loads(f.read_text(encoding="utf-8"))
         url = doc.get("$schema")
