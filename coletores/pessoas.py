@@ -20,7 +20,7 @@ Tabelas (uma linha por mês de referência; meses anteriores ficam):
 Brigadistas: temporário lotado em unidade de brigada ou do Prevfogo (areas.e_brigada). Os contratos duram de 6 a 7
 meses e muitos atravessam o ano (930 dos 2.583 iniciados em 2025 seguiam ativos em 01/2026): somar meses contaria
 o mesmo contrato várias vezes. Como nenhum identificador é guardado, os contratos de um mês de início são o maior
-número deles visto num mesmo retrato mensal (2025: 2.573, contra 2.583 na contagem exata pelos identificadores).
+número deles visto num mesmo retrato mensal (2025: 2.578 na soma das UFs, contra 2.583 na contagem exata pelos identificadores).
 
 Cuidados com o arquivo do Portal:
 - uma linha por vínculo: quem tem função aparece duas vezes (linha do cargo e linha da função);
