@@ -266,7 +266,7 @@ table 'Execução'
 				    Tipos = Table.TransformColumnTypes(SemVazio, {{"mes", type text}, {"uf_ug", type text}, {"codigo_ug", type text}, {"nome_ug", type text}, {"codigo_uo", type text}, {"nome_uo", type text}, {"programa_codigo", type text}, {"programa_nome", type text}, {"acao_codigo", type text}, {"acao_nome", type text}, {"po_codigo", type text}, {"po_nome", type text}, {"grupo_codigo", type text}, {"grupo_nome", type text}, {"elemento_codigo", type text}, {"elemento_nome", type text}, {"modalidade_codigo", type text}, {"modalidade_nome", type text}, {"emenda_codigo", type text}, {"emenda_autor", type text}, {"empenhado", type number}, {"liquidado", type number}, {"pago", type number}, {"rap_inscritos", type number}, {"rap_cancelados", type number}, {"rap_pagos", type number}}, "en-US"),
 				    D0 = Table.AddColumn(Tipos, "competencia", each if [mes] = null then null else #date(Number.From(Text.Start([mes], 4)), Number.From(Text.End([mes], 2)), 1), type date),
 				    D1 = Table.AddColumn(D0, "acao", each [acao_codigo] & " " & [acao_nome], type text),
-				    D2 = Table.AddColumn(D1, "acao_nome_legivel", each if [acao_nome] = null then null else Text.Upper(Text.Start([acao_nome], 1)) & Text.Lower(Text.Middle([acao_nome], 1)), type text),
+				    D2 = Table.AddColumn(D1, "acao_nome_legivel", each if [acao_nome] = null or [acao_nome] <> Text.Upper([acao_nome]) then [acao_nome] else Text.Upper(Text.Start([acao_nome], 1)) & Text.Lower(Text.Middle([acao_nome], 1)), type text),
 				    D3 = Table.AddColumn(D2, "acao_rotulo", each [acao_codigo] & " · " & [acao_nome_legivel], type text),
 				    D4 = Table.AddColumn(D3, "emenda", each if [emenda_codigo] = null then "Sem emenda" else "Emenda parlamentar", type text)
 				in

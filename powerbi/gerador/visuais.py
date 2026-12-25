@@ -14,7 +14,7 @@ from .base import (AGUA, BORDA, BRANCO, CINZA_ESCURO, FAMILIAS, FONTE, NAVY, NAV
 from .modelo import CALENDARIO
 
 LARGURA, ALTURA = 1280, 740   # ALTURA: mínima; cresce até o fim da coluna lateral e com o conteúdo
-Y_CONTEUDO = 82               # primeira linha abaixo do cabeçalho
+Y_CONTEUDO = 90               # primeira linha abaixo do cabeçalho
 TRILHO = 220                # coluna lateral
 X0, X1 = 236, 1264          # área de conteúdo
 VAO = 12
@@ -280,20 +280,20 @@ class Pagina:
     def cabecalho(self, texto: str, subtitulo_medida: str, filtros_pagina):
         filtros_pagina = list(filtros_pagina)
         cor_subtitulo = subtitulo_medida.replace("Subtítulo", "Cor do subtítulo", 1)   # terracota quando há atraso
-        limite = X1 - PASSO_FILTRO * len(filtros_pagina) - 12   # o subtítulo não invade os filtros da página
+        limite = X1 - PASSO_FILTRO * len(filtros_pagina) - 12   # o título não invade os filtros da página
         if self.familia:   # faixa na cor da família e o nome dela acima do título (a cor nunca vem sozinha)
-            self.faixa(X0, 8, 4, 40, self.acento)
+            self.faixa(X0, 14, 4, 40, self.acento)
             # caixas com folga sobre a altura do texto: a caixa de texto do Power BI mostra barra de rolagem quando
             # o texto encosta na borda (7 pt em 14 px e 18 pt em 32 px mostravam, 23/12/2026)
-            self.caixa_texto(X0 + 12, 0, 240, 20, [(FAMILIAS[self.familia][1], {"tamanho": 7, "cor": CINZA_ESCURO,
+            self.caixa_texto(X0 + 12, 7, 240, 20, [(FAMILIAS[self.familia][1], {"tamanho": 7, "cor": CINZA_ESCURO,
                                                                                 "negrito": True})])
-            self.caixa_texto(X0 + 12, 14, limite - X0 - 12, 44, [(texto, {"tamanho": 18, "cor": NAVY,
+            self.caixa_texto(X0 + 12, 20, limite - X0 - 12, 44, [(texto, {"tamanho": 18, "cor": NAVY,
                                                                           "negrito": True})])
-            self.texto_medida_esquerda(X0 + 12, 56, limite - X0 - 12, 26, subtitulo_medida, tamanho=9,
+            self.texto_medida_esquerda(X0 + 12, 62, X1 - X0 - 12, 26, subtitulo_medida, tamanho=9,
                                        cor_texto=cor_subtitulo, quebra=True)
         else:
-            self.caixa_texto(X0, 4, limite - X0, 44, [(texto, {"tamanho": 18, "cor": NAVY, "negrito": True})])
-            self.texto_medida_esquerda(X0, 48, limite - X0, 32, subtitulo_medida, tamanho=9,
+            self.caixa_texto(X0, 10, limite - X0, 44, [(texto, {"tamanho": 18, "cor": NAVY, "negrito": True})])
+            self.texto_medida_esquerda(X0, 54, X1 - X0, 30, subtitulo_medida, tamanho=9,
                                        cor_texto=cor_subtitulo, quebra=True)
         # filtros da página, alinhados à direita do cabeçalho
         x = X1

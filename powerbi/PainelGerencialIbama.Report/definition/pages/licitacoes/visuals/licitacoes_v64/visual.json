@@ -3,7 +3,7 @@
   "name": "licitacoes_v64",
   "position": {
     "x": 236,
-    "y": 2110,
+    "y": 2118,
     "z": 64000,
     "height": 560,
     "width": 1028,
@@ -92,17 +92,17 @@
             },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Licitações"
+                      "Entity": "Medidas"
                     }
                   },
-                  "Property": "valor_estimado"
+                  "Property": "Estimado da contratação"
                 }
               },
-              "queryRef": "Licitações.valor_estimado",
-              "nativeQueryRef": "valor_estimado",
+              "queryRef": "Medidas.Estimado da contratação",
+              "nativeQueryRef": "Estimado da contratação",
               "displayName": "Estimado"
             },
             {
@@ -257,7 +257,7 @@
             }
           },
           "selector": {
-            "metadata": "Licitações.valor_estimado"
+            "metadata": "Medidas.Estimado da contratação"
           }
         },
         {

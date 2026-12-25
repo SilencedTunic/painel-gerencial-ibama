@@ -27,6 +27,7 @@ from datetime import date
 from pathlib import Path
 
 from .comum import ErroFonte, Saida, baixar_arquivo, hoje, ler_csv
+from .textos import legivel
 
 URL = "https://portaldatransparencia.gov.br/download-de-dados/despesas-execucao/{mes}"
 ORGAO = "20701"
@@ -222,6 +223,8 @@ def coletar(contexto: dict) -> list[Saida]:
         raise ErroFonte("nenhum mês de execução foi coletado")
 
     anteriores = [l for l in previas if l.get("mes") and l["mes"] not in ok]
+    for l in anteriores + novas:   # o Portal publica sem acento e em caixa alta; o código da ação é a chave
+        l["acao_nome"] = legivel(l["acao_nome"])
     todas = sorted(anteriores + novas, key=lambda l: (l["mes"], l["codigo_ug"], l["acao_codigo"], l["po_codigo"],
                                                       l["elemento_codigo"], l["modalidade_codigo"],
                                                       l["emenda_codigo"], l["grupo_codigo"], l["codigo_uo"],

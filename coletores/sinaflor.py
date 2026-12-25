@@ -25,6 +25,7 @@ from pathlib import Path
 from . import pamgia
 from .areas import Areas, norm, uf_do_nome
 from .comum import ErroFonte, Saida, hoje, ler_csv
+from .textos import orgao as nome_do_orgao
 
 CAMADA = "SINAFLORGEO/sinaflor_proj_externo_merge_a/MapServer/6"
 CAMPO_DATA = "dt_valid_inicio"
@@ -59,7 +60,7 @@ def preparar(linhas: list[dict], areas: Areas | None) -> list[dict]:
             "ano": l.get("ano", ""), "mes": l.get("mes", ""),
             "mes_ref": f"{l['ano']}-{int(l['mes']):02d}" if l.get("ano") and l.get("mes") else "",
             "uf": (l.get("uf") or "").strip().upper(),
-            "orgao_emissor": orgao or SEM_INFORMACAO,
+            "orgao_emissor": nome_do_orgao(orgao) or SEM_INFORMACAO,
             "emissor_ibama": "Sim" if ibama else "Não",
             "uf_emissor_ibama": uf_emissor,
             "area_sigla": (areas.supes(uf_emissor) if areas and uf_emissor else "") if ibama else "",

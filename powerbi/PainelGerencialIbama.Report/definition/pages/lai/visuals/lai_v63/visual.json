@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "lai_v63",
   "position": {
-    "x": 756,
-    "y": 1506,
+    "x": 236,
+    "y": 1856,
     "z": 63000,
-    "height": 326,
-    "width": 508,
+    "height": 294,
+    "width": 1028,
     "tabOrder": 63000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "LAI"
                     }
                   },
-                  "Property": "tempo_resposta"
+                  "Property": "decisao_curta"
                 }
               },
-              "queryRef": "LAI.tempo_resposta",
-              "nativeQueryRef": "tempo_resposta",
+              "queryRef": "LAI.decisao_curta",
+              "nativeQueryRef": "decisao_curta",
               "active": true
             }
           ]
@@ -55,16 +55,16 @@
         "sort": [
           {
             "field": {
-              "Column": {
+              "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "LAI"
+                    "Entity": "Medidas"
                   }
                 },
-                "Property": "tempo_resposta"
+                "Property": "Pedidos LAI no ano"
               }
             },
-            "direction": "Ascending"
+            "direction": "Descending"
           }
         ]
       }
@@ -250,7 +250,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quanto tempo levou?'"
+                  "Value": "'Como os pedidos foram decididos?'"
                 }
               }
             },
@@ -295,7 +295,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Pedidos do ano por tempo até a resposta'"
+                  "Value": "'Pedidos do ano por decisão'"
                 }
               }
             },

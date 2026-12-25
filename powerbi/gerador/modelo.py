@@ -61,8 +61,8 @@ def competencia_texto(col: str) -> tuple[str, str, str]:
 
 def nome_legivel(col: str, nova: str) -> tuple[str, str, str]:
     """'CONTROLE E FISCALIZACAO AMBIENTAL' -> 'Controle e fiscalizacao ambiental' (só a 1ª letra maiúscula).
-    A origem vem sem acento; o texto fica como está, só sem a caixa alta que alarga o rótulo."""
-    return (nova, "txt", f"each if [{col}] = null then null else Text.Upper(Text.Start([{col}], 1)) & "
+    Texto que o coletor já deixou legível (coletores/textos.py) passa sem mudança."""
+    return (nova, "txt", f"each if [{col}] = null or [{col}] <> Text.Upper([{col}]) then [{col}] else Text.Upper(Text.Start([{col}], 1)) & "
                          f"Text.Lower(Text.Middle([{col}], 1))")
 
 
@@ -291,11 +291,10 @@ TABELAS: list[Tabela] = [
                                                "viagens:int"], derivadas=[primeiro_de_janeiro()]),
     Tabela("Arrecadação", "receitas/arrecadacao_mensal.csv",
            ["mes", "ano:int", "codigo_ug", "nome_ug", "categoria", "origem", "especie", "detalhamento", "grupo",
-            "parcela", "previsto:num", "lancado:num", "realizado:num", "ipca_fator:num"],
+            "parcela", "previsto:num", "lancado:num", "realizado:num", "ipca_fator:num", "receita"],
            derivadas=[competencia_texto("mes"),
                       ("realizado_real", "num", "each if [ipca_fator] = null or [realizado] = null then null "
-                                                "else [realizado] * [ipca_fator]"),
-                      nome_legivel("detalhamento", "detalhamento_legivel")]),
+                                                "else [realizado] * [ipca_fator]")]),
     # multas no FNMA e TCFA na União: tabela à parte para nunca entrar na soma das receitas do Ibama
     Tabela(OUTROS, "receitas/arrecadacao_outros_orgaos.csv",
            ["mes", "ano:int", "orgao", "detalhamento", "grupo", "parcela", "previsto:num", "lancado:num",
@@ -303,7 +302,12 @@ TABELAS: list[Tabela] = [
     Tabela("LAI", "atividade_fim/lai_pedidos.csv",
            ["mes", "ano:int", "situacao", "decisao", "especificacao_decisao", "assunto", "origem", "prorrogado",
             "reencaminhado", "faixa_resposta", "no_prazo", "pedidos:int", "dias_resposta:int"],
-           derivadas=[competencia_texto("mes"), faixa_sem_prefixo("faixa_resposta", "tempo_resposta")],
+           derivadas=[competencia_texto("mes"), faixa_sem_prefixo("faixa_resposta", "tempo_resposta"),
+                      ("decisao_curta", "txt", 'each if [decisao] = null then null else if Text.StartsWith([decisao], "Órgão não '
+                                               'tem compet") then "Fora da competência" else if Text.StartsWith([decisao], '
+                                               '"Não se trata") then "Não é pedido de LAI" else if [decisao] = "Pergunta Duplicada/Repetida" then "Pergunta repetida" else if [decisao] = "Acesso Parcialmente Concedido" then "Acesso parcial" else if [decisao] = "Sem '
+                                               'informação" then "Ainda sem decisão" else Text.Start([decisao], 1) & '
+                                               'Text.Lower(Text.Middle([decisao], 1))')],
            ordenar={"tempo_resposta": "faixa_resposta"}),
     Tabela("Sinaflor", "atividade_fim/sinaflor.csv",
            ["ano:int", "mes:int", "mes_ref", "uf", "orgao_emissor", "tipo_atividade", "situacao", "bioma",
@@ -450,6 +454,8 @@ def movel_12(base: str, data_ref: str, fato: str, col: str, media: bool = False,
     """Soma (ou média mensal) dos 12 meses que terminam no mês do eixo. Contra picos de lançamentos pontuais
     (empenho em janeiro, multa grande num mês só) e para a tendência das séries sazonais. Em branco depois do último
     mês com dado e nos 11 primeiros meses da série (janela incompleta pareceria queda). inicio: data DAX mínima."""
+    if data_ref[4:] in FONTE_DO_FATO:   # termina no último mês encerrado: com o mês em curso, o último ponto cairia sempre
+        data_ref = f"Fechado {data_ref[4:]}"
     p = f"CALCULATE(MIN({q(fato)}[{col}]), REMOVEFILTERS({CAL}))"
     if inicio:
         p = f"MAX({p}, {inicio})"
@@ -719,8 +725,9 @@ def montar_medidas() -> None:
       INTEIRO)
     # valor estimado incoerente (mesma regra de coletores/licitacoes.py, alerta_qualidade) fica fora da soma
     m("Valor estimado (período)", "SUMX(FILTER('Licitações', NOT('Licitações'[valor_estimado] > 10000000000 || "
-      "('Licitações'[valor_homologado] > 0 && 'Licitações'[valor_estimado] > 100 * 'Licitações'[valor_homologado]))), "
+      "('Licitações'[valor_homologado] > 0 && 'Licitações'[valor_estimado] > 20 * 'Licitações'[valor_homologado]))), "
       "'Licitações'[valor_estimado])", MOEDA)
+    m("Estimado da contratação", "VAR v = [Valor estimado (período)] RETURN IF(v > 0, v)", MOEDA)   # zero = não informado
     m("Valor homologado (período)", "SUM('Licitações'[valor_homologado])", MOEDA)
     m("% contratação direta (período)", "DIVIDE([Contratações diretas (período)], [Contratações (período)])", PCT)
     for base, rot, tipo in (("Contratações (período)", "Contratações no ano", "inteiro"),
@@ -1016,7 +1023,7 @@ def montar_medidas() -> None:
     m("Alertas DETER (mês)", "SUM(DETER[alertas])", INTEIRO)
     m("Área em alertas (mês)", "SUM(DETER[area_km2])", "#,0.0")
     m("Área desmatada DETER (mês)", f"CALCULATE(SUM(DETER[area_km2]), {desm})", "#,0.0")
-    for rot, fmt in (("Alertas DETER", INTEIRO), ("Área desmatada DETER", "#,0.0"), ("Área em alertas", "#,0.0")):
+    for rot, fmt in (("Alertas DETER", INTEIRO), ("Área desmatada DETER", "#,0"), ("Área em alertas", "#,0")):
         m(f"{rot} no ano", no_ano(f"{rot} (mês)", "Ref DETER"), fmt)
         m(f"{rot} no ano anterior", ano_anterior(f"{rot} (mês)", "Ref DETER"), fmt)
         texto(f"{rot} no ano", "inteiro")
@@ -1037,6 +1044,9 @@ def montar_medidas() -> None:
       f"VAR a = YEAR([Ref PRODES]) - 1 RETURN CALCULATE(SUM(PRODES[area_km2]), REMOVEFILTERS({CAL}), "
       f"PRODES[ano_prodes] = a)", "#,0")
     texto("Desmatamento PRODES no ano", "inteiro")
+    # série por bioma: sem bioma escolhido, só os anos que os seis biomas têm (2026 só com o Cerrado pareceria queda)
+    m("Desmatamento PRODES (série)", f"VAR a = MAX({CAL}[ano]) RETURN IF(a <= YEAR([Ref PRODES]) && (a >= {INICIO_INTEGRADO} "
+                                     "|| ISFILTERED(Bioma[bioma_grupo])), [Desmatamento PRODES (km²)])", "#,0")
     variacao("Desmatamento PRODES", "Desmatamento PRODES no ano", "Desmatamento PRODES no ano anterior", "-",
              contra="sobre o ano PRODES anterior")
     m("Ano PRODES (texto)", 'VAR a = YEAR([Ref PRODES]) RETURN IF(ISBLANK([Ref PRODES]), "sem dado", '
@@ -1083,7 +1093,9 @@ def montar_medidas() -> None:
         if rot != "Desmatamento PRODES":   # o do PRODES já existe: "Desmatamento PRODES no ano"
             m(f"{rot} no último ano PRODES", f"VAR a = YEAR([Ref PRODES]) RETURN CALCULATE([{base}], "
                                              f"REMOVEFILTERS({CAL}), {CAL}[ano_prodes] = a)", fmt)
-    m("Autos de Flora por 100 km²", "DIVIDE([Autos de Flora no último ano PRODES], [Desmatamento PRODES no ano]) * 100",
+    # com menos de 100 km² desmatados a razão dispara (1.436 autos por 100 km² no PR, com 16 km²) e não diz nada
+    m("Autos de Flora por 100 km²", "VAR k = [Desmatamento PRODES no ano] RETURN IF(k >= 100, "
+      "DIVIDE([Autos de Flora no último ano PRODES], k) * 100)",
       "#,0.0")
     # fim dos eixos da dispersão com folga: sem ela, a bolha da maior UF sai cortada na borda
     for eixo_d, base in (("X", "Desmatamento PRODES por UF"), ("Y", "Autos de Flora no último ano PRODES")):
@@ -1165,31 +1177,31 @@ def montar_medidas() -> None:
     sep = ' & " · " & '
     subt = {
         "visão": ['"Coleta de " & [Coleta em]', "[Fontes em dia]", "[Período]"],
-        "arrecadação": ['"Receitas do Ibama até " & FORMAT([Ref arrecadação], "mmm/yyyy", "pt-BR")',
+        "arrecadação": ['"Receitas do Ibama até " & FORMAT([Ref arrecadação], "mmm/yyyy", "pt-BR") & IF([Ref arrecadação] > [Fechado arrecadação], " (em curso)")',
                         "[Origem receitas]", "[Período]"],
-        "orçamento": ['"Execução de " & FORMAT([Ref execução], "mmm/yyyy", "pt-BR") & " (órgão 20701)"',
+        "orçamento": ['"Execução até " & FORMAT([Ref execução], "mmm/yyyy", "pt-BR") & IF([Ref execução] > [Fechado execução], " (em curso)")',
                       "[Origem orcamento_mensal]", "[Período]"],
         "pessoas": ['"Mês de referência " & FORMAT([Ref pessoas], "mmm/yyyy", "pt-BR") & " (SIAPE, órgão 40701)"',
                     "[Período]"],
         "contratos": ['"Contratos vigentes hoje"', "[Origem contratos]"],
         "licitações": ['"Contratações da Lei 14.133 publicadas no PNCP"', "[Origem licitacoes]", "[Período]"],
         "pca": ['"Plano de Contratações Anual de " & [Ano do PCA]', "[Origem pca]"],
-        "viagens": ['"Viagens a serviço (SCDP) até " & FORMAT([Ref viagens], "mmm/yyyy", "pt-BR")',
+        "viagens": ['"Viagens a serviço (SCDP) até " & FORMAT([Ref viagens], "mmm/yyyy", "pt-BR") & IF([Ref viagens] > [Fechado viagens], " (em curso)")',
                     "[Origem viagens]", "[Período]"],
         "estrutura": ['"Estrutura vigente no Siorg (unidade 1812)"', "[Origem siorg]"],
-        "lai": ['"Pedidos de acesso à informação ao Ibama até " & FORMAT([Ref LAI], "mmm/yyyy", "pt-BR")',
+        "lai": ['"Pedidos de acesso à informação ao Ibama até " & FORMAT([Ref LAI], "mmm/yyyy", "pt-BR") & IF([Ref LAI] > [Fechado LAI], " (em curso)")',
                 "[Origem lai]", "[Período]"],
         "sinaflor": ['"Autorizações no Brasil inteiro, por início da validade, até " & '
-                     'FORMAT([Ref Sinaflor], "mmm/yyyy", "pt-BR")', "[Origem sinaflor]", "[Período]"],
+                     'FORMAT([Ref Sinaflor], "mmm/yyyy", "pt-BR") & IF([Ref Sinaflor] > [Fechado Sinaflor], " (em curso)")', "[Origem sinaflor]", "[Período]"],
         "focos": ['"Focos de calor no Brasil (satélite de referência do INPE) até " & '
-                  'FORMAT([Ref focos], "mmm/yyyy", "pt-BR")',
+                  'FORMAT([Ref focos], "mmm/yyyy", "pt-BR") & IF([Ref focos] > [Fechado focos], " (em curso)")',
                   '"brigadistas do Ibama até " & FORMAT([Ref brigadas], "mmm/yyyy", "pt-BR")', "[Período]"],
         "multas": ['"Multas lavradas e arrecadadas até " & FORMAT([Ref multas], "mmm/yyyy", "pt-BR") & ", Brasil"',
                    "[Período]"],
         "desmatamento": ['"PRODES até o ano " & YEAR([Ref PRODES]) & " e alertas DETER até " & '
-                         'FORMAT([Ref DETER], "mmm/yyyy", "pt-BR")',
-                         '"autos até " & FORMAT([Ref autos], "mmm/yyyy", "pt-BR") & " e embargos até " & '
-                         'FORMAT([Ref embargos], "mmm/yyyy", "pt-BR")', "[Período]"],
+                         'FORMAT([Ref DETER], "mmm/yyyy", "pt-BR") & IF([Ref DETER] > [Fechado DETER], " (em curso)")',
+                         '"autos até " & FORMAT([Ref autos], "mmm/yyyy", "pt-BR") & IF([Ref autos] > [Fechado autos], " (em curso)") & " e embargos até " & '
+                         'FORMAT([Ref embargos], "mmm/yyyy", "pt-BR") & IF([Ref embargos] > [Fechado embargos], " (em curso)")', "[Período]"],
         "sobre": ['"Como o painel é feito e o que cada número quer dizer"', '"Coleta de " & [Coleta em]'],
     }
     for pagina, partes in subt.items():

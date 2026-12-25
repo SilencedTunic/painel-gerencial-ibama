@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "lai_v62",
   "position": {
-    "x": 236,
-    "y": 1506,
+    "x": 756,
+    "y": 1534,
     "z": 62000,
-    "height": 326,
+    "height": 310,
     "width": 508,
     "tabOrder": 62000
   },
@@ -23,11 +23,11 @@
                       "Entity": "LAI"
                     }
                   },
-                  "Property": "decisao"
+                  "Property": "tempo_resposta"
                 }
               },
-              "queryRef": "LAI.decisao",
-              "nativeQueryRef": "decisao",
+              "queryRef": "LAI.tempo_resposta",
+              "nativeQueryRef": "tempo_resposta",
               "active": true
             }
           ]
@@ -55,16 +55,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Medidas"
+                    "Entity": "LAI"
                   }
                 },
-                "Property": "Pedidos LAI no ano"
+                "Property": "tempo_resposta"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ]
       }
@@ -228,7 +228,7 @@
             "maxMarginFactor": {
               "expr": {
                 "Literal": {
-                  "Value": "50D"
+                  "Value": "40D"
                 }
               }
             }
@@ -250,7 +250,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Como os pedidos foram decididos?'"
+                  "Value": "'Quanto tempo levou?'"
                 }
               }
             },
@@ -295,7 +295,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Pedidos do ano por decisão'"
+                  "Value": "'Pedidos do ano por tempo até a resposta'"
                 }
               }
             },

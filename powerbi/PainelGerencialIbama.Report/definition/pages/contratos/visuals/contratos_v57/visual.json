@@ -3,7 +3,7 @@
   "name": "contratos_v57",
   "position": {
     "x": 236,
-    "y": 520,
+    "y": 528,
     "z": 57000,
     "height": 310,
     "width": 508,
@@ -250,7 +250,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Desde quando estão em vigor?'"
+                  "Value": "'Quando começaram?'"
                 }
               }
             },
@@ -295,7 +295,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Contratos vigentes hoje, pelo ano de início da vigência'"
+                  "Value": "'Pelo ano de início; inclui os já assinados que ainda vão começar'"
                 }
               }
             },

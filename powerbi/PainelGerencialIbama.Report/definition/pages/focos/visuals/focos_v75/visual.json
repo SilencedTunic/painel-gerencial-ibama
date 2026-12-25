@@ -3,7 +3,7 @@
   "name": "focos_v75",
   "position": {
     "x": 756,
-    "y": 1248,
+    "y": 1256,
     "z": 75000,
     "height": 470,
     "width": 508,
@@ -329,7 +329,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Maior número de brigadistas em campo no ano, por UF da unidade; não muda com o bioma'"
+                  "Value": "'Pico de brigadistas no ano, por UF da unidade; não muda com o bioma'"
                 }
               }
             },

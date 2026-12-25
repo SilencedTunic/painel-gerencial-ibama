@@ -3,9 +3,9 @@
   "name": "sobre_v29",
   "position": {
     "x": 756,
-    "y": 82,
+    "y": 90,
     "z": 29000,
-    "height": 960,
+    "height": 1047,
     "width": 508,
     "tabOrder": 29000
   },
@@ -16,6 +16,43 @@
         {
           "properties": {
             "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Arrecadação",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10pt",
+                      "color": "#16316F",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Receitas que ficam no Ibama desde 2013 pelo Portal da Transparência: TCFA, multas, serviços, compensação mineral e outras, por mês do lançamento. Tudo é lançado na unidade Matriz, por isso não há recorte por UF ou área. À parte, o que vai por lei para outros órgãos: parte das multas para o Fundo Nacional do Meio Ambiente (inclui a parte das multas do ICMBio) e 30% da TCFA para a União.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "9.5pt",
+                      "color": "#595959"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "5pt",
+                      "color": "#1F1A17"
+                    }
+                  }
+                ]
+              },
               {
                 "textRuns": [
                   {

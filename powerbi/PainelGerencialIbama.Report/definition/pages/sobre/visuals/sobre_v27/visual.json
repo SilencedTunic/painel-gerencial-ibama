@@ -3,10 +3,10 @@
   "name": "sobre_v27",
   "position": {
     "x": 236,
-    "y": 48,
+    "y": 54,
     "z": 27000,
-    "height": 32,
-    "width": 1016,
+    "height": 30,
+    "width": 1028,
     "tabOrder": 27000
   },
   "visual": {

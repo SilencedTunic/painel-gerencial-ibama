@@ -214,8 +214,9 @@ def test_serie_de_contratos_substitui_o_mes_corrente():
 
 def test_licitacao_com_valor_estimado_incoerente_e_sinalizada():
     from coletores.licitacoes import alertas
-    assert alertas(36e9, 6000) == "valor estimado acima de R$ 10 bi; valor estimado mais de 100x o homologado"
-    assert alertas(19.5e9, 16e6) == "valor estimado acima de R$ 10 bi; valor estimado mais de 100x o homologado"
+    assert alertas(36e9, 6000) == "valor estimado acima de R$ 10 bi; valor estimado mais de 20x o homologado"
+    assert alertas(19.5e9, 16e6) == "valor estimado acima de R$ 10 bi; valor estimado mais de 20x o homologado"
+    assert "20x" in alertas(264e6, 4.4e6)   # Correios, 11/2026
     assert alertas(5e6, 0) == "" and alertas(5e6, 4e6) == "" and alertas(None, None) == ""
 
 

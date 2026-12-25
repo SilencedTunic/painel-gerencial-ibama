@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "lai_v61",
   "position": {
-    "x": 756,
-    "y": 1184,
+    "x": 236,
+    "y": 1534,
     "z": 61000,
     "height": 310,
     "width": 508,

@@ -118,6 +118,14 @@ table 'Arrecadação'
 
 		annotation SummarizationSetBy = Automatic
 
+	column receita
+		dataType: string
+		lineageTag: 33c70725-5079-58a7-a871-9a7bb58a84fa
+		summarizeBy: none
+		sourceColumn: receita
+
+		annotation SummarizationSetBy = Automatic
+
 	column competencia
 		dataType: dateTime
 		formatString: dd/mm/yyyy
@@ -136,14 +144,6 @@ table 'Arrecadação'
 
 		annotation SummarizationSetBy = Automatic
 
-	column detalhamento_legivel
-		dataType: string
-		lineageTag: 35c3ab4a-6c59-5693-92d3-84bb9c0bcaa1
-		summarizeBy: none
-		sourceColumn: detalhamento_legivel
-
-		annotation SummarizationSetBy = Automatic
-
 	partition 'Arrecadação' = m
 		mode: import
 		source =
@@ -151,11 +151,10 @@ table 'Arrecadação'
 				    Fonte = Csv.Document(Web.Contents("https://raw.githubusercontent.com/SilencedTunic/painel-gerencial-ibama/dados/receitas/arrecadacao_mensal.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
 				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
 				    SemVazio = Table.TransformColumns(Cabecalho, List.Transform(Table.ColumnNames(Cabecalho), (c) => {c, each if _ = "" then null else _})),
-				    Tipos = Table.TransformColumnTypes(SemVazio, {{"mes", type text}, {"ano", Int64.Type}, {"codigo_ug", type text}, {"nome_ug", type text}, {"categoria", type text}, {"origem", type text}, {"especie", type text}, {"detalhamento", type text}, {"grupo", type text}, {"parcela", type text}, {"previsto", type number}, {"lancado", type number}, {"realizado", type number}, {"ipca_fator", type number}}, "en-US"),
+				    Tipos = Table.TransformColumnTypes(SemVazio, {{"mes", type text}, {"ano", Int64.Type}, {"codigo_ug", type text}, {"nome_ug", type text}, {"categoria", type text}, {"origem", type text}, {"especie", type text}, {"detalhamento", type text}, {"grupo", type text}, {"parcela", type text}, {"previsto", type number}, {"lancado", type number}, {"realizado", type number}, {"ipca_fator", type number}, {"receita", type text}}, "en-US"),
 				    D0 = Table.AddColumn(Tipos, "competencia", each if [mes] = null then null else #date(Number.From(Text.Start([mes], 4)), Number.From(Text.End([mes], 2)), 1), type date),
-				    D1 = Table.AddColumn(D0, "realizado_real", each if [ipca_fator] = null or [realizado] = null then null else [realizado] * [ipca_fator], type number),
-				    D2 = Table.AddColumn(D1, "detalhamento_legivel", each if [detalhamento] = null then null else Text.Upper(Text.Start([detalhamento], 1)) & Text.Lower(Text.Middle([detalhamento], 1)), type text)
+				    D1 = Table.AddColumn(D0, "realizado_real", each if [ipca_fator] = null or [realizado] = null then null else [realizado] * [ipca_fator], type number)
 				in
-				    D2
+				    D1
 
 	annotation PBI_ResultType = Table

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "sinaflor_v69",
   "position": {
-    "x": 756,
-    "y": 1554,
+    "x": 236,
+    "y": 2372,
     "z": 69000,
-    "height": 476,
-    "width": 508,
+    "height": 394,
+    "width": 1028,
     "tabOrder": 69000
   },
   "visual": {
@@ -117,7 +117,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000.0D"
+                  "Value": "1D"
                 }
               }
             },
@@ -143,13 +143,6 @@
               "expr": {
                 "Literal": {
                   "Value": "15D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
                 }
               }
             }
@@ -196,7 +189,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000.0D"
+                  "Value": "1D"
                 }
               }
             },

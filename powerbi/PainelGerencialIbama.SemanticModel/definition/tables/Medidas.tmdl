@@ -267,7 +267,7 @@ table Medidas
 		formatString: "R$" #,0
 		lineageTag: fe704e0b-85c5-5f72-a7d6-2862a2fe6a7a
 
-	measure 'Liquidado (12 meses móveis)' = VAR d = MAX('Calendário'[mes_ref]) VAR u = [Ref execução] VAR p = CALCULATE(MIN('Execução'[competencia]), REMOVEFILTERS('Calendário')) RETURN IF(ISBLANK(u) || d > u || d < EDATE(DATE(YEAR(p), MONTH(p), 1), 11), BLANK(), CALCULATE([Liquidado (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] > EOMONTH(d, -12) && 'Calendário'[data] <= EOMONTH(d, 0)))
+	measure 'Liquidado (12 meses móveis)' = VAR d = MAX('Calendário'[mes_ref]) VAR u = [Fechado execução] VAR p = CALCULATE(MIN('Execução'[competencia]), REMOVEFILTERS('Calendário')) RETURN IF(ISBLANK(u) || d > u || d < EDATE(DATE(YEAR(p), MONTH(p), 1), 11), BLANK(), CALCULATE([Liquidado (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] > EOMONTH(d, -12) && 'Calendário'[data] <= EOMONTH(d, 0)))
 		formatString: "R$" #,0
 		lineageTag: 1788a6bd-990e-54e0-9f34-cda90e37d4c4
 
@@ -296,7 +296,7 @@ table Medidas
 		formatString: "R$" #,0
 		lineageTag: d1050e73-4894-5939-9421-8d6010a37b69
 
-	measure 'Pago (12 meses móveis)' = VAR d = MAX('Calendário'[mes_ref]) VAR u = [Ref execução] VAR p = CALCULATE(MIN('Execução'[competencia]), REMOVEFILTERS('Calendário')) RETURN IF(ISBLANK(u) || d > u || d < EDATE(DATE(YEAR(p), MONTH(p), 1), 11), BLANK(), CALCULATE([Pago (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] > EOMONTH(d, -12) && 'Calendário'[data] <= EOMONTH(d, 0)))
+	measure 'Pago (12 meses móveis)' = VAR d = MAX('Calendário'[mes_ref]) VAR u = [Fechado execução] VAR p = CALCULATE(MIN('Execução'[competencia]), REMOVEFILTERS('Calendário')) RETURN IF(ISBLANK(u) || d > u || d < EDATE(DATE(YEAR(p), MONTH(p), 1), 11), BLANK(), CALCULATE([Pago (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] > EOMONTH(d, -12) && 'Calendário'[data] <= EOMONTH(d, 0)))
 		formatString: "R$" #,0
 		lineageTag: 1c330b54-a5f4-5dfd-91cc-a8ca4e8028e3
 
@@ -694,9 +694,13 @@ table Medidas
 		formatString: #,0
 		lineageTag: 4f450b9c-e789-5e59-8fea-8d9de640e21a
 
-	measure 'Valor estimado (período)' = SUMX(FILTER('Licitações', NOT('Licitações'[valor_estimado] > 10000000000 || ('Licitações'[valor_homologado] > 0 && 'Licitações'[valor_estimado] > 100 * 'Licitações'[valor_homologado]))), 'Licitações'[valor_estimado])
+	measure 'Valor estimado (período)' = SUMX(FILTER('Licitações', NOT('Licitações'[valor_estimado] > 10000000000 || ('Licitações'[valor_homologado] > 0 && 'Licitações'[valor_estimado] > 20 * 'Licitações'[valor_homologado]))), 'Licitações'[valor_estimado])
 		formatString: "R$" #,0
 		lineageTag: c2a9367c-4fb3-53eb-9188-2489fc1a0569
+
+	measure 'Estimado da contratação' = VAR v = [Valor estimado (período)] RETURN IF(v > 0, v)
+		formatString: "R$" #,0
+		lineageTag: b3363b37-8513-514b-a0aa-d8b2f3fcda0f
 
 	measure 'Valor homologado (período)' = SUM('Licitações'[valor_homologado])
 		formatString: "R$" #,0
@@ -783,11 +787,11 @@ table Medidas
 		formatString: #,0
 		lineageTag: 59a2bf77-ec59-5a9c-a3e4-8949d03fbbd9
 
-	measure 'Valor estimado (12 meses móveis)' = VAR d = MAX('Calendário'[mes_ref]) VAR u = [Ref licitações] VAR p = CALCULATE(MIN('Licitações'[data_publicacao]), REMOVEFILTERS('Calendário')) RETURN IF(ISBLANK(u) || d > u || d < EDATE(DATE(YEAR(p), MONTH(p), 1), 11), BLANK(), CALCULATE([Valor estimado (período)], REMOVEFILTERS('Calendário'), 'Calendário'[data] > EOMONTH(d, -12) && 'Calendário'[data] <= EOMONTH(d, 0)))
+	measure 'Valor estimado (12 meses móveis)' = VAR d = MAX('Calendário'[mes_ref]) VAR u = [Fechado licitações] VAR p = CALCULATE(MIN('Licitações'[data_publicacao]), REMOVEFILTERS('Calendário')) RETURN IF(ISBLANK(u) || d > u || d < EDATE(DATE(YEAR(p), MONTH(p), 1), 11), BLANK(), CALCULATE([Valor estimado (período)], REMOVEFILTERS('Calendário'), 'Calendário'[data] > EOMONTH(d, -12) && 'Calendário'[data] <= EOMONTH(d, 0)))
 		formatString: "R$" #,0
 		lineageTag: bf88c685-2d96-5f6a-bc29-68e8fd3d5122
 
-	measure 'Valor homologado (12 meses móveis)' = VAR d = MAX('Calendário'[mes_ref]) VAR u = [Ref licitações] VAR p = CALCULATE(MIN('Licitações'[data_publicacao]), REMOVEFILTERS('Calendário')) RETURN IF(ISBLANK(u) || d > u || d < EDATE(DATE(YEAR(p), MONTH(p), 1), 11), BLANK(), CALCULATE([Valor homologado (período)], REMOVEFILTERS('Calendário'), 'Calendário'[data] > EOMONTH(d, -12) && 'Calendário'[data] <= EOMONTH(d, 0)))
+	measure 'Valor homologado (12 meses móveis)' = VAR d = MAX('Calendário'[mes_ref]) VAR u = [Fechado licitações] VAR p = CALCULATE(MIN('Licitações'[data_publicacao]), REMOVEFILTERS('Calendário')) RETURN IF(ISBLANK(u) || d > u || d < EDATE(DATE(YEAR(p), MONTH(p), 1), 11), BLANK(), CALCULATE([Valor homologado (período)], REMOVEFILTERS('Calendário'), 'Calendário'[data] > EOMONTH(d, -12) && 'Calendário'[data] <= EOMONTH(d, 0)))
 		formatString: "R$" #,0
 		lineageTag: 2405c8e5-49bc-5b31-85c5-8a71454f0b4a
 
@@ -854,7 +858,7 @@ table Medidas
 		formatString: #,0
 		lineageTag: e8bb59c6-bec4-5854-9f53-eb6f8b097be0
 
-	measure 'Viagens (média 12 meses)' = VAR d = MAX('Calendário'[mes_ref]) VAR u = [Ref viagens] VAR p = CALCULATE(MIN(Viagens[data_ref]), REMOVEFILTERS('Calendário')) RETURN IF(ISBLANK(u) || d > u || d < EDATE(DATE(YEAR(p), MONTH(p), 1), 11), BLANK(), DIVIDE(CALCULATE([Viagens (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] > EOMONTH(d, -12) && 'Calendário'[data] <= EOMONTH(d, 0)), 12))
+	measure 'Viagens (média 12 meses)' = VAR d = MAX('Calendário'[mes_ref]) VAR u = [Fechado viagens] VAR p = CALCULATE(MIN(Viagens[data_ref]), REMOVEFILTERS('Calendário')) RETURN IF(ISBLANK(u) || d > u || d < EDATE(DATE(YEAR(p), MONTH(p), 1), 11), BLANK(), DIVIDE(CALCULATE([Viagens (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] > EOMONTH(d, -12) && 'Calendário'[data] <= EOMONTH(d, 0)), 12))
 		formatString: #,0
 		lineageTag: ee2ac276-8d83-5b8e-9b69-e7e922156abc
 
@@ -877,7 +881,7 @@ table Medidas
 		formatString: "R$" #,0
 		lineageTag: 371afa50-9673-531f-a817-e39db5854189
 
-	measure 'Gasto com viagens (média 12 meses)' = VAR d = MAX('Calendário'[mes_ref]) VAR u = [Ref viagens] VAR p = CALCULATE(MIN(Viagens[data_ref]), REMOVEFILTERS('Calendário')) RETURN IF(ISBLANK(u) || d > u || d < EDATE(DATE(YEAR(p), MONTH(p), 1), 11), BLANK(), DIVIDE(CALCULATE([Gasto com viagens (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] > EOMONTH(d, -12) && 'Calendário'[data] <= EOMONTH(d, 0)), 12))
+	measure 'Gasto com viagens (média 12 meses)' = VAR d = MAX('Calendário'[mes_ref]) VAR u = [Fechado viagens] VAR p = CALCULATE(MIN(Viagens[data_ref]), REMOVEFILTERS('Calendário')) RETURN IF(ISBLANK(u) || d > u || d < EDATE(DATE(YEAR(p), MONTH(p), 1), 11), BLANK(), DIVIDE(CALCULATE([Gasto com viagens (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] > EOMONTH(d, -12) && 'Calendário'[data] <= EOMONTH(d, 0)), 12))
 		formatString: "R$" #,0
 		lineageTag: 8be5120d-b362-54aa-9f88-9d98626d87e9
 
@@ -900,7 +904,7 @@ table Medidas
 		formatString: "R$" #,0
 		lineageTag: c20ddb8b-0d6b-5f12-92b7-7f801246aec3
 
-	measure 'Diárias (média 12 meses)' = VAR d = MAX('Calendário'[mes_ref]) VAR u = [Ref viagens] VAR p = CALCULATE(MIN(Viagens[data_ref]), REMOVEFILTERS('Calendário')) RETURN IF(ISBLANK(u) || d > u || d < EDATE(DATE(YEAR(p), MONTH(p), 1), 11), BLANK(), DIVIDE(CALCULATE([Diárias (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] > EOMONTH(d, -12) && 'Calendário'[data] <= EOMONTH(d, 0)), 12))
+	measure 'Diárias (média 12 meses)' = VAR d = MAX('Calendário'[mes_ref]) VAR u = [Fechado viagens] VAR p = CALCULATE(MIN(Viagens[data_ref]), REMOVEFILTERS('Calendário')) RETURN IF(ISBLANK(u) || d > u || d < EDATE(DATE(YEAR(p), MONTH(p), 1), 11), BLANK(), DIVIDE(CALCULATE([Diárias (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] > EOMONTH(d, -12) && 'Calendário'[data] <= EOMONTH(d, 0)), 12))
 		formatString: "R$" #,0
 		lineageTag: 5d54e9bf-caaa-5fec-868f-0c7470a5eb24
 
@@ -923,7 +927,7 @@ table Medidas
 		formatString: "R$" #,0
 		lineageTag: fe860daf-30f5-5018-a8b3-1fd8dac2f246
 
-	measure 'Passagens (média 12 meses)' = VAR d = MAX('Calendário'[mes_ref]) VAR u = [Ref viagens] VAR p = CALCULATE(MIN(Viagens[data_ref]), REMOVEFILTERS('Calendário')) RETURN IF(ISBLANK(u) || d > u || d < EDATE(DATE(YEAR(p), MONTH(p), 1), 11), BLANK(), DIVIDE(CALCULATE([Passagens (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] > EOMONTH(d, -12) && 'Calendário'[data] <= EOMONTH(d, 0)), 12))
+	measure 'Passagens (média 12 meses)' = VAR d = MAX('Calendário'[mes_ref]) VAR u = [Fechado viagens] VAR p = CALCULATE(MIN(Viagens[data_ref]), REMOVEFILTERS('Calendário')) RETURN IF(ISBLANK(u) || d > u || d < EDATE(DATE(YEAR(p), MONTH(p), 1), 11), BLANK(), DIVIDE(CALCULATE([Passagens (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] > EOMONTH(d, -12) && 'Calendário'[data] <= EOMONTH(d, 0)), 12))
 		formatString: "R$" #,0
 		lineageTag: 99ef125c-67f5-52a6-aefa-3c8b2cc681da
 
@@ -1243,7 +1247,7 @@ table Medidas
 		formatString: #,0
 		lineageTag: 85eefe3d-1a59-514e-8140-c8bf5efbfc12
 
-	measure 'Pedidos LAI (média 12 meses)' = VAR d = MAX('Calendário'[mes_ref]) VAR u = [Ref LAI] VAR p = CALCULATE(MIN(LAI[competencia]), REMOVEFILTERS('Calendário')) RETURN IF(ISBLANK(u) || d > u || d < EDATE(DATE(YEAR(p), MONTH(p), 1), 11), BLANK(), DIVIDE(CALCULATE([Pedidos LAI (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] > EOMONTH(d, -12) && 'Calendário'[data] <= EOMONTH(d, 0)), 12))
+	measure 'Pedidos LAI (média 12 meses)' = VAR d = MAX('Calendário'[mes_ref]) VAR u = [Fechado LAI] VAR p = CALCULATE(MIN(LAI[competencia]), REMOVEFILTERS('Calendário')) RETURN IF(ISBLANK(u) || d > u || d < EDATE(DATE(YEAR(p), MONTH(p), 1), 11), BLANK(), DIVIDE(CALCULATE([Pedidos LAI (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] > EOMONTH(d, -12) && 'Calendário'[data] <= EOMONTH(d, 0)), 12))
 		formatString: #,0
 		lineageTag: e1469a6c-3a8c-5a74-b724-7e6865f06a61
 
@@ -1555,7 +1559,7 @@ table Medidas
 		formatString: #,0
 		lineageTag: 753ec2c2-36d7-521b-9984-8292f86bfdf2
 
-	measure 'Autorizações (média 12 meses)' = VAR d = MAX('Calendário'[mes_ref]) VAR u = [Ref Sinaflor] VAR p = CALCULATE(MIN(Sinaflor[competencia]), REMOVEFILTERS('Calendário')) RETURN IF(ISBLANK(u) || d > u || d < EDATE(DATE(YEAR(p), MONTH(p), 1), 11), BLANK(), DIVIDE(CALCULATE([Autorizações (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] > EOMONTH(d, -12) && 'Calendário'[data] <= EOMONTH(d, 0)), 12))
+	measure 'Autorizações (média 12 meses)' = VAR d = MAX('Calendário'[mes_ref]) VAR u = [Fechado Sinaflor] VAR p = CALCULATE(MIN(Sinaflor[competencia]), REMOVEFILTERS('Calendário')) RETURN IF(ISBLANK(u) || d > u || d < EDATE(DATE(YEAR(p), MONTH(p), 1), 11), BLANK(), DIVIDE(CALCULATE([Autorizações (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] > EOMONTH(d, -12) && 'Calendário'[data] <= EOMONTH(d, 0)), 12))
 		formatString: #,0
 		lineageTag: 91c419da-80d9-5b26-a9b1-a41e76070f65
 
@@ -1592,7 +1596,7 @@ table Medidas
 		formatString: #,0
 		lineageTag: d69948d8-98ec-5798-bf6d-79c2d28e8e4c
 
-	measure 'Focos (média 12 meses)' = VAR d = MAX('Calendário'[mes_ref]) VAR u = [Ref focos] VAR p = CALCULATE(MIN(Focos[competencia]), REMOVEFILTERS('Calendário')) RETURN IF(ISBLANK(u) || d > u || d < EDATE(DATE(YEAR(p), MONTH(p), 1), 11), BLANK(), DIVIDE(CALCULATE([Focos (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] > EOMONTH(d, -12) && 'Calendário'[data] <= EOMONTH(d, 0)), 12))
+	measure 'Focos (média 12 meses)' = VAR d = MAX('Calendário'[mes_ref]) VAR u = [Fechado focos] VAR p = CALCULATE(MIN(Focos[competencia]), REMOVEFILTERS('Calendário')) RETURN IF(ISBLANK(u) || d > u || d < EDATE(DATE(YEAR(p), MONTH(p), 1), 11), BLANK(), DIVIDE(CALCULATE([Focos (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] > EOMONTH(d, -12) && 'Calendário'[data] <= EOMONTH(d, 0)), 12))
 		formatString: #,0
 		lineageTag: d698fc01-12aa-59d7-93c2-b7f9ed2f7402
 
@@ -1797,11 +1801,11 @@ table Medidas
 		lineageTag: 91bb09e4-fa93-5db6-983a-16134933152b
 
 	measure 'Área desmatada DETER no ano' = VAR d = [Ref DETER] RETURN CALCULATE([Área desmatada DETER (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0))
-		formatString: #,0.0
+		formatString: #,0
 		lineageTag: 91974eeb-a773-5899-abb2-bd5fb934e3f5
 
 	measure 'Área desmatada DETER no ano anterior' = VAR d = [Ref DETER] RETURN CALCULATE([Área desmatada DETER (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(EDATE(d, -12), 0))
-		formatString: #,0.0
+		formatString: #,0
 		lineageTag: d59c3f11-de6c-5583-a0be-b4879e58771f
 
 	measure 'Área desmatada DETER no ano (texto)' = VAR v = [Área desmatada DETER no ano] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
@@ -1814,15 +1818,15 @@ table Medidas
 		lineageTag: e14f8cdb-bdc7-5689-a8e4-9afc9c373f8f
 
 	measure 'Área desmatada DETER (12 meses)' = VAR u = [Ref DETER] VAR d = MAX('Calendário'[mes_ref]) RETURN IF(d > EDATE(u, -12) && d <= u, [Área desmatada DETER (mês)])
-		formatString: #,0.0
+		formatString: #,0
 		lineageTag: 1d4a9662-6680-521b-9f8d-4bcd0516505c
 
 	measure 'Área em alertas no ano' = VAR d = [Ref DETER] RETURN CALCULATE([Área em alertas (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0))
-		formatString: #,0.0
+		formatString: #,0
 		lineageTag: 68d9c8bb-ec96-5bbc-92ed-346f6cfb8bd5
 
 	measure 'Área em alertas no ano anterior' = VAR d = [Ref DETER] RETURN CALCULATE([Área em alertas (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(EDATE(d, -12), 0))
-		formatString: #,0.0
+		formatString: #,0
 		lineageTag: 22eaf5e7-2128-5559-8776-7103a3e0d669
 
 	measure 'Área em alertas no ano (texto)' = VAR v = [Área em alertas no ano] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
@@ -1835,10 +1839,10 @@ table Medidas
 		lineageTag: fbc48efa-1bd0-59a6-8006-993816a853be
 
 	measure 'Área em alertas (12 meses)' = VAR u = [Ref DETER] VAR d = MAX('Calendário'[mes_ref]) RETURN IF(d > EDATE(u, -12) && d <= u, [Área em alertas (mês)])
-		formatString: #,0.0
+		formatString: #,0
 		lineageTag: 42f6dfae-5f2e-5655-b43b-8b0e113e976f
 
-	measure 'Área desmatada DETER (média 12 meses)' = VAR d = MAX('Calendário'[mes_ref]) VAR u = [Ref DETER] VAR p = CALCULATE(MIN(DETER[competencia]), REMOVEFILTERS('Calendário')) RETURN IF(ISBLANK(u) || d > u || d < EDATE(DATE(YEAR(p), MONTH(p), 1), 11), BLANK(), DIVIDE(CALCULATE([Área desmatada DETER (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] > EOMONTH(d, -12) && 'Calendário'[data] <= EOMONTH(d, 0)), 12))
+	measure 'Área desmatada DETER (média 12 meses)' = VAR d = MAX('Calendário'[mes_ref]) VAR u = [Fechado DETER] VAR p = CALCULATE(MIN(DETER[competencia]), REMOVEFILTERS('Calendário')) RETURN IF(ISBLANK(u) || d > u || d < EDATE(DATE(YEAR(p), MONTH(p), 1), 11), BLANK(), DIVIDE(CALCULATE([Área desmatada DETER (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] > EOMONTH(d, -12) && 'Calendário'[data] <= EOMONTH(d, 0)), 12))
 		formatString: #,0.0
 		lineageTag: 77c187ea-56bd-5b42-9c26-b976dd4a4a19
 
@@ -1864,6 +1868,10 @@ table Medidas
 
 	measure 'Desmatamento PRODES no ano (texto)' = VAR v = [Desmatamento PRODES no ano] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
 		lineageTag: 33ce9bfe-6d3f-59aa-85ee-491bee47e56c
+
+	measure 'Desmatamento PRODES (série)' = VAR a = MAX('Calendário'[ano]) RETURN IF(a <= YEAR([Ref PRODES]) && (a >= 2016 || ISFILTERED(Bioma[bioma_grupo])), [Desmatamento PRODES (km²)])
+		formatString: #,0
+		lineageTag: 62e0d20e-6c27-5e55-8dbb-784fccc8b98a
 
 	measure 'Var Desmatamento PRODES (texto)' = VAR a = [Desmatamento PRODES no ano] VAR b = [Desmatamento PRODES no ano anterior] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " sobre o ano PRODES anterior" & "")
 		lineageTag: ae765e16-8f64-5e0f-a9d3-3584b1f8610f
@@ -2096,7 +2104,7 @@ table Medidas
 		formatString: #,0
 		lineageTag: e9ad3749-c2b6-58ae-9d96-4fad5f69340d
 
-	measure 'Autos de Flora por 100 km²' = DIVIDE([Autos de Flora no último ano PRODES], [Desmatamento PRODES no ano]) * 100
+	measure 'Autos de Flora por 100 km²' = VAR k = [Desmatamento PRODES no ano] RETURN IF(k >= 100, DIVIDE([Autos de Flora no último ano PRODES], k) * 100)
 		formatString: #,0.0
 		lineageTag: 951b8c97-73fe-54a2-9775-a064e2c34a87
 
@@ -2112,7 +2120,7 @@ table Medidas
 		formatString: #,0
 		lineageTag: ca9e4ec1-80c4-5bce-ba01-73a07fb3213e
 
-	measure 'Autos de Flora (média 12 meses)' = VAR d = MAX('Calendário'[mes_ref]) VAR u = [Ref autos] VAR p = MAX(CALCULATE(MIN(Autos[competencia]), REMOVEFILTERS('Calendário')), DATE(2016, 8, 1)) RETURN IF(ISBLANK(u) || d > u || d < EDATE(DATE(YEAR(p), MONTH(p), 1), 11), BLANK(), DIVIDE(CALCULATE([Autos de Flora (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] > EOMONTH(d, -12) && 'Calendário'[data] <= EOMONTH(d, 0)), 12))
+	measure 'Autos de Flora (média 12 meses)' = VAR d = MAX('Calendário'[mes_ref]) VAR u = [Fechado autos] VAR p = MAX(CALCULATE(MIN(Autos[competencia]), REMOVEFILTERS('Calendário')), DATE(2016, 8, 1)) RETURN IF(ISBLANK(u) || d > u || d < EDATE(DATE(YEAR(p), MONTH(p), 1), 11), BLANK(), DIVIDE(CALCULATE([Autos de Flora (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] > EOMONTH(d, -12) && 'Calendário'[data] <= EOMONTH(d, 0)), 12))
 		formatString: #,0
 		lineageTag: 150d6a0a-8ed0-592a-a1ff-def5c30a0379
 
@@ -2288,10 +2296,10 @@ table Medidas
 	measure 'Subtítulo visão' = IF(ISBLANK([Atraso visão]), "Coleta de " & [Coleta em] & " · " & [Fontes em dia] & IF(LEN([Período]) > 0, " · " & [Período]), [Atraso visão] & " · " & "Coleta de " & [Coleta em])
 		lineageTag: 735fc2d1-00a7-5949-b721-3b1b57a8c011
 
-	measure 'Subtítulo arrecadação' = IF(ISBLANK([Atraso arrecadação]), "Receitas do Ibama até " & FORMAT([Ref arrecadação], "mmm/yyyy", "pt-BR") & " · " & [Origem receitas] & IF(LEN([Período]) > 0, " · " & [Período]), [Atraso arrecadação] & " · " & "Receitas do Ibama até " & FORMAT([Ref arrecadação], "mmm/yyyy", "pt-BR"))
+	measure 'Subtítulo arrecadação' = IF(ISBLANK([Atraso arrecadação]), "Receitas do Ibama até " & FORMAT([Ref arrecadação], "mmm/yyyy", "pt-BR") & IF([Ref arrecadação] > [Fechado arrecadação], " (em curso)") & " · " & [Origem receitas] & IF(LEN([Período]) > 0, " · " & [Período]), [Atraso arrecadação] & " · " & "Receitas do Ibama até " & FORMAT([Ref arrecadação], "mmm/yyyy", "pt-BR") & IF([Ref arrecadação] > [Fechado arrecadação], " (em curso)"))
 		lineageTag: 96ba0946-ae6a-540b-be9d-c56e7211b8d9
 
-	measure 'Subtítulo orçamento' = IF(ISBLANK([Atraso orçamento]), "Execução de " & FORMAT([Ref execução], "mmm/yyyy", "pt-BR") & " (órgão 20701)" & " · " & [Origem orcamento_mensal] & IF(LEN([Período]) > 0, " · " & [Período]), [Atraso orçamento] & " · " & "Execução de " & FORMAT([Ref execução], "mmm/yyyy", "pt-BR") & " (órgão 20701)")
+	measure 'Subtítulo orçamento' = IF(ISBLANK([Atraso orçamento]), "Execução até " & FORMAT([Ref execução], "mmm/yyyy", "pt-BR") & IF([Ref execução] > [Fechado execução], " (em curso)") & " · " & [Origem orcamento_mensal] & IF(LEN([Período]) > 0, " · " & [Período]), [Atraso orçamento] & " · " & "Execução até " & FORMAT([Ref execução], "mmm/yyyy", "pt-BR") & IF([Ref execução] > [Fechado execução], " (em curso)"))
 		lineageTag: 21a4fe8d-eef9-51fd-88ae-632e66d7fff2
 
 	measure 'Subtítulo pessoas' = IF(ISBLANK([Atraso pessoas]), "Mês de referência " & FORMAT([Ref pessoas], "mmm/yyyy", "pt-BR") & " (SIAPE, órgão 40701)" & IF(LEN([Período]) > 0, " · " & [Período]), [Atraso pessoas] & " · " & "Mês de referência " & FORMAT([Ref pessoas], "mmm/yyyy", "pt-BR") & " (SIAPE, órgão 40701)")
@@ -2306,25 +2314,25 @@ table Medidas
 	measure 'Subtítulo pca' = IF(ISBLANK([Atraso pca]), "Plano de Contratações Anual de " & [Ano do PCA] & " · " & [Origem pca], [Atraso pca] & " · " & "Plano de Contratações Anual de " & [Ano do PCA])
 		lineageTag: cc4376f4-c8c0-5889-9325-51d0daef7ecb
 
-	measure 'Subtítulo viagens' = IF(ISBLANK([Atraso viagens]), "Viagens a serviço (SCDP) até " & FORMAT([Ref viagens], "mmm/yyyy", "pt-BR") & " · " & [Origem viagens] & IF(LEN([Período]) > 0, " · " & [Período]), [Atraso viagens] & " · " & "Viagens a serviço (SCDP) até " & FORMAT([Ref viagens], "mmm/yyyy", "pt-BR"))
+	measure 'Subtítulo viagens' = IF(ISBLANK([Atraso viagens]), "Viagens a serviço (SCDP) até " & FORMAT([Ref viagens], "mmm/yyyy", "pt-BR") & IF([Ref viagens] > [Fechado viagens], " (em curso)") & " · " & [Origem viagens] & IF(LEN([Período]) > 0, " · " & [Período]), [Atraso viagens] & " · " & "Viagens a serviço (SCDP) até " & FORMAT([Ref viagens], "mmm/yyyy", "pt-BR") & IF([Ref viagens] > [Fechado viagens], " (em curso)"))
 		lineageTag: fdaaff8b-f23b-5052-8df5-f20aa33eff95
 
 	measure 'Subtítulo estrutura' = IF(ISBLANK([Atraso estrutura]), "Estrutura vigente no Siorg (unidade 1812)" & " · " & [Origem siorg], [Atraso estrutura] & " · " & "Estrutura vigente no Siorg (unidade 1812)")
 		lineageTag: 66203ced-610f-5b1c-8c3f-ef187796875f
 
-	measure 'Subtítulo lai' = IF(ISBLANK([Atraso lai]), "Pedidos de acesso à informação ao Ibama até " & FORMAT([Ref LAI], "mmm/yyyy", "pt-BR") & " · " & [Origem lai] & IF(LEN([Período]) > 0, " · " & [Período]), [Atraso lai] & " · " & "Pedidos de acesso à informação ao Ibama até " & FORMAT([Ref LAI], "mmm/yyyy", "pt-BR"))
+	measure 'Subtítulo lai' = IF(ISBLANK([Atraso lai]), "Pedidos de acesso à informação ao Ibama até " & FORMAT([Ref LAI], "mmm/yyyy", "pt-BR") & IF([Ref LAI] > [Fechado LAI], " (em curso)") & " · " & [Origem lai] & IF(LEN([Período]) > 0, " · " & [Período]), [Atraso lai] & " · " & "Pedidos de acesso à informação ao Ibama até " & FORMAT([Ref LAI], "mmm/yyyy", "pt-BR") & IF([Ref LAI] > [Fechado LAI], " (em curso)"))
 		lineageTag: 3404067f-9246-5867-aa20-9937de134ddf
 
-	measure 'Subtítulo sinaflor' = IF(ISBLANK([Atraso sinaflor]), "Autorizações no Brasil inteiro, por início da validade, até " & FORMAT([Ref Sinaflor], "mmm/yyyy", "pt-BR") & " · " & [Origem sinaflor] & IF(LEN([Período]) > 0, " · " & [Período]), [Atraso sinaflor] & " · " & "Autorizações no Brasil inteiro, por início da validade, até " & FORMAT([Ref Sinaflor], "mmm/yyyy", "pt-BR"))
+	measure 'Subtítulo sinaflor' = IF(ISBLANK([Atraso sinaflor]), "Autorizações no Brasil inteiro, por início da validade, até " & FORMAT([Ref Sinaflor], "mmm/yyyy", "pt-BR") & IF([Ref Sinaflor] > [Fechado Sinaflor], " (em curso)") & " · " & [Origem sinaflor] & IF(LEN([Período]) > 0, " · " & [Período]), [Atraso sinaflor] & " · " & "Autorizações no Brasil inteiro, por início da validade, até " & FORMAT([Ref Sinaflor], "mmm/yyyy", "pt-BR") & IF([Ref Sinaflor] > [Fechado Sinaflor], " (em curso)"))
 		lineageTag: 104b1049-cce9-5b86-a5fa-83be2b928615
 
-	measure 'Subtítulo focos' = IF(ISBLANK([Atraso focos]), "Focos de calor no Brasil (satélite de referência do INPE) até " & FORMAT([Ref focos], "mmm/yyyy", "pt-BR") & " · " & "brigadistas do Ibama até " & FORMAT([Ref brigadas], "mmm/yyyy", "pt-BR") & IF(LEN([Período]) > 0, " · " & [Período]), [Atraso focos] & " · " & "Focos de calor no Brasil (satélite de referência do INPE) até " & FORMAT([Ref focos], "mmm/yyyy", "pt-BR"))
+	measure 'Subtítulo focos' = IF(ISBLANK([Atraso focos]), "Focos de calor no Brasil (satélite de referência do INPE) até " & FORMAT([Ref focos], "mmm/yyyy", "pt-BR") & IF([Ref focos] > [Fechado focos], " (em curso)") & " · " & "brigadistas do Ibama até " & FORMAT([Ref brigadas], "mmm/yyyy", "pt-BR") & IF(LEN([Período]) > 0, " · " & [Período]), [Atraso focos] & " · " & "Focos de calor no Brasil (satélite de referência do INPE) até " & FORMAT([Ref focos], "mmm/yyyy", "pt-BR") & IF([Ref focos] > [Fechado focos], " (em curso)"))
 		lineageTag: d0007592-e9db-5155-9996-a399461330a3
 
 	measure 'Subtítulo multas' = IF(ISBLANK([Atraso multas]), "Multas lavradas e arrecadadas até " & FORMAT([Ref multas], "mmm/yyyy", "pt-BR") & ", Brasil" & IF(LEN([Período]) > 0, " · " & [Período]), [Atraso multas] & " · " & "Multas lavradas e arrecadadas até " & FORMAT([Ref multas], "mmm/yyyy", "pt-BR") & ", Brasil")
 		lineageTag: 720c6e91-22c7-5514-8d67-43b42a8ac879
 
-	measure 'Subtítulo desmatamento' = IF(ISBLANK([Atraso desmatamento]), "PRODES até o ano " & YEAR([Ref PRODES]) & " e alertas DETER até " & FORMAT([Ref DETER], "mmm/yyyy", "pt-BR") & " · " & "autos até " & FORMAT([Ref autos], "mmm/yyyy", "pt-BR") & " e embargos até " & FORMAT([Ref embargos], "mmm/yyyy", "pt-BR") & IF(LEN([Período]) > 0, " · " & [Período]), [Atraso desmatamento] & " · " & "PRODES até o ano " & YEAR([Ref PRODES]) & " e alertas DETER até " & FORMAT([Ref DETER], "mmm/yyyy", "pt-BR"))
+	measure 'Subtítulo desmatamento' = IF(ISBLANK([Atraso desmatamento]), "PRODES até o ano " & YEAR([Ref PRODES]) & " e alertas DETER até " & FORMAT([Ref DETER], "mmm/yyyy", "pt-BR") & IF([Ref DETER] > [Fechado DETER], " (em curso)") & " · " & "autos até " & FORMAT([Ref autos], "mmm/yyyy", "pt-BR") & IF([Ref autos] > [Fechado autos], " (em curso)") & " e embargos até " & FORMAT([Ref embargos], "mmm/yyyy", "pt-BR") & IF([Ref embargos] > [Fechado embargos], " (em curso)") & IF(LEN([Período]) > 0, " · " & [Período]), [Atraso desmatamento] & " · " & "PRODES até o ano " & YEAR([Ref PRODES]) & " e alertas DETER até " & FORMAT([Ref DETER], "mmm/yyyy", "pt-BR") & IF([Ref DETER] > [Fechado DETER], " (em curso)"))
 		lineageTag: 8e3774e3-57f1-5aaf-b6ac-fb36def398ec
 
 	measure 'Subtítulo sobre' = IF(ISBLANK([Atraso sobre]), "Como o painel é feito e o que cada número quer dizer" & " · " & "Coleta de " & [Coleta em], [Atraso sobre] & " · " & "Como o painel é feito e o que cada número quer dizer")

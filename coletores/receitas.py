@@ -34,6 +34,7 @@ from pathlib import Path
 
 from .comum import ErroFonte, Saida, baixar_arquivo, hoje, ler_csv
 from .orcamento_mensal import _col, numero
+from .textos import receita
 
 URL = "https://portaldatransparencia.gov.br/download-de-dados/receitas/{ano}"
 ORGAO = "20701"
@@ -68,7 +69,7 @@ DIMENSOES = [
 ]
 VALORES = [("previsto", ("previsto",)), ("lancado", ("valor lan",)), ("realizado", ("valor realizado",))]
 COLUNAS = (["mes", "ano"] + [d[0] for d in DIMENSOES] + ["grupo", "parcela"] + [v for v, _ in VALORES]
-           + ["ipca_fator"])
+           + ["ipca_fator", "receita"])
 COLUNAS_OUTROS = ["mes", "ano", "orgao", "detalhamento", "grupo", "parcela"] + [v for v, _ in VALORES] + ["ipca_fator"]
 
 
@@ -231,6 +232,8 @@ def coletar(contexto: dict) -> list[Saida]:
         l["ipca_fator"] = round(f, 6) if f else ""
     todas.sort(key=lambda l: (l["mes"], l["codigo_ug"], l["detalhamento"], l["ano"]))
     todas_outros.sort(key=lambda l: (l["mes"], l["orgao"], l["detalhamento"], l["ano"]))
+    for l in todas:
+        l["receita"] = receita(l["detalhamento"])   # nome por extenso; o detalhamento original é preservado
     aviso = conferir_api(todas, ref.year if ref.month > 1 else ref.year - 1)
     if aviso:
         obs.append(aviso)

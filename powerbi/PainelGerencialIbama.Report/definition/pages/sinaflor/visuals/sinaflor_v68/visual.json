@@ -3,10 +3,10 @@
   "name": "sinaflor_v68",
   "position": {
     "x": 236,
-    "y": 1554,
+    "y": 1884,
     "z": 68000,
     "height": 476,
-    "width": 508,
+    "width": 1028,
     "tabOrder": 68000
   },
   "visual": {
@@ -228,7 +228,7 @@
             "maxMarginFactor": {
               "expr": {
                 "Literal": {
-                  "Value": "55D"
+                  "Value": "60D"
                 }
               }
             }
@@ -295,7 +295,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'15 órgãos que mais emitiram no ano'"
+                  "Value": "'Os que mais emitiram no ano'"
                 }
               }
             },

@@ -23,11 +23,11 @@
                       "Entity": "LAI"
                     }
                   },
-                  "Property": "decisao"
+                  "Property": "decisao_curta"
                 }
               },
-              "queryRef": "LAI.decisao",
-              "nativeQueryRef": "decisao",
+              "queryRef": "LAI.decisao_curta",
+              "nativeQueryRef": "decisao_curta",
               "displayName": "Decisão",
               "active": true
             }

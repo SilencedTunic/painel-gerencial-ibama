@@ -40,6 +40,7 @@ COLUNAS = [
     "data_publicacao", "data_abertura_propostas", "data_encerramento_propostas", "data_atualizacao",
     "valor_estimado", "valor_homologado", "alerta_qualidade",
 ]
+LIMITE_RAZAO = 20         # estimado sobre homologado: R$ 264 mi x R$ 4,4 mi num contrato com os Correios (11/2026)
 LIMITE_ESTIMADO = 10e9   # acima disso é erro de digitação: o orçamento anual inteiro do Ibama não passa de R$ 3 bi
 
 
@@ -50,8 +51,8 @@ def alertas(estimado, homologado) -> str:
     a = []
     if e > LIMITE_ESTIMADO:
         a.append("valor estimado acima de R$ 10 bi")
-    if h > 0 and e > 100 * h:
-        a.append("valor estimado mais de 100x o homologado")
+    if h > 0 and e > LIMITE_RAZAO * h:
+        a.append(f"valor estimado mais de {LIMITE_RAZAO}x o homologado")
     return "; ".join(a)
 
 

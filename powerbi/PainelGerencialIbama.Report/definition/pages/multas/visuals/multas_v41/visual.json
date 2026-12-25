@@ -3,7 +3,7 @@
   "name": "multas_v41",
   "position": {
     "x": 508,
-    "y": 88,
+    "y": 96,
     "z": 41000,
     "height": 21,
     "width": 224,
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Arrecadadas em 12 meses (Ibama e FNMA)",
+                    "value": "Arrecadadas em 12 meses",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9pt",

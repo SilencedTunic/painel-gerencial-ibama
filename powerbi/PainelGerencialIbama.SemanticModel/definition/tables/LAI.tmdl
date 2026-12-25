@@ -126,6 +126,14 @@ table LAI
 
 		annotation SummarizationSetBy = Automatic
 
+	column decisao_curta
+		dataType: string
+		lineageTag: 9452a360-d8f0-5a48-9bd2-14ee91dfbab0
+		summarizeBy: none
+		sourceColumn: decisao_curta
+
+		annotation SummarizationSetBy = Automatic
+
 	partition LAI = m
 		mode: import
 		source =
@@ -135,8 +143,9 @@ table LAI
 				    SemVazio = Table.TransformColumns(Cabecalho, List.Transform(Table.ColumnNames(Cabecalho), (c) => {c, each if _ = "" then null else _})),
 				    Tipos = Table.TransformColumnTypes(SemVazio, {{"mes", type text}, {"ano", Int64.Type}, {"situacao", type text}, {"decisao", type text}, {"especificacao_decisao", type text}, {"assunto", type text}, {"origem", type text}, {"prorrogado", type text}, {"reencaminhado", type text}, {"faixa_resposta", type text}, {"no_prazo", type text}, {"pedidos", Int64.Type}, {"dias_resposta", Int64.Type}}, "en-US"),
 				    D0 = Table.AddColumn(Tipos, "competencia", each if [mes] = null then null else #date(Number.From(Text.Start([mes], 4)), Number.From(Text.End([mes], 2)), 1), type date),
-				    D1 = Table.AddColumn(D0, "tempo_resposta", each if [faixa_resposta] = null then null else if Text.Contains([faixa_resposta], ". ") then Text.AfterDelimiter([faixa_resposta], ". ") else [faixa_resposta], type text)
+				    D1 = Table.AddColumn(D0, "tempo_resposta", each if [faixa_resposta] = null then null else if Text.Contains([faixa_resposta], ". ") then Text.AfterDelimiter([faixa_resposta], ". ") else [faixa_resposta], type text),
+				    D2 = Table.AddColumn(D1, "decisao_curta", each if [decisao] = null then null else if Text.StartsWith([decisao], "Órgão não tem compet") then "Fora da competência" else if Text.StartsWith([decisao], "Não se trata") then "Não é pedido de LAI" else if [decisao] = "Pergunta Duplicada/Repetida" then "Pergunta repetida" else if [decisao] = "Acesso Parcialmente Concedido" then "Acesso parcial" else if [decisao] = "Sem informação" then "Ainda sem decisão" else Text.Start([decisao], 1) & Text.Lower(Text.Middle([decisao], 1)), type text)
 				in
-				    D1
+				    D2
 
 	annotation PBI_ResultType = Table

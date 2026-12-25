@@ -3,7 +3,7 @@
   "name": "viagens_v66",
   "position": {
     "x": 756,
-    "y": 1184,
+    "y": 1192,
     "z": 66000,
     "height": 346,
     "width": 508,
@@ -295,7 +295,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'10 destinos mais frequentes no ano; não muda com UF, área, urgência, âmbito ou cargo'"
+                  "Value": "'Os mais frequentes no ano; não muda com UF, área, urgência, âmbito ou cargo'"
                 }
               }
             },

@@ -3,7 +3,7 @@
   "name": "desmatamento_v95",
   "position": {
     "x": 236,
-    "y": 3204,
+    "y": 3212,
     "z": 95000,
     "height": 330,
     "width": 1028,
@@ -42,11 +42,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Desmatamento PRODES (km²)"
+                  "Property": "Desmatamento PRODES (série)"
                 }
               },
-              "queryRef": "Medidas.Desmatamento PRODES (km²)",
-              "nativeQueryRef": "Desmatamento PRODES (km²)"
+              "queryRef": "Medidas.Desmatamento PRODES (série)",
+              "nativeQueryRef": "Desmatamento PRODES (série)"
             }
           ]
         },
@@ -260,7 +260,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Km² de desmatamento mapeado em cada ano PRODES (agosto a julho), por bioma; nos primeiros anos, alguns biomas têm dado só a cada dois anos'"
+                  "Value": "'Km² por ano PRODES (agosto a julho), nos anos com os seis biomas; com um bioma escolhido, a série dele inteira (nos primeiros anos, a barra junta mais de um ano)'"
                 }
               }
             },

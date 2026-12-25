@@ -3,7 +3,7 @@
   "name": "focos_v90",
   "position": {
     "x": 236,
-    "y": 5960,
+    "y": 5968,
     "z": 90000,
     "height": 446,
     "width": 1028,
@@ -295,7 +295,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'As 15 unidades com mais brigadistas em campo no mês de referência; não muda com o bioma'"
+                  "Value": "'As unidades com mais brigadistas em campo no mês de referência; não muda com o bioma'"
                 }
               }
             },

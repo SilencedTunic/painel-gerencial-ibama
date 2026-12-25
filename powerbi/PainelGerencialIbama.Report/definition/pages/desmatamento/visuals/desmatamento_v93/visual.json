@@ -3,7 +3,7 @@
   "name": "desmatamento_v93",
   "position": {
     "x": 236,
-    "y": 2454,
+    "y": 2462,
     "z": 93000,
     "height": 670,
     "width": 1028,
@@ -364,7 +364,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tudo no último ano PRODES (agosto a julho); o DETER só cobre a Amazônia Legal e o Cerrado'"
+                  "Value": "'Tudo no último ano PRODES (agosto a julho); o DETER só cobre a Amazônia Legal e o Cerrado. A razão sai em branco abaixo de 100 km² desmatados'"
                 }
               }
             },

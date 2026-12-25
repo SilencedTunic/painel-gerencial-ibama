@@ -3,7 +3,7 @@
   "name": "arrecadacao_v74",
   "position": {
     "x": 236,
-    "y": 1862,
+    "y": 1870,
     "z": 74000,
     "height": 1000,
     "width": 1028,
@@ -38,11 +38,11 @@
                       "Entity": "Arrecadação"
                     }
                   },
-                  "Property": "detalhamento_legivel"
+                  "Property": "receita"
                 }
               },
-              "queryRef": "Arrecadação.detalhamento_legivel",
-              "nativeQueryRef": "detalhamento_legivel",
+              "queryRef": "Arrecadação.receita",
+              "nativeQueryRef": "receita",
               "displayName": "Receita"
             },
             {
@@ -186,7 +186,7 @@
             }
           },
           "selector": {
-            "metadata": "Arrecadação.detalhamento_legivel"
+            "metadata": "Arrecadação.receita"
           }
         },
         {
@@ -306,7 +306,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Receitas do ano por detalhamento, como o Portal as publica'"
+                  "Value": "'Receitas do ano por detalhamento do Portal, com o nome por extenso'"
                 }
               }
             },

@@ -3,7 +3,7 @@
   "name": "lai_v64",
   "position": {
     "x": 236,
-    "y": 1844,
+    "y": 2162,
     "z": 64000,
     "height": 346,
     "width": 1028,
@@ -295,7 +295,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'10 assuntos mais frequentes no ano, como o Fala.BR os classifica'"
+                  "Value": "'Os mais frequentes no ano, como o Fala.BR os classifica'"
                 }
               }
             },

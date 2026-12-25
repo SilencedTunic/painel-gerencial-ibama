@@ -30,6 +30,7 @@ from datetime import date
 from pathlib import Path
 
 from .comum import ErroFonte, Saida, _assinatura, agora_iso, get_json, hoje, ler_csv
+from .textos import legivel
 
 PORTAL = "https://api.portaldatransparencia.gov.br/api-de-dados"
 BCB_IPCA = "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados"  # IPCA, variação % mensal
@@ -217,6 +218,8 @@ def coletar(contexto: dict) -> list[Saida]:
     anteriores = ler_csv(dir_dados / ARQ_DETALHE)
     conferir_vazios(anteriores, novas, anos)
     mantidas = [l for l in anteriores if l.get("ano") and int(l["ano"]) not in anos]
+    for l in mantidas + novas:   # só a grafia: a chave é o código da ação
+        l["acao_nome"] = legivel(l["acao_nome"])
     detalhe = sorted(mantidas + novas, key=lambda l: (int(l["ano"]), str(l["acao_codigo"]), str(l["id"])))
 
     # conferência entre os dois endpoints (definições do Portal podem diferir: só aviso)

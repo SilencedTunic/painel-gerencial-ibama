@@ -3,10 +3,10 @@
   "name": "lai_v60",
   "position": {
     "x": 236,
-    "y": 1184,
+    "y": 1192,
     "z": 60000,
-    "height": 310,
-    "width": 508,
+    "height": 330,
+    "width": 1028,
     "tabOrder": 60000
   },
   "visual": {
@@ -60,11 +60,11 @@
                       "Entity": "LAI"
                     }
                   },
-                  "Property": "decisao"
+                  "Property": "decisao_curta"
                 }
               },
-              "queryRef": "LAI.decisao",
-              "nativeQueryRef": "decisao"
+              "queryRef": "LAI.decisao_curta",
+              "nativeQueryRef": "decisao_curta"
             }
           ]
         }
