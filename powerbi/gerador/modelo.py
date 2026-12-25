@@ -495,8 +495,12 @@ def meses_do_ano(base: str, data_ref: str) -> str:
             f"VAR pico = MAXX(FILTER(meses, [@v] = n), {CAL}[mes_ref]) ")
 
 
-def texto(nome_medida: str, tipo: str) -> str:
-    """Valor formatado para cartão: "R$ 2,66 bi", "5.743", "92,1%" (sem cortar nem arredondar demais)."""
+def texto(nome_medida: str, tipo: str, vazio: str = "") -> str:
+    """Valor formatado para cartão: "R$ 2,66 bi", "5.743", "92,1%" (sem cortar nem arredondar demais).
+
+    Contagem vazia sai "sem registro": vale para o zero (UF sem auto no mês) e para o período que a fonte não cobre, que o
+    modelo não distingue."""
+    vazio = vazio or ("sem registro" if tipo == "inteiro" else "sem dado")
     v = f"[{nome_medida}]"
     if tipo == "moeda":
         corpo = ('"R$ " & IF(ABS(v) >= 1E9, FORMAT(v / 1E9, "#,0.00", "pt-BR") & " bi", '
@@ -506,7 +510,7 @@ def texto(nome_medida: str, tipo: str) -> str:
         corpo = 'FORMAT(v, "0.0%", "pt-BR")'
     else:
         corpo = 'FORMAT(v, "#,0", "pt-BR")'
-    return m(f"{nome_medida} (texto)", f'VAR v = {v} RETURN IF(ISBLANK(v), "sem dado", {corpo})')
+    return m(f"{nome_medida} (texto)", f'VAR v = {v} RETURN IF(ISBLANK(v), "{vazio}", {corpo})')
 
 
 # cartão que não responde a um filtro da página: a linha da variação troca a comparação por este aviso quando o filtro está em
@@ -786,7 +790,7 @@ def montar_medidas() -> None:
     m("Vencem em 30 dias", f"CALCULATE(COUNTROWS(Contratos), {vig}, Contratos[dias_para_vencer] <= 30)", INTEIRO)
     m("Vencem em 90 dias", f"CALCULATE(COUNTROWS(Contratos), {vig}, Contratos[dias_para_vencer] <= 90)", INTEIRO)
     for nome in ("Contratos vigentes", "Vencem em 30 dias", "Vencem em 90 dias"):
-        texto(nome, "inteiro")
+        texto(nome, "inteiro", vazio="0")   # retrato de hoje, sempre completo
     texto("Valor global vigente", "moeda")
     m("Ref contratos (série)", ref("Contratos (série)", "competencia"), "mmm/yyyy")
     m("Vigentes (série)", "CALCULATE(SUM('Contratos (série)'[qtde_contratos]), "

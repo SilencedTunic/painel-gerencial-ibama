@@ -408,7 +408,7 @@ def pca() -> Pagina:
     duas(p, H_MEIA,
          lambda x, y, w, h: p.grafico(
              "clusteredColumnChart", x, y, w, h, "Quanto se planeja por ano?", ("PCA", "ano_pca"),
-             ["Valor planejado (todos os anos)"], subtitulo="Total de cada plano, que recebe itens até dezembro do seu ano; não muda com o ano", unidades=MI),
+             ["Valor planejado (todos os anos)"], subtitulo="Cada plano recebe itens até dezembro do seu ano; não muda com o ano", unidades=MI),
          lambda x, y, w, h: p.grafico(
              "clusteredBarChart", x, y, w, h, "O que se planeja contratar?", ("PCA", "tipo_item"),
              ["Valor planejado (período)"], subtitulo="Valor planejado por tipo de item", ordem="valor", unidades=MI))
@@ -797,7 +797,7 @@ def multas() -> Pagina:
              "clusteredColumnChart", x, y, w, h, "E quanto isso é em valor?", ("Relatório de Gestão", "ano"),
              [("RG % do valor pago no próprio ano", "Valor pago no próprio ano")],
              subtitulo="% do valor lavrado no ano: as pagas logo são as pequenas. Não muda com o ano", cores=[NAVY]))
-    h = 110 + 7 * 20
+    h = 110 + 8 * 20
     y = p.linha(h)
     p.tabela(X0, y, W, h, [coluna("Relatório de Gestão", "ano", "Ano"), medida("RG autos lavrados", "Autos lavrados"),
                            medida("RG valor lavrado", "Valor lavrado"),
@@ -806,7 +806,7 @@ def multas() -> Pagina:
                            medida("RG valor recolhido", "Recolhido no ano, de autos de qualquer ano"),
                            coluna("Relatório de Gestão", "fonte", "Fonte")],
              "O que os Relatórios de Gestão informam", ordenar=(coluna("Relatório de Gestão", "ano"), "Descending"),
-             subtitulo="Em branco: não informado. O relatório de 2025 não traz esses números. Não muda com o ano", totais=False,
+             subtitulo="Em branco: não informado (o de 2025 só traz os lavrados). Não muda com o ano", totais=False,
              larguras=[50, 90, 140, 100, 140, 180, 270])
     return p.fechar("* Soma dos últimos cinco anos, corrigida pelo IPCA. Arrecadado soma Ibama e FNMA. Fontes: PAMGIA (autos de infração do Ibama), Portal da Transparência (receitas do Ibama e do "
                     "Fundo Nacional do Meio Ambiente, FNMA) e Relatórios de Gestão do Ibama. Parte de cada multa paga vai por lei para o "
@@ -819,7 +819,7 @@ def multas() -> Pagina:
                     "relatórios não formam série: de cada um entra só o número do seu próprio exercício, e o sistema de extração mudou "
                     "(os de 2018 e 2019 contam o que estava pago na data da extração, no início do ano seguinte ou no fim do ano). O "
                     "número de autos difere um pouco do da base pública e o valor lavrado, mais: autos cancelados depois da extração saem da base "
-                    "(2018 e 2019) e, em 2020, o relatório informa R$ 1,39 bilhão contra R$ 2,19 bilhões na base, diferença a confirmar. A arrecadação é toda lançada na Matriz, por isso a página não tem filtro de UF nem de área.")
+                    "(2018 e 2019) e, em 2020, o relatório informa R$ 1,39 bilhão contra R$ 2,19 bilhões na base, diferença a confirmar; em 2025, a base já tem 6% mais autos do que o relatório, publicado em abril de 2026. A arrecadação é toda lançada na Matriz, por isso a página não tem filtro de UF nem de área.")
 
 
 def desmatamento() -> Pagina:

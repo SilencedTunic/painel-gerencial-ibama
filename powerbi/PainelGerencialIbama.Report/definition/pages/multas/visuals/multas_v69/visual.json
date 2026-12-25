@@ -5,7 +5,7 @@
     "x": 236,
     "y": 2262,
     "z": 69000,
-    "height": 250,
+    "height": 270,
     "width": 1028,
     "tabOrder": 69000
   },
@@ -348,7 +348,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Em branco: não informado. O relatório de 2025 não traz esses números. Não muda com o ano'"
+                  "Value": "'Em branco: não informado (o de 2025 só traz os lavrados). Não muda com o ano'"
                 }
               }
             },

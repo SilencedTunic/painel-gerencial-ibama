@@ -3,7 +3,7 @@
   "name": "multas_v70",
   "position": {
     "x": 236,
-    "y": 2524,
+    "y": 2544,
     "z": 70000,
     "height": 145,
     "width": 1028,
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "* Soma dos últimos cinco anos, corrigida pelo IPCA. Arrecadado soma Ibama e FNMA. Fontes: PAMGIA (autos de infração do Ibama), Portal da Transparência (receitas do Ibama e do Fundo Nacional do Meio Ambiente, FNMA) e Relatórios de Gestão do Ibama. Parte de cada multa paga vai por lei para o FNMA; a parte do fundo inclui a das multas do ICMBio, que o Portal não separa. A razão compara valores: não é o percentual de multas pagas, porque não há dado público que ligue cada pagamento ao seu auto. Multa lavrada pode ser cancelada, reduzida, convertida em serviço ambiental ou estar em recurso. Somados Ibama e FNMA, o Portal chega perto do Relatório de Gestão em 2023 (R$ 212 milhões contra R$ 216 milhões), mas fica abaixo em 2024 (R$ 778 milhões contra R$ 860 milhões); a causa dessa diferença está a confirmar. A rubrica \"multas previstas em legislação específica\" em dívida ativa entra como multa do Ibama, também a confirmar. Os relatórios não formam série: de cada um entra só o número do seu próprio exercício, e o sistema de extração mudou (os de 2018 e 2019 contam o que estava pago na data da extração, no início do ano seguinte ou no fim do ano). O número de autos difere um pouco do da base pública e o valor lavrado, mais: autos cancelados depois da extração saem da base (2018 e 2019) e, em 2020, o relatório informa R$ 1,39 bilhão contra R$ 2,19 bilhões na base, diferença a confirmar. A arrecadação é toda lançada na Matriz, por isso a página não tem filtro de UF nem de área.",
+                    "value": "* Soma dos últimos cinco anos, corrigida pelo IPCA. Arrecadado soma Ibama e FNMA. Fontes: PAMGIA (autos de infração do Ibama), Portal da Transparência (receitas do Ibama e do Fundo Nacional do Meio Ambiente, FNMA) e Relatórios de Gestão do Ibama. Parte de cada multa paga vai por lei para o FNMA; a parte do fundo inclui a das multas do ICMBio, que o Portal não separa. A razão compara valores: não é o percentual de multas pagas, porque não há dado público que ligue cada pagamento ao seu auto. Multa lavrada pode ser cancelada, reduzida, convertida em serviço ambiental ou estar em recurso. Somados Ibama e FNMA, o Portal chega perto do Relatório de Gestão em 2023 (R$ 212 milhões contra R$ 216 milhões), mas fica abaixo em 2024 (R$ 778 milhões contra R$ 860 milhões); a causa dessa diferença está a confirmar. A rubrica \"multas previstas em legislação específica\" em dívida ativa entra como multa do Ibama, também a confirmar. Os relatórios não formam série: de cada um entra só o número do seu próprio exercício, e o sistema de extração mudou (os de 2018 e 2019 contam o que estava pago na data da extração, no início do ano seguinte ou no fim do ano). O número de autos difere um pouco do da base pública e o valor lavrado, mais: autos cancelados depois da extração saem da base (2018 e 2019) e, em 2020, o relatório informa R$ 1,39 bilhão contra R$ 2,19 bilhões na base, diferença a confirmar; em 2025, a base já tem 6% mais autos do que o relatório, publicado em abril de 2026. A arrecadação é toda lançada na Matriz, por isso a página não tem filtro de UF nem de área.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "8pt",

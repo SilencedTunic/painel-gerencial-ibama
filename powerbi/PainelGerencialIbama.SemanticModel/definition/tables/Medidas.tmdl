@@ -429,7 +429,7 @@ table Medidas
 		formatString: #,0
 		lineageTag: 15bed919-e373-5dc1-8842-9c5c5d31fad1
 
-	measure 'Pessoas no Ibama (texto)' = VAR v = [Pessoas no Ibama] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
+	measure 'Pessoas no Ibama (texto)' = VAR v = [Pessoas no Ibama] RETURN IF(ISBLANK(v), "sem registro", FORMAT(v, "#,0", "pt-BR"))
 		lineageTag: 4728af67-8908-5c66-b21f-2248244dd3f5
 
 	measure 'Var Pessoas no Ibama (texto)' = VAR a = [Pessoas no Ibama] VAR b = [Pessoas no Ibama há 12 meses] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " em 12 meses" & "")
@@ -458,7 +458,7 @@ table Medidas
 		formatString: #,0
 		lineageTag: 5c2326b9-d4ae-5ace-9681-0ca2f3108ff2
 
-	measure 'Efetivos (texto)' = VAR v = [Efetivos] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
+	measure 'Efetivos (texto)' = VAR v = [Efetivos] RETURN IF(ISBLANK(v), "sem registro", FORMAT(v, "#,0", "pt-BR"))
 		lineageTag: 61c8740d-9125-5067-920e-bde530a20049
 
 	measure 'Var Efetivos (texto)' = VAR a = [Efetivos] VAR b = [Efetivos há 12 meses] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " em 12 meses" & "")
@@ -487,7 +487,7 @@ table Medidas
 		formatString: #,0
 		lineageTag: f7a8f1c0-569d-5377-9477-b9cc3646077d
 
-	measure 'Brigadistas (texto)' = VAR v = [Brigadistas] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
+	measure 'Brigadistas (texto)' = VAR v = [Brigadistas] RETURN IF(ISBLANK(v), "sem registro", FORMAT(v, "#,0", "pt-BR"))
 		lineageTag: b79e7caa-f748-56cf-8bd3-9d44c6418621
 
 	measure 'Var Brigadistas (texto)' = VAR a = [Brigadistas] VAR b = [Brigadistas há 12 meses] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " em 12 meses" & "")
@@ -516,7 +516,7 @@ table Medidas
 		formatString: #,0
 		lineageTag: 19908d63-8f77-53c4-8f2d-6ddd3646b22f
 
-	measure 'Requisitados (texto)' = VAR v = [Requisitados] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
+	measure 'Requisitados (texto)' = VAR v = [Requisitados] RETURN IF(ISBLANK(v), "sem registro", FORMAT(v, "#,0", "pt-BR"))
 		lineageTag: b827e33b-386f-57da-9898-77e475e135b1
 
 	measure 'Var Requisitados (texto)' = VAR a = [Requisitados] VAR b = [Requisitados há 12 meses] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " em 12 meses" & "")
@@ -545,7 +545,7 @@ table Medidas
 		formatString: #,0
 		lineageTag: 2252294f-7c1f-5880-b17f-5879b6c109ac
 
-	measure 'Cedidos (texto)' = VAR v = [Cedidos] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
+	measure 'Cedidos (texto)' = VAR v = [Cedidos] RETURN IF(ISBLANK(v), "sem registro", FORMAT(v, "#,0", "pt-BR"))
 		lineageTag: 38614405-589c-58bc-9330-db8aec52086c
 
 	measure 'Var Cedidos (texto)' = VAR a = [Cedidos] VAR b = [Cedidos há 12 meses] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " em 12 meses" & "")
@@ -574,7 +574,7 @@ table Medidas
 		formatString: #,0
 		lineageTag: 252a3d96-60db-5f17-95e7-ae38a948ca19
 
-	measure 'Com função (texto)' = VAR v = [Com função] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
+	measure 'Com função (texto)' = VAR v = [Com função] RETURN IF(ISBLANK(v), "sem registro", FORMAT(v, "#,0", "pt-BR"))
 		lineageTag: 3dac214d-8937-5975-82e9-3f67294bf08b
 
 	measure 'Var Com função (texto)' = VAR a = [Com função] VAR b = [Com função há 12 meses] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " em 12 meses" & "")
@@ -639,13 +639,13 @@ table Medidas
 		formatString: #,0
 		lineageTag: 7d6c8700-b5cc-5fa9-ab2a-5b6a4512772d
 
-	measure 'Contratos vigentes (texto)' = VAR v = [Contratos vigentes] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
+	measure 'Contratos vigentes (texto)' = VAR v = [Contratos vigentes] RETURN IF(ISBLANK(v), "0", FORMAT(v, "#,0", "pt-BR"))
 		lineageTag: 8824d0fe-c770-51f6-a842-e003e8d347a8
 
-	measure 'Vencem em 30 dias (texto)' = VAR v = [Vencem em 30 dias] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
+	measure 'Vencem em 30 dias (texto)' = VAR v = [Vencem em 30 dias] RETURN IF(ISBLANK(v), "0", FORMAT(v, "#,0", "pt-BR"))
 		lineageTag: 1f1d3a70-a5f2-5691-baa0-21960327ba8e
 
-	measure 'Vencem em 90 dias (texto)' = VAR v = [Vencem em 90 dias] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
+	measure 'Vencem em 90 dias (texto)' = VAR v = [Vencem em 90 dias] RETURN IF(ISBLANK(v), "0", FORMAT(v, "#,0", "pt-BR"))
 		lineageTag: e4daad66-8f56-5908-a815-5f39191696ad
 
 	measure 'Valor global vigente (texto)' = VAR v = [Valor global vigente] RETURN IF(ISBLANK(v), "sem dado", "R$ " & IF(ABS(v) >= 1E9, FORMAT(v / 1E9, "#,0.00", "pt-BR") & " bi", IF(ABS(v) >= 1E6, FORMAT(v / 1E6, "#,0.0", "pt-BR") & " mi", IF(ABS(v) >= 1E3, FORMAT(v / 1E3, "#,0.0", "pt-BR") & " mil", FORMAT(v, "#,0", "pt-BR")))))
@@ -736,7 +736,7 @@ table Medidas
 		formatString: #,0
 		lineageTag: 77b6aa58-fa04-5781-8509-7ea5e2f16b80
 
-	measure 'Contratações no ano (texto)' = VAR v = [Contratações no ano] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
+	measure 'Contratações no ano (texto)' = VAR v = [Contratações no ano] RETURN IF(ISBLANK(v), "sem registro", FORMAT(v, "#,0", "pt-BR"))
 		lineageTag: 960d17e0-f03f-50b0-9a12-b25a58e11427
 
 	measure 'Contratações diretas no ano' = VAR d = [Ref licitações] RETURN CALCULATE([Contratações diretas (período)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0))
@@ -747,7 +747,7 @@ table Medidas
 		formatString: #,0
 		lineageTag: 3aa81206-5402-516e-b26e-9c5ac1f569a5
 
-	measure 'Contratações diretas no ano (texto)' = VAR v = [Contratações diretas no ano] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
+	measure 'Contratações diretas no ano (texto)' = VAR v = [Contratações diretas no ano] RETURN IF(ISBLANK(v), "sem registro", FORMAT(v, "#,0", "pt-BR"))
 		lineageTag: 23e93d2e-9d6d-5108-a4a7-15851fdc1ddc
 
 	measure 'Valor estimado no ano' = VAR d = [Ref licitações] RETURN CALCULATE([Valor estimado (período)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0))
@@ -825,7 +825,7 @@ table Medidas
 		formatString: "R$" #,0
 		lineageTag: 818d1f19-e606-533f-bc63-4601ec61d30e
 
-	measure 'Itens do PCA (texto)' = VAR v = [Itens do PCA] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
+	measure 'Itens do PCA (texto)' = VAR v = [Itens do PCA] RETURN IF(ISBLANK(v), "sem registro", FORMAT(v, "#,0", "pt-BR"))
 		lineageTag: b9ebd60f-2c29-5586-a591-79950afd6c02
 
 	measure 'Valor planejado (texto)' = VAR v = [Valor planejado] RETURN IF(ISBLANK(v), "sem dado", "R$ " & IF(ABS(v) >= 1E9, FORMAT(v / 1E9, "#,0.00", "pt-BR") & " bi", IF(ABS(v) >= 1E6, FORMAT(v / 1E6, "#,0.0", "pt-BR") & " mi", IF(ABS(v) >= 1E3, FORMAT(v / 1E3, "#,0.0", "pt-BR") & " mil", FORMAT(v, "#,0", "pt-BR")))))
@@ -859,7 +859,7 @@ table Medidas
 		formatString: #,0
 		lineageTag: 38016492-be9a-511f-a734-96b436dd525f
 
-	measure 'Viagens no ano (texto)' = VAR v = [Viagens no ano] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
+	measure 'Viagens no ano (texto)' = VAR v = [Viagens no ano] RETURN IF(ISBLANK(v), "sem registro", FORMAT(v, "#,0", "pt-BR"))
 		lineageTag: 5b16cfbf-41ba-516c-9c47-3a64a27671c0
 
 	measure 'Viagens (12 meses)' = VAR u = [Ref viagens] VAR d = MAX('Calendário'[mes_ref]) RETURN IF(d > EDATE(u, -12) && d <= u, [Viagens (mês)])
@@ -1033,16 +1033,16 @@ table Medidas
 		formatString: #,0
 		lineageTag: cbce3967-1250-5f73-837e-bb7615792209
 
-	measure 'Unidades (texto)' = VAR v = [Unidades] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
+	measure 'Unidades (texto)' = VAR v = [Unidades] RETURN IF(ISBLANK(v), "sem registro", FORMAT(v, "#,0", "pt-BR"))
 		lineageTag: a9315c18-462b-59b9-ab9b-b08dc4250eb0
 
-	measure 'Unidades de 1º nível (texto)' = VAR v = [Unidades de 1º nível] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
+	measure 'Unidades de 1º nível (texto)' = VAR v = [Unidades de 1º nível] RETURN IF(ISBLANK(v), "sem registro", FORMAT(v, "#,0", "pt-BR"))
 		lineageTag: 3ef0c579-bef1-55bc-9562-78220f90da0f
 
-	measure 'Superintendências (texto)' = VAR v = [Superintendências] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
+	measure 'Superintendências (texto)' = VAR v = [Superintendências] RETURN IF(ISBLANK(v), "sem registro", FORMAT(v, "#,0", "pt-BR"))
 		lineageTag: cf2b014c-91b8-585a-8897-464002466087
 
-	measure 'Alterações detectadas (texto)' = VAR v = [Alterações detectadas] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
+	measure 'Alterações detectadas (texto)' = VAR v = [Alterações detectadas] RETURN IF(ISBLANK(v), "sem registro", FORMAT(v, "#,0", "pt-BR"))
 		lineageTag: 18383e44-9b9e-5023-9568-5caede9d1e51
 
 	measure 'Sem alterações' = IF(COUNTROWS('Alterações na estrutura') = 0, "Nenhuma alteração detectada desde o primeiro retrato (22/12/2026). As mudanças aparecem aqui quando o Siorg muda.", "")
@@ -1242,7 +1242,7 @@ table Medidas
 		formatString: #,0
 		lineageTag: 6f1bb524-f7df-521a-b09d-72ce51b711f6
 
-	measure 'Pedidos LAI no ano (texto)' = VAR v = [Pedidos LAI no ano] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
+	measure 'Pedidos LAI no ano (texto)' = VAR v = [Pedidos LAI no ano] RETURN IF(ISBLANK(v), "sem registro", FORMAT(v, "#,0", "pt-BR"))
 		lineageTag: 2439d7bb-9bcb-5366-b5d0-07fe825b90b5
 
 	measure 'Var Pedidos LAI (texto)' = VAR d = [Ref LAI] VAR f = [Fechado LAI] VAR a = IF(YEAR(f) = YEAR(d), CALCULATE([Pedidos LAI (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 0, 1, 1) && 'Calendário'[data] <= f)) VAR b = IF(YEAR(f) = YEAR(d), CALCULATE([Pedidos LAI (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(f, -12))) VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(YEAR(f) < YEAR(d), "mês em curso: ainda sem comparação", IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " sobre o ano anterior" & IF(f < EOMONTH(d, 0), ", até " & FORMAT(f, "mmm", "pt-BR"), "")))
@@ -1379,7 +1379,7 @@ table Medidas
 		formatString: #,0
 		lineageTag: 64b6b267-1a16-59e6-92ae-32eca7115af6
 
-	measure 'Autorizações no ano (texto)' = VAR v = [Autorizações no ano] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
+	measure 'Autorizações no ano (texto)' = VAR v = [Autorizações no ano] RETURN IF(ISBLANK(v), "sem registro", FORMAT(v, "#,0", "pt-BR"))
 		lineageTag: 364d9ac0-c322-562c-b6db-00a2266681b6
 
 	measure 'Var Autorizações (texto)' = VAR d = [Ref Sinaflor] VAR f = [Fechado Sinaflor] VAR a = IF(YEAR(f) = YEAR(d), CALCULATE([Autorizações (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 0, 1, 1) && 'Calendário'[data] <= f)) VAR b = IF(YEAR(f) = YEAR(d), CALCULATE([Autorizações (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(f, -12))) VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(YEAR(f) < YEAR(d), "mês em curso: ainda sem comparação", IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " sobre o ano anterior" & IF(f < EOMONTH(d, 0), ", até " & FORMAT(f, "mmm", "pt-BR"), "")))
@@ -1454,7 +1454,7 @@ table Medidas
 		formatString: #,0
 		lineageTag: 84c95372-c138-5cd0-ba4f-39cbc1f09603
 
-	measure 'Autorizações do Ibama no ano (texto)' = VAR v = [Autorizações do Ibama no ano] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
+	measure 'Autorizações do Ibama no ano (texto)' = VAR v = [Autorizações do Ibama no ano] RETURN IF(ISBLANK(v), "sem registro", FORMAT(v, "#,0", "pt-BR"))
 		lineageTag: a6739d82-53a5-5c4d-999d-928c72b004a1
 
 	measure 'Var Autorizações do Ibama (texto)' = VAR d = [Ref Sinaflor] VAR f = [Fechado Sinaflor] VAR a = IF(YEAR(f) = YEAR(d), CALCULATE([Autorizações do Ibama (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 0, 1, 1) && 'Calendário'[data] <= f)) VAR b = IF(YEAR(f) = YEAR(d), CALCULATE([Autorizações do Ibama (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(f, -12))) VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(YEAR(f) < YEAR(d), "mês em curso: ainda sem comparação", IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " sobre o ano anterior" & IF(f < EOMONTH(d, 0), ", até " & FORMAT(f, "mmm", "pt-BR"), "")))
@@ -1504,7 +1504,7 @@ table Medidas
 		formatString: #,0
 		lineageTag: 79e0a381-e5a3-5918-8b4f-d8493d7d734b
 
-	measure 'Em terra indígena no ano (texto)' = VAR v = [Em terra indígena no ano] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
+	measure 'Em terra indígena no ano (texto)' = VAR v = [Em terra indígena no ano] RETURN IF(ISBLANK(v), "sem registro", FORMAT(v, "#,0", "pt-BR"))
 		lineageTag: 54e65b62-46a6-5cd7-9b43-7fb4a444bd0d
 
 	measure 'Var Em terra indígena (texto)' = VAR d = [Ref Sinaflor] VAR f = [Fechado Sinaflor] VAR a = IF(YEAR(f) = YEAR(d), CALCULATE([Em terra indígena (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 0, 1, 1) && 'Calendário'[data] <= f)) VAR b = IF(YEAR(f) = YEAR(d), CALCULATE([Em terra indígena (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(f, -12))) VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(YEAR(f) < YEAR(d), "mês em curso: ainda sem comparação", IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " sobre o ano anterior" & IF(f < EOMONTH(d, 0), ", até " & FORMAT(f, "mmm", "pt-BR"), "")))
@@ -1529,7 +1529,7 @@ table Medidas
 		formatString: #,0
 		lineageTag: 1b798f94-f096-5e89-81e1-95c349a1c23e
 
-	measure 'Em UC federal no ano (texto)' = VAR v = [Em UC federal no ano] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
+	measure 'Em UC federal no ano (texto)' = VAR v = [Em UC federal no ano] RETURN IF(ISBLANK(v), "sem registro", FORMAT(v, "#,0", "pt-BR"))
 		lineageTag: e2fa8607-7f26-550e-b498-4cbdb83809ac
 
 	measure 'Var Em UC federal (texto)' = VAR d = [Ref Sinaflor] VAR f = [Fechado Sinaflor] VAR a = IF(YEAR(f) = YEAR(d), CALCULATE([Em UC federal (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 0, 1, 1) && 'Calendário'[data] <= f)) VAR b = IF(YEAR(f) = YEAR(d), CALCULATE([Em UC federal (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(f, -12))) VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(YEAR(f) < YEAR(d), "mês em curso: ainda sem comparação", IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " sobre o ano anterior" & IF(f < EOMONTH(d, 0), ", até " & FORMAT(f, "mmm", "pt-BR"), "")))
@@ -1554,7 +1554,7 @@ table Medidas
 		formatString: #,0
 		lineageTag: b8ae4a25-56b3-5dd0-bdf0-fb8bc07346e7
 
-	measure 'Em UC estadual no ano (texto)' = VAR v = [Em UC estadual no ano] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
+	measure 'Em UC estadual no ano (texto)' = VAR v = [Em UC estadual no ano] RETURN IF(ISBLANK(v), "sem registro", FORMAT(v, "#,0", "pt-BR"))
 		lineageTag: bfce095a-3dd1-5e30-9d2c-d59077499902
 
 	measure 'Var Em UC estadual (texto)' = VAR d = [Ref Sinaflor] VAR f = [Fechado Sinaflor] VAR a = IF(YEAR(f) = YEAR(d), CALCULATE([Em UC estadual (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 0, 1, 1) && 'Calendário'[data] <= f)) VAR b = IF(YEAR(f) = YEAR(d), CALCULATE([Em UC estadual (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(f, -12))) VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(YEAR(f) < YEAR(d), "mês em curso: ainda sem comparação", IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " sobre o ano anterior" & IF(f < EOMONTH(d, 0), ", até " & FORMAT(f, "mmm", "pt-BR"), "")))
@@ -1591,7 +1591,7 @@ table Medidas
 		formatString: #,0
 		lineageTag: 01c42ed6-d7bc-50a4-a4d5-1c400abc9cb3
 
-	measure 'Focos no ano (texto)' = VAR v = [Focos no ano] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
+	measure 'Focos no ano (texto)' = VAR v = [Focos no ano] RETURN IF(ISBLANK(v), "sem registro", FORMAT(v, "#,0", "pt-BR"))
 		lineageTag: 6de7d37f-a0f1-5450-abc0-92fcbada512e
 
 	measure 'Var Focos (texto)' = VAR d = [Ref focos] VAR f = [Fechado focos] VAR a = IF(YEAR(f) = YEAR(d), CALCULATE([Focos (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 0, 1, 1) && 'Calendário'[data] <= f)) VAR b = IF(YEAR(f) = YEAR(d), CALCULATE([Focos (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(f, -12))) VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(YEAR(f) < YEAR(d), "mês em curso: ainda sem comparação", IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " sobre o ano anterior" & IF(f < EOMONTH(d, 0), ", até " & FORMAT(f, "mmm", "pt-BR"), "")))
@@ -1647,7 +1647,7 @@ table Medidas
 		formatString: #,0
 		lineageTag: 25e73b37-78ea-5d1a-80f1-7449c25cbd8c
 
-	measure 'Brigadistas em campo (texto)' = VAR v = [Brigadistas em campo] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
+	measure 'Brigadistas em campo (texto)' = VAR v = [Brigadistas em campo] RETURN IF(ISBLANK(v), "sem registro", FORMAT(v, "#,0", "pt-BR"))
 		lineageTag: 7bee9324-3549-5afd-872d-a3bf2607521e
 
 	measure 'Var Brigadistas em campo (texto)' = VAR a = [Brigadistas em campo] VAR b = [Brigadistas em campo há 12 meses] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISFILTERED(Bioma[bioma]) || ISFILTERED(Bioma[bioma_grupo]), "Não muda com o bioma", IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " em 12 meses" & ""))
@@ -1702,7 +1702,7 @@ table Medidas
 		formatString: #,0
 		lineageTag: 7e95aaf8-91ac-547c-af36-91d4fecfd81d
 
-	measure 'Brigadistas contratados no ano (texto)' = VAR v = [Brigadistas contratados no ano] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
+	measure 'Brigadistas contratados no ano (texto)' = VAR v = [Brigadistas contratados no ano] RETURN IF(ISBLANK(v), "sem registro", FORMAT(v, "#,0", "pt-BR"))
 		lineageTag: c2b68678-02c9-512d-be3e-d4e2710e0c65
 
 	measure 'Var Brigadistas contratados (texto)' = VAR d = [Ref brigadas] VAR f = [Fechado brigadas] VAR a = IF(YEAR(f) = YEAR(d), CALCULATE([Contratos de brigada (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 0, 1, 1) && 'Calendário'[data] <= f)) VAR b = IF(YEAR(f) = YEAR(d), CALCULATE([Contratos de brigada (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(f, -12))) VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISFILTERED(Bioma[bioma]) || ISFILTERED(Bioma[bioma_grupo]), "Não muda com o bioma", IF(YEAR(f) < YEAR(d), "mês em curso: ainda sem comparação", IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " sobre o ano anterior" & IF(f < EOMONTH(d, 0), ", até " & FORMAT(f, "mmm", "pt-BR"), ""))))
@@ -1795,7 +1795,7 @@ table Medidas
 		formatString: #,0
 		lineageTag: 48beadff-d339-54de-8638-38b18e318a30
 
-	measure 'Alertas DETER no ano (texto)' = VAR v = [Alertas DETER no ano] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
+	measure 'Alertas DETER no ano (texto)' = VAR v = [Alertas DETER no ano] RETURN IF(ISBLANK(v), "sem registro", FORMAT(v, "#,0", "pt-BR"))
 		lineageTag: 64105106-c5d2-55b1-a857-a0996b1e0955
 
 	measure 'Var Alertas DETER (texto)' = VAR d = [Ref DETER] VAR f = [Fechado DETER] VAR a = IF(YEAR(f) = YEAR(d), CALCULATE([Alertas DETER (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 0, 1, 1) && 'Calendário'[data] <= f)) VAR b = IF(YEAR(f) = YEAR(d), CALCULATE([Alertas DETER (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(f, -12))) VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(YEAR(f) < YEAR(d), "mês em curso: ainda sem comparação", IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " sobre o ano anterior" & IF(f < EOMONTH(d, 0), ", até " & FORMAT(f, "mmm", "pt-BR"), "")))
@@ -1816,7 +1816,7 @@ table Medidas
 		formatString: #,0
 		lineageTag: d59c3f11-de6c-5583-a0be-b4879e58771f
 
-	measure 'Área desmatada DETER no ano (texto)' = VAR v = [Área desmatada DETER no ano] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
+	measure 'Área desmatada DETER no ano (texto)' = VAR v = [Área desmatada DETER no ano] RETURN IF(ISBLANK(v), "sem registro", FORMAT(v, "#,0", "pt-BR"))
 		lineageTag: c0921d39-4dd7-5610-ab5e-edce895ebfba
 
 	measure 'Var Área desmatada DETER (texto)' = VAR d = [Ref DETER] VAR f = [Fechado DETER] VAR a = IF(YEAR(f) = YEAR(d), CALCULATE([Área desmatada DETER (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 0, 1, 1) && 'Calendário'[data] <= f)) VAR b = IF(YEAR(f) = YEAR(d), CALCULATE([Área desmatada DETER (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(f, -12))) VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(YEAR(f) < YEAR(d), "mês em curso: ainda sem comparação", IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " sobre o ano anterior" & IF(f < EOMONTH(d, 0), ", até " & FORMAT(f, "mmm", "pt-BR"), "")))
@@ -1837,7 +1837,7 @@ table Medidas
 		formatString: #,0
 		lineageTag: 22eaf5e7-2128-5559-8776-7103a3e0d669
 
-	measure 'Área em alertas no ano (texto)' = VAR v = [Área em alertas no ano] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
+	measure 'Área em alertas no ano (texto)' = VAR v = [Área em alertas no ano] RETURN IF(ISBLANK(v), "sem registro", FORMAT(v, "#,0", "pt-BR"))
 		lineageTag: 594e22e5-72e8-5f75-a66e-849fe2c3e35a
 
 	measure 'Var Área em alertas (texto)' = VAR d = [Ref DETER] VAR f = [Fechado DETER] VAR a = IF(YEAR(f) = YEAR(d), CALCULATE([Área em alertas (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 0, 1, 1) && 'Calendário'[data] <= f)) VAR b = IF(YEAR(f) = YEAR(d), CALCULATE([Área em alertas (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(f, -12))) VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(YEAR(f) < YEAR(d), "mês em curso: ainda sem comparação", IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " sobre o ano anterior" & IF(f < EOMONTH(d, 0), ", até " & FORMAT(f, "mmm", "pt-BR"), "")))
@@ -1874,7 +1874,7 @@ table Medidas
 		formatString: #,0
 		lineageTag: f0c127ab-ac6f-5844-bd3b-7a28e8ec09be
 
-	measure 'Desmatamento PRODES no ano (texto)' = VAR v = [Desmatamento PRODES no ano] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
+	measure 'Desmatamento PRODES no ano (texto)' = VAR v = [Desmatamento PRODES no ano] RETURN IF(ISBLANK(v), "sem registro", FORMAT(v, "#,0", "pt-BR"))
 		lineageTag: 33ce9bfe-6d3f-59aa-85ee-491bee47e56c
 
 	measure 'Desmatamento PRODES (série)' = VAR a = MAX('Calendário'[ano]) RETURN IF(a <= YEAR([Ref PRODES]) && (a >= 2016 || ISFILTERED(Bioma[bioma_grupo])), [Desmatamento PRODES (km²)])
@@ -1914,7 +1914,7 @@ table Medidas
 		formatString: #,0
 		lineageTag: 7618de80-4051-5af9-95b9-c926c60cebd0
 
-	measure 'Autos no ano (texto)' = VAR v = [Autos no ano] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
+	measure 'Autos no ano (texto)' = VAR v = [Autos no ano] RETURN IF(ISBLANK(v), "sem registro", FORMAT(v, "#,0", "pt-BR"))
 		lineageTag: 4245f088-6336-57be-88cf-b7a8860d985c
 
 	measure 'Var Autos (texto)' = VAR d = [Ref autos] VAR f = [Fechado autos] VAR a = IF(YEAR(f) = YEAR(d), CALCULATE([Autos (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 0, 1, 1) && 'Calendário'[data] <= f)) VAR b = IF(YEAR(f) = YEAR(d), CALCULATE([Autos (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(f, -12))) VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(YEAR(f) < YEAR(d), "mês em curso: ainda sem comparação", IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " sobre o ano anterior" & IF(f < EOMONTH(d, 0), ", até " & FORMAT(f, "mmm", "pt-BR"), "")))
@@ -1964,7 +1964,7 @@ table Medidas
 		formatString: #,0
 		lineageTag: 7e555cbc-a4f8-53db-b41c-24fd4751c533
 
-	measure 'Autos de Flora no ano (texto)' = VAR v = [Autos de Flora no ano] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
+	measure 'Autos de Flora no ano (texto)' = VAR v = [Autos de Flora no ano] RETURN IF(ISBLANK(v), "sem registro", FORMAT(v, "#,0", "pt-BR"))
 		lineageTag: 88bd171b-23f8-56f9-82ff-6b0a046ac313
 
 	measure 'Var Autos de Flora (texto)' = VAR d = [Ref autos] VAR f = [Fechado autos] VAR a = IF(YEAR(f) = YEAR(d), CALCULATE([Autos de Flora (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 0, 1, 1) && 'Calendário'[data] <= f)) VAR b = IF(YEAR(f) = YEAR(d), CALCULATE([Autos de Flora (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(f, -12))) VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(YEAR(f) < YEAR(d), "mês em curso: ainda sem comparação", IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " sobre o ano anterior" & IF(f < EOMONTH(d, 0), ", até " & FORMAT(f, "mmm", "pt-BR"), "")))
@@ -2014,7 +2014,7 @@ table Medidas
 		formatString: #,0
 		lineageTag: cdfbe4d6-570b-5125-b73d-886fefaa25e9
 
-	measure 'Embargos no ano (texto)' = VAR v = [Embargos no ano] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
+	measure 'Embargos no ano (texto)' = VAR v = [Embargos no ano] RETURN IF(ISBLANK(v), "sem registro", FORMAT(v, "#,0", "pt-BR"))
 		lineageTag: 08ad5c32-5166-5cd2-ad3f-0afa50cab94f
 
 	measure 'Var Embargos (texto)' = VAR d = [Ref embargos] VAR f = [Fechado embargos] VAR a = IF(YEAR(f) = YEAR(d), CALCULATE([Embargos (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 0, 1, 1) && 'Calendário'[data] <= f)) VAR b = IF(YEAR(f) = YEAR(d), CALCULATE([Embargos (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(f, -12))) VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(YEAR(f) < YEAR(d), "mês em curso: ainda sem comparação", IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " sobre o ano anterior" & IF(f < EOMONTH(d, 0), ", até " & FORMAT(f, "mmm", "pt-BR"), "")))
@@ -2039,7 +2039,7 @@ table Medidas
 		formatString: #,0
 		lineageTag: fc756c8c-dee4-5429-9238-861a8b54ccba
 
-	measure 'Área embargada no ano (texto)' = VAR v = [Área embargada no ano] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
+	measure 'Área embargada no ano (texto)' = VAR v = [Área embargada no ano] RETURN IF(ISBLANK(v), "sem registro", FORMAT(v, "#,0", "pt-BR"))
 		lineageTag: 5d4118aa-7c49-5eed-8b9f-d37a80e74677
 
 	measure 'Var Área embargada (texto)' = VAR d = [Ref embargos] VAR f = [Fechado embargos] VAR a = IF(YEAR(f) = YEAR(d), CALCULATE([Área embargada (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 0, 1, 1) && 'Calendário'[data] <= f)) VAR b = IF(YEAR(f) = YEAR(d), CALCULATE([Área embargada (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(f, -12))) VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(YEAR(f) < YEAR(d), "mês em curso: ainda sem comparação", IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " sobre o ano anterior" & IF(f < EOMONTH(d, 0), ", até " & FORMAT(f, "mmm", "pt-BR"), "")))

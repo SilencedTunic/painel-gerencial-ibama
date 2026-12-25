@@ -302,7 +302,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Total de cada plano, que recebe itens até dezembro do seu ano; não muda com o ano'"
+                  "Value": "'Cada plano recebe itens até dezembro do seu ano; não muda com o ano'"
                 }
               }
             },
