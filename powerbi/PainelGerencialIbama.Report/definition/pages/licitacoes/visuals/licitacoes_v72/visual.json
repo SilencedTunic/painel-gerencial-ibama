@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Fonte: Compras.gov.br (Lei 14.133). Homologado e situação mudam meses depois da publicação; valor estimado incoerente na origem (acima de R$ 10 bi ou de 20 vezes o homologado) fica fora das somas e em branco na tabela, como os que a origem informa como zero. Sem filtro de ano ou mês, cada indicador usa o mês mais recente da fonte; \"no ano\" soma de janeiro até ele, com o mês em curso ainda parcial, e a variação compara só os meses já encerrados com os mesmos meses do ano anterior. O filtro de área aqui só separa Sede e Superintendências: diretorias (Dipro, Dilic etc.) não têm unidade gestora própria e deixam a página vazia.",
+                    "value": "Fonte: Compras.gov.br e PNCP (Lei 14.133), com as compras pequenas do Contrata+Brasil, que começam em 2025. Homologado e situação mudam meses depois da publicação; valor estimado incoerente na origem (acima de R$ 10 bi ou de 20 vezes o homologado) fica fora das somas e em branco na tabela, como os que a origem informa como zero. Sem filtro de ano ou mês, cada indicador usa o mês mais recente da fonte; \"no ano\" soma de janeiro até ele, com o mês em curso ainda parcial, e a variação compara só os meses já encerrados com os mesmos meses do ano anterior. O filtro de área aqui só separa Sede e Superintendências: diretorias (Dipro, Dilic etc.) não têm unidade gestora própria e deixam a página vazia.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "8pt",

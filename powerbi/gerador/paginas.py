@@ -383,7 +383,7 @@ def licitacoes() -> Pagina:
               coluna("Licitações", "valor_homologado", "Homologado")],
              "O que foi publicado por último?", ordenar=(coluna("Licitações", "data_publicacao"), "Descending"),
              larguras=[85, 35, 140, 380, 120, 95, 95])
-    return p.fechar("Fonte: Compras.gov.br (Lei 14.133). Homologado e situação mudam meses depois da publicação; valor "
+    return p.fechar("Fonte: Compras.gov.br e PNCP (Lei 14.133), com as compras pequenas do Contrata+Brasil, que começam em 2025. Homologado e situação mudam meses depois da publicação; valor "
                     "estimado incoerente na origem (acima de R$ 10 bi ou de 20 vezes o homologado) fica fora das "
                     "somas e em branco na tabela, como os que a origem informa como zero. " + LEITURA + POR_UG)
 

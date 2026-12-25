@@ -149,8 +149,8 @@ INDICADORES = [
         "contratacao_direta", "Contratações diretas", "Quanto se compra sem licitação?",
         "Excelência", "Compras e contratos",
         "Dispensas e inexigibilidades ÷ contratações publicadas, em número, de janeiro até o último mês encerrado.",
-        "Contratação direta é prevista em lei e comum em compras pequenas: conta contratações, não valor. Série curta, desde "
-        "2023.",
+        "Contratação direta é prevista em lei e comum em compras pequenas: conta contratações, não valor. Em 2026 entram dezenas de compras do Contrata+Brasil, "
+        "todas diretas. Série curta, desde 2023.",
         "PNCP e Compras.gov.br", ("licitacoes",), NEUTRO, sufixo="%", casas=1, maturidade=EXPERIMENTAL),
     Indicador(
         "dotacao_empenhada", "Dotação empenhada", "O orçamento disponível foi comprometido?",
