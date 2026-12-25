@@ -154,6 +154,11 @@ def esperado(b: Base, cen: dict) -> dict[str, float | None]:
     e["Contratos vigentes"] = len(c) or None
     e["Valor global vigente"] = float(c.valor_global.sum()) if len(c) else None
     e["Vencem em 90 dias"] = int((c.dias_para_vencer <= 90).sum()) or None
+    # PCA: o ano escolhido ou, sem filtro de ano, o corrente
+    pc = b.recortar(b.fato("pca/pca_itens.csv", None, ("valor_total",), local="codigo_uasg"), cen)
+    pc = pc[pc.ano_pca == str(cen.get(T_ANO, pd.Timestamp.today().year))]
+    e["Itens do PCA"] = len(pc) or None
+    e["Valor planejado"] = float(pc.valor_total.sum()) if len(pc) else None
     # licitações
     li = b.fato("licitacoes/contratacoes_14133.csv", "data_publicacao", ("valor_homologado", "valor_estimado"),
                 local="codigo_uasg")

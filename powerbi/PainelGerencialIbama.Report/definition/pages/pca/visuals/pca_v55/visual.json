@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "pca_v55",
   "position": {
-    "x": 236,
+    "x": 756,
     "y": 528,
     "z": 55000,
     "height": 310,
@@ -10,7 +10,7 @@
     "tabOrder": 55000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "clusteredBarChart",
     "query": {
       "queryState": {
         "Category": {
@@ -23,11 +23,11 @@
                       "Entity": "PCA"
                     }
                   },
-                  "Property": "ano_pca"
+                  "Property": "tipo_item"
                 }
               },
-              "queryRef": "PCA.ano_pca",
-              "nativeQueryRef": "ano_pca",
+              "queryRef": "PCA.tipo_item",
+              "nativeQueryRef": "tipo_item",
               "active": true
             }
           ]
@@ -42,11 +42,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Valor planejado (todos os anos)"
+                  "Property": "Valor planejado (período)"
                 }
               },
-              "queryRef": "Medidas.Valor planejado (todos os anos)",
-              "nativeQueryRef": "Valor planejado (todos os anos)"
+              "queryRef": "Medidas.Valor planejado (período)",
+              "nativeQueryRef": "Valor planejado (período)"
             }
           ]
         }
@@ -55,16 +55,16 @@
         "sort": [
           {
             "field": {
-              "Column": {
+              "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "PCA"
+                    "Entity": "Medidas"
                   }
                 },
-                "Property": "ano_pca"
+                "Property": "Valor planejado (período)"
               }
             },
-            "direction": "Ascending"
+            "direction": "Descending"
           }
         ]
       }
@@ -218,7 +218,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Valor planejado (todos os anos)"
+            "metadata": "Medidas.Valor planejado (período)"
           }
         }
       ],
@@ -232,10 +232,10 @@
                 }
               }
             },
-            "axisType": {
+            "maxMarginFactor": {
               "expr": {
                 "Literal": {
-                  "Value": "'Categorical'"
+                  "Value": "40D"
                 }
               }
             }
@@ -257,7 +257,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quanto se planeja por ano?'"
+                  "Value": "'O que se planeja contratar?'"
                 }
               }
             },
@@ -302,7 +302,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Valor total de cada PCA; não muda com o ano'"
+                  "Value": "'Valor planejado por tipo de item'"
                 }
               }
             },

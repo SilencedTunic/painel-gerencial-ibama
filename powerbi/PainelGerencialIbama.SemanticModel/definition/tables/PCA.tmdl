@@ -58,14 +58,6 @@ table PCA
 
 		annotation SummarizationSetBy = Automatic
 
-	column descricao_projeto
-		dataType: string
-		lineageTag: 1c583aaa-c063-5ccf-abd9-e69157d07ff1
-		summarizeBy: none
-		sourceColumn: descricao_projeto
-
-		annotation SummarizationSetBy = Automatic
-
 	column descricao_objeto_dfd
 		dataType: string
 		lineageTag: 834e6088-b2de-5475-80f3-91025c8a5846
@@ -82,14 +74,6 @@ table PCA
 
 		annotation SummarizationSetBy = Automatic
 
-	column codigo_categoria_artefato
-		dataType: string
-		lineageTag: 2ead18f4-586b-595a-b9c6-e191a34bd139
-		summarizeBy: none
-		sourceColumn: codigo_categoria_artefato
-
-		annotation SummarizationSetBy = Automatic
-
 	column codigo_item_catalogo
 		dataType: string
 		lineageTag: 8dd75650-d630-5ee5-8db1-8ea3c88995da
@@ -103,14 +87,6 @@ table PCA
 		lineageTag: 67ee591b-74db-5176-af03-7090a52da639
 		summarizeBy: none
 		sourceColumn: item_catalogo
-
-		annotation SummarizationSetBy = Automatic
-
-	column grupo
-		dataType: string
-		lineageTag: 65706de6-6f68-50d9-a20a-d3c97ca41cb0
-		summarizeBy: none
-		sourceColumn: grupo
 
 		annotation SummarizationSetBy = Automatic
 
@@ -149,63 +125,12 @@ table PCA
 
 		annotation SummarizationSetBy = Automatic
 
-	column codigo_prioridade
-		dataType: string
-		lineageTag: 3108ba71-2f3a-573f-a363-ced8a9f271d3
-		summarizeBy: none
-		sourceColumn: codigo_prioridade
-
-		annotation SummarizationSetBy = Automatic
-
 	column data_prevista_formalizacao
 		dataType: dateTime
 		formatString: dd/mm/yyyy
 		lineageTag: 78ceeb42-d7d8-569d-950f-87190e24bcc4
 		summarizeBy: none
 		sourceColumn: data_prevista_formalizacao
-
-		annotation SummarizationSetBy = Automatic
-
-	column data_inicio_processo
-		dataType: dateTime
-		formatString: dd/mm/yyyy
-		lineageTag: 47832cd8-bfa4-5908-8d9c-244a3b52dcd2
-		summarizeBy: none
-		sourceColumn: data_inicio_processo
-
-		annotation SummarizationSetBy = Automatic
-
-	column data_fim_processo
-		dataType: dateTime
-		formatString: dd/mm/yyyy
-		lineageTag: 214e4f6c-17a2-5445-8a19-5c65d2763c4f
-		summarizeBy: none
-		sourceColumn: data_fim_processo
-
-		annotation SummarizationSetBy = Automatic
-
-	column duracao_processo_dias
-		dataType: double
-		formatString: #,0.00
-		lineageTag: d0722341-84d4-5e94-9b82-44cbb50bc4e6
-		summarizeBy: sum
-		sourceColumn: duracao_processo_dias
-
-		annotation SummarizationSetBy = Automatic
-
-	column codigo_status_execucao
-		dataType: string
-		lineageTag: 270ea76c-1cc6-517b-9ba1-0cdb04d9aedc
-		summarizeBy: none
-		sourceColumn: codigo_status_execucao
-
-		annotation SummarizationSetBy = Automatic
-
-	column item_sustentavel
-		dataType: string
-		lineageTag: 9f3da717-a98d-594f-9c71-4c86abb44bf1
-		summarizeBy: none
-		sourceColumn: item_sustentavel
 
 		annotation SummarizationSetBy = Automatic
 
@@ -241,7 +166,7 @@ table PCA
 				    Fonte = Csv.Document(Web.Contents("https://raw.githubusercontent.com/SilencedTunic/painel-gerencial-ibama/dados/pca/pca_itens.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
 				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
 				    SemVazio = Table.TransformColumns(Cabecalho, List.Transform(Table.ColumnNames(Cabecalho), (c) => {c, each if _ = "" then null else _})),
-				    Tipos = Table.TransformColumnTypes(SemVazio, {{"ano_pca", Int64.Type}, {"cnpj", type text}, {"codigo_uasg", type text}, {"nome_uasg", type text}, {"uf", type text}, {"numero_artefato", type text}, {"titulo_projeto", type text}, {"descricao_projeto", type text}, {"descricao_objeto_dfd", type text}, {"tipo_item", type text}, {"codigo_categoria_artefato", type text}, {"codigo_item_catalogo", type text}, {"item_catalogo", type text}, {"grupo", type text}, {"classe", type text}, {"quantidade", type number}, {"valor_unitario", type number}, {"valor_total", type number}, {"codigo_prioridade", type text}, {"data_prevista_formalizacao", type date}, {"data_inicio_processo", type date}, {"data_fim_processo", type date}, {"duracao_processo_dias", type number}, {"codigo_status_execucao", type text}, {"item_sustentavel", type text}, {"data_publicacao_pncp", type date}, {"chave", type text}}, "en-US"),
+				    Tipos = Table.TransformColumnTypes(SemVazio, {{"ano_pca", Int64.Type}, {"cnpj", type text}, {"codigo_uasg", type text}, {"nome_uasg", type text}, {"uf", type text}, {"numero_artefato", type text}, {"titulo_projeto", type text}, {"descricao_objeto_dfd", type text}, {"tipo_item", type text}, {"codigo_item_catalogo", type text}, {"item_catalogo", type text}, {"classe", type text}, {"quantidade", type number}, {"valor_unitario", type number}, {"valor_total", type number}, {"data_prevista_formalizacao", type date}, {"data_publicacao_pncp", type date}, {"chave", type text}}, "en-US"),
 				    D0 = Table.AddColumn(Tipos, "objeto_resumo", each if [descricao_objeto_dfd] = null then null else if Text.Length([descricao_objeto_dfd]) <= 240 then [descricao_objeto_dfd] else Text.BeforeDelimiter(Text.Start([descricao_objeto_dfd], 240), " ", {0, RelativePosition.FromEnd}) & "…", type text)
 				in
 				    D0

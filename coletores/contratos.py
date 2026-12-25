@@ -32,7 +32,9 @@ COLUNAS_HIST = ["mes_referencia", "categoria", "eh_empenho", "qtde_contratos", "
 ARQ_SERIE = "historico/contratos_serie.csv"
 COLUNAS_SERIE = ["mes_referencia", "codigo_ug", "uf", "categoria", "eh_empenho", "qtde_contratos", "valor_global"]
 
-VIGENCIA_MAXIMA = "2060-12-31"
+# contratos por prazo indeterminado (água, energia, Imprensa Nacional) vêm com fim em 2070 ou 2099: o limite antigo,
+# 2060, deixava 36 contratos vigentes fora do painel (25/12/2026)
+VIGENCIA_MAXIMA = "2199-12-31"
 
 
 def faixa_vencimento(dias: int) -> str:

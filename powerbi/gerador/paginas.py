@@ -335,7 +335,8 @@ def contratos() -> Pagina:
              larguras=[90, 40, 230, 460, 130])
     return p.fechar("Fonte: Compras.gov.br (módulo contratos), sem empenhos com força de contrato. Fornecedor pessoa "
                     "física com nome e CPF ocultos. Os contratos vigentes são um retrato de hoje, por isso a página não tem "
-                    "filtro de período. A série mensal de vigentes começa em dezembro de 2026." + POR_UG)
+                    "filtro de período. Os de prazo indeterminado, como água e energia, trazem fim em 2070 ou 2099. "
+                    "A série mensal de vigentes começa em dezembro de 2026." + POR_UG)
 
 
 def licitacoes() -> Pagina:
@@ -393,23 +394,23 @@ def pca() -> Pagina:
     x, w = g(3, 0)
     p.indicador(x, y, w, 104, "Itens planejados", "Itens do PCA (texto)", None, None)
     x, w = g(3, 1)
-    p.indicador(x, y, w, 104, "Valor planejado", "Valor planejado (texto)", "Valor planejado", None)
+    p.indicador(x, y, w, 104, "Valor planejado", "Valor planejado (texto)", None, None)
     x, w = g(3, 2)
     p.caixa_texto(x, y, w, 104, [
         ("Como ler", {"tamanho": 9, "cor": NAVY, "negrito": True}),
         ("Sem filtro de ano, mostra o PCA do ano corrente. Escolha o ano no filtro ao lado para ver o PCA "
-         "seguinte (o painel coleta o ano corrente e os dois próximos).", {"tamanho": 9, "cor": CINZA_ESCURO})],
+         "seguinte ou os anteriores, desde 2023.", {"tamanho": 9, "cor": CINZA_ESCURO})],
         fundo=True)
     y = p.linha(H_MEIA)
     p.grafico("clusteredColumnChart", X0, y, W, H_MEIA, "Quando as contratações devem sair?", (CAL, "mes_ano"),
-              ["Valor planejado (período)"], subtitulo="Valor planejado por mês previsto de formalização",
+              ["Valor planejado (período)"], subtitulo="Valor planejado pelo mês em que a unidade deseja a contratação",
               unidades=MI)
     duas(p, H_MEIA,
          lambda x, y, w, h: p.grafico(
              "clusteredColumnChart", x, y, w, h, "Quanto se planeja por ano?", ("PCA", "ano_pca"),
-             ["Valor planejado (todos os anos)"], subtitulo="Valor total de cada PCA; não muda com o ano", unidades=MI),
+             ["Valor planejado (todos os anos)"], subtitulo="Total de cada plano, que recebe itens até dezembro do seu ano; não muda com o ano", unidades=MI),
          lambda x, y, w, h: p.grafico(
-             "clusteredBarChart", x, y, w, h, "Bens ou serviços?", ("PCA", "tipo_item"),
+             "clusteredBarChart", x, y, w, h, "O que se planeja contratar?", ("PCA", "tipo_item"),
              ["Valor planejado (período)"], subtitulo="Valor planejado por tipo de item", ordem="valor", unidades=MI))
     y = p.linha(560)
     p.tabela(X0, y, W, 560,
@@ -418,8 +419,8 @@ def pca() -> Pagina:
               medida("Valor planejado (período)", "Valor")],
              "Quais são os maiores itens?", ordenar=(medida("Valor planejado (período)"), "Descending"),
              larguras=[85, 240, 70, 430, 120])
-    return p.fechar("Fonte: Compras.gov.br (Plano de Contratações Anual, PGC). Códigos de categoria, prioridade e "
-                    "status sem tabela oficial de rótulos." + POR_UG)
+    return p.fechar("Fonte: Plano de Contratações Anual publicado no PNCP. O plano é intenção de compra e muda ao longo do "
+                    "ano: não é gasto nem contratação feita." + POR_UG)
 
 
 def viagens() -> Pagina:
@@ -1103,8 +1104,8 @@ SOBRE = [
                 "brigadas de outros estados no DF). Remuneração só somada por categoria, sem UF nem unidade, e nunca "
                 "de menos de 5 pessoas."),
     ("Contratos, licitações e PCA", "Contratos com vigência até hoje ou depois, sem empenhos com força de contrato; "
-                                    "contratações publicadas no PNCP pela Lei 14.133 desde 2023; itens do PCA do ano "
-                                    "corrente e dos dois seguintes."),
+                                    "contratações publicadas no PNCP pela Lei 14.133 desde 2023; planos anuais "
+                                    "desde 2023, como publicados no PNCP."),
     ("Viagens", "Viagens a serviço (SCDP) com o Ibama como órgão solicitante, inclusive as não realizadas. Em 2019 a "
                 "origem não informa urgência."),
     ("Acesso à informação", "Pedidos de LAI ao Ibama desde 2012 pelos dados abertos do Fala.BR (CGU), por mês de "

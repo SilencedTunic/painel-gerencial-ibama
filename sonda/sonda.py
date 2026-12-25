@@ -38,7 +38,7 @@ def _contar(corpo):
     if isinstance(corpo, list):
         return len(corpo)
     if isinstance(corpo, dict):
-        for chave in ("totalRegistros", "quantidadeTotal", "count"):
+        for chave in ("totalRegistros", "quantidadeTotal", "quantidade", "count"):
             if chave in corpo:
                 return corpo[chave]
         for chave in ("resultado", "data", "unidades"):
@@ -166,10 +166,8 @@ def main():
                             {"unidadeOrgaoCodigoUnidade": "193099", "codigoModalidade": 6,
                              "dataPublicacaoPncpInicial": ini_ano, "dataPublicacaoPncpFinal": hoje,
                              "pagina": 1, "tamanhoPagina": 10}),
-        lambda: testar_json(f"PCA {ano + 1} (Compras, CNPJ 03659166002156)",
-                            f"{COMPRAS}/modulo-pgc/1_consultarPgcDetalhe",
-                            {"orgao": "03659166002156", "anoPcaProjetoCompra": ano + 1,
-                             "pagina": 1, "tamanhoPagina": 10}),
+        lambda: testar_json(f"PCA {ano} (PNCP, CNPJ 03659166002156)",
+                            f"https://pncp.gov.br/api/pncp/v1/orgaos/03659166002156/pca/{ano}/consolidado", {}),
         lambda: testar_json("Contratos (PNCP, CNPJ 03659166000102)",
                             f"{PNCP}/v1/contratos",
                             {"dataInicial": f"{ano}0101", "dataFinal": HOJE.strftime("%Y%m%d"),

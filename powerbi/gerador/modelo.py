@@ -255,11 +255,9 @@ TABELAS: list[Tabela] = [
             "valor_homologado:num"], derivadas=[resumo("objeto", "objeto_resumo")]),
     Tabela("PCA", "pca/pca_itens.csv",
            ["ano_pca:int", "cnpj", "codigo_uasg", "nome_uasg", "uf", "numero_artefato", "titulo_projeto",
-            "descricao_projeto", "descricao_objeto_dfd", "tipo_item", "codigo_categoria_artefato",
-            "codigo_item_catalogo", "item_catalogo", "grupo", "classe", "quantidade:num", "valor_unitario:num",
-            "valor_total:num", "codigo_prioridade", "data_prevista_formalizacao:data", "data_inicio_processo:data",
-            "data_fim_processo:data", "duracao_processo_dias:num", "codigo_status_execucao", "item_sustentavel",
-            "data_publicacao_pncp:data", "chave"], derivadas=[resumo("descricao_objeto_dfd", "objeto_resumo")]),
+            "descricao_objeto_dfd", "tipo_item", "codigo_item_catalogo", "item_catalogo", "classe", "quantidade:num",
+            "valor_unitario:num", "valor_total:num", "data_prevista_formalizacao:data", "data_publicacao_pncp:data",
+            "chave"], derivadas=[resumo("descricao_objeto_dfd", "objeto_resumo")]),
     Tabela("Pessoas", "pessoas/forca_trabalho.csv",
            ["mes:int", "categoria", "em_exercicio_no_ibama", "situacao_vinculo", "grupo_cargo", "uf_exercicio",
             "uf_unidade", "area_sigla", "tipo_funcao", "nivel_funcao", "faixa_tempo_ibama",
@@ -854,11 +852,10 @@ def montar_medidas() -> None:
       INTEIRO)
     m("Valor planejado", f"VAR a = [Ano do PCA] RETURN CALCULATE(SUM(PCA[valor_total]), REMOVEFILTERS({CAL}), "
                          "PCA[ano_pca] = a)", MOEDA)
-    m("Valor planejado do ano anterior", f"VAR a = [Ano do PCA] - 1 RETURN CALCULATE(SUM(PCA[valor_total]), "
-                                         f"REMOVEFILTERS({CAL}), PCA[ano_pca] = a)", MOEDA)
     texto("Itens do PCA", "inteiro")
     texto("Valor planejado", "moeda")
-    variacao("Valor planejado", "Valor planejado", "Valor planejado do ano anterior", "0", contra="sobre o PCA anterior")
+    # sem variação sobre o ano anterior: o plano do ano ainda muda até dezembro, e em janeiro um plano em montagem
+    # contra outro fechado pareceria queda de quase 90%
     m("Valor planejado (todos os anos)", f"CALCULATE(SUM(PCA[valor_total]), REMOVEFILTERS({CAL}))", MOEDA)
     m("Valor planejado (período)", "VAR a = [Ano do PCA] RETURN CALCULATE(SUM(PCA[valor_total]), PCA[ano_pca] = a)",
       MOEDA)

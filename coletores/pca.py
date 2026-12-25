@@ -1,25 +1,29 @@
-"""Plano de Contratações Anual (PCA) do Ibama (Compras.gov.br, módulo PGC).
+"""Plano de Contratações Anual (PCA) do Ibama, como publicado no PNCP.
 
-Recorte: ano corrente e os dois seguintes (pedido de Adriano: interessa também o PCA dos anos
-seguintes; o de 2027 já estava publicado em 22/12/2026). Na carga inicial entra também o ano
-anterior. O parâmetro 'orgao' é o CNPJ sem máscara; o PCA fica espalhado por vários CNPJs da raiz
-do Ibama, então a consulta percorre todos os que têm unidade no PNCP.
+Até 25/12/2026 a fonte era o módulo PGC do Compras.gov.br, abandonado por dois defeitos: trazia cerca de um
+terço das contratações (o PCA de 2025 saía com 624 itens, contra 2.062 no plano publicado) e repetia a mesma
+contratação em dois CNPJs. O PNCP é a publicação oficial (Lei 14.133, art. 12), sem repetição, e informa a
+quantidade e o valor total de cada plano: a leitura só vale se os dois fecharem.
 
-Códigos sem tabela oficial confirmada (categoria do artefato, prioridade, status de execução) são
-publicados como vieram, sem rótulo inventado.
+O PCA fica espalhado por CNPJs da raiz do Ibama, então a consulta percorre todos. Anos: o corrente e os dois
+seguintes; até março, também o anterior; e os anos desde 2023 que ainda não estiverem na tabela.
 """
 
 from __future__ import annotations
 
-import hashlib
-import json
+import csv
+import io
+import tempfile
+from datetime import datetime
 from pathlib import Path
 
-from .comum import (COMPRAS, DivisaoIncompleta, ErroFonte, Saida, buscar_compras, data_iso, dividir_por_valores,
-                    hoje, ler_csv)
+from .comum import PNCP_API, ErroFonte, Saida, baixar_arquivo, data_iso, get_json, hoje, ler_csv
 
 ARQUIVO = "pca/pca_itens.csv"
-TIPO_ITEM = {"M": "Material", "S": "Serviço"}
+PRIMEIRO_ANO = 2023  # o plano de 2022 no PNCP tem só 278 itens (publicação parcial)
+# colunas que só a fonte antiga informava: saem vazias porque o relatório publicado ainda as lê
+SEM_ORIGEM = ["codigo_categoria_artefato", "codigo_prioridade", "data_inicio_processo", "data_fim_processo",
+              "duracao_processo_dias", "codigo_status_execucao", "item_sustentavel", "descricao_projeto"]
 COLUNAS = [
     "ano_pca", "cnpj", "codigo_uasg", "nome_uasg", "uf", "numero_artefato", "titulo_projeto",
     "descricao_projeto", "descricao_objeto_dfd", "tipo_item", "codigo_categoria_artefato",
@@ -30,73 +34,101 @@ COLUNAS = [
 ]
 
 
-def transformar(x: dict, uf_por_uasg: dict[str, str]) -> dict:
-    uasg = str(x.get("codigoUasg") or "")
-    # chave = assinatura do registro bruto: itens distintos repetem orgao/ano/UASG/artefato/item
-    # (344 itens viravam 285 chaves em 22/12/2026), então só registros idênticos são fundidos
-    chave = hashlib.sha1(json.dumps(x, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
+def numero(texto: str) -> float:
+    return float((texto or "0").replace(".", "").replace(",", "."))
+
+
+def data_br(texto: str) -> str:
+    return datetime.strptime(texto, "%d/%m/%Y").date().isoformat() if texto else ""
+
+
+def ler_itens(texto: str) -> list[dict]:
+    """Linhas do CSV do PNCP. As aspas são texto comum (polegadas, "in vitro"): tratá-las como delimitador
+    juntava linhas e perdia 120 dos 3.363 itens de 2024."""
+    linhas = list(csv.reader(io.StringIO(texto.lstrip("\ufeff")), delimiter=";", quoting=csv.QUOTE_NONE))
+    cabecalho = [c.strip() for c in linhas[0]] if linhas else []
+    itens = [l for l in linhas[1:] if l]
+    if "Id do item no PCA" not in cabecalho or any(len(l) != len(cabecalho) for l in itens):
+        raise ErroFonte("CSV do PCA no PNCP fora do formato esperado")
+    return [dict(zip(cabecalho, (c.strip() for c in l))) for l in itens]
+
+
+def transformar(x: dict, cnpj: str, ano: int, publicado: str, uasgs: dict[str, dict]) -> dict:
+    uasg = x["UASG"]
+    cadastro = uasgs.get(uasg, {})
+    classe = x["Nome da Classificação Superior (Classe/Grupo)"]
     return {
-        "ano_pca": x.get("anoPcaProjetoCompra"),
-        "cnpj": x.get("orgao") or "",
-        "codigo_uasg": uasg,
-        "nome_uasg": (x.get("nomeUasg") or "").strip(),
-        "uf": uf_por_uasg.get(uasg, ""),
-        "numero_artefato": x.get("descricaoArtefato") or x.get("numeroArtefato") or "",
-        "titulo_projeto": (x.get("tituloProjetoCompra") or "").strip(),
-        "descricao_projeto": " ".join((x.get("descricaoProjetoCompra") or "").split()),
-        "descricao_objeto_dfd": " ".join((x.get("descricaoObjetoDfd") or "").split()),
-        "tipo_item": TIPO_ITEM.get(x.get("tipoItem"), x.get("tipoItem") or ""),
-        "codigo_categoria_artefato": x.get("codigoCategoriaArtefato"),
-        "codigo_item_catalogo": x.get("codigoItemCatalogo") or "",
-        "item_catalogo": (x.get("descricaoItemCatalogo") or "").strip(),
-        "grupo": x.get("nomeGrupoServico") or x.get("nomeGrupoMaterial") or "",
-        "classe": x.get("nomeClasseServico") or x.get("nomeClasseMaterial") or "",
-        "quantidade": x.get("quantidadeItem"),
-        "valor_unitario": x.get("valorUnitarioItem"),
-        "valor_total": x.get("valorTotalItem"),
-        "codigo_prioridade": x.get("nivelPrioridadeDfd"),
-        "data_prevista_formalizacao": data_iso(x.get("dataPrevistaFormalizacaoDemanda")),
-        "data_inicio_processo": data_iso(x.get("dataInicioProcessoCompra")),
-        "data_fim_processo": data_iso(x.get("dataFimProcessoCompra")),
-        "duracao_processo_dias": x.get("duracaoProcessoCompra"),
-        "codigo_status_execucao": x.get("statusContratacaoExecucao"),
-        "item_sustentavel": x.get("itemSustentavel"),
-        "data_publicacao_pncp": data_iso(x.get("dataHoraPublicacaoPncp")),
-        "chave": chave,
+        **dict.fromkeys(SEM_ORIGEM, ""),
+        "ano_pca": ano, "cnpj": cnpj, "codigo_uasg": uasg,
+        "nome_uasg": cadastro.get("nome_uasg") or x["Unidade Responsável"], "uf": cadastro.get("uf", ""),
+        "numero_artefato": x["Identificador da Futura Contratação"],
+        "titulo_projeto": x["Nome da Futura Contratação"], "descricao_objeto_dfd": x["Nome da Futura Contratação"],
+        "tipo_item": x["Categoria do Item"], "codigo_item_catalogo": x["Código do Item"],
+        "item_catalogo": x["Descrição do Item"] or x["Nome do PDM do Item"], "grupo": classe, "classe": classe,
+        "quantidade": numero(x["Quantidade Estimada"]), "valor_unitario": numero(x["Valor Unitário Estimado (R$)"]),
+        "valor_total": numero(x["Valor Total Estimado (R$)"]),
+        "data_prevista_formalizacao": data_br(x["Data Desejada"]), "data_publicacao_pncp": publicado,
+        "chave": f"{cnpj}-{ano}-{uasg}-{x['Id do item no PCA']}",
     }
 
 
-def anos_a_coletar(carga_inicial: bool) -> list[int]:
+def conferir(itens: list[dict], resumo: dict, rotulo: str) -> None:
+    """A quantidade tem de ser a informada pelo PNCP; o valor, com folga para arredondamento."""
+    valor, oficial = sum(numero(x["Valor Total Estimado (R$)"]) for x in itens), float(resumo.get("valorTotal") or 0)
+    if len(itens) != resumo["quantidade"] or abs(valor - oficial) > max(1.0, 1e-6 * oficial):
+        raise ErroFonte(f"PCA {rotulo}: {len(itens)} itens e R$ {valor:.2f} no arquivo, {resumo['quantidade']} itens "
+                        f"e R$ {oficial:.2f} no resumo do PNCP")
+
+
+def resumo_do_plano(cnpj: str, ano: int) -> dict | None:
+    try:
+        return get_json(f"{PNCP_API}/v1/orgaos/{cnpj}/pca/{ano}/consolidado", timeout=60)
+    except ErroFonte as e:
+        if str(e).startswith("HTTP 404"):   # este CNPJ não publicou plano no ano
+            return None
+        raise
+
+
+def plano(cnpj: str, ano: int, uasgs: dict[str, dict]) -> list[dict]:
+    for tentativa in (1, 2):   # o plano pode ser republicado entre o resumo e o arquivo
+        resumo = resumo_do_plano(cnpj, ano)
+        if not resumo or not resumo.get("quantidade"):
+            return []
+        with tempfile.TemporaryDirectory() as pasta:
+            destino = Path(pasta) / "pca.csv"
+            if baixar_arquivo(f"{PNCP_API}/v1/orgaos/{cnpj}/pca/{ano}/csv", destino) is None:
+                raise ErroFonte(f"PCA {cnpj}/{ano}: o PNCP informa {resumo['quantidade']} itens, mas não entrega o arquivo")
+            itens = ler_itens(destino.read_text(encoding="utf-8"))
+        try:
+            conferir(itens, resumo, f"{cnpj}/{ano}")
+            break
+        except ErroFonte:
+            if tentativa == 2:
+                raise
+    publicado = data_iso(resumo.get("dataAtualizacao") or resumo.get("dataPublicacaoPncp"))
+    return [transformar(x, cnpj, ano, publicado, uasgs) for x in itens]
+
+
+def anos_a_coletar(presentes: set[int], carga_inicial: bool = False) -> list[int]:
     ano = hoje().year
-    anos = [ano, ano + 1, ano + 2]
-    return [ano - 1] + anos if carga_inicial else anos
+    anos = set(range(PRIMEIRO_ANO, ano)) if carga_inicial else set(range(PRIMEIRO_ANO, ano)) - presentes
+    if hoje().month <= 3:
+        anos.add(ano - 1)
+    return sorted(anos | {ano, ano + 1, ano + 2})
 
 
 def coletar(contexto: dict) -> list[Saida]:
-    # todos os CNPJs da raiz, sem filtrar por unidade no PNCP (o 0021-56 não tem e publica)
     cnpjs = [c["cnpj"] for c in contexto["cnpjs"]]
     if not cnpjs:
         raise ErroFonte("cadastro de CNPJs do Ibama vazio; rode a fonte 'cadastro' primeiro")
-    uf_por_uasg = {u["codigo_uasg"]: u["uf"] for u in contexto.get("uasgs", [])}
-    anos = anos_a_coletar(contexto.get("carga_inicial", False))
-    # se um CNPJ tiver mais de 500 itens no ano, a consulta é repetida UASG a UASG: primeiro as ativas
-    # (barato); se a soma não fechar com o total, com todas as UASGs do cadastro
-    ativas = sorted(u["codigo_uasg"] for u in contexto.get("uasgs", []) if str(u.get("ativa")) == "True")
-    por_ativas = dividir_por_valores("codigoUasg", ativas)
-    por_todas = dividir_por_valores("codigoUasg", sorted(uf_por_uasg))
-    novas = []
-    for ano in anos:
-        for cnpj in cnpjs:
-            url, params = f"{COMPRAS}/modulo-pgc/1_consultarPgcDetalhe", {"orgao": cnpj, "anoPcaProjetoCompra": ano}
-            try:
-                itens = buscar_compras(url, params, divisor=por_ativas)
-            except DivisaoIncompleta:
-                itens = buscar_compras(url, params, divisor=por_todas)
-            novas += [transformar(x, uf_por_uasg) for x in itens]
-
-    anteriores = ler_csv(Path(contexto["dir_dados"]) / ARQUIVO)
-    mantidas = [l for l in anteriores if l.get("ano_pca") and int(l["ano_pca"]) not in anos]
-    por_chave = {l["chave"]: l for l in mantidas + novas}
-    linhas = sorted(por_chave.values(), key=lambda l: (str(l["ano_pca"]), l["codigo_uasg"], l["chave"]))
-    return [Saida(ARQUIVO, linhas, COLUNAS, minimo_linhas=50, referencia=hoje().isoformat(),
+    uasgs = {u["codigo_uasg"]: u for u in contexto.get("uasgs", [])}
+    # a chave com hífen é a do PNCP; linhas da fonte antiga não são aproveitadas
+    anteriores = [l for l in ler_csv(Path(contexto["dir_dados"]) / ARQUIVO) if "-" in l["chave"]]
+    anos = anos_a_coletar({int(l["ano_pca"]) for l in anteriores}, contexto.get("carga_inicial", False))
+    novas = [l for ano in anos for cnpj in cnpjs for l in plano(cnpj, ano, uasgs)]
+    if not any(l["ano_pca"] == hoje().year for l in novas):
+        raise ErroFonte(f"nenhum item do PCA de {hoje().year} no PNCP")
+    mantidas = [l for l in anteriores if int(l["ano_pca"]) not in anos]
+    linhas = sorted(mantidas + novas, key=lambda l: (str(l["ano_pca"]), l["codigo_uasg"], l["chave"]))
+    return [Saida(ARQUIVO, linhas, COLUNAS, minimo_linhas=500, referencia=hoje().isoformat(),
                   observacao=f"anos recoletados: {anos}; mantidos do arquivo anterior: {len(mantidas)}")]

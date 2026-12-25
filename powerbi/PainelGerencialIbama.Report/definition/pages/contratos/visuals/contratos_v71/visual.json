@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Fonte: Compras.gov.br (módulo contratos), sem empenhos com força de contrato. Fornecedor pessoa física com nome e CPF ocultos. Os contratos vigentes são um retrato de hoje, por isso a página não tem filtro de período. A série mensal de vigentes começa em dezembro de 2026. O filtro de área aqui só separa Sede e Superintendências: diretorias (Dipro, Dilic etc.) não têm unidade gestora própria e deixam a página vazia.",
+                    "value": "Fonte: Compras.gov.br (módulo contratos), sem empenhos com força de contrato. Fornecedor pessoa física com nome e CPF ocultos. Os contratos vigentes são um retrato de hoje, por isso a página não tem filtro de período. Os de prazo indeterminado, como água e energia, trazem fim em 2070 ou 2099. A série mensal de vigentes começa em dezembro de 2026. O filtro de área aqui só separa Sede e Superintendências: diretorias (Dipro, Dilic etc.) não têm unidade gestora própria e deixam a página vazia.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "8pt",

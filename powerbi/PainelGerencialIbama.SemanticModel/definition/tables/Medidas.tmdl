@@ -825,21 +825,11 @@ table Medidas
 		formatString: "R$" #,0
 		lineageTag: 818d1f19-e606-533f-bc63-4601ec61d30e
 
-	measure 'Valor planejado do ano anterior' = VAR a = [Ano do PCA] - 1 RETURN CALCULATE(SUM(PCA[valor_total]), REMOVEFILTERS('Calendário'), PCA[ano_pca] = a)
-		formatString: "R$" #,0
-		lineageTag: 668d423a-87aa-5417-8908-4457830ffb7f
-
 	measure 'Itens do PCA (texto)' = VAR v = [Itens do PCA] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0", "pt-BR"))
 		lineageTag: b9ebd60f-2c29-5586-a591-79950afd6c02
 
 	measure 'Valor planejado (texto)' = VAR v = [Valor planejado] RETURN IF(ISBLANK(v), "sem dado", "R$ " & IF(ABS(v) >= 1E9, FORMAT(v / 1E9, "#,0.00", "pt-BR") & " bi", IF(ABS(v) >= 1E6, FORMAT(v / 1E6, "#,0.0", "pt-BR") & " mi", IF(ABS(v) >= 1E3, FORMAT(v / 1E3, "#,0.0", "pt-BR") & " mil", FORMAT(v, "#,0", "pt-BR")))))
 		lineageTag: efe6b983-3730-577b-9a7a-41ed6addb5c1
-
-	measure 'Var Valor planejado (texto)' = VAR a = [Valor planejado] VAR b = [Valor planejado do ano anterior] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " sobre o PCA anterior" & "")
-		lineageTag: 4522e8ad-1fbe-5ff3-b08e-12d0c5adc0e6
-
-	measure 'Var Valor planejado (cor)' = VAR a = [Valor planejado] VAR b = [Valor planejado do ano anterior] VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "#595959", IF(v >= 0, "#595959", "#595959"))
-		lineageTag: 69dcbda7-20dc-5b48-9367-5f3e2f0181a0
 
 	measure 'Valor planejado (todos os anos)' = CALCULATE(SUM(PCA[valor_total]), REMOVEFILTERS('Calendário'))
 		formatString: "R$" #,0
