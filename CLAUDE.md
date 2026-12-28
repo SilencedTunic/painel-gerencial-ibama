@@ -142,7 +142,7 @@ em `powerbi/.esquemas/`, campos, medidas, relações e referências DAX) e `powe
   `config/multas_relatorio_gestao.csv` (manual, uma vez por ano): de cada Relatório de Gestão só entra o número do próprio
   exercício, porque os de anos anteriores são recontados a cada extração (2017: 1.786 pagos no RG 2018, 2.461 no RG 2019).
 - Quem viaja (decisões de Adriano, 28/12/2026): nome, cargo e unidade de cada pessoa, porque o Portal já publica; totais por
-  pessoa e destinos por ano, **sem lista viagem a viagem nem datas** (segurança de quem fiscaliza). Pessoas, viagens e dias só
+  pessoa e destinos por ano, **sem lista viagem a viagem nem datas** (segurança de quem fiscaliza). A tabela por pessoa abre em ordem alfabética. Pessoas, viagens e dias só
   das realizadas; o gasto inclui o das não realizadas. Unidade = a que mais pagou, não a de lotação. Conta por pessoa dentro
   de laço DAX lê as datas do ano fora dele (`ALLSELECTED` muda de sentido lá dentro).
 - Barra ou coluna de uma medida só: a cor precisa também de uma entrada de `dataPoint` sem seletor (com seletor, sai navy).

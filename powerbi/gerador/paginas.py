@@ -499,7 +499,7 @@ def viajantes() -> Pagina:
                      medida("Diárias dos viajantes no ano", "Diárias"), medida("Passagens dos viajantes no ano", "Passagens"),
                      medida("Gasto dos viajantes no ano", "Gasto total"), medida("Custo por dia fora", "Por dia fora"),
                      medida("% urgentes do viajante", "Urgentes")],
-                    "Quem viajou e quanto?", ordenar=(medida("Gasto dos viajantes no ano"), "Descending"),
+                    "Quem viajou e quanto?", ordenar=(coluna("Viajantes", "nome"), "Ascending"),
                     subtitulo="No ano, por pessoa. Clique num nome para ver só ele no resto da página, ou no título de uma "
                               "coluna para mudar a ordem",
                     larguras=[195, 165, 75, 75, 55, 45, 80, 80, 85, 70, 65]), "Viajantes", "na_lista", ("Sim",))
