@@ -62,6 +62,10 @@ COLUNAS_VIAJANTES_MES = ["ano", "mes", "chave", "codigo_ug", "viagens", "realiza
                          "dias_fora", *VALORES, "valor_total"]
 COLUNAS_VIAJANTES_DESTINOS = ["ano", "chave", "codigo_ug", "destino", "viagens"]
 CHAVE_SIGILO, NOME_SIGILO = "sigilo", "Protegido por sigilo"
+SEM_CARGO = "Sem cargo efetivo"
+FUNCOES_MILITARES = {"OfSuperior": "Oficial superior", "OfIntermed": "Oficial intermediário", "OfSubalter": "Oficial subalterno",
+                     "Of.General": "Oficial-general", "Asp.Ofic": "Aspirante a oficial",
+                     "Praça Esp": "Praça especial"}
 MINUSCULAS = {"da", "de", "do", "das", "dos", "e"}
 SEM_INFO = {"", "sem informação", "sem informacao", "-1", "-"}
 
@@ -83,7 +87,7 @@ def data_br(texto) -> date | None:
 def grupo_cargo(cargo: str) -> str:
     c = (cargo or "").strip().upper()
     if not c or c in {"-1", "SEM INFORMAÇÃO"}:
-        return "Sem cargo efetivo (colaborador, militar ou comissionado)"
+        return f"{SEM_CARGO} (colaborador, militar ou comissionado)"
     if "SIGILO" in c:
         return "Protegido por sigilo"
     for chave, grupo in (("ANALISTA AMBIENTAL", "Analista ambiental"), ("TECNICO AMBIENTAL", "Técnico ambiental"),
@@ -121,12 +125,14 @@ def chave_pessoa(nome: str, cpf: str) -> str:
 
 def cargo_legivel(cargo: str) -> str:
     g = grupo_cargo(cargo)
+    if g.startswith(SEM_CARGO):   # o rótulo inteiro ocuparia quatro linhas da tabela
+        return SEM_CARGO
     return legivel(cargo.strip()) if g in ("Auxiliar", "Outros cargos") else g
 
 
 def funcao_legivel(funcao: str) -> str:
     f = funcao.strip()
-    return "Sem função" if f in {"", "-1"} else f
+    return "Sem função" if f in {"", "-1"} else FUNCOES_MILITARES.get(f, f)
 
 
 def nome_destino(pais: str, uf: str, cidade: str) -> str:
@@ -300,7 +306,7 @@ def por_pessoa(viagens: dict[str, dict], cidades: dict[str, set], ano: int, ate:
         chave = CHAVE_SIGILO if sigilo else chave_pessoa(v["nome"], v["cpf"])
         pessoas[chave] = dict(zip(COLUNAS_VIAJANTES, (chave, NOME_SIGILO, NOME_SIGILO, NOME_SIGILO, NOME_SIGILO, "Não")
                                   if sigilo else (chave, nome_proprio(v["nome"]), cargo_legivel(v["cargo"]),
-                                                  v["grupo_cargo"], funcao_legivel(v["funcao"]), "Sim")))
+                                                  v["grupo_cargo"].split(" (")[0], funcao_legivel(v["funcao"]), "Sim")))
         realizada = not v["situacao"].lower().startswith("n")
         dias = set()
         if realizada and v["inicio"]:

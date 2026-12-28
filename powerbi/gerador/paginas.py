@@ -502,7 +502,7 @@ def viajantes() -> Pagina:
                     "Quem viajou e quanto?", ordenar=(medida("Gasto dos viajantes no ano"), "Descending"),
                     subtitulo="No ano, por pessoa. Clique num nome para ver só ele no resto da página, ou no título de uma "
                               "coluna para mudar a ordem",
-                    larguras=[205, 125, 80, 85, 60, 55, 85, 85, 90, 75, 65]), "Viajantes", "na_lista", ("Sim",))
+                    larguras=[195, 165, 75, 75, 55, 45, 80, 80, 85, 70, 65]), "Viajantes", "na_lista", ("Sim",))
     y = p.linha(420)
     so_com(p.tabela(X0, y, W, 420,
                     [coluna("Viajantes", "nome", "Nome"), coluna("Viajantes", "cargo", "Cargo"),
@@ -535,7 +535,7 @@ def viajantes() -> Pagina:
     duas(p, altura_barras(8, 26),
          lambda x, y, w, h: p.grafico(
              "clusteredBarChart", x, y, w, h, "Que cargos viajam?", ("Viajantes", "grupo_cargo"), ["Viajantes no ano"],
-             subtitulo="Pessoas que viajaram no ano, por grupo de cargo", ordem="valor", margem=50),
+             subtitulo="Pessoas no ano; sem cargo efetivo: colaborador, militar ou comissionado", ordem="valor", margem=50),
          lambda x, y, w, h: p.grafico(
              "clusteredBarChart", x, y, w, h, "Quem passa mais dias fora?", ("Viajantes", "grupo_cargo"),
              ["Dias fora por pessoa"], subtitulo="Média de dias em viagem por pessoa no ano", ordem="valor", margem=50))

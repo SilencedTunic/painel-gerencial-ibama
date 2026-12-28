@@ -182,6 +182,41 @@ def esperado(b: Base, cen: dict) -> dict[str, float | None]:
     ate10 = soma("_10", v, "viagens", "ano", lambda t: t.antecedencia_passagem.str[:2].isin(["1.", "2."]))
     todas = soma("_t", v, "viagens", "ano", lambda t: t.antecedencia_passagem.str[:2].isin(["1.", "2.", "3.", "4.", "5."]))
     razao("% passagem até 10 dias", ate10, todas)
+    # quem viaja
+    arq = "viagens/viajantes_mes.csv"
+    if "_ref" not in b.ler(arq):
+        bruto = b.ler(arq)
+        bruto["_ref"] = bruto.ano + "-" + bruto.mes.str.zfill(2)
+        lista = b.ler("viagens/viajantes.csv")
+        bruto["_lista"] = bruto.chave.isin(set(lista[lista.na_lista == "Sim"].chave))
+    v = b.fato(arq, "_ref", ("viagens", "realizadas", "urgentes", "com_urgencia", "dias_fora", "valor_total", "valor_diarias",
+                             "valor_passagens"), local="codigo_ug")
+    v = b.recortar(v, cen)
+    x = janela(v, referencia(v, cen), "ano")
+    na_lista = x[x._lista]
+    foi = na_lista[na_lista.realizadas > 0]
+    n = foi.chave.nunique() or None
+    e["Viajantes no ano"] = n
+    for col, rot in (("realizadas", "Viagens realizadas"), ("dias_fora", "Dias fora"), ("valor_total", "Gasto dos viajantes"),
+                     ("valor_diarias", "Diárias dos viajantes"), ("valor_passagens", "Passagens dos viajantes")):
+        e[f"{rot} no ano"] = float(x[col].sum()) if len(x) else None
+    for col, rot in (("realizadas", "Viagens por pessoa"), ("dias_fora", "Dias fora por pessoa"),
+                     ("valor_total", "Gasto por pessoa")):
+        razao(rot, float(na_lista[col].sum()), n)
+    razao("Custo por dia fora", e["Gasto dos viajantes no ano"], e["Dias fora no ano"])
+    razao("% urgentes do viajante", float(x.urgentes.sum()), float(x.com_urgencia.sum()))
+    e["Viajantes por faixa de dias"] = n   # sem faixa escolhida, todas
+    s = no_periodo(v, cen)
+    s = s[s._lista].groupby("chave").valor_total.sum().sort_values(ascending=False)
+    k = -(-len(s) // 10)
+    e["% do gasto nos 10% que mais gastam"] = float(s.iloc[:k].sum() / s.sum()) if len(s) >= 20 else None
+    d = b.fato("viagens/viajantes_destinos.csv", "ano_ref", ("viagens",), local="codigo_ug") if "ano_ref" in b.ler(
+        "viagens/viajantes_destinos.csv") else None
+    if d is None:
+        b.ler("viagens/viajantes_destinos.csv")["ano_ref"] = b.ler("viagens/viajantes_destinos.csv").ano + "-01"
+        d = b.fato("viagens/viajantes_destinos.csv", "ano_ref", ("viagens",), local="codigo_ug")
+    d = b.recortar(d, cen)
+    e["Viagens da pessoa ao destino"] = float(d[d._data.dt.year == x._data.max().year].viagens.sum()) if len(x) else None
     # estrutura
     e["Unidades"] = len(b.recortar(b.fato("siorg/unidades.csv", None, uf="uf", area="sigla_nivel1"), cen)) or None
     # LAI

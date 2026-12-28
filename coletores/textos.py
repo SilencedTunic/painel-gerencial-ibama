@@ -24,7 +24,8 @@ inspeção ocupação participação participações subvenção renováveis ár
 transferências convênio convênios amapá pará paraná piauí ceará goiás maranhão rondônia paraíba espírito são joão
 antônio município municípios agência secretário bônus missão funções função técnica técnico licitações licitação
 obrigatórios benfeitorias produtos única único aérea operação operações comunicação divulgação publicação articulação
-integração cooperação informações manutenções modernização""".split():
+integração cooperação informações manutenções modernização magistério aviação rodoviário ciência médico veterinário
+agropecuário agrônomo biólogo capitão finanças básico agrário geógrafo geólogo químico economista combustíveis""".split():
     _s = _p.translate(str.maketrans("áàâãéêíóôõúçü", "aaaaeeioooucu"))
     if _s != _p:
         ACENTOS[_s] = _p

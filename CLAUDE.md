@@ -6,7 +6,7 @@ Repositório público: `SilencedTunic/painel-gerencial-ibama`.
 ## O que é
 
 Painel gerencial aberto a todo o Ibama (link público), só com dados públicos. Três famílias de páginas:
-**Gestão** (orçamento, arrecadação, pessoas, licitações, contratos, PCA, viagens, Siorg e LAI), **Atividade-fim**
+**Gestão** (orçamento, arrecadação, pessoas, licitações, contratos, PCA, viagens, quem viaja, Siorg e LAI), **Atividade-fim**
 (Sinaflor, focos de calor e brigadas, desmatamento e fiscalização: PRODES, DETER, autos de infração e embargos, e multas
 lavradas x arrecadadas; na fila: CTF) e **Indicadores** (desempenho institucional, calculado a partir de todas as fontes). Levantamento das bases da
 atividade-fim: `docs/20261223_levantamento_atividade_fim.md`.
@@ -17,7 +17,7 @@ só para construir e manter, acionados por Adriano.
 ## Arquitetura
 
 ```
-Fontes públicas → GitHub Actions (oito tentativas por dia, atualizar.py --pendentes) → validação → contrato → conferência
+Fontes públicas → GitHub Actions (dez tentativas por dia, atualizar.py --pendentes) → validação → contrato → conferência
    → CSVs no branch órfão `dados` (force-push, sem histórico)
    → Power BI Service lê por URL raw fixa (anônima, sem gateway) → "Publicar na Web" → card no hub
 ```
@@ -39,10 +39,11 @@ python -m pytest -q tests                               # testes sem rede
 
 No Actions: workflow "Atualizar dados" (diário ou manual, com opção de carga inicial, de pendentes e de fontes).
 Agendamento (25/12/2026): o GitHub atrasa ou descarta agendamentos sem log (em 25/12 o primeiro disparo foi às 12:41). Por
-isso são oito tentativas (04:23 a 17:49 BRT, minuto quebrado), cada uma só com as fontes sem coleta boa no dia; o e-mail de
+isso são dez tentativas (02:07 a 17:49 BRT, minuto quebrado; as duas da madrugada entraram em 28/12/2026, porque o atraso
+foi de 7 a 10 horas de 26 a 28/12 e os dados só ficavam prontos entre 11:50 e 15:39), cada uma só com as fontes sem coleta boa no dia; o e-mail de
 falha sai só a partir das 15h BRT e nas execuções manuais. Conferir: `gh run list --event schedule`. O workflow se religa sozinho
 no último passo (o GitHub desliga agendamentos após 60 dias sem atividade). O segundo disparador, pelo hub, foi retirado em
-25/12/2026: basta uma das oito tentativas.
+25/12/2026: basta uma das dez tentativas.
 Teste local grava fora do OneDrive (ex.: scratchpad), nunca em `dados/` dentro da pasta sincronizada.
 
 ## Estrutura
@@ -63,7 +64,7 @@ Teste local grava fora do OneDrive (ex.: scratchpad), nunca em `dados/` dentro d
 | `coletores/orcamento.py` | Portal da Transparência (órgão SIAFI 20701, UO 44201): série anual desde 2014 deflacionada pelo IPCA (BCB, série 433), dotação e execução por ação/grupo/elemento, retrato diário em `historico/orcamento_acompanhamento.csv` |
 | `coletores/orcamento_mensal.py` | execução mensal desde 2014 pelo download `despesas-execucao` do Portal (sem chave), órgão subordinado 20701: empenhado, liquidado, pago e restos a pagar por mês, UG, ação, PO, grupo, elemento, modalidade e emenda; soma anual conferida com a série anual (aviso acima de 1%; nos anos completos bate exatamente); mês antigo recusado pelo Portal (HTTP 405) fica de fora e a execução diária tenta de novo até 6 por vez, com aviso dos que faltam |
 | `coletores/siorg.py` | estrutura vigente do Ibama no Siorg (unidade 1812 e subordinadas, com nível, caminho e unidade de 1º nível), alterações detectadas entre retratos e contagem mensal |
-| `coletores/viagens.py` | viagens a serviço (SCDP) pelo zip anual do Portal, órgão solicitante 20701; só agregados (resumo por mês, unidade, urgência, âmbito, grupo de cargo e antecedência da passagem; destinos) |
+| `coletores/viagens.py` | viagens a serviço (SCDP) pelo zip anual do Portal, órgão solicitante 20701; resumo por mês, unidade, urgência, âmbito, grupo de cargo e antecedência da passagem, e destinos, só agregados; e as tabelas da página Quem viaja: `viajantes.csv` (nome, cargo e função da viagem mais recente), `viajantes_mes.csv` (por pessoa, mês e unidade) e `viajantes_destinos.csv` (por pessoa e ano). Chave = código do nome com um resto de 12 bits do CPF parcial, só para separar homônimos, que saem numerados; sigilo numa linha única (`na_lista` = "Não"). A soma por pessoa tem de bater com o resumo (`conferencia.py`) |
 | `coletores/pessoas.py` | força de trabalho e folha pelo zip mensal de servidores do Portal (órgão SIAPE **40701**); consolida por pessoa; só agregados; remuneração só nacional por categoria e grupo de cargo; `uf_unidade` (UF pelo nome da unidade: o SIAPE põe brigadas de RO e MS em DF) e área; série de brigadistas desde 01/2013 (`atividade_fim/brigadistas.csv`, por mês, unidade e mês de ingresso) e contratos por mês de início (`brigadistas_contratos.csv`), só contagens; os meses que faltam na série são recuperados até 4 por execução; `historico/efetivos_junho.csv` (em junho, desde 2013: efetivos, cedidos, nas Superintendências, com mais de 30 anos de serviço, e quantos têm local e tempo identificados) para os indicadores; `folha.csv` nunca publica grupo com menos de 5 pessoas |
 | `coletores/receitas.py` | arrecadação (receitas próprias) pelo download `receitas` do Portal (sem chave), órgão 20701, desde 2013: previsto, lançado e realizado por mês do lançamento e detalhamento, com `grupo` (TCFA, multas ambientais, multas de legislação específica, bens perdidos, CFEM, serviços administrativos, outras) e `parcela` (principal, multas e juros, dívida ativa); tudo lançado na UG Matriz (sem UF nem área); de 2013 a 2015 o Portal lança o ano em dezembro; total anual conferido com a API (só com a chave); à parte, `arrecadacao_outros_orgaos.csv`: multas lançadas no FNMA (44204, inclui as do ICMBio) e TCFA na União (25000), nunca somadas sem avisar |
 | `coletores/pamgia.py` | consultas agregadas ao PAMGIA (ArcGIS Server público do Ibama): agrupamento no servidor, divisão por ano e mês acima de 2.000 grupos, conferência da soma com a contagem da camada; base das fontes da atividade-fim |
@@ -75,7 +76,7 @@ Teste local grava fora do OneDrive (ex.: scratchpad), nunca em `dados/` dentro d
 | `coletores/autos.py` | autos de infração pelo PAMGIA (`app_dadosabertos/adm_auto_infracao_p`), desde 2008: por mês, UF da infração, tipo, objeto (desmatamento, queimada), bioma, cancelado e se cita termo de embargo; autos e valor das multas aplicadas; sem dado do autuado; cerca de 3 min (mês a mês, por causa do limite de 2.000 grupos) |
 | `coletores/embargos.py` | termos de embargo pelo PAMGIA (`01_Publicacoes_Bases/adm_embargos_ibama_a`), desde 2008: por mês, UF, bioma e objeto; termos, termos com área e área embargada (ha); sem dado do embargado |
 | `coletores/lai.py` | pedidos de acesso à informação ao Ibama pelo download do Fala.BR (CGU, sem chave), desde 2012: por mês de registro, situação, decisão, assunto, prazo e faixa de tempo de resposta; sem solicitante e sem texto livre (motivo, detalhamento); `ano` = ano do arquivo da CGU |
-| `powerbi/gerar_pbip.py` e `powerbi/gerador/` | geram o projeto Power BI (PBIP): modelo em estrela (`modelo.py`), tema (`tema.py`), blocos visuais (`visuais.py`), dezoito páginas em três famílias (`paginas.py`); contornos das UFs em `powerbi/recursos/brasil_uf.json` (malha do IBGE, com a sigla). Não editar os arquivos gerados à mão |
+| `powerbi/gerar_pbip.py` e `powerbi/gerador/` | geram o projeto Power BI (PBIP): modelo em estrela (`modelo.py`), tema (`tema.py`), blocos visuais (`visuais.py`), dezenove páginas em três famílias (`paginas.py`); contornos das UFs em `powerbi/recursos/brasil_uf.json` (malha do IBGE, com a sigla). Não editar os arquivos gerados à mão |
 | `powerbi/validar.py` e `powerbi/validar_tmdl.ps1` | validação do PBIP (esquemas oficiais, campos, medidas, relações, DAX; TMDL pela biblioteca do Desktop); `validar.py <pasta>` valida uma cópia de teste |
 | `powerbi/conferir.py` e `powerbi/dax.ps1` | recalcula cada número em Python e compara com o DAX do Desktop aberto, em nove cenários de filtro, mais os indicadores (também recalculados em pandas, sem `calcular.py`) e as séries de % liquidado e de gasto x DETER, ponto a ponto (2.839 valores em 25/12/2026). Página nova entra aqui: o PCA ficou de fora e foi onde o erro passou |
 | `sonda/sonda.py` | teste de acesso a todas as fontes (workflow "Sonda das fontes") |
@@ -140,6 +141,10 @@ em `powerbi/.esquemas/`, campos, medidas, relações e referências DAX) e `powe
   de "percentual de multas pagas" (não há dado público que ligue pagamento e auto). O quadro oficial vem de
   `config/multas_relatorio_gestao.csv` (manual, uma vez por ano): de cada Relatório de Gestão só entra o número do próprio
   exercício, porque os de anos anteriores são recontados a cada extração (2017: 1.786 pagos no RG 2018, 2.461 no RG 2019).
+- Quem viaja (decisões de Adriano, 28/12/2026): nome, cargo e unidade de cada pessoa, porque o Portal já publica; totais por
+  pessoa e destinos por ano, **sem lista viagem a viagem nem datas** (segurança de quem fiscaliza). Pessoas, viagens e dias só
+  das realizadas; o gasto inclui o das não realizadas. Unidade = a que mais pagou, não a de lotação. Conta por pessoa dentro
+  de laço DAX lê as datas do ano fora dele (`ALLSELECTED` muda de sentido lá dentro).
 - Barra ou coluna de uma medida só: a cor precisa também de uma entrada de `dataPoint` sem seletor (com seletor, sai navy).
 - Conferência no Desktop sem clique: abrir a cópia de teste, atualizar pela porta local do `msmdsrv` (AdomdClient, comando
   TMSL `refresh`) e testar as medidas em DAX pela mesma conexão.
@@ -238,7 +243,9 @@ vazio). Acentos chegam em UTF-8; "�" no terminal do Windows é só exibição.
 ## Dados pessoais (LGPD)
 
 Painel público: fornecedor pessoa física sai com CPF mascarado (`***.456.789-**`) e nome substituído por
-"Pessoa física". Pessoas e viagens só agregadas, sem nome nem CPF de servidor; motivo e justificativa de urgência (texto livre) não são publicados.
+"Pessoa física". Força de trabalho e folha só agregadas, sem nome. Exceção (Adriano, 28/12/2026): a página Quem viaja traz nome,
+cargo e função, como o Portal da Transparência já publica. Nunca saem: CPF (nem o parcial), motivo e justificativa de urgência
+(texto livre), número e datas da viagem, nem o nome de quem a origem protege por sigilo.
 
 ## Pendências
 

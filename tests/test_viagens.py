@@ -136,6 +136,8 @@ def test_viajantes_dias_homonimos_e_sigilo(tmp_path):
     assert por_chave["sigilo"]["na_lista"] == "Não" and por_chave["sigilo"]["nome"] == "Protegido por sigilo"
     assert por_chave[ana]["nome"] == "Ana D'Avila dos Santos" and por_chave[ana]["cargo"] == "Técnico ambiental"
     assert por_chave[ana]["funcao"] == "FEX-0105"   # a da viagem mais recente
+    outra = por_chave[viagens.chave_pessoa(ANA[0], "***.999.888-**")]
+    assert outra["cargo"] == outra["grupo_cargo"] == "Sem cargo efetivo"
     assert sum(l["viagens"] for l in meses) == sum(l["viagens"] for l in resumo) == 6
     assert round(sum(l["valor_total"] for l in meses), 2) == round(sum(l["valor_total"] for l in resumo), 2)
     assert {(d["destino"], d["viagens"]) for d in destinos} == {("Porto Velho/RO", 1), ("Lima (Peru)", 1)}

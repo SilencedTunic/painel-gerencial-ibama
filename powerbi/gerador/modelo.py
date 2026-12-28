@@ -741,8 +741,10 @@ def medidas_viajantes() -> None:
     m("Custo por dia fora", "DIVIDE([Gasto dos viajantes no ano], [Dias fora no ano])", MOEDA)
     m("% urgentes do viajante (período)", f"DIVIDE(SUM({f}[urgentes]), SUM({f}[com_urgencia]))", PCT)
     m("% urgentes do viajante", no_ano("% urgentes do viajante (período)", "Ref viajantes"), PCT)
+    # viagem sem pagamento registrado não tem unidade: vale a que se conhece
     m("Unidade do viajante",
-      f"VAR d = [Ref viajantes] VAR t = ADDCOLUMNS(CALCULATETABLE(VALUES(Unidade[area_sigla]), CALCULATETABLE({f}, {datas})), "
+      f"VAR d = [Ref viajantes] VAR t = ADDCOLUMNS(CALCULATETABLE(FILTER(VALUES(Unidade[area_sigla]), "
+      f"NOT ISBLANK(Unidade[area_sigla])), CALCULATETABLE({f}, {datas})), "
       f"\"@v\", CALCULATE(SUM({f}[viagens]), {datas})) "
       "RETURN MAXX(TOPN(1, t, [@v], DESC, Unidade[area_sigla], ASC), Unidade[area_sigla])")
     m("Viajantes por UF", "IF(NOT ISBLANK(SELECTEDVALUE(UF[uf])), [Viajantes no ano])", INTEIRO)
