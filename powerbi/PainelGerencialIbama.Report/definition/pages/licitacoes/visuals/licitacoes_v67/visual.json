@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "licitacoes_v67",
   "position": {
-    "x": 756,
+    "x": 236,
     "y": 870,
     "z": 67000,
     "height": 222,
@@ -23,11 +23,11 @@
                       "Entity": "Licitações"
                     }
                   },
-                  "Property": "situacao"
+                  "Property": "modalidade"
                 }
               },
-              "queryRef": "Licitações.situacao",
-              "nativeQueryRef": "situacao",
+              "queryRef": "Licitações.modalidade",
+              "nativeQueryRef": "modalidade",
               "active": true
             }
           ]
@@ -250,7 +250,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Em que situação estão?'"
+                  "Value": "'Por qual modalidade?'"
                 }
               }
             },

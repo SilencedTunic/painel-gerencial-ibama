@@ -3,9 +3,9 @@
   "name": "lai_v71",
   "position": {
     "x": 236,
-    "y": 2162,
+    "y": 1856,
     "z": 71000,
-    "height": 346,
+    "height": 294,
     "width": 1028,
     "tabOrder": 71000
   },
@@ -23,11 +23,11 @@
                       "Entity": "LAI"
                     }
                   },
-                  "Property": "assunto"
+                  "Property": "decisao_curta"
                 }
               },
-              "queryRef": "LAI.assunto",
-              "nativeQueryRef": "assunto",
+              "queryRef": "LAI.decisao_curta",
+              "nativeQueryRef": "decisao_curta",
               "active": true
             }
           ]
@@ -42,11 +42,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Assuntos LAI (10 maiores)"
+                  "Property": "Pedidos LAI no ano"
                 }
               },
-              "queryRef": "Medidas.Assuntos LAI (10 maiores)",
-              "nativeQueryRef": "Assuntos LAI (10 maiores)"
+              "queryRef": "Medidas.Pedidos LAI no ano",
+              "nativeQueryRef": "Pedidos LAI no ano"
             }
           ]
         }
@@ -61,7 +61,7 @@
                     "Entity": "Medidas"
                   }
                 },
-                "Property": "Assuntos LAI (10 maiores)"
+                "Property": "Pedidos LAI no ano"
               }
             },
             "direction": "Descending"
@@ -211,7 +211,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Assuntos LAI (10 maiores)"
+            "metadata": "Medidas.Pedidos LAI no ano"
           }
         }
       ],
@@ -250,7 +250,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Sobre o que se pergunta?'"
+                  "Value": "'Como os pedidos foram decididos?'"
                 }
               }
             },
@@ -295,7 +295,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Os mais frequentes no ano, como o Fala.BR os classifica'"
+                  "Value": "'Pedidos do ano por decisão'"
                 }
               }
             },

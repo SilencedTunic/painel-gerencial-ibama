@@ -3,7 +3,7 @@
   "name": "desempenho_gestao_v74",
   "position": {
     "x": 236,
-    "y": 1606,
+    "y": 1094,
     "z": 74000,
     "height": 500,
     "width": 1028,
@@ -386,7 +386,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Arrecadação e pessoas: como cada um evoluiu?'"
+                  "Value": "'Orçamento: como cada um evoluiu?'"
                 }
               }
             },
@@ -503,14 +503,7 @@
                     [
                       {
                         "Literal": {
-                          "Value": "'Arrecadação'"
-                        }
-                      }
-                    ],
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'Pessoas'"
+                          "Value": "'Orçamento'"
                         }
                       }
                     ]

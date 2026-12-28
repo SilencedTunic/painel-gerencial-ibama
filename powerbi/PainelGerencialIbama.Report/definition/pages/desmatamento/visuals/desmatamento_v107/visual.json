@@ -3,14 +3,14 @@
   "name": "desmatamento_v107",
   "position": {
     "x": 236,
-    "y": 4234,
+    "y": 3892,
     "z": 107000,
-    "height": 326,
-    "width": 508,
+    "height": 330,
+    "width": 1028,
     "tabOrder": 107000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "columnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "DETER"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "classe"
+                  "Property": "ano"
                 }
               },
-              "queryRef": "DETER.classe",
-              "nativeQueryRef": "classe",
+              "queryRef": "Calendário.ano",
+              "nativeQueryRef": "ano",
               "active": true
             }
           ]
@@ -42,11 +42,29 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Área em alertas no ano"
+                  "Property": "Desmatamento PRODES (série)"
                 }
               },
-              "queryRef": "Medidas.Área em alertas no ano",
-              "nativeQueryRef": "Área em alertas no ano"
+              "queryRef": "Medidas.Desmatamento PRODES (série)",
+              "nativeQueryRef": "Desmatamento PRODES (série)"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Bioma"
+                    }
+                  },
+                  "Property": "bioma"
+                }
+              },
+              "queryRef": "Bioma.bioma",
+              "nativeQueryRef": "bioma"
             }
           ]
         }
@@ -55,16 +73,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Medidas"
+                    "Entity": "Calendário"
                   }
                 },
-                "Property": "Área em alertas no ano"
+                "Property": "ano"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ]
       }
@@ -76,7 +94,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -104,31 +122,6 @@
                   "Value": "1D"
                 }
               }
-            },
-            "enableBackground": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "backgroundColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "backgroundTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
-                }
-              }
             }
           }
         }
@@ -139,7 +132,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -154,6 +147,13 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
                 }
               }
             }
@@ -180,41 +180,6 @@
           }
         }
       ],
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1DA838'"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1DA838'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Área em alertas no ano"
-          }
-        }
-      ],
       "categoryAxis": [
         {
           "properties": {
@@ -225,10 +190,10 @@
                 }
               }
             },
-            "maxMarginFactor": {
+            "axisType": {
               "expr": {
                 "Literal": {
-                  "Value": "50D"
+                  "Value": "'Categorical'"
                 }
               }
             }
@@ -250,7 +215,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'De que tipo?'"
+                  "Value": "'Quanto o PRODES mapeou por ano?'"
                 }
               }
             },
@@ -295,7 +260,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Km² em alertas do ano por classe'"
+                  "Value": "'Km² por ano PRODES (agosto a julho), nos anos com os seis biomas; com um bioma escolhido, a série dele inteira (nos primeiros anos, a barra junta mais de um ano)'"
                 }
               }
             },

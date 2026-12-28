@@ -3,14 +3,14 @@
   "name": "viagens_v72",
   "position": {
     "x": 236,
-    "y": 1192,
+    "y": 870,
     "z": 72000,
-    "height": 346,
-    "width": 508,
+    "height": 310,
+    "width": 1028,
     "tabOrder": 72000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "hundredPercentStackedColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -42,11 +42,29 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "% urgentes (período)"
+                  "Property": "Viagens com passagem (mês)"
                 }
               },
-              "queryRef": "Medidas.% urgentes (período)",
-              "nativeQueryRef": "% urgentes (período)"
+              "queryRef": "Medidas.Viagens com passagem (mês)",
+              "nativeQueryRef": "Viagens com passagem (mês)"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Viagens"
+                    }
+                  },
+                  "Property": "antecedencia"
+                }
+              },
+              "queryRef": "Viagens.antecedencia",
+              "nativeQueryRef": "antecedencia"
             }
           ]
         }
@@ -76,7 +94,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -104,31 +122,6 @@
                   "Value": "1D"
                 }
               }
-            },
-            "enableBackground": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "backgroundColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "backgroundTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
-                }
-              }
             }
           }
         }
@@ -139,7 +132,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -154,6 +147,13 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
                 }
               }
             }
@@ -176,56 +176,7 @@
                   "Value": "8D"
                 }
               }
-            },
-            "start": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
-                }
-              }
-            },
-            "end": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
             }
-          }
-        }
-      ],
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#9E441D'"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#9E441D'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.% urgentes (período)"
           }
         }
       ],
@@ -264,7 +215,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'A urgência está caindo?'"
+                  "Value": "'Com quanta antecedência se compra?'"
                 }
               }
             },
@@ -309,7 +260,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Viagens urgentes sobre o total (2019 sem informação)'"
+                  "Value": "'Só viagens com passagem emitida (a maioria viaja sem passagem), pela antecedência da 1ª emissão; em 2019 o Portal não traz a data de emissão'"
                 }
               }
             },

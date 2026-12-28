@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "sobre_v36",
   "position": {
-    "x": 756,
+    "x": 236,
     "y": 90,
     "z": 36000,
-    "height": 1090,
+    "height": 1113,
     "width": 508,
     "tabOrder": 36000
   },
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Arrecadação",
+                    "value": "O que é",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",
@@ -32,7 +32,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Receitas que ficam no Ibama desde 2013 pelo Portal da Transparência: TCFA, multas, serviços, compensação mineral e outras, por mês do lançamento. Tudo é lançado na unidade Matriz, por isso não há recorte por UF ou área. À parte, o que vai por lei para outros órgãos: parte das multas para o Fundo Nacional do Meio Ambiente (inclui a parte das multas do ICMBio) e 30% da TCFA para a União.",
+                    "value": "Painel gerencial da Assessoria da Presidência do Ibama, feito só com dados públicos. Não substitui as fontes oficiais.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9.5pt",
@@ -56,7 +56,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Pessoas",
+                    "value": "Atualização",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",
@@ -69,7 +69,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Arquivo mensal de servidores (SIAPE). Cada pessoa conta uma vez. A UF é a da unidade (o SIAPE põe brigadas de outros estados no DF). Remuneração só somada por categoria, sem UF nem unidade, e nunca de menos de 5 pessoas.",
+                    "value": "Todo dia de manhã, por programas automáticos, sem interpretação humana ou de inteligência artificial; se uma fonte falha, há novas tentativas ao longo do dia e o painel mantém o último dado bom. Se uma fonte passa mais de 2 dias sem coleta nova, o cabeçalho das páginas dela avisa. Cada página mostra até quando vai o dado de origem.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9.5pt",
@@ -93,7 +93,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Contratos, licitações e PCA",
+                    "value": "Filtros",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",
@@ -106,7 +106,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Contratos com vigência até hoje ou depois, sem empenhos com força de contrato; contratações publicadas no PNCP pela Lei 14.133 desde 2023; planos anuais desde 2023, como publicados no PNCP.",
+                    "value": "Cada página traz só os filtros que mudam o que ela mostra, e a escolha vale para as outras páginas que têm o mesmo filtro. Quando um número não muda com algum deles, o próprio cartão ou gráfico avisa. Sem filtro de período, cada indicador usa o dado mais recente; \"no ano\" soma de janeiro até o último mês disponível. O mês em curso é parcial: a variação compara só os meses já encerrados com os mesmos meses do ano anterior.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9.5pt",
@@ -130,7 +130,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Viagens",
+                    "value": "Séries no tempo",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",
@@ -143,7 +143,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Viagens a serviço (SCDP) com o Ibama como órgão solicitante, inclusive as não realizadas. Em 2019 a origem não informa urgência.",
+                    "value": "Onde há lançamentos pontuais (valor de licitações, gasto em fiscalização), a linha mostra a soma dos 12 meses até cada mês. Onde só há sazonalidade (viagens, pedidos de LAI, Sinaflor, brigada, focos de calor, alertas DETER), a linha tracejada é a média dos 12 meses até cada mês. As duas começam quando a fonte já tem 12 meses de dado. A arrecadação aparece por ano.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9.5pt",
@@ -167,7 +167,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Acesso à informação",
+                    "value": "Recorte",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",
@@ -180,7 +180,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Pedidos de LAI ao Ibama desde 2012 pelos dados abertos do Fala.BR (CGU), por mês de registro, com decisão, assunto e prazo. Sem dados do solicitante nem texto das respostas.",
+                    "value": "Só o Ibama, com Sede e Superintendências (CNPJ raiz 03659166; órgão SIAFI e SIASG 20701; órgão SIAPE 40701; Siorg 1812). Exceções: o Sinaflor mostra o Brasil inteiro, com o que o Ibama emitiu à parte; focos de calor e desmatamento são contexto do país inteiro, não ação do Ibama. Autos, embargos e brigadistas são só os do Ibama.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9.5pt",
@@ -204,7 +204,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Sinaflor",
+                    "value": "Mapas",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",
@@ -217,7 +217,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Autorizações de supressão de vegetação, uso alternativo do solo, manejo (PMFS/POA) e floresta plantada, pela camada pública do PAMGIA, agregada no servidor, sem nome nem CPF/CNPJ do detentor.",
+                    "value": "Contornos das UFs do IBGE. Passe o mouse para ver os valores e clique numa UF para filtrar os outros gráficos da página. Nas páginas de gestão, os mapas mostram só as Superintendências.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9.5pt",
@@ -241,7 +241,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Focos e desmatamento",
+                    "value": "Famílias de páginas",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",
@@ -254,7 +254,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "INPE: focos de calor pelo satélite de referência (AQUA, tarde) desde 2003; alertas do DETER na Amazônia Legal (desde 08/2016) e no Cerrado (desde 05/2018); desmatamento anual mapeado pelo PRODES nos seis biomas. O PRODES soma os polígonos mapeados, que diferem da taxa oficial estimada pelo INPE.",
+                    "value": "Gestão (faixa azul-escura), Atividade-fim (verde) e Indicadores (azul-clara), como na navegação.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9.5pt",
@@ -278,7 +278,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Autos e embargos",
+                    "value": "Indicadores",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",
@@ -291,7 +291,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "PAMGIA (Ibama), desde 2008, agregados no servidor. Autos não cancelados, com o valor da multa aplicada, não o da paga. Nos embargos, parte dos termos não informa área ou bioma, e os já encerrados parecem sair da base. Na comparação com o PRODES, o ano vai de agosto a julho.",
+                    "value": "Calculados com as mesmas fontes das outras páginas e comparados com a média dos até 5 anos anteriores, no mesmo período do ano. Sem meta, nota ou ranking. Uma página para a atividade-fim, por dimensão (as do Guia Referencial para Medição de Desempenho da administração pública, 2009), e outra para a gestão, por assunto. A ficha de cada um traz a conta, a fonte e os limites.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9.5pt",
@@ -315,7 +315,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Brigadistas",
+                    "value": "Área",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",
@@ -328,7 +328,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Temporários lotados em brigadas ou no Prevfogo (SIAPE), desde 2013. Contratados no ano: contratos iniciados no ano, cada um uma vez; muitos duram de 6 a 7 meses e terminam no ano seguinte.",
+                    "value": "É aproximada. Compras, contratos, execução e viagens só distinguem Sede e Superintendências (as diretorias não têm unidade gestora própria). Em pessoas, a área sai do nome da unidade no SIAPE (cerca de 3% \"Não identificada\"); brigadas contam na Dipro, por causa do Prevfogo.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9.5pt",
@@ -352,7 +352,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Multas pagas",
+                    "value": "Orçamento",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",
@@ -365,44 +365,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "A arrecadação vem do Portal da Transparência, sem ligação com cada auto. Os percentuais de pagamento no próprio ano são os que o Ibama publica nos Relatórios de Gestão.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "9.5pt",
-                      "color": "#595959"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": " ",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "5pt",
-                      "color": "#1F1A17"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Dados pessoais",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
-                      "color": "#16316F",
-                      "fontWeight": "bold"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Nenhum nome ou CPF de servidor ou de autuado é publicado. Fornecedor pessoa física aparece como \"Pessoa física\", com CPF mascarado.",
+                    "value": "Execução mensal desde 2014 (empenhado, liquidado, pago e restos a pagar) pelo Portal da Transparência. Dotação e percentuais são do Ibama inteiro, sem a reserva de contingência. Valores a preços de hoje pelo IPCA.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9.5pt",

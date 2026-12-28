@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "viagens_v71",
   "position": {
-    "x": 236,
-    "y": 870,
+    "x": 756,
+    "y": 548,
     "z": 71000,
     "height": 310,
-    "width": 1028,
+    "width": 508,
     "tabOrder": 71000
   },
   "visual": {
-    "visualType": "hundredPercentStackedColumnChart",
+    "visualType": "columnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -42,29 +42,27 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Viagens com passagem (mês)"
+                  "Property": "Diárias (mês)"
                 }
               },
-              "queryRef": "Medidas.Viagens com passagem (mês)",
-              "nativeQueryRef": "Viagens com passagem (mês)"
-            }
-          ]
-        },
-        "Series": {
-          "projections": [
+              "queryRef": "Medidas.Diárias (mês)",
+              "nativeQueryRef": "Diárias (mês)",
+              "displayName": "Diárias"
+            },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Viagens"
+                      "Entity": "Medidas"
                     }
                   },
-                  "Property": "antecedencia"
+                  "Property": "Passagens (mês)"
                 }
               },
-              "queryRef": "Viagens.antecedencia",
-              "nativeQueryRef": "antecedencia"
+              "queryRef": "Medidas.Passagens (mês)",
+              "nativeQueryRef": "Passagens (mês)",
+              "displayName": "Passagens"
             }
           ]
         }
@@ -119,6 +117,13 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
+                  "Value": "1000000.0D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
                   "Value": "1D"
                 }
               }
@@ -166,7 +171,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1D"
+                  "Value": "1000000.0D"
                 }
               }
             },
@@ -177,6 +182,44 @@
                 }
               }
             }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#16316F'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Diárias (mês)"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0093DD'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Passagens (mês)"
           }
         }
       ],
@@ -215,7 +258,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Com quanta antecedência se compra?'"
+                  "Value": "'Com o que se gasta?'"
                 }
               }
             },
@@ -260,7 +303,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Só viagens com passagem emitida (a maioria viaja sem passagem), pela antecedência da 1ª emissão; em 2019 o Portal não traz a data de emissão'"
+                  "Value": "'Diárias e passagens por ano'"
                 }
               }
             },

@@ -3,14 +3,14 @@
   "name": "multas_v61",
   "position": {
     "x": 236,
-    "y": 546,
+    "y": 274,
     "z": 61000,
     "height": 260,
     "width": 1028,
     "tabOrder": 61000
   },
   "visual": {
-    "visualType": "columnChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -42,27 +42,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Multas no Ibama (por ano)"
+                  "Property": "Multas lavradas (por ano)"
                 }
               },
-              "queryRef": "Medidas.Multas no Ibama (por ano)",
-              "nativeQueryRef": "Multas no Ibama (por ano)",
-              "displayName": "Fica no Ibama"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Multas no FNMA (por ano)"
-                }
-              },
-              "queryRef": "Medidas.Multas no FNMA (por ano)",
-              "nativeQueryRef": "Multas no FNMA (por ano)",
-              "displayName": "Vai para o FNMA"
+              "queryRef": "Medidas.Multas lavradas (por ano)",
+              "nativeQueryRef": "Multas lavradas (por ano)",
+              "displayName": "Multas lavradas"
             }
           ]
         }
@@ -117,7 +102,32 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000.0D"
+                  "Value": "1000000000.0D"
+                }
+              }
+            },
+            "enableBackground": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "backgroundColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backgroundTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
                 }
               }
             },
@@ -137,7 +147,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -154,13 +164,6 @@
                   "Value": "false"
                 }
               }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
-                }
-              }
             }
           }
         }
@@ -171,7 +174,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000.0D"
+                  "Value": "1000000000.0D"
                 }
               }
             },
@@ -193,15 +196,12 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1DA838'"
+                      "Value": "'#16316F'"
                     }
                   }
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "Medidas.Multas no Ibama (por ano)"
           }
         },
         {
@@ -219,7 +219,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Multas no FNMA (por ano)"
+            "metadata": "Medidas.Multas lavradas (por ano)"
           }
         }
       ],
@@ -258,7 +258,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quanto se arrecada em multas, e para onde vai?'"
+                  "Value": "'Quanto se lavra em multas?'"
                 }
               }
             },
@@ -303,7 +303,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'R$ milhões por ano, de autos de qualquer ano, em valores da época, pelo destino do dinheiro. Atenção: a escala não é a do gráfico de cima'"
+                  "Value": "'R$ bilhões por ano, autos não cancelados de todos os tipos, em valores da época'"
                 }
               }
             },

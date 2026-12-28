@@ -3,10 +3,10 @@
   "name": "pca_v54",
   "position": {
     "x": 236,
-    "y": 528,
+    "y": 206,
     "z": 54000,
     "height": 310,
-    "width": 508,
+    "width": 1028,
     "tabOrder": 54000
   },
   "visual": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "PCA"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "ano_pca"
+                  "Property": "mes_ano"
                 }
               },
-              "queryRef": "PCA.ano_pca",
-              "nativeQueryRef": "ano_pca",
+              "queryRef": "Calendário.mes_ano",
+              "nativeQueryRef": "mes_ano",
               "active": true
             }
           ]
@@ -42,11 +42,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Valor planejado (todos os anos)"
+                  "Property": "Valor planejado (período)"
                 }
               },
-              "queryRef": "Medidas.Valor planejado (todos os anos)",
-              "nativeQueryRef": "Valor planejado (todos os anos)"
+              "queryRef": "Medidas.Valor planejado (período)",
+              "nativeQueryRef": "Valor planejado (período)"
             }
           ]
         }
@@ -58,10 +58,10 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "PCA"
+                    "Entity": "Calendário"
                   }
                 },
-                "Property": "ano_pca"
+                "Property": "mes_ano"
               }
             },
             "direction": "Ascending"
@@ -218,7 +218,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Valor planejado (todos os anos)"
+            "metadata": "Medidas.Valor planejado (período)"
           }
         }
       ],
@@ -229,13 +229,6 @@
               "expr": {
                 "Literal": {
                   "Value": "9D"
-                }
-              }
-            },
-            "axisType": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Categorical'"
                 }
               }
             }
@@ -257,7 +250,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quanto se planeja por ano?'"
+                  "Value": "'Quando as contratações devem sair?'"
                 }
               }
             },
@@ -302,7 +295,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cada plano recebe itens até dezembro do seu ano; não muda com o ano'"
+                  "Value": "'Valor planejado pelo mês em que a unidade deseja a contratação'"
                 }
               }
             },

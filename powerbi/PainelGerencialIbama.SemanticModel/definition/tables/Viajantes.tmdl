@@ -1,0 +1,66 @@
+table Viajantes
+	lineageTag: a2b8a58e-736c-5f58-b923-bbf5eaa011b6
+
+	column chave
+		dataType: string
+		isKey
+		isHidden
+		lineageTag: 3ff3845c-3460-521a-a36f-51b2143857f8
+		summarizeBy: none
+		sourceColumn: chave
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome
+		dataType: string
+		lineageTag: ce613bb3-3aea-5dc1-bbae-1a3fdc33dd61
+		summarizeBy: none
+		sourceColumn: nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column cargo
+		dataType: string
+		lineageTag: b43a3580-c775-5a9c-b007-af8135fab7f3
+		summarizeBy: none
+		sourceColumn: cargo
+
+		annotation SummarizationSetBy = Automatic
+
+	column grupo_cargo
+		dataType: string
+		lineageTag: 3b0e34b2-1505-57b1-8560-9e9bbe5dc0f9
+		summarizeBy: none
+		sourceColumn: grupo_cargo
+
+		annotation SummarizationSetBy = Automatic
+
+	column funcao
+		dataType: string
+		lineageTag: d8ea2ace-8f5b-541a-9026-2349c27061e9
+		summarizeBy: none
+		sourceColumn: funcao
+
+		annotation SummarizationSetBy = Automatic
+
+	column na_lista
+		dataType: string
+		isHidden
+		lineageTag: cb583d66-a3bb-564d-903a-9df7fea08698
+		summarizeBy: none
+		sourceColumn: na_lista
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Viajantes = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://raw.githubusercontent.com/SilencedTunic/painel-gerencial-ibama/dados/viagens/viajantes.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    SemVazio = Table.TransformColumns(Cabecalho, List.Transform(Table.ColumnNames(Cabecalho), (c) => {c, each if _ = "" then null else _})),
+				    Tipos = Table.TransformColumnTypes(SemVazio, {{"chave", type text}, {"nome", type text}, {"cargo", type text}, {"grupo_cargo", type text}, {"funcao", type text}, {"na_lista", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

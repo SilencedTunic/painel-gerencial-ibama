@@ -1,0 +1,67 @@
+table 'Destinos do viajante'
+	lineageTag: ade964bd-a178-52cd-9d79-270cb71834ab
+
+	column ano
+		dataType: int64
+		formatString: 0
+		lineageTag: a051f620-0be6-5e81-82c3-05602d81c6a7
+		summarizeBy: none
+		sourceColumn: ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column chave
+		dataType: string
+		lineageTag: 9e398100-7875-56f0-b9d5-04ef3c3e14ac
+		summarizeBy: none
+		sourceColumn: chave
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_ug
+		dataType: string
+		lineageTag: 46d98390-3241-5408-8c89-5deac239fce5
+		summarizeBy: none
+		sourceColumn: codigo_ug
+
+		annotation SummarizationSetBy = Automatic
+
+	column destino
+		dataType: string
+		lineageTag: 0aa7c402-edb5-540d-ae4f-6de4dd9d9c25
+		summarizeBy: none
+		sourceColumn: destino
+
+		annotation SummarizationSetBy = Automatic
+
+	column viagens
+		dataType: int64
+		formatString: #,0
+		lineageTag: 29475a80-627f-5c2d-8780-1256f8be2162
+		summarizeBy: sum
+		sourceColumn: viagens
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_ref
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: b2531627-739a-5619-8581-c6b83297f9c8
+		summarizeBy: none
+		sourceColumn: data_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Destinos do viajante' = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://raw.githubusercontent.com/SilencedTunic/painel-gerencial-ibama/dados/viagens/viajantes_destinos.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    SemVazio = Table.TransformColumns(Cabecalho, List.Transform(Table.ColumnNames(Cabecalho), (c) => {c, each if _ = "" then null else _})),
+				    Tipos = Table.TransformColumnTypes(SemVazio, {{"ano", Int64.Type}, {"chave", type text}, {"codigo_ug", type text}, {"destino", type text}, {"viagens", Int64.Type}}, "en-US"),
+				    D0 = Table.AddColumn(Tipos, "data_ref", each if [ano] = null then null else #date([ano], 1, 1), type date)
+				in
+				    D0
+
+	annotation PBI_ResultType = Table

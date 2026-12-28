@@ -3,14 +3,14 @@
   "name": "viagens_v75",
   "position": {
     "x": 236,
-    "y": 1856,
+    "y": 1550,
     "z": 75000,
-    "height": 680,
-    "width": 508,
+    "height": 294,
+    "width": 1028,
     "tabOrder": 75000
   },
   "visual": {
-    "visualType": "shapeMap",
+    "visualType": "clusteredBarChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,18 +20,19 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "UF"
+                      "Entity": "Viagens"
                     }
                   },
-                  "Property": "uf"
+                  "Property": "grupo_cargo"
                 }
               },
-              "queryRef": "UF.uf",
-              "nativeQueryRef": "uf"
+              "queryRef": "Viagens.grupo_cargo",
+              "nativeQueryRef": "grupo_cargo",
+              "active": true
             }
           ]
         },
-        "Value": {
+        "Y": {
           "projections": [
             {
               "field": {
@@ -41,173 +42,91 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Viagens das Superintendências"
+                  "Property": "Viagens no ano"
                 }
               },
-              "queryRef": "Medidas.Viagens das Superintendências",
-              "nativeQueryRef": "Viagens das Superintendências",
-              "displayName": "Viagens"
-            }
-          ]
-        },
-        "Tooltips": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Gasto com viagens no ano"
-                }
-              },
-              "queryRef": "Medidas.Gasto com viagens no ano",
-              "nativeQueryRef": "Gasto com viagens no ano",
-              "displayName": "Gasto no ano"
+              "queryRef": "Medidas.Viagens no ano",
+              "nativeQueryRef": "Viagens no ano"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Medidas"
+                  }
+                },
+                "Property": "Viagens no ano"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
       }
     },
     "objects": {
-      "shape": [
+      "labels": [
         {
           "properties": {
-            "map": {
-              "geoJson": {
-                "type": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'packaged'"
-                    }
-                  }
-                },
-                "name": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'brasil_uf.json'"
-                    }
-                  }
-                },
-                "content": {
-                  "expr": {
-                    "ResourcePackageItem": {
-                      "PackageName": "RegisteredResources",
-                      "PackageType": 1,
-                      "ItemName": "brasil_uf.json"
-                    }
-                  }
-                }
-              }
-            },
-            "projectionEnum": {
-              "expr": {
-                "Literal": {
-                  "Value": "'mercator'"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "FillRule": {
-                      "Input": {
-                        "Measure": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "Medidas"
-                            }
-                          },
-                          "Property": "Viagens das Superintendências"
-                        }
-                      },
-                      "FillRule": {
-                        "linearGradient2": {
-                          "min": {
-                            "color": {
-                              "Literal": {
-                                "Value": "'#DDE4F3'"
-                              }
-                            }
-                          },
-                          "max": {
-                            "color": {
-                              "Literal": {
-                                "Value": "'#16316F'"
-                              }
-                            }
-                          },
-                          "nullColoringStrategy": {
-                            "strategy": {
-                              "Literal": {
-                                "Value": "'noColor'"
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
-                }
-              }
-            ]
-          }
-        }
-      ],
-      "defaultColors": [
-        {
-          "properties": {
-            "defaultShow": {
+            "show": {
               "expr": {
                 "Literal": {
                   "Value": "true"
                 }
               }
             },
-            "defaultColor": {
+            "color": {
               "solid": {
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#ECEEF2'"
+                      "Value": "'#595959'"
                     }
                   }
                 }
               }
             },
-            "borderColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#A6AEBD'"
-                    }
-                  }
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
                 }
               }
             },
-            "borderThickness": {
+            "labelDisplayUnits": {
               "expr": {
                 "Literal": {
                   "Value": "1D"
+                }
+              }
+            },
+            "enableBackground": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "backgroundColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backgroundTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
                 }
               }
             }
@@ -223,31 +142,93 @@
                   "Value": "false"
                 }
               }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
+                }
+              }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
             }
           }
         }
       ],
-      "zoom": [
+      "valueAxis": [
         {
           "properties": {
-            "autoZoom": {
+            "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "1D"
                 }
               }
             },
-            "selectionZoom": {
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#16316F'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#16316F'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Viagens no ano"
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
                 }
               }
             },
-            "manualZoom": {
+            "maxMarginFactor": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "40D"
                 }
               }
             }
@@ -269,7 +250,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Que Superintendências viajam mais?'"
+                  "Value": "'Quem viaja?'"
                 }
               }
             },
@@ -314,7 +295,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Só as Superintendências: a Sede, no DF, apagaria as outras UFs'"
+                  "Value": "'Viagens no ano por grupo de cargo'"
                 }
               }
             },

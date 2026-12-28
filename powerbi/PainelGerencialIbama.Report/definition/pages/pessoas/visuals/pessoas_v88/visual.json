@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "pessoas_v88",
   "position": {
-    "x": 756,
+    "x": 236,
     "y": 3104,
     "z": 88000,
     "height": 346,
@@ -23,11 +23,11 @@
                       "Entity": "Pessoas"
                     }
                   },
-                  "Property": "funcao"
+                  "Property": "grupo_cargo"
                 }
               },
-              "queryRef": "Pessoas.funcao",
-              "nativeQueryRef": "funcao",
+              "queryRef": "Pessoas.grupo_cargo",
+              "nativeQueryRef": "grupo_cargo",
               "active": true
             }
           ]
@@ -42,11 +42,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Com função"
+                  "Property": "Pessoas no Ibama"
                 }
               },
-              "queryRef": "Medidas.Com função",
-              "nativeQueryRef": "Com função"
+              "queryRef": "Medidas.Pessoas no Ibama",
+              "nativeQueryRef": "Pessoas no Ibama"
             }
           ]
         }
@@ -61,7 +61,7 @@
                     "Entity": "Medidas"
                   }
                 },
-                "Property": "Com função"
+                "Property": "Pessoas no Ibama"
               }
             },
             "direction": "Descending"
@@ -211,7 +211,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Com função"
+            "metadata": "Medidas.Pessoas no Ibama"
           }
         }
       ],
@@ -228,7 +228,7 @@
             "maxMarginFactor": {
               "expr": {
                 "Literal": {
-                  "Value": "40D"
+                  "Value": "45D"
                 }
               }
             }
@@ -250,7 +250,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quem tem função?'"
+                  "Value": "'Que cargos?'"
                 }
               }
             },
@@ -295,7 +295,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Em exercício com função, por tipo de função (sigla do SIAPE)'"
+                  "Value": "'Em exercício por grupo de cargo'"
                 }
               }
             },

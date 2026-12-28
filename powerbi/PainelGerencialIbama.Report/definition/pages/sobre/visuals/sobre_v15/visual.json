@@ -42,7 +42,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Acesso à informação'"
+                  "Value": "'Estrutura'"
                 }
               }
             },
@@ -266,7 +266,7 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'lai'"
+                  "Value": "'estrutura'"
                 }
               }
             }

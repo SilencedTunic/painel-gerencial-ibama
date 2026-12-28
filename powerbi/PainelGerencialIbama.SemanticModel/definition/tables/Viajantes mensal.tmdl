@@ -1,0 +1,149 @@
+table 'Viajantes mensal'
+	lineageTag: 6a053fdd-d1ac-5b0c-a421-12b9c44cb4f2
+
+	column ano
+		dataType: int64
+		formatString: 0
+		lineageTag: d9b16eaf-bcda-5377-a3bd-5b584483f8e3
+		summarizeBy: none
+		sourceColumn: ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes
+		dataType: int64
+		formatString: 0
+		lineageTag: a8207a64-77fe-5593-a06a-c71884708604
+		summarizeBy: none
+		sourceColumn: mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column chave
+		dataType: string
+		lineageTag: 6b1c8ce1-76b3-5fb8-aaa8-e02666997ecb
+		summarizeBy: none
+		sourceColumn: chave
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_ug
+		dataType: string
+		lineageTag: 4dd6bb8f-5ef0-54db-a9ca-b48c0e323951
+		summarizeBy: none
+		sourceColumn: codigo_ug
+
+		annotation SummarizationSetBy = Automatic
+
+	column viagens
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2d5ac25a-a66b-5b3f-b325-087bca17f21a
+		summarizeBy: sum
+		sourceColumn: viagens
+
+		annotation SummarizationSetBy = Automatic
+
+	column realizadas
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0c43215d-a1de-5600-a524-073bec3b2531
+		summarizeBy: none
+		sourceColumn: realizadas
+
+		annotation SummarizationSetBy = Automatic
+
+	column urgentes
+		dataType: int64
+		formatString: #,0
+		lineageTag: d407fabc-8d90-53f0-82b4-e5704a2da2cf
+		summarizeBy: none
+		sourceColumn: urgentes
+
+		annotation SummarizationSetBy = Automatic
+
+	column com_urgencia
+		dataType: int64
+		formatString: #,0
+		lineageTag: ce5fd6d0-547e-5f8f-8fec-682025480d74
+		summarizeBy: none
+		sourceColumn: com_urgencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column dias_fora
+		dataType: int64
+		formatString: #,0
+		lineageTag: 277a3619-ab8c-5e6d-b855-ed2dfb78d0d4
+		summarizeBy: none
+		sourceColumn: dias_fora
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_diarias
+		dataType: double
+		formatString: "R$" #,0.00
+		lineageTag: 39a954b6-0ad9-594c-9e6b-32b9561e4c8c
+		summarizeBy: sum
+		sourceColumn: valor_diarias
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_passagens
+		dataType: double
+		formatString: "R$" #,0.00
+		lineageTag: fe38be08-283c-57d1-b58e-fb34101a9c48
+		summarizeBy: sum
+		sourceColumn: valor_passagens
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_outros
+		dataType: double
+		formatString: "R$" #,0.00
+		lineageTag: 9692e340-4918-5277-86ee-e61e4b3c6780
+		summarizeBy: sum
+		sourceColumn: valor_outros
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_devolucao
+		dataType: double
+		formatString: "R$" #,0.00
+		lineageTag: 7ab326ad-d5d8-569a-ac07-1e46c733f6d5
+		summarizeBy: sum
+		sourceColumn: valor_devolucao
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_total
+		dataType: double
+		formatString: "R$" #,0.00
+		lineageTag: 3f249d11-a5f8-50ee-a747-080f586e6686
+		summarizeBy: sum
+		sourceColumn: valor_total
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_ref
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 69572787-fea0-5819-9aed-af0f3e5e2bc7
+		summarizeBy: none
+		sourceColumn: data_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Viajantes mensal' = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://raw.githubusercontent.com/SilencedTunic/painel-gerencial-ibama/dados/viagens/viajantes_mes.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    SemVazio = Table.TransformColumns(Cabecalho, List.Transform(Table.ColumnNames(Cabecalho), (c) => {c, each if _ = "" then null else _})),
+				    Tipos = Table.TransformColumnTypes(SemVazio, {{"ano", Int64.Type}, {"mes", Int64.Type}, {"chave", type text}, {"codigo_ug", type text}, {"viagens", Int64.Type}, {"realizadas", Int64.Type}, {"urgentes", Int64.Type}, {"com_urgencia", Int64.Type}, {"dias_fora", Int64.Type}, {"valor_diarias", type number}, {"valor_passagens", type number}, {"valor_outros", type number}, {"valor_devolucao", type number}, {"valor_total", type number}}, "en-US"),
+				    D0 = Table.AddColumn(Tipos, "data_ref", each if [ano] = null or [mes] = null then null else #date([ano], [mes], 1), type date)
+				in
+				    D0
+
+	annotation PBI_ResultType = Table

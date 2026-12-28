@@ -3,14 +3,14 @@
   "name": "multas_v62",
   "position": {
     "x": 236,
-    "y": 818,
+    "y": 546,
     "z": 62000,
-    "height": 330,
+    "height": 260,
     "width": 1028,
     "tabOrder": 62000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "columnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -42,12 +42,27 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Arrecadado a cada R$ 100 lavrados (5 anos)"
+                  "Property": "Multas no Ibama (por ano)"
                 }
               },
-              "queryRef": "Medidas.Arrecadado a cada R$ 100 lavrados (5 anos)",
-              "nativeQueryRef": "Arrecadado a cada R$ 100 lavrados (5 anos)",
-              "displayName": "Arrecadado a cada R$ 100 lavrados"
+              "queryRef": "Medidas.Multas no Ibama (por ano)",
+              "nativeQueryRef": "Multas no Ibama (por ano)",
+              "displayName": "Fica no Ibama"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Multas no FNMA (por ano)"
+                }
+              },
+              "queryRef": "Medidas.Multas no FNMA (por ano)",
+              "nativeQueryRef": "Multas no FNMA (por ano)",
+              "displayName": "Vai para o FNMA"
             }
           ]
         }
@@ -102,32 +117,14 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
+                  "Value": "1000000.0D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
                   "Value": "1D"
-                }
-              }
-            },
-            "enableBackground": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "backgroundColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "backgroundTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
                 }
               }
             }
@@ -140,7 +137,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -157,6 +154,13 @@
                   "Value": "false"
                 }
               }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
             }
           }
         }
@@ -167,7 +171,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1D"
+                  "Value": "1000000.0D"
                 }
               }
             },
@@ -195,6 +199,9 @@
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "Medidas.Multas no Ibama (por ano)"
           }
         },
         {
@@ -204,7 +211,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1DA838'"
+                      "Value": "'#16316F'"
                     }
                   }
                 }
@@ -212,7 +219,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Arrecadado a cada R$ 100 lavrados (5 anos)"
+            "metadata": "Medidas.Multas no FNMA (por ano)"
           }
         }
       ],
@@ -251,7 +258,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'A cada R$ 100 lavrados, quanto foi arrecadado?'"
+                  "Value": "'Quanto se arrecada em multas, e para onde vai?'"
                 }
               }
             },
@@ -296,7 +303,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Soma dos cinco anos até cada ano, corrigida pelo IPCA: arrecadado (Ibama e FNMA) dividido pelo lavrado'"
+                  "Value": "'R$ milhões por ano, de autos de qualquer ano, em valores da época, pelo destino do dinheiro. Atenção: a escala não é a do gráfico de cima'"
                 }
               }
             },

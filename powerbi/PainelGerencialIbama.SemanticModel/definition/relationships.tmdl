@@ -107,6 +107,30 @@ relationship 0e40fe50-d3ac-51d2-b222-6b50b7ece57c
 	fromColumn: Destinos.data_ref
 	toColumn: 'Calendário'.data
 
+relationship 64cd2b55-a007-5725-a186-2a375c5cf0ef
+	fromColumn: 'Viajantes mensal'.data_ref
+	toColumn: 'Calendário'.data
+
+relationship 887783ad-32f5-55bb-a838-694bf97d90e8
+	fromColumn: 'Viajantes mensal'.codigo_ug
+	toColumn: Unidade.codigo_uasg
+
+relationship f20580d3-e8cc-5461-85b3-e5bd0d4d480c
+	fromColumn: 'Viajantes mensal'.chave
+	toColumn: Viajantes.chave
+
+relationship dcc7e9e2-0ef2-5f22-934c-153ac33fdd2d
+	fromColumn: 'Destinos do viajante'.data_ref
+	toColumn: 'Calendário'.data
+
+relationship c474baa0-7900-5391-932d-011a430d8ac5
+	fromColumn: 'Destinos do viajante'.codigo_ug
+	toColumn: Unidade.codigo_uasg
+
+relationship 283eb4e2-84a1-5c68-99a9-f8086f447f1e
+	fromColumn: 'Destinos do viajante'.chave
+	toColumn: Viajantes.chave
+
 relationship 087ecea8-ac42-53f3-b25f-17d2ba901cf5
 	fromColumn: 'Arrecadação'.competencia
 	toColumn: 'Calendário'.data

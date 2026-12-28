@@ -127,7 +127,7 @@ def cargo_legivel(cargo: str) -> str:
     g = grupo_cargo(cargo)
     if g.startswith(SEM_CARGO):   # o rótulo inteiro ocuparia quatro linhas da tabela
         return SEM_CARGO
-    return legivel(cargo.strip()) if g in ("Auxiliar", "Outros cargos") else g
+    return legivel(cargo.strip().upper()) if g in ("Auxiliar", "Outros cargos") else g
 
 
 def funcao_legivel(funcao: str) -> str:

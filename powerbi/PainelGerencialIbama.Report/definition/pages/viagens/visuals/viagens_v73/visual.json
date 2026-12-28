@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "viagens_v73",
   "position": {
-    "x": 756,
+    "x": 236,
     "y": 1192,
     "z": 73000,
     "height": 346,
@@ -10,7 +10,7 @@
     "tabOrder": 73000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Destinos"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "cidade"
+                  "Property": "ano"
                 }
               },
-              "queryRef": "Destinos.cidade",
-              "nativeQueryRef": "cidade",
+              "queryRef": "Calendário.ano",
+              "nativeQueryRef": "ano",
               "active": true
             }
           ]
@@ -42,11 +42,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Viagens ao destino (10 maiores)"
+                  "Property": "% urgentes (período)"
                 }
               },
-              "queryRef": "Medidas.Viagens ao destino (10 maiores)",
-              "nativeQueryRef": "Viagens ao destino (10 maiores)"
+              "queryRef": "Medidas.% urgentes (período)",
+              "nativeQueryRef": "% urgentes (período)"
             }
           ]
         }
@@ -55,16 +55,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Medidas"
+                    "Entity": "Calendário"
                   }
                 },
-                "Property": "Viagens ao destino (10 maiores)"
+                "Property": "ano"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ]
       }
@@ -176,6 +176,20 @@
                   "Value": "8D"
                 }
               }
+            },
+            "start": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "end": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
             }
           }
         }
@@ -188,7 +202,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#16316F'"
+                      "Value": "'#9E441D'"
                     }
                   }
                 }
@@ -203,7 +217,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#16316F'"
+                      "Value": "'#9E441D'"
                     }
                   }
                 }
@@ -211,7 +225,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Viagens ao destino (10 maiores)"
+            "metadata": "Medidas.% urgentes (período)"
           }
         }
       ],
@@ -225,10 +239,10 @@
                 }
               }
             },
-            "maxMarginFactor": {
+            "axisType": {
               "expr": {
                 "Literal": {
-                  "Value": "40D"
+                  "Value": "'Categorical'"
                 }
               }
             }
@@ -250,7 +264,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Para onde se vai?'"
+                  "Value": "'A urgência está caindo?'"
                 }
               }
             },
@@ -295,7 +309,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Os mais frequentes no ano; não muda com UF, área, urgência, âmbito ou cargo'"
+                  "Value": "'Viagens urgentes sobre o total (2019 sem informação)'"
                 }
               }
             },

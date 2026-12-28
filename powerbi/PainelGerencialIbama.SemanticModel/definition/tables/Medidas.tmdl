@@ -35,6 +35,10 @@ table Medidas
 		formatString: dd/mm/yyyy
 		lineageTag: 74da0347-a524-558f-9795-3d901c7dd598
 
+	measure 'Fechado viajantes' = VAR d = [Ref viajantes] VAR c = INT(CALCULATE(MAX(Fontes[ultima_coleta_ok]), Fontes[fonte] = "viagens")) RETURN IF(NOT ISBLANK(d), MIN(EOMONTH(d, 0), EOMONTH(c, -1)))
+		formatString: dd/mm/yyyy
+		lineageTag: 74dc069a-0868-5ca7-b1c7-8dbc096c4137
+
 	measure 'Fechado LAI' = VAR d = [Ref LAI] VAR c = INT(CALCULATE(MAX(Fontes[ultima_coleta_ok]), Fontes[fonte] = "lai")) RETURN IF(NOT ISBLANK(d), MIN(EOMONTH(d, 0), EOMONTH(c, -1)))
 		formatString: dd/mm/yyyy
 		lineageTag: 2eb5920b-bc4c-5a07-b867-2eeacb1317a6
@@ -133,6 +137,12 @@ table Medidas
 
 	measure 'Cor do subtítulo viagens' = IF(ISBLANK([Atraso viagens]), "#595959", "#9E441D")
 		lineageTag: 6bf6bb05-c3ef-51e6-86a6-e30097b88ad7
+
+	measure 'Atraso viajantes' = VAR t = FILTER(ALL(Fontes), Fontes[fonte] IN {"viagens"} && (INT(UTCNOW() - TIME(3, 0, 0)) - INT(Fontes[ultima_coleta_ok])) > 2) VAR n = COUNTROWS(t) RETURN IF(n > 0, "Atenção: " & IF(n > 3, n & " fontes", CONCATENATEX(t, Fontes[fonte_nome], ", ")) & " sem coleta nova há " & MAXX(t, (INT(UTCNOW() - TIME(3, 0, 0)) - INT(Fontes[ultima_coleta_ok]))) & " dias")
+		lineageTag: 830b7230-2d88-5a9a-9df0-0f806e09e785
+
+	measure 'Cor do subtítulo viajantes' = IF(ISBLANK([Atraso viajantes]), "#595959", "#9E441D")
+		lineageTag: 3f3dffce-d1c4-5812-a7cf-a83df9fd1f8f
 
 	measure 'Atraso estrutura' = VAR t = FILTER(ALL(Fontes), Fontes[fonte] IN {"siorg"} && (INT(UTCNOW() - TIME(3, 0, 0)) - INT(Fontes[ultima_coleta_ok])) > 2) VAR n = COUNTROWS(t) RETURN IF(n > 0, "Atenção: " & IF(n > 3, n & " fontes", CONCATENATEX(t, Fontes[fonte_nome], ", ")) & " sem coleta nova há " & MAXX(t, (INT(UTCNOW() - TIME(3, 0, 0)) - INT(Fontes[ultima_coleta_ok]))) & " dias")
 		lineageTag: 222e94b2-be7f-59c7-93b0-d1eb6eb5438d
@@ -1032,6 +1042,185 @@ table Medidas
 	measure 'Viagens ao destino (10 maiores)' = IF(RANKX(ALLSELECTED(Destinos[cidade]), [Viagens ao destino]) <= 10, [Viagens ao destino])
 		formatString: #,0
 		lineageTag: 9bd0d124-915a-5530-a8d9-56a5e3d18058
+
+	measure 'Ref viajantes' = CALCULATE(MAX('Viajantes mensal'[data_ref]), ALLSELECTED())
+		formatString: mmm/yyyy
+		lineageTag: 7e40d114-4ea4-53a7-aa2a-9b93787e4e26
+
+	measure 'Viajantes (mês)' = CALCULATE(DISTINCTCOUNT('Viajantes mensal'[chave]), KEEPFILTERS(Viajantes[na_lista] = "Sim"), KEEPFILTERS('Viajantes mensal'[realizadas] > 0))
+		formatString: #,0
+		lineageTag: b0913f95-6d95-55de-808a-48f71bd72dd7
+
+	measure 'Viagens realizadas (mês)' = SUM('Viajantes mensal'[realizadas])
+		formatString: #,0
+		lineageTag: 2d746be0-9d8d-5608-8c30-154227ad1f7d
+
+	measure 'Viagens realizadas no ano' = VAR d = [Ref viajantes] RETURN CALCULATE([Viagens realizadas (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0))
+		formatString: #,0
+		lineageTag: 2bfd6ced-e875-51c1-986e-143d6822f6a6
+
+	measure 'Dias fora (mês)' = SUM('Viajantes mensal'[dias_fora])
+		formatString: #,0
+		lineageTag: e8c2edd7-fe6b-5ab6-9a52-eb44cff3a900
+
+	measure 'Dias fora no ano' = VAR d = [Ref viajantes] RETURN CALCULATE([Dias fora (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0))
+		formatString: #,0
+		lineageTag: 9edcd98c-5655-5b7c-a452-11b422144b06
+
+	measure 'Gasto dos viajantes (mês)' = SUM('Viajantes mensal'[valor_total])
+		formatString: "R$" #,0
+		lineageTag: c73c44b3-b7a6-572c-8ad6-8a819676978d
+
+	measure 'Gasto dos viajantes no ano' = VAR d = [Ref viajantes] RETURN CALCULATE([Gasto dos viajantes (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0))
+		formatString: "R$" #,0
+		lineageTag: 51062b0d-06d6-505f-889d-6066dd02f7fc
+
+	measure 'Diárias dos viajantes (mês)' = SUM('Viajantes mensal'[valor_diarias])
+		formatString: "R$" #,0
+		lineageTag: b6f41f47-b9f1-54a0-b443-56a0afb5c8b8
+
+	measure 'Diárias dos viajantes no ano' = VAR d = [Ref viajantes] RETURN CALCULATE([Diárias dos viajantes (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0))
+		formatString: "R$" #,0
+		lineageTag: dd9c611d-a920-5df0-99f1-de56d31b13ae
+
+	measure 'Passagens dos viajantes (mês)' = SUM('Viajantes mensal'[valor_passagens])
+		formatString: "R$" #,0
+		lineageTag: 704d6a5b-3664-5980-bd4d-a4cb7aab0d03
+
+	measure 'Passagens dos viajantes no ano' = VAR d = [Ref viajantes] RETURN CALCULATE([Passagens dos viajantes (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0))
+		formatString: "R$" #,0
+		lineageTag: 6e30ecdd-8270-5150-b97c-0c1c6816b6d4
+
+	measure 'Viajantes no ano' = VAR d = [Ref viajantes] RETURN CALCULATE([Viajantes (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0))
+		formatString: #,0
+		lineageTag: f503980b-388a-5537-a3a2-d46d94a2efc2
+
+	measure 'Viajantes no ano anterior' = VAR d = [Ref viajantes] RETURN CALCULATE([Viajantes (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(EDATE(d, -12), 0))
+		formatString: #,0
+		lineageTag: 1b51edab-f47e-5f6a-a093-9d0efbc63f74
+
+	measure 'Viajantes no ano (texto)' = VAR v = [Viajantes no ano] RETURN IF(ISBLANK(v), "sem registro", FORMAT(v, "#,0", "pt-BR"))
+		lineageTag: fd0c4d21-0369-5f90-b4d9-6e120578a2eb
+
+	measure 'Var Viajantes (texto)' = VAR d = [Ref viajantes] VAR f = [Fechado viajantes] VAR a = IF(YEAR(f) = YEAR(d), CALCULATE([Viajantes (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 0, 1, 1) && 'Calendário'[data] <= f)) VAR b = IF(YEAR(f) = YEAR(d), CALCULATE([Viajantes (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(f, -12))) VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(YEAR(f) < YEAR(d), "mês em curso: ainda sem comparação", IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " sobre o ano anterior" & IF(f < EOMONTH(d, 0), ", até " & FORMAT(f, "mmm", "pt-BR"), "")))
+		lineageTag: 55639c04-dc08-5a78-b8d3-1a3250019b7f
+
+	measure 'Var Viajantes (cor)' = VAR d = [Ref viajantes] VAR f = [Fechado viajantes] VAR a = IF(YEAR(f) = YEAR(d), CALCULATE([Viajantes (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 0, 1, 1) && 'Calendário'[data] <= f)) VAR b = IF(YEAR(f) = YEAR(d), CALCULATE([Viajantes (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(f, -12))) VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "#595959", IF(v >= 0, "#595959", "#595959"))
+		lineageTag: 2c7a8fe1-335d-537c-8497-27b8a4e2b75b
+
+	measure 'Viajantes (12 meses)' = VAR u = [Ref viajantes] VAR d = MAX('Calendário'[mes_ref]) RETURN IF(d > EDATE(u, -12) && d <= u, [Viajantes (mês)])
+		formatString: #,0
+		lineageTag: f3035610-6b99-53d3-9988-5829838350e6
+
+	measure 'Viajantes (média 12 meses)' = VAR d = MAX('Calendário'[mes_ref]) VAR u = [Fechado viajantes] VAR p = CALCULATE(MIN('Viajantes mensal'[data_ref]), REMOVEFILTERS('Calendário')) VAR meses = CALCULATETABLE(VALUES('Calendário'[mes_ref]), REMOVEFILTERS('Calendário'), 'Calendário'[data] > EOMONTH(d, -12) && 'Calendário'[data] <= EOMONTH(d, 0)) RETURN IF(ISBLANK(u) || d > u || d < EDATE(p, 11), BLANK(), DIVIDE(SUMX(meses, VAR x = 'Calendário'[mes_ref] RETURN CALCULATE([Viajantes (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[mes_ref] = x)), 12))
+		formatString: #,0
+		lineageTag: 04f12a93-e2a1-532f-bd4a-3e96259ee6df
+
+	measure 'Viagens por pessoa (período)' = DIVIDE(CALCULATE([Viagens realizadas (mês)], KEEPFILTERS(Viajantes[na_lista] = "Sim")), [Viajantes (mês)])
+		formatString: #,0.0
+		lineageTag: 13162354-92e8-5663-906c-bc0d9a4471e9
+
+	measure 'Viagens por pessoa' = VAR d = [Ref viajantes] RETURN CALCULATE([Viagens por pessoa (período)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0))
+		formatString: #,0.0
+		lineageTag: c2927194-1a0f-52c4-abed-0e12bb2ebcc8
+
+	measure 'Viagens por pessoa (ano anterior)' = VAR d = [Ref viajantes] RETURN CALCULATE([Viagens por pessoa (período)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(EDATE(d, -12), 0))
+		formatString: #,0.0
+		lineageTag: 65791645-8653-5bd8-b2fa-2c2971e00749
+
+	measure 'Viagens por pessoa (texto)' = VAR v = [Viagens por pessoa] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0.0", "pt-BR"))
+		lineageTag: cd4295a3-01ae-5068-a5c0-6b029c1875e4
+
+	measure 'Var Viagens por pessoa (texto)' = VAR d = [Ref viajantes] VAR f = [Fechado viajantes] VAR a = IF(YEAR(f) = YEAR(d), CALCULATE([Viagens por pessoa (período)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 0, 1, 1) && 'Calendário'[data] <= f)) VAR b = IF(YEAR(f) = YEAR(d), CALCULATE([Viagens por pessoa (período)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(f, -12))) VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(YEAR(f) < YEAR(d), "mês em curso: ainda sem comparação", IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " sobre o ano anterior" & IF(f < EOMONTH(d, 0), ", até " & FORMAT(f, "mmm", "pt-BR"), "")))
+		lineageTag: 674c7836-4624-546a-bafe-9cc077d90344
+
+	measure 'Var Viagens por pessoa (cor)' = VAR d = [Ref viajantes] VAR f = [Fechado viajantes] VAR a = IF(YEAR(f) = YEAR(d), CALCULATE([Viagens por pessoa (período)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 0, 1, 1) && 'Calendário'[data] <= f)) VAR b = IF(YEAR(f) = YEAR(d), CALCULATE([Viagens por pessoa (período)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(f, -12))) VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "#595959", IF(v >= 0, "#595959", "#595959"))
+		lineageTag: 46653da2-c9fb-56ea-9d6b-5db4ebcd1609
+
+	measure 'Viagens por pessoa (12 meses)' = VAR u = [Ref viajantes] VAR d = MAX('Calendário'[mes_ref]) RETURN IF(d > EDATE(u, -12) && d <= u, [Viagens por pessoa (período)])
+		formatString: #,0.0
+		lineageTag: 2c5e6389-9ba8-5e25-8de0-43e194e439c1
+
+	measure 'Dias fora por pessoa (período)' = DIVIDE(CALCULATE([Dias fora (mês)], KEEPFILTERS(Viajantes[na_lista] = "Sim")), [Viajantes (mês)])
+		formatString: #,0.0
+		lineageTag: a8420a5d-709c-5045-9889-5d1796008a82
+
+	measure 'Dias fora por pessoa' = VAR d = [Ref viajantes] RETURN CALCULATE([Dias fora por pessoa (período)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0))
+		formatString: #,0.0
+		lineageTag: 677be2d2-a7ff-5547-beb1-c4841ec9e8ca
+
+	measure 'Dias fora por pessoa (ano anterior)' = VAR d = [Ref viajantes] RETURN CALCULATE([Dias fora por pessoa (período)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(EDATE(d, -12), 0))
+		formatString: #,0.0
+		lineageTag: c5585a02-681a-5b29-a7e6-b10ec00b433c
+
+	measure 'Dias fora por pessoa (texto)' = VAR v = [Dias fora por pessoa] RETURN IF(ISBLANK(v), "sem dado", FORMAT(v, "#,0.0", "pt-BR"))
+		lineageTag: 77964640-ae52-5552-9d27-19d20a1e034d
+
+	measure 'Var Dias fora por pessoa (texto)' = VAR d = [Ref viajantes] VAR f = [Fechado viajantes] VAR a = IF(YEAR(f) = YEAR(d), CALCULATE([Dias fora por pessoa (período)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 0, 1, 1) && 'Calendário'[data] <= f)) VAR b = IF(YEAR(f) = YEAR(d), CALCULATE([Dias fora por pessoa (período)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(f, -12))) VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(YEAR(f) < YEAR(d), "mês em curso: ainda sem comparação", IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " sobre o ano anterior" & IF(f < EOMONTH(d, 0), ", até " & FORMAT(f, "mmm", "pt-BR"), "")))
+		lineageTag: ea7b3aed-4008-50aa-ad68-101002ac4d7c
+
+	measure 'Var Dias fora por pessoa (cor)' = VAR d = [Ref viajantes] VAR f = [Fechado viajantes] VAR a = IF(YEAR(f) = YEAR(d), CALCULATE([Dias fora por pessoa (período)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 0, 1, 1) && 'Calendário'[data] <= f)) VAR b = IF(YEAR(f) = YEAR(d), CALCULATE([Dias fora por pessoa (período)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(f, -12))) VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "#595959", IF(v >= 0, "#595959", "#595959"))
+		lineageTag: 7cd77c6e-c9f8-5c3c-b7ab-be4fe9d108f8
+
+	measure 'Dias fora por pessoa (12 meses)' = VAR u = [Ref viajantes] VAR d = MAX('Calendário'[mes_ref]) RETURN IF(d > EDATE(u, -12) && d <= u, [Dias fora por pessoa (período)])
+		formatString: #,0.0
+		lineageTag: eee9ff0c-047d-5fe2-9a88-b3e56f68164d
+
+	measure 'Gasto por pessoa (período)' = DIVIDE(CALCULATE([Gasto dos viajantes (mês)], KEEPFILTERS(Viajantes[na_lista] = "Sim")), [Viajantes (mês)])
+		formatString: "R$" #,0
+		lineageTag: 4e9f6684-beb3-5fa1-a627-301088a26f96
+
+	measure 'Gasto por pessoa' = VAR d = [Ref viajantes] RETURN CALCULATE([Gasto por pessoa (período)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0))
+		formatString: "R$" #,0
+		lineageTag: 8c86710b-a795-557e-a70d-cbbd92ffb8ac
+
+	measure 'Gasto por pessoa (ano anterior)' = VAR d = [Ref viajantes] RETURN CALCULATE([Gasto por pessoa (período)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(EDATE(d, -12), 0))
+		formatString: "R$" #,0
+		lineageTag: b1ace9ed-4932-5cb6-9f18-265500ca71b8
+
+	measure 'Gasto por pessoa (texto)' = VAR v = [Gasto por pessoa] RETURN IF(ISBLANK(v), "sem dado", "R$ " & IF(ABS(v) >= 1E9, FORMAT(v / 1E9, "#,0.00", "pt-BR") & " bi", IF(ABS(v) >= 1E6, FORMAT(v / 1E6, "#,0.0", "pt-BR") & " mi", IF(ABS(v) >= 1E3, FORMAT(v / 1E3, "#,0.0", "pt-BR") & " mil", FORMAT(v, "#,0", "pt-BR")))))
+		lineageTag: a795ffe4-c9e4-50f4-9f49-161dfd206ff5
+
+	measure 'Var Gasto por pessoa (texto)' = VAR d = [Ref viajantes] VAR f = [Fechado viajantes] VAR a = IF(YEAR(f) = YEAR(d), CALCULATE([Gasto por pessoa (período)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 0, 1, 1) && 'Calendário'[data] <= f)) VAR b = IF(YEAR(f) = YEAR(d), CALCULATE([Gasto por pessoa (período)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(f, -12))) VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(YEAR(f) < YEAR(d), "mês em curso: ainda sem comparação", IF(ISBLANK(a) || ISBLANK(b) || b = 0, "sem base de comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%", "pt-BR") & " sobre o ano anterior" & IF(f < EOMONTH(d, 0), ", até " & FORMAT(f, "mmm", "pt-BR"), "")))
+		lineageTag: 01b9e6eb-f027-5f73-9f5c-e3e972575ac9
+
+	measure 'Var Gasto por pessoa (cor)' = VAR d = [Ref viajantes] VAR f = [Fechado viajantes] VAR a = IF(YEAR(f) = YEAR(d), CALCULATE([Gasto por pessoa (período)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 0, 1, 1) && 'Calendário'[data] <= f)) VAR b = IF(YEAR(f) = YEAR(d), CALCULATE([Gasto por pessoa (período)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d) - 1, 1, 1) && 'Calendário'[data] <= EOMONTH(f, -12))) VAR v = DIVIDE(a - b, ABS(b)) RETURN IF(ISBLANK(a) || ISBLANK(b) || b = 0, "#595959", IF(v >= 0, "#595959", "#595959"))
+		lineageTag: 973d78d0-b05c-503f-8f41-94d4ac3f2e24
+
+	measure 'Gasto por pessoa (12 meses)' = VAR u = [Ref viajantes] VAR d = MAX('Calendário'[mes_ref]) RETURN IF(d > EDATE(u, -12) && d <= u, [Gasto por pessoa (período)])
+		formatString: "R$" #,0
+		lineageTag: 3bc6b561-da97-5227-83f7-65dcd4cc69ad
+
+	measure 'Viajantes por faixa de dias' = VAR d = [Ref viajantes] VAR a = MIN('Faixa de dias'[de]) VAR b = MAX('Faixa de dias'[ate]) VAR t = ADDCOLUMNS(CALCULATETABLE(VALUES('Viajantes mensal'[chave]), REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0), KEEPFILTERS(Viajantes[na_lista] = "Sim"), KEEPFILTERS('Viajantes mensal'[realizadas] > 0)), "@v", CALCULATE([Dias fora (mês)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0)) + 0) RETURN COUNTROWS(FILTER(t, [@v] >= a && [@v] <= b))
+		formatString: #,0
+		lineageTag: 089f31e1-a84a-5092-ae7f-22340793d846
+
+	measure '% do gasto nos 10% que mais gastam' = VAR t = ADDCOLUMNS(CALCULATETABLE(VALUES('Viajantes mensal'[chave]), KEEPFILTERS(Viajantes[na_lista] = "Sim")), "@v", [Gasto dos viajantes (mês)]) VAR n = COUNTROWS(t) VAR maiores = TOPN(ROUNDUP(n * 0.1, 0), t, [@v], DESC, 'Viajantes mensal'[chave], ASC) RETURN IF(n >= 20, DIVIDE(SUMX(maiores, [@v]), SUMX(t, [@v])))
+		formatString: 0.0%
+		lineageTag: 130764f2-3a89-5c39-8ec2-c6036f775082
+
+	measure 'Custo por dia fora' = DIVIDE([Gasto dos viajantes no ano], [Dias fora no ano])
+		formatString: "R$" #,0
+		lineageTag: 37657a89-181d-565c-af74-a14f63295399
+
+	measure '% urgentes do viajante (período)' = DIVIDE(SUM('Viajantes mensal'[urgentes]), SUM('Viajantes mensal'[com_urgencia]))
+		formatString: 0.0%
+		lineageTag: 48c977d1-1369-56f0-bc31-5cbcce943b98
+
+	measure '% urgentes do viajante' = VAR d = [Ref viajantes] RETURN CALCULATE([% urgentes do viajante (período)], REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0))
+		formatString: 0.0%
+		lineageTag: 098300ec-588f-502f-8e64-717b73fb55c2
+
+	measure 'Unidade do viajante' = VAR d = [Ref viajantes] VAR t = ADDCOLUMNS(CALCULATETABLE(FILTER(VALUES(Unidade[area_sigla]), NOT ISBLANK(Unidade[area_sigla])), CALCULATETABLE('Viajantes mensal', REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0))), "@v", CALCULATE(SUM('Viajantes mensal'[viagens]), REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0))) RETURN MAXX(TOPN(1, t, [@v], DESC, Unidade[area_sigla], ASC), Unidade[area_sigla])
+		lineageTag: 3d54426e-eff0-5c51-8262-c6f300b0d699
+
+	measure 'Viajantes por UF' = IF(NOT ISBLANK(SELECTEDVALUE(UF[uf])), [Viajantes no ano])
+		formatString: #,0
+		lineageTag: 87167786-3eab-5525-bb31-b1a592f45542
+
+	measure 'Viagens da pessoa ao destino' = VAR a = YEAR([Ref viajantes]) RETURN CALCULATE(SUM('Destinos do viajante'[viagens]), REMOVEFILTERS('Calendário'), 'Destinos do viajante'[ano] = a)
+		formatString: #,0
+		lineageTag: 8b406d92-a8d1-5cde-b974-cc8912370d94
 
 	measure Unidades = COUNTROWS(Estrutura)
 		formatString: #,0
@@ -2571,6 +2760,9 @@ table Medidas
 
 	measure 'Subtítulo viagens' = IF(ISBLANK([Atraso viagens]), "Viagens a serviço (SCDP) até " & FORMAT([Ref viagens], "mmm/yyyy", "pt-BR") & IF([Ref viagens] > [Fechado viagens], " (em curso)") & " · " & [Origem viagens] & IF(LEN([Período]) > 0, " · " & [Período]), [Atraso viagens] & " · " & "Viagens a serviço (SCDP) até " & FORMAT([Ref viagens], "mmm/yyyy", "pt-BR") & IF([Ref viagens] > [Fechado viagens], " (em curso)"))
 		lineageTag: fdaaff8b-f23b-5052-8df5-f20aa33eff95
+
+	measure 'Subtítulo viajantes' = IF(ISBLANK([Atraso viajantes]), "Pessoas que viajaram a serviço (SCDP) até " & FORMAT([Ref viajantes], "mmm/yyyy", "pt-BR") & IF([Ref viajantes] > [Fechado viajantes], " (em curso)") & " · " & [Origem viagens] & IF(LEN([Período]) > 0, " · " & [Período]), [Atraso viajantes] & " · " & "Pessoas que viajaram a serviço (SCDP) até " & FORMAT([Ref viajantes], "mmm/yyyy", "pt-BR") & IF([Ref viajantes] > [Fechado viajantes], " (em curso)"))
+		lineageTag: 7d8e3b9e-8c08-5586-89e7-5680b04a7061
 
 	measure 'Subtítulo estrutura' = IF(ISBLANK([Atraso estrutura]), "Estrutura vigente no Siorg (unidade 1812)" & " · " & [Origem siorg], [Atraso estrutura] & " · " & "Estrutura vigente no Siorg (unidade 1812)")
 		lineageTag: 66203ced-610f-5b1c-8c3f-ef187796875f

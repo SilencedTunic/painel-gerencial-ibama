@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "sinaflor_v75",
   "position": {
-    "x": 236,
-    "y": 1884,
+    "x": 756,
+    "y": 1192,
     "z": 75000,
-    "height": 476,
-    "width": 1028,
+    "height": 680,
+    "width": 508,
     "tabOrder": 75000
   },
   "visual": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Sinaflor"
+                      "Entity": "UF"
                     }
                   },
-                  "Property": "orgao_emissor"
+                  "Property": "uf"
                 }
               },
-              "queryRef": "Sinaflor.orgao_emissor",
-              "nativeQueryRef": "orgao_emissor",
+              "queryRef": "UF.uf",
+              "nativeQueryRef": "uf",
               "active": true
             }
           ]
@@ -42,11 +42,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Órgãos emissores (15 maiores)"
+                  "Property": "Autorizações no ano"
                 }
               },
-              "queryRef": "Medidas.Órgãos emissores (15 maiores)",
-              "nativeQueryRef": "Órgãos emissores (15 maiores)"
+              "queryRef": "Medidas.Autorizações no ano",
+              "nativeQueryRef": "Autorizações no ano",
+              "displayName": "Autorizações"
             }
           ]
         }
@@ -61,7 +62,7 @@
                     "Entity": "Medidas"
                   }
                 },
-                "Property": "Órgãos emissores (15 maiores)"
+                "Property": "Autorizações no ano"
               }
             },
             "direction": "Descending"
@@ -211,7 +212,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Órgãos emissores (15 maiores)"
+            "metadata": "Medidas.Autorizações no ano"
           }
         }
       ],
@@ -228,7 +229,7 @@
             "maxMarginFactor": {
               "expr": {
                 "Literal": {
-                  "Value": "60D"
+                  "Value": "40D"
                 }
               }
             }
@@ -250,7 +251,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quem emite?'"
+                  "Value": "'Quantas em cada UF?'"
                 }
               }
             },
@@ -295,7 +296,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Os que mais emitiram no ano'"
+                  "Value": "'Autorizações do ano, da maior para a menor'"
                 }
               }
             },

@@ -1,0 +1,59 @@
+table 'Faixa de dias'
+	lineageTag: 505facd0-c47d-553a-b790-43ae4e4d1366
+
+	column faixa
+		dataType: string
+		lineageTag: 7c149737-bdfb-5891-a3bc-6ed7c6347d42
+		summarizeBy: none
+		sourceColumn: faixa
+		sortByColumn: ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordem
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 89019f21-1907-5f7c-b29d-ee019283d2e9
+		summarizeBy: none
+		sourceColumn: ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column de
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 3a016b54-ff91-511d-b879-0c441c47528f
+		summarizeBy: none
+		sourceColumn: de
+
+		annotation SummarizationSetBy = Automatic
+
+	column ate
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: b2896c92-d13d-5168-8aca-eba8a02c78a4
+		summarizeBy: none
+		sourceColumn: ate
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Faixa de dias' = m
+		mode: import
+		source =
+				let
+				    Fonte = #table(type table [faixa = text, ordem = Int64.Type, de = Int64.Type, ate = Int64.Type], {
+				        {"Até 5 dias", 1, 0, 5},
+				        {"6 a 15 dias", 2, 6, 15},
+				        {"16 a 30 dias", 3, 16, 30},
+				        {"31 a 60 dias", 4, 31, 60},
+				        {"61 a 120 dias", 5, 61, 120},
+				        {"121 a 180 dias", 6, 121, 180},
+				        {"Mais de 180 dias", 7, 181, 9999}
+				    })
+				in
+				    Fonte
+
+	annotation PBI_ResultType = Table

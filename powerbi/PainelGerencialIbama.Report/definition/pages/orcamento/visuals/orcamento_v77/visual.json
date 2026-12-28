@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "orcamento_v77",
   "position": {
-    "x": 756,
+    "x": 236,
     "y": 206,
     "z": 77000,
     "height": 330,
@@ -10,7 +10,7 @@
     "tabOrder": 77000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
         "Category": {
@@ -23,11 +23,11 @@
                       "Entity": "Calendário"
                     }
                   },
-                  "Property": "ano"
+                  "Property": "mes_nome"
                 }
               },
-              "queryRef": "Calendário.ano",
-              "nativeQueryRef": "ano",
+              "queryRef": "Calendário.mes_nome",
+              "nativeQueryRef": "mes_nome",
               "active": true
             }
           ]
@@ -42,12 +42,42 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "% liquidado no próprio ano"
+                  "Property": "% liquidado até o mês (ano de referência)"
                 }
               },
-              "queryRef": "Medidas.% liquidado no próprio ano",
-              "nativeQueryRef": "% liquidado no próprio ano",
-              "displayName": "Liquidado"
+              "queryRef": "Medidas.% liquidado até o mês (ano de referência)",
+              "nativeQueryRef": "% liquidado até o mês (ano de referência)",
+              "displayName": "Este ano"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "% liquidado até o mês (ano anterior)"
+                }
+              },
+              "queryRef": "Medidas.% liquidado até o mês (ano anterior)",
+              "nativeQueryRef": "% liquidado até o mês (ano anterior)",
+              "displayName": "Ano anterior"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "% liquidado até o mês (média de 5 anos)"
+                }
+              },
+              "queryRef": "Medidas.% liquidado até o mês (média de 5 anos)",
+              "nativeQueryRef": "% liquidado até o mês (média de 5 anos)",
+              "displayName": "Média dos 5 anteriores"
             }
           ]
         }
@@ -62,7 +92,7 @@
                     "Entity": "Calendário"
                   }
                 },
-                "Property": "ano"
+                "Property": "mes_nome"
               }
             },
             "direction": "Ascending"
@@ -77,7 +107,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -105,31 +135,6 @@
                   "Value": "1D"
                 }
               }
-            },
-            "enableBackground": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "backgroundColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "backgroundTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
-                }
-              }
             }
           }
         }
@@ -140,7 +145,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -155,6 +160,13 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
                 }
               }
             }
@@ -209,6 +221,9 @@
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "Medidas.% liquidado até o mês (ano de referência)"
           }
         },
         {
@@ -218,7 +233,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#16316F'"
+                      "Value": "'#0093DD'"
                     }
                   }
                 }
@@ -226,7 +241,25 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.% liquidado no próprio ano"
+            "metadata": "Medidas.% liquidado até o mês (ano anterior)"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#595959'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.% liquidado até o mês (média de 5 anos)"
           }
         }
       ],
@@ -239,14 +272,48 @@
                   "Value": "9D"
                 }
               }
-            },
-            "axisType": {
+            }
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "strokeWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "'Categorical'"
+                  "Value": "2D"
+                }
+              }
+            },
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
+          }
+        },
+        {
+          "properties": {
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "lineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dashed'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.% liquidado até o mês (média de 5 anos)"
           }
         }
       ]
@@ -265,7 +332,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'E em cada ano?'"
+                  "Value": "'Quanto do empenhado já foi liquidado?'"
                 }
               }
             },
@@ -310,7 +377,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Todos os anos até o último mês encerrado. Sem pessoal, salvo se filtrado'"
+                  "Value": "'Liquidado sobre empenhado, de janeiro a cada mês. Sem pessoal, salvo se filtrado'"
                 }
               }
             },

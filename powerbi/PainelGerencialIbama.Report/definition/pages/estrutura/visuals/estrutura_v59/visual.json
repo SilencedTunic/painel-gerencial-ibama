@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "estrutura_v59",
   "position": {
-    "x": 756,
+    "x": 236,
     "y": 1360,
     "z": 59000,
     "height": 266,
@@ -10,7 +10,7 @@
     "tabOrder": 59000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "clusteredBarChart",
     "query": {
       "queryState": {
         "Category": {
@@ -23,11 +23,11 @@
                       "Entity": "Estrutura"
                     }
                   },
-                  "Property": "nivel"
+                  "Property": "categoria"
                 }
               },
-              "queryRef": "Estrutura.nivel",
-              "nativeQueryRef": "nivel",
+              "queryRef": "Estrutura.categoria",
+              "nativeQueryRef": "categoria",
               "active": true
             }
           ]
@@ -55,16 +55,16 @@
         "sort": [
           {
             "field": {
-              "Column": {
+              "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Estrutura"
+                    "Entity": "Medidas"
                   }
                 },
-                "Property": "nivel"
+                "Property": "Unidades"
               }
             },
-            "direction": "Ascending"
+            "direction": "Descending"
           }
         ]
       }
@@ -225,10 +225,10 @@
                 }
               }
             },
-            "axisType": {
+            "maxMarginFactor": {
               "expr": {
                 "Literal": {
-                  "Value": "'Categorical'"
+                  "Value": "45D"
                 }
               }
             }
@@ -250,7 +250,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Em que nível?'"
+                  "Value": "'De que tipo são?'"
                 }
               }
             },
@@ -295,7 +295,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Unidades por nível hierárquico (0 = Ibama, 1 = abaixo da Presidência)'"
+                  "Value": "'Unidades por categoria no Siorg'"
                 }
               }
             },

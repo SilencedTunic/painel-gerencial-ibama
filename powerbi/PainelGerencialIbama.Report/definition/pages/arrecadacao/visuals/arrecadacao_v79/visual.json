@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "arrecadacao_v79",
   "position": {
-    "x": 756,
+    "x": 236,
     "y": 1480,
     "z": 79000,
     "height": 310,
@@ -42,11 +42,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "TCFA (mês)"
+                  "Property": "Multas (mês)"
                 }
               },
-              "queryRef": "Medidas.TCFA (mês)",
-              "nativeQueryRef": "TCFA (mês)",
+              "queryRef": "Medidas.Multas (mês)",
+              "nativeQueryRef": "Multas (mês)",
               "displayName": "Fica no Ibama"
             },
             {
@@ -57,12 +57,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "TCFA na União (mês)"
+                  "Property": "Multas no FNMA (mês)"
                 }
               },
-              "queryRef": "Medidas.TCFA na União (mês)",
-              "nativeQueryRef": "TCFA na União (mês)",
-              "displayName": "Vai para a União"
+              "queryRef": "Medidas.Multas no FNMA (mês)",
+              "nativeQueryRef": "Multas no FNMA (mês)",
+              "displayName": "Vai para o FNMA"
             }
           ]
         }
@@ -201,7 +201,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.TCFA (mês)"
+            "metadata": "Medidas.Multas (mês)"
           }
         },
         {
@@ -219,7 +219,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.TCFA na União (mês)"
+            "metadata": "Medidas.Multas no FNMA (mês)"
           }
         }
       ],
@@ -258,7 +258,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'E o da TCFA?'"
+                  "Value": "'Para onde vai o dinheiro das multas?'"
                 }
               }
             },
@@ -303,7 +303,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'R$ milhões por ano; o Portal só separa a parte da União a partir de 2018'"
+                  "Value": "'R$ milhões por ano; a parte do FNMA inclui a das multas do ICMBio'"
                 }
               }
             },

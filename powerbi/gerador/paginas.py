@@ -518,7 +518,7 @@ def viajantes() -> Pagina:
              subtitulo="Viagens realizadas; com uma pessoa escolhida, é o histórico dela"),
          lambda x, y, w, h: p.grafico(
              "clusteredColumnChart", x, y, w, h, "Quanto se gastou por ano?", (CAL, "ano"), ["Gasto dos viajantes (mês)"],
-             subtitulo="Diárias, passagens e outros gastos, menos devoluções, em valores da época"))
+             subtitulo="Diárias, passagens e outros gastos, menos devoluções, em valores da época", unidades="auto"))
     y = p.linha(H_LINHA)
     p.grafico("lineChart", X0, y, W, H_LINHA, "Quantas pessoas viajam por mês?", (CAL, "mes_ref"),
               [("Viajantes (mês)", "No mês"), ("Viajantes (média 12 meses)", "Média de 12 meses")],

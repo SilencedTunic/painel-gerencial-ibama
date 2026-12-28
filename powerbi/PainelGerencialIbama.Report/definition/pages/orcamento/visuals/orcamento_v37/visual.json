@@ -3,7 +3,7 @@
   "name": "orcamento_v37",
   "position": {
     "x": 12,
-    "y": 818,
+    "y": 788,
     "z": 37000,
     "height": 54,
     "width": 196,
@@ -23,12 +23,12 @@
                       "Entity": "UF"
                     }
                   },
-                  "Property": "uf"
+                  "Property": "regiao"
                 }
               },
-              "queryRef": "UF.uf",
-              "nativeQueryRef": "uf",
-              "displayName": "UF",
+              "queryRef": "UF.regiao",
+              "nativeQueryRef": "regiao",
+              "displayName": "Região",
               "active": true
             }
           ]
@@ -62,7 +62,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'UF'"
+                  "Value": "'Região'"
                 }
               }
             },
@@ -228,7 +228,7 @@
       ]
     },
     "syncGroup": {
-      "groupName": "global_uf",
+      "groupName": "global_regiao",
       "fieldChanges": true,
       "filterChanges": true
     },

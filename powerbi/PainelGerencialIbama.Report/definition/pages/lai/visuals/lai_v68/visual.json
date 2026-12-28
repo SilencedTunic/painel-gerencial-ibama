@@ -3,14 +3,14 @@
   "name": "lai_v68",
   "position": {
     "x": 236,
-    "y": 1534,
+    "y": 1192,
     "z": 68000,
-    "height": 310,
-    "width": 508,
+    "height": 330,
+    "width": 1028,
     "tabOrder": 68000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "hundredPercentStackedColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -42,11 +42,29 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Tempo médio de resposta (período)"
+                  "Property": "Pedidos LAI (mês)"
                 }
               },
-              "queryRef": "Medidas.Tempo médio de resposta (período)",
-              "nativeQueryRef": "Tempo médio de resposta (período)"
+              "queryRef": "Medidas.Pedidos LAI (mês)",
+              "nativeQueryRef": "Pedidos LAI (mês)"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "LAI"
+                    }
+                  },
+                  "Property": "decisao_curta"
+                }
+              },
+              "queryRef": "LAI.decisao_curta",
+              "nativeQueryRef": "decisao_curta"
             }
           ]
         }
@@ -76,7 +94,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -104,31 +122,6 @@
                   "Value": "1D"
                 }
               }
-            },
-            "enableBackground": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "backgroundColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "backgroundTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
-                }
-              }
             }
           }
         }
@@ -139,7 +132,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -154,6 +147,13 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
                 }
               }
             }
@@ -177,41 +177,6 @@
                 }
               }
             }
-          }
-        }
-      ],
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#8EA0C8'"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#8EA0C8'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Tempo médio de resposta (período)"
           }
         }
       ],
@@ -250,7 +215,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Em quantos dias?'"
+                  "Value": "'O que se decide?'"
                 }
               }
             },
@@ -295,7 +260,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Dias, em média, do registro à resposta'"
+                  "Value": "'Pedidos por decisão, em cada ano'"
                 }
               }
             },

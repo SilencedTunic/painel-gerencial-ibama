@@ -3,7 +3,7 @@
   "name": "estrutura_v36",
   "position": {
     "x": 12,
-    "y": 762,
+    "y": 732,
     "z": 36000,
     "height": 54,
     "width": 196,
@@ -20,15 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Área"
+                      "Entity": "UF"
                     }
                   },
-                  "Property": "tipo_area"
+                  "Property": "uf"
                 }
               },
-              "queryRef": "Área.tipo_area",
-              "nativeQueryRef": "tipo_area",
-              "displayName": "Tipo de unidade",
+              "queryRef": "UF.uf",
+              "nativeQueryRef": "uf",
+              "displayName": "UF",
               "active": true
             }
           ]
@@ -62,7 +62,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tipo de unidade'"
+                  "Value": "'UF'"
                 }
               }
             },
@@ -228,7 +228,7 @@
       ]
     },
     "syncGroup": {
-      "groupName": "global_tipo_area",
+      "groupName": "global_uf",
       "fieldChanges": true,
       "filterChanges": true
     },

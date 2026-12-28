@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "multas_v68",
   "position": {
-    "x": 756,
+    "x": 236,
     "y": 1940,
     "z": 68000,
     "height": 310,
@@ -42,12 +42,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "RG % do valor pago no próprio ano"
+                  "Property": "RG % dos autos pagos no próprio ano"
                 }
               },
-              "queryRef": "Medidas.RG % do valor pago no próprio ano",
-              "nativeQueryRef": "RG % do valor pago no próprio ano",
-              "displayName": "Valor pago no próprio ano"
+              "queryRef": "Medidas.RG % dos autos pagos no próprio ano",
+              "nativeQueryRef": "RG % dos autos pagos no próprio ano",
+              "displayName": "Autos pagos no próprio ano"
             }
           ]
         }
@@ -189,7 +189,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#16316F'"
+                      "Value": "'#1DA838'"
                     }
                   }
                 }
@@ -204,7 +204,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#16316F'"
+                      "Value": "'#1DA838'"
                     }
                   }
                 }
@@ -212,7 +212,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.RG % do valor pago no próprio ano"
+            "metadata": "Medidas.RG % dos autos pagos no próprio ano"
           }
         }
       ],
@@ -251,7 +251,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'E quanto isso é em valor?'"
+                  "Value": "'Quantos autos são pagos no próprio ano?'"
                 }
               }
             },
@@ -296,7 +296,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'% do valor lavrado no ano: as pagas logo são as pequenas. Não muda com o ano'"
+                  "Value": "'% dos autos lavrados no ano; o critério mudou entre 2019 e 2023. Não muda com o ano'"
                 }
               }
             },

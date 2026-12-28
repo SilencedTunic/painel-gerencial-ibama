@@ -409,18 +409,19 @@ class Pagina:
             query["Rows"] = [coluna(*quadros[:2])]
         rot = {"show": lit(rotulos), "color": cor(CINZA_ESCURO), "fontSize": lit(8)}
         # contagem e percentual sem unidade automática (o Power BI escreveria "5 Mil" para 5.743)
-        rot["labelDisplayUnits"] = lit(unidades or 1)
+        # "auto" só onde o mesmo gráfico vai de uma pessoa (mil) ao Ibama inteiro (milhões); 0 = automática no Power BI
+        rot["labelDisplayUnits"] = lit(0 if unidades == "auto" else unidades or 1)
         if tipo in ("clusteredBarChart", "clusteredColumnChart") and rotulos:
             # rótulo dentro da barra longa ficaria cinza sobre navy: fundo branco o deixa legível dentro e fora
             rot.update({"enableBackground": lit(True), "backgroundColor": cor(BRANCO),
                         "backgroundTransparency": lit(15)})
         if unidades:
-            rot["labelPrecision"] = lit(1 if unidades >= 1e6 else 0)
+            rot["labelPrecision"] = lit(1 if unidades == "auto" or unidades >= 1e6 else 0)
         objetos = {"labels": [{"properties": rot}],
                    "legend": [{"properties": {"show": lit(bool(serie) or len(medidas) > 1 if legenda is None
                                                        else legenda), "position": lit("Top"),
                                          "showTitle": lit(False)}}]}   # sem o nome do campo ("grupo") na legenda
-        objetos["valueAxis"] = [{"properties": {"labelDisplayUnits": lit(unidades or 1), "fontSize": lit(8)}}]
+        objetos["valueAxis"] = [{"properties": {"labelDisplayUnits": rot["labelDisplayUnits"], "fontSize": lit(8)}}]
         if eixo_max is not None:   # percentual perto do topo: sem teto fixo, o rótulo da barra alta some
             objetos["valueAxis"][0]["properties"].update({"start": lit(0), "end": lit(eixo_max)})
         elif do_zero:   # linhas comparadas em gráficos alinhados: eixo cortado exageraria a variação

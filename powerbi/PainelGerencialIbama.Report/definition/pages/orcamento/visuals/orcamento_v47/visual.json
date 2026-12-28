@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "orcamento_v47",
   "position": {
-    "x": 670,
+    "x": 868,
     "y": 12,
     "z": 47000,
     "height": 52,
@@ -23,12 +23,12 @@
                       "Entity": "Execução"
                     }
                   },
-                  "Property": "acao_rotulo"
+                  "Property": "grupo_nome"
                 }
               },
-              "queryRef": "Execução.acao_rotulo",
-              "nativeQueryRef": "acao_rotulo",
-              "displayName": "Ação",
+              "queryRef": "Execução.grupo_nome",
+              "nativeQueryRef": "grupo_nome",
+              "displayName": "Grupo de despesa",
               "active": true
             }
           ]
@@ -62,7 +62,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Ação'"
+                  "Value": "'Grupo de despesa'"
                 }
               }
             },

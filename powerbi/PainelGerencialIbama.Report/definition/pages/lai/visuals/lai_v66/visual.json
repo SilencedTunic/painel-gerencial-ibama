@@ -3,7 +3,7 @@
   "name": "lai_v66",
   "position": {
     "x": 236,
-    "y": 870,
+    "y": 548,
     "z": 66000,
     "height": 310,
     "width": 1028,
@@ -42,11 +42,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "% no prazo (período)"
+                  "Property": "Pedidos LAI (mês)"
                 }
               },
-              "queryRef": "Medidas.% no prazo (período)",
-              "nativeQueryRef": "% no prazo (período)"
+              "queryRef": "Medidas.Pedidos LAI (mês)",
+              "nativeQueryRef": "Pedidos LAI (mês)"
             }
           ]
         }
@@ -176,20 +176,6 @@
                   "Value": "8D"
                 }
               }
-            },
-            "start": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
-                }
-              }
-            },
-            "end": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
             }
           }
         }
@@ -225,7 +211,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.% no prazo (período)"
+            "metadata": "Medidas.Pedidos LAI (mês)"
           }
         }
       ],
@@ -264,7 +250,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Responde-se a tempo?'"
+                  "Value": "'Quantos por ano?'"
                 }
               }
             },
@@ -309,7 +295,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Pedidos respondidos até o prazo de atendimento, sobre os respondidos'"
+                  "Value": "'Pedidos registrados em cada ano (2012 a partir de maio, quando a LAI entrou em vigor)'"
                 }
               }
             },

@@ -3,7 +3,7 @@
   "name": "ficha_v53",
   "position": {
     "x": 254,
-    "y": 746,
+    "y": 690,
     "z": 53000,
     "height": 54,
     "width": 992,
@@ -134,7 +134,7 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Ficha limites"
+                  "Property": "Ficha formula"
                 }
               }
             },

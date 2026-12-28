@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "arrecadacao_v43",
   "position": {
-    "x": 868,
+    "x": 1066,
     "y": 12,
     "z": 43000,
     "height": 52,
@@ -23,12 +23,12 @@
                       "Entity": "Arrecadação"
                     }
                   },
-                  "Property": "grupo"
+                  "Property": "parcela"
                 }
               },
-              "queryRef": "Arrecadação.grupo",
-              "nativeQueryRef": "grupo",
-              "displayName": "Grupo de receita",
+              "queryRef": "Arrecadação.parcela",
+              "nativeQueryRef": "parcela",
+              "displayName": "Parcela",
               "active": true
             }
           ]
@@ -62,7 +62,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Grupo de receita'"
+                  "Value": "'Parcela'"
                 }
               }
             },

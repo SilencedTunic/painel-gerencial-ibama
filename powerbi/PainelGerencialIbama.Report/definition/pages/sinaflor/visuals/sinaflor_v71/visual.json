@@ -3,14 +3,14 @@
   "name": "sinaflor_v71",
   "position": {
     "x": 236,
-    "y": 548,
+    "y": 206,
     "z": 71000,
-    "height": 310,
+    "height": 330,
     "width": 1028,
     "tabOrder": 71000
   },
   "visual": {
-    "visualType": "columnChart",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
         "Category": {
@@ -23,11 +23,11 @@
                       "Entity": "Calendário"
                     }
                   },
-                  "Property": "ano"
+                  "Property": "mes_ref"
                 }
               },
-              "queryRef": "Calendário.ano",
-              "nativeQueryRef": "ano",
+              "queryRef": "Calendário.mes_ref",
+              "nativeQueryRef": "mes_ref",
               "active": true
             }
           ]
@@ -46,25 +46,23 @@
                 }
               },
               "queryRef": "Medidas.Autorizações (mês)",
-              "nativeQueryRef": "Autorizações (mês)"
-            }
-          ]
-        },
-        "Series": {
-          "projections": [
+              "nativeQueryRef": "Autorizações (mês)",
+              "displayName": "No mês"
+            },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Sinaflor"
+                      "Entity": "Medidas"
                     }
                   },
-                  "Property": "tipo_atividade"
+                  "Property": "Autorizações (média 12 meses)"
                 }
               },
-              "queryRef": "Sinaflor.tipo_atividade",
-              "nativeQueryRef": "tipo_atividade"
+              "queryRef": "Medidas.Autorizações (média 12 meses)",
+              "nativeQueryRef": "Autorizações (média 12 meses)",
+              "displayName": "Média de 12 meses"
             }
           ]
         }
@@ -79,7 +77,7 @@
                     "Entity": "Calendário"
                   }
                 },
-                "Property": "ano"
+                "Property": "mes_ref"
               }
             },
             "direction": "Ascending"
@@ -180,6 +178,44 @@
           }
         }
       ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1DA838'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Autorizações (mês)"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#595959'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Autorizações (média 12 meses)"
+          }
+        }
+      ],
       "categoryAxis": [
         {
           "properties": {
@@ -189,14 +225,48 @@
                   "Value": "9D"
                 }
               }
-            },
-            "axisType": {
+            }
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "strokeWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "'Categorical'"
+                  "Value": "2D"
+                }
+              }
+            },
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
+          }
+        },
+        {
+          "properties": {
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "lineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dashed'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Autorizações (média 12 meses)"
           }
         }
       ]
@@ -215,7 +285,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'De que tipo?'"
+                  "Value": "'Quantas autorizações se emitem?'"
                 }
               }
             },
@@ -260,7 +330,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Autorizações por ano e tipo de atividade'"
+                  "Value": "'Autorizações por mês de início da validade, no Brasil inteiro; a linha tracejada é a média dos 12 meses até cada mês'"
                 }
               }
             },

@@ -8,7 +8,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["Calendário", "UF", "Área", "Bioma", "Unidade", "Fontes", "Orçamento anual", "Orçamento por ação", "Execução", "Contratos", "Contratos (série)", "Licitações", "PCA", "Pessoas", "Pessoas mensal", "Folha", "Estrutura", "Alterações na estrutura", "Viagens", "Destinos", "Arrecadação", "Arrecadação de outros órgãos", "LAI", "Sinaflor", "Focos", "Brigadistas", "Contratos de brigada", "Relatório de Gestão", "DETER", "PRODES", "Autos", "Indicadores", "Valores", "Embargos"]
+annotation PBI_QueryOrder = ["Calendário", "UF", "Área", "Bioma", "Unidade", "Fontes", "Orçamento anual", "Orçamento por ação", "Execução", "Contratos", "Contratos (série)", "Licitações", "PCA", "Pessoas", "Pessoas mensal", "Folha", "Estrutura", "Alterações na estrutura", "Viagens", "Destinos", "Viajantes", "Viajantes mensal", "Destinos do viajante", "Faixa de dias", "Arrecadação", "Arrecadação de outros órgãos", "LAI", "Sinaflor", "Focos", "Brigadistas", "Contratos de brigada", "Relatório de Gestão", "DETER", "PRODES", "Autos", "Indicadores", "Valores", "Embargos"]
 
 ref table 'Calendário'
 ref table UF
@@ -30,6 +30,10 @@ ref table Estrutura
 ref table 'Alterações na estrutura'
 ref table Viagens
 ref table Destinos
+ref table Viajantes
+ref table 'Viajantes mensal'
+ref table 'Destinos do viajante'
+ref table 'Faixa de dias'
 ref table 'Arrecadação'
 ref table 'Arrecadação de outros órgãos'
 ref table LAI

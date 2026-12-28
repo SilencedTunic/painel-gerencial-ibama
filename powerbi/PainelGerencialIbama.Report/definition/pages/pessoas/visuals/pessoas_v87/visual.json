@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "pessoas_v87",
   "position": {
-    "x": 236,
-    "y": 3104,
+    "x": 756,
+    "y": 2798,
     "z": 87000,
-    "height": 346,
+    "height": 294,
     "width": 508,
     "tabOrder": 87000
   },
@@ -23,11 +23,11 @@
                       "Entity": "Pessoas"
                     }
                   },
-                  "Property": "grupo_cargo"
+                  "Property": "tempo_ibama"
                 }
               },
-              "queryRef": "Pessoas.grupo_cargo",
-              "nativeQueryRef": "grupo_cargo",
+              "queryRef": "Pessoas.tempo_ibama",
+              "nativeQueryRef": "tempo_ibama",
               "active": true
             }
           ]
@@ -42,11 +42,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Pessoas no Ibama"
+                  "Property": "Efetivos"
                 }
               },
-              "queryRef": "Medidas.Pessoas no Ibama",
-              "nativeQueryRef": "Pessoas no Ibama"
+              "queryRef": "Medidas.Efetivos",
+              "nativeQueryRef": "Efetivos"
             }
           ]
         }
@@ -55,16 +55,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Medidas"
+                    "Entity": "Pessoas"
                   }
                 },
-                "Property": "Pessoas no Ibama"
+                "Property": "tempo_ibama"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ]
       }
@@ -211,7 +211,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Pessoas no Ibama"
+            "metadata": "Medidas.Efetivos"
           }
         }
       ],
@@ -228,7 +228,7 @@
             "maxMarginFactor": {
               "expr": {
                 "Literal": {
-                  "Value": "45D"
+                  "Value": "40D"
                 }
               }
             }
@@ -250,7 +250,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Que cargos?'"
+                  "Value": "'Há quanto tempo no Ibama?'"
                 }
               }
             },
@@ -295,7 +295,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Em exercício por grupo de cargo'"
+                  "Value": "'Efetivos por tempo no Ibama'"
                 }
               }
             },

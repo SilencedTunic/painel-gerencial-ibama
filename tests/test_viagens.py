@@ -65,6 +65,7 @@ def test_recorte_agregacao_e_anonimizacao(tmp_path):
 
 
 def test_faixas_e_numeros():
+    assert viagens.cargo_legivel("AUXILIAR DE SERVIçOS GERAIS") == "Auxiliar de serviços gerais"   # grafia da origem
     assert viagens.faixa_antecedencia(None) == "Sem passagem"
     assert viagens.faixa_antecedencia(10) == "2. 6 a 10 dias"
     assert viagens.faixa_antecedencia(45) == "5. mais de 30 dias"
