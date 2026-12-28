@@ -109,7 +109,7 @@ def conferir(pasta: Path, status: dict[str, dict]) -> list[tuple[str, str, str]]
     if execucao and dotacao:
         emp = soma_por([l for l in execucao if l["codigo_uo"] == "44201"], lambda l: l["mes"][:4], "empenhado")
         dot = soma_por(dotacao, lambda l: l["ano"], "dotacao_atualizada")
-        acima = [a for a in sorted(dot) if emp.get(a, 0) > 1.01 * dot[a]]
+        acima = [a for a in sorted(dot) if dot[a] and emp.get(a, 0) > 1.01 * dot[a]]   # em janeiro a LOA pode não ter entrado
         if acima:
             anotar("orcamento", [("erro", f"empenhado maior que a dotação em {', '.join(acima)}")])
     forca, serie, brigada = ler("pessoas/forca_trabalho.csv"), ler("historico/pessoas_serie.csv"), ler(
@@ -121,6 +121,14 @@ def conferir(pasta: Path, status: dict[str, dict]) -> list[tuple[str, str, str]]
         anotar("pessoas", comparar(
             "brigadistas x força de trabalho", soma_por(brigada, lambda l: l["mes_ref"].replace("-", ""), "brigadistas"),
             soma_por([l for l in forca if l["categoria"] == "Temporário: brigadista"], lambda l: l["mes"], "pessoas"), 0))
+    resumo, viajantes = ler("viagens/viagens_resumo.csv"), ler("viagens/viajantes_mes.csv")
+    if resumo and viajantes:   # as duas saem do mesmo arquivo: qualquer diferença é erro de conta
+        for col, folga in (("viagens", 0), ("valor_total", 0.0001)):
+            a, b = (soma_por(t, lambda l: f"{l['ano']}-{int(l['mes'] or 0):02d}", col) for t in (viajantes, resumo))
+            itens = comparar(f"{col} por pessoa x resumo", a, b, folga)
+            if set(a) != set(b):
+                itens.append(("erro", f"{col} por pessoa x resumo: meses diferentes"))
+            anotar("viagens", itens)
     return achados
 
 

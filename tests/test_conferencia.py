@@ -41,3 +41,17 @@ def test_entre_arquivos(tmp_path):
     gravar("historico/pessoas_serie.csv", [{"mes": "202611", "categoria": "Temporário: brigadista", "pessoas": 10}])
     gravar("atividade_fim/brigadistas.csv", [{"mes_ref": "2026-11", "brigadistas": 9}])
     assert conferir(tmp_path, {}) == [("pessoas", "erro", "brigadistas x força de trabalho: não bate em 202611")]
+
+
+def test_viajantes_tem_de_bater_com_o_resumo(tmp_path):
+    def gravar(arquivo, viagens, valor):
+        gravar_csv(tmp_path / arquivo, [{"ano": 2026, "mes": 11, "viagens": viagens, "valor_total": valor}],
+                   ["ano", "mes", "viagens", "valor_total"])
+
+    def achados():
+        return [t for f, n, t in conferir(tmp_path, {}) if "por pessoa" in t]
+    gravar("viagens/viagens_resumo.csv", 10, 1000)
+    gravar("viagens/viajantes_mes.csv", 10, 1000)
+    assert achados() == []
+    gravar("viagens/viajantes_mes.csv", 9, 1010)
+    assert achados() == ["viagens por pessoa x resumo: não bate em 2026-11", "valor_total por pessoa x resumo: não bate em 2026-11"]

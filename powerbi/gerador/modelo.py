@@ -31,6 +31,7 @@ ANO_FIM_CALENDARIO = 2030
 INICIO_INTEGRADO = 2016   # primeiro ano em que os seis biomas têm PRODES todo ano
 INICIO_MULTAS = 2013      # primeiro ano da arrecadação no Portal
 OUTROS = "Arrecadação de outros órgãos"
+VIAJANTES, DESTINOS_VIAJANTE = "Viajantes mensal", "Destinos do viajante"
 
 
 @dataclass
@@ -103,12 +104,12 @@ NOMES_FONTES = ("Record.FieldOrDefault([" + ", ".join(f'{k} = "{v}"' for k, v in
 FONTES_DA_PAGINA = {
     "visão": list(NOMES), "desempenho": ["indicadores"], "desempenho gestão": ["indicadores"], "ficha": ["indicadores"], "arrecadação": ["receitas"], "orçamento": ["orcamento_mensal", "orcamento"],
     "pessoas": ["pessoas"], "contratos": ["contratos"], "licitações": ["licitacoes"], "pca": ["pca"],
-    "viagens": ["viagens"], "estrutura": ["siorg"], "lai": ["lai"], "sinaflor": ["sinaflor"],
+    "viagens": ["viagens"], "viajantes": ["viagens"], "estrutura": ["siorg"], "lai": ["lai"], "sinaflor": ["sinaflor"],
     "focos": ["focos", "pessoas"], "multas": ["autos", "receitas"],
     "desmatamento": ["prodes", "deter", "autos", "embargos", "orcamento_mensal", "orcamento"], "sobre": [],
 }
 FONTE_DO_FATO = {"execução": "orcamento_mensal", "arrecadação": "receitas", "licitações": "licitacoes", "viagens": "viagens",
-                 "LAI": "lai", "Sinaflor": "sinaflor", "focos": "focos", "DETER": "deter", "autos": "autos",
+                 "viajantes": "viagens", "LAI": "lai", "Sinaflor": "sinaflor", "focos": "focos", "DETER": "deter", "autos": "autos",
                  "embargos": "embargos"}
 DIAS_EM_DIA = 1       # a coleta roda de manhã: até ela, a boa é a da véspera
 DIAS_DE_AVISO = 2     # mais do que isso, o cabeçalho da página avisa
@@ -158,6 +159,12 @@ M_BIOMA = ("let\n    Fonte = #table(type table [bioma = text, ordem_bioma = Int6
 # tipos de infração com cor própria no gráfico empilhado; os menores vão para "Demais tipos"
 TIPOS_INFRACAO = ["Flora", "Fauna", "Pesca", "Cadastro Técnico Federal", "Administração Ambiental",
                   "Controle Ambiental", "Qualidade Ambiental"]
+
+# dias fora no ano, por pessoa: (rótulo, ordem, de, até)
+FAIXAS_DIAS = [("Até 5 dias", 1, 0, 5), ("6 a 15 dias", 2, 6, 15), ("16 a 30 dias", 3, 16, 30), ("31 a 60 dias", 4, 31, 60),
+               ("61 a 120 dias", 5, 61, 120), ("121 a 180 dias", 6, 121, 180), ("Mais de 180 dias", 7, 181, 9999)]
+M_FAIXAS_DIAS = ("let\n    Fonte = #table(type table [faixa = text, ordem = Int64.Type, de = Int64.Type, ate = Int64.Type], {\n        "
+                 + ",\n        ".join(f'{{"{f}", {o}, {a}, {b}}}' for f, o, a, b in FAIXAS_DIAS) + "\n    })\nin\n    Fonte")
 
 # números oficiais dos Relatórios de Gestão do Ibama (TCU, Acórdão 1.970/2017): poucos anos e atualização manual, por isso
 # vão dentro do modelo, e não num CSV do branch `dados`
@@ -294,6 +301,18 @@ TABELAS: list[Tabela] = [
            ordenar={"antecedencia": "antecedencia_passagem"}),
     Tabela("Destinos", "viagens/destinos.csv", ["ano:int", "pais", "uf", "cidade", "ambito", "trechos:int",
                                                "viagens:int"], derivadas=[primeiro_de_janeiro()]),
+    # pessoas que viajam: nome, cargo e função como no Portal; quem está sob sigilo é uma linha só, fora da lista
+    Tabela("Viajantes", "viagens/viajantes.csv", ["chave", "nome", "cargo", "grupo_cargo", "funcao", "na_lista"],
+           chave="chave", ocultas={"chave", "na_lista"}),
+    Tabela(VIAJANTES, "viagens/viajantes_mes.csv",
+           ["ano:int", "mes:int", "chave", "codigo_ug", "viagens:int", "realizadas:int", "urgentes:int", "com_urgencia:int",
+            "dias_fora:int", "valor_diarias:num", "valor_passagens:num", "valor_outros:num", "valor_devolucao:num",
+            "valor_total:num"],
+           derivadas=[("data_ref", "data", "each if [ano] = null or [mes] = null then null else #date([ano], [mes], 1)")]),
+    Tabela(DESTINOS_VIAJANTE, "viagens/viajantes_destinos.csv", ["ano:int", "chave", "codigo_ug", "destino", "viagens:int"],
+           derivadas=[primeiro_de_janeiro()]),
+    Tabela("Faixa de dias", None, ["faixa", "ordem:int", "de:int", "ate:int"], m=M_FAIXAS_DIAS, ordenar={"faixa": "ordem"},
+           ocultas={"ordem", "de", "ate"}),
     Tabela("Arrecadação", "receitas/arrecadacao_mensal.csv",
            ["mes", "ano:int", "codigo_ug", "nome_ug", "categoria", "origem", "especie", "detalhamento", "grupo",
             "parcela", "previsto:num", "lancado:num", "realizado:num", "ipca_fator:num", "receita"],
@@ -390,6 +409,12 @@ RELACOES = [
     ("Viagens", "data_ref", CALENDARIO, "data", True),
     ("Viagens", "codigo_ug", "Unidade", "codigo_uasg", True),
     ("Destinos", "data_ref", CALENDARIO, "data", True),
+    (VIAJANTES, "data_ref", CALENDARIO, "data", True),
+    (VIAJANTES, "codigo_ug", "Unidade", "codigo_uasg", True),
+    (VIAJANTES, "chave", "Viajantes", "chave", True),
+    (DESTINOS_VIAJANTE, "data_ref", CALENDARIO, "data", True),
+    (DESTINOS_VIAJANTE, "codigo_ug", "Unidade", "codigo_uasg", True),
+    (DESTINOS_VIAJANTE, "chave", "Viajantes", "chave", True),
     ("Arrecadação", "competencia", CALENDARIO, "data", True),   # sem UF e área: tudo cai na Matriz
     (OUTROS, "competencia", CALENDARIO, "data", True),
     ("LAI", "competencia", CALENDARIO, "data", True),           # sem UF e área: o pedido vai ao órgão
@@ -508,6 +533,8 @@ def texto(nome_medida: str, tipo: str, vazio: str = "") -> str:
         corpo = ('"R$ " & IF(ABS(v) >= 1E9, FORMAT(v / 1E9, "#,0.00", "pt-BR") & " bi", '
                  'IF(ABS(v) >= 1E6, FORMAT(v / 1E6, "#,0.0", "pt-BR") & " mi", '
                  'IF(ABS(v) >= 1E3, FORMAT(v / 1E3, "#,0.0", "pt-BR") & " mil", FORMAT(v, "#,0", "pt-BR"))))')
+    elif tipo == "decimal":
+        corpo = 'FORMAT(v, "#,0.0", "pt-BR")'
     elif tipo == "pct":
         corpo = 'FORMAT(v, "0.0%", "pt-BR")'
     else:
@@ -667,6 +694,61 @@ def medidas_indicadores() -> None:
         m(f"Ind {rot} (texto)", em.format("Ind valor (texto)"))
         m(f"Var Ind {rot} (texto)", f'{em.format("Ind variação")} & " sobre a média anterior · " & {em.format("Ind período")}')
         m(f"Var Ind {rot} (cor)", em.format("Ind cor"))
+
+
+def medidas_viajantes() -> None:
+    """Pessoas que viajam. Contam as viagens realizadas de quem está na lista; o gasto inclui o das não realizadas. As contas
+    por pessoa leem as datas do ano fora do laço: dentro dele, ALLSELECTED mudaria a data de referência."""
+    f = q(VIAJANTES)
+    lista = 'KEEPFILTERS(Viajantes[na_lista] = "Sim")'
+    m("Ref viajantes", ref(VIAJANTES, "data_ref"), "mmm/yyyy")
+    m("Viajantes (mês)", f"CALCULATE(DISTINCTCOUNT({f}[chave]), {lista}, KEEPFILTERS({f}[realizadas] > 0))", INTEIRO)
+    for col, rot, fmt in (("realizadas", "Viagens realizadas", INTEIRO), ("dias_fora", "Dias fora", INTEIRO),
+                          ("valor_total", "Gasto dos viajantes", MOEDA), ("valor_diarias", "Diárias dos viajantes", MOEDA),
+                          ("valor_passagens", "Passagens dos viajantes", MOEDA)):
+        m(f"{rot} (mês)", f"SUM({f}[{col}])", fmt)
+        m(f"{rot} no ano", no_ano(f"{rot} (mês)", "Ref viajantes"), fmt)
+    m("Viajantes no ano", no_ano("Viajantes (mês)", "Ref viajantes"), INTEIRO)
+    m("Viajantes no ano anterior", ano_anterior("Viajantes (mês)", "Ref viajantes"), INTEIRO)
+    texto("Viajantes no ano", "inteiro")
+    variacao("Viajantes", "Viajantes no ano", "Viajantes no ano anterior", "0", ano=("Viajantes (mês)", "viajantes"))
+    m("Viajantes (12 meses)", ultimos_12("Viajantes (mês)", "Ref viajantes"), INTEIRO)
+    # média das contagens de cada mês: contar pessoas distintas na janela inteira daria outra coisa
+    m("Viajantes (média 12 meses)",
+      f"VAR d = MAX({CAL}[mes_ref]) VAR u = [Fechado viajantes] VAR p = CALCULATE(MIN({f}[data_ref]), REMOVEFILTERS({CAL})) "
+      f"VAR meses = CALCULATETABLE(VALUES({CAL}[mes_ref]), REMOVEFILTERS({CAL}), {CAL}[data] > EOMONTH(d, -12) && "
+      f"{CAL}[data] <= EOMONTH(d, 0)) RETURN IF(ISBLANK(u) || d > u || d < EDATE(p, 11), BLANK(), DIVIDE(SUMX(meses, "
+      f"VAR x = {CAL}[mes_ref] RETURN CALCULATE([Viajantes (mês)], REMOVEFILTERS({CAL}), {CAL}[mes_ref] = x)), 12))", INTEIRO)
+    for rot, base, fmt, tipo in (("Viagens por pessoa", "Viagens realizadas (mês)", "#,0.0", "decimal"),
+                                 ("Dias fora por pessoa", "Dias fora (mês)", "#,0.0", "decimal"),
+                                 ("Gasto por pessoa", "Gasto dos viajantes (mês)", MOEDA, "moeda")):
+        p = m(f"{rot} (período)", f"DIVIDE(CALCULATE([{base}], {lista}), [Viajantes (mês)])", fmt)
+        m(rot, no_ano(p, "Ref viajantes"), fmt)
+        m(f"{rot} (ano anterior)", ano_anterior(p, "Ref viajantes"), fmt)
+        texto(rot, tipo)
+        variacao(rot, rot, f"{rot} (ano anterior)", "0", ano=(p, "viajantes"))
+        m(f"{rot} (12 meses)", ultimos_12(p, "Ref viajantes"), fmt)
+    datas = f"REMOVEFILTERS({CAL}), {CAL}[data] >= DATE(YEAR(d), 1, 1) && {CAL}[data] <= EOMONTH(d, 0)"
+    m("Viajantes por faixa de dias",
+      f"VAR d = [Ref viajantes] VAR a = MIN('Faixa de dias'[de]) VAR b = MAX('Faixa de dias'[ate]) "
+      f"VAR t = ADDCOLUMNS(CALCULATETABLE(VALUES({f}[chave]), {datas}, {lista}, KEEPFILTERS({f}[realizadas] > 0)), \"@v\", "
+      f"CALCULATE([Dias fora (mês)], {datas}) + 0) RETURN COUNTROWS(FILTER(t, [@v] >= a && [@v] <= b))", INTEIRO)
+    # com menos de 20 pessoas (uma pessoa escolhida, por exemplo), 10% não quer dizer nada
+    m("% do gasto nos 10% que mais gastam",
+      f"VAR t = ADDCOLUMNS(CALCULATETABLE(VALUES({f}[chave]), {lista}), \"@v\", [Gasto dos viajantes (mês)]) "
+      f"VAR n = COUNTROWS(t) VAR maiores = TOPN(ROUNDUP(n * 0.1, 0), t, [@v], DESC, {f}[chave], ASC) "
+      "RETURN IF(n >= 20, DIVIDE(SUMX(maiores, [@v]), SUMX(t, [@v])))", PCT)
+    m("Custo por dia fora", "DIVIDE([Gasto dos viajantes no ano], [Dias fora no ano])", MOEDA)
+    m("% urgentes do viajante (período)", f"DIVIDE(SUM({f}[urgentes]), SUM({f}[com_urgencia]))", PCT)
+    m("% urgentes do viajante", no_ano("% urgentes do viajante (período)", "Ref viajantes"), PCT)
+    m("Unidade do viajante",
+      f"VAR d = [Ref viajantes] VAR t = ADDCOLUMNS(CALCULATETABLE(VALUES(Unidade[area_sigla]), CALCULATETABLE({f}, {datas})), "
+      f"\"@v\", CALCULATE(SUM({f}[viagens]), {datas})) "
+      "RETURN MAXX(TOPN(1, t, [@v], DESC, Unidade[area_sigla], ASC), Unidade[area_sigla])")
+    m("Viajantes por UF", "IF(NOT ISBLANK(SELECTEDVALUE(UF[uf])), [Viajantes no ano])", INTEIRO)
+    d = q(DESTINOS_VIAJANTE)
+    m("Viagens da pessoa ao destino", f"VAR a = YEAR([Ref viajantes]) RETURN CALCULATE(SUM({d}[viagens]), "
+                                      f"REMOVEFILTERS({CAL}), {d}[ano] = a)", INTEIRO)
 
 
 def montar_medidas() -> None:
@@ -925,6 +1007,8 @@ def montar_medidas() -> None:
 
     m("Viagens ao destino (10 maiores)", "IF(RANKX(ALLSELECTED(Destinos[cidade]), [Viagens ao destino]) <= 10, "
                                          "[Viagens ao destino])", INTEIRO)
+
+    medidas_viajantes()
 
     # ---- estrutura
     m("Unidades", "COUNTROWS(Estrutura)", INTEIRO)
@@ -1321,6 +1405,8 @@ def montar_medidas() -> None:
         "pca": ['"Plano de Contratações Anual de " & [Ano do PCA]', "[Origem pca]"],
         "viagens": ['"Viagens a serviço (SCDP) até " & FORMAT([Ref viagens], "mmm/yyyy", "pt-BR") & IF([Ref viagens] > [Fechado viagens], " (em curso)")',
                     "[Origem viagens]", "[Período]"],
+        "viajantes": ['"Pessoas que viajaram a serviço (SCDP) até " & FORMAT([Ref viajantes], "mmm/yyyy", "pt-BR") & IF([Ref viajantes] > [Fechado viajantes], " (em curso)")',
+                      "[Origem viagens]", "[Período]"],
         "estrutura": ['"Estrutura vigente no Siorg (unidade 1812)"', "[Origem siorg]"],
         "lai": ['"Pedidos de acesso à informação ao Ibama até " & FORMAT([Ref LAI], "mmm/yyyy", "pt-BR") & IF([Ref LAI] > [Fechado LAI], " (em curso)")',
                 "[Origem lai]", "[Período]"],

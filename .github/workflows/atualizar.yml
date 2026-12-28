@@ -1,7 +1,8 @@
 name: Atualizar dados
 
-# Coleta diária em oito tentativas, das 04:23 às 17:49 de Brasília, porque o GitHub atrasa ou descarta agendamentos
-# (em 25/12/2026, dois de três não dispararam): cada uma roda só as fontes ainda sem coleta boa no dia (--pendentes),
+# Coleta diária em dez tentativas, das 02:07 às 17:49 de Brasília, porque o GitHub atrasa ou descarta agendamentos
+# (em 25/12/2026, dois de três não dispararam; de 26 a 28/12, a das 04:23 saiu entre 11:20 e 14:58, por isso as duas de
+# madrugada): cada uma roda só as fontes ainda sem coleta boa no dia (--pendentes),
 # e a que não tem o que fazer termina em segundos.
 # O e-mail de falha sai só a partir das 15h de Brasília; antes, o erro fica no resumo e a tentativa seguinte resolve.
 # Publica as tabelas no branch órfão `dados` (sem histórico: cada execução substitui a anterior), que é o que o
@@ -9,6 +10,8 @@ name: Atualizar dados
 on:
   schedule:
     # minutos quebrados: na hora cheia o GitHub descarta agendamentos sob carga
+    - cron: "7 5 * * *"
+    - cron: "17 6 * * *"
     - cron: "23 7 * * *"
     - cron: "17 8 * * *"
     - cron: "43 9 * * *"
@@ -47,9 +50,9 @@ jobs:
     env:
       TZ: America/Sao_Paulo
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
@@ -116,7 +119,7 @@ jobs:
       - name: Guardar a versão anterior
         if: always() && steps.contrato.outcome == 'success' && steps.coleta.outputs.coletou == 'sim'
         continue-on-error: true
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: dados-anteriores
           path: dados_anterior

@@ -7,6 +7,8 @@ em largura inteira, tabela com quebra de linha, contagem sem "Mil".
 
 from __future__ import annotations
 
+import json
+
 from indicadores.catalogo import FIM, GESTAO, GRUPOS, INDICADORES
 
 from .base import AGUA, CINZA_ESCURO, NAVY, NAVY_CLARO, TERRA, VERDE, coluna, medida
@@ -476,6 +478,78 @@ def viagens() -> Pagina:
     return p.fechar("Fonte: Portal da Transparência, viagens a serviço (SCDP), órgão solicitante Ibama. Antecedência "
                     "pela 1ª emissão de passagem. Destinos não respondem a UF e área. O mês corrente fica incompleto até o "
                     "fechamento do mês no Portal. " + LEITURA + POR_UG)
+
+
+def viajantes() -> Pagina:
+    p = Pagina("viajantes", "Quem viaja", "Subtítulo viajantes",
+               [("Pessoa", "Viajantes", "nome"), ("Cargo", "Viajantes", "grupo_cargo"), ("Função", "Viajantes", "funcao")])
+    for v in p.visuais:   # no filtro de pessoa, só quem está na lista
+        if v["visual"]["visualType"] == "slicer" and '"Property": "nome"' in json.dumps(v["visual"]["query"]):
+            so_com(v, "Viajantes", "na_lista", ("Sim",))
+    p.indicadores([("Pessoas que viajaram no ano", "Viajantes no ano (texto)", "Viajantes", "Viajantes (12 meses)"),
+                   ("Viagens por pessoa", "Viagens por pessoa (texto)", "Viagens por pessoa", "Viagens por pessoa (12 meses)"),
+                   ("Dias fora por pessoa", "Dias fora por pessoa (texto)", "Dias fora por pessoa",
+                    "Dias fora por pessoa (12 meses)"),
+                   ("Gasto por pessoa", "Gasto por pessoa (texto)", "Gasto por pessoa", "Gasto por pessoa (12 meses)")])
+    y = p.linha(560)
+    so_com(p.tabela(X0, y, W, 560,
+                    [coluna("Viajantes", "nome", "Nome"), coluna("Viajantes", "cargo", "Cargo"),
+                     coluna("Viajantes", "funcao", "Função"), medida("Unidade do viajante", "Unidade"),
+                     medida("Viagens realizadas no ano", "Viagens"), medida("Dias fora no ano", "Dias fora"),
+                     medida("Diárias dos viajantes no ano", "Diárias"), medida("Passagens dos viajantes no ano", "Passagens"),
+                     medida("Gasto dos viajantes no ano", "Gasto total"), medida("Custo por dia fora", "Por dia fora"),
+                     medida("% urgentes do viajante", "Urgentes")],
+                    "Quem viajou e quanto?", ordenar=(medida("Gasto dos viajantes no ano"), "Descending"),
+                    subtitulo="No ano, por pessoa. Clique num nome para ver só ele no resto da página, ou no título de uma "
+                              "coluna para mudar a ordem",
+                    larguras=[205, 125, 80, 85, 60, 55, 85, 85, 90, 75, 65]), "Viajantes", "na_lista", ("Sim",))
+    y = p.linha(420)
+    so_com(p.tabela(X0, y, W, 420,
+                    [coluna("Viajantes", "nome", "Nome"), coluna("Viajantes", "cargo", "Cargo"),
+                     coluna("Destinos do viajante", "destino", "Destino"),
+                     medida("Viagens da pessoa ao destino", "Viagens")],
+                    "Para onde foi cada pessoa?", ordenar=(medida("Viagens da pessoa ao destino"), "Descending"),
+                    subtitulo="Cidades de destino das viagens do ano inteiro, sem datas: não muda com o mês. Uma viagem com "
+                              "duas cidades aparece nas duas",
+                    larguras=[310, 240, 310, 100], totais=False), "Viajantes", "na_lista", ("Sim",))
+    duas(p, H_MEIA,
+         lambda x, y, w, h: p.grafico(
+             "clusteredColumnChart", x, y, w, h, "Quantas viagens por ano?", (CAL, "ano"), ["Viagens realizadas (mês)"],
+             subtitulo="Viagens realizadas; com uma pessoa escolhida, é o histórico dela"),
+         lambda x, y, w, h: p.grafico(
+             "clusteredColumnChart", x, y, w, h, "Quanto se gastou por ano?", (CAL, "ano"), ["Gasto dos viajantes (mês)"],
+             subtitulo="Diárias, passagens e outros gastos, menos devoluções, em valores da época"))
+    y = p.linha(H_LINHA)
+    p.grafico("lineChart", X0, y, W, H_LINHA, "Quantas pessoas viajam por mês?", (CAL, "mes_ref"),
+              [("Viajantes (mês)", "No mês"), ("Viajantes (média 12 meses)", "Média de 12 meses")],
+              subtitulo="Pessoas diferentes com viagem iniciada no mês; a linha tracejada é a média dos 12 meses até cada mês",
+              rotulos=False, cores=[NAVY, CINZA_ESCURO], tracejadas=["Viajantes (média 12 meses)"])
+    duas(p, H_MEIA,
+         lambda x, y, w, h: p.grafico(
+             "clusteredColumnChart", x, y, w, h, "Quantos dias cada um passa fora?", ("Faixa de dias", "faixa"),
+             ["Viajantes por faixa de dias"], subtitulo="Pessoas por total de dias corridos em viagem no ano"),
+         lambda x, y, w, h: p.grafico(
+             "clusteredColumnChart", x, y, w, h, "O gasto é concentrado?", (CAL, "ano"),
+             ["% do gasto nos 10% que mais gastam"],
+             subtitulo="Parte do gasto que cabe aos 10% de viajantes com maior gasto", eixo_max=1))
+    duas(p, altura_barras(8, 26),
+         lambda x, y, w, h: p.grafico(
+             "clusteredBarChart", x, y, w, h, "Que cargos viajam?", ("Viajantes", "grupo_cargo"), ["Viajantes no ano"],
+             subtitulo="Pessoas que viajaram no ano, por grupo de cargo", ordem="valor", margem=50),
+         lambda x, y, w, h: p.grafico(
+             "clusteredBarChart", x, y, w, h, "Quem passa mais dias fora?", ("Viajantes", "grupo_cargo"),
+             ["Dias fora por pessoa"], subtitulo="Média de dias em viagem por pessoa no ano", ordem="valor", margem=50))
+    y = p.linha(H_MEIA)
+    p.grafico("clusteredColumnChart", X0, y, W, H_MEIA, "De que unidades são as viagens?", ("UF", "uf"), ["Viajantes por UF"],
+              subtitulo="Pessoas que viajaram no ano, pela UF da unidade que pagou (a Sede está no DF); quem viajou por duas "
+                        "UFs conta nas duas", ordem="valor")
+    return p.fechar("Fonte: Portal da Transparência, viagens a serviço (SCDP), órgão solicitante Ibama; nome, cargo e função "
+                    "como o Portal publica, os da viagem mais recente. Inclui colaboradores e servidores de outros órgãos que "
+                    "viajaram pelo Ibama. Unidade é a que mais pagou as viagens, não a de lotação. Dias corridos, com ida e "
+                    "volta, no mês de início da viagem. Viagem não realizada não conta em pessoas, viagens e dias, mas o que "
+                    "custou entra no gasto. Quem a origem protege por sigilo fica fora da lista e das médias e entra nos "
+                    "totais por ano. Gasto alto não indica irregularidade: depende da função, da distância e da duração. "
+                    + LEITURA + POR_UG)
 
 
 def estrutura() -> Pagina:
@@ -1145,7 +1219,8 @@ SOBRE = [
                                     "contratações publicadas no PNCP pela Lei 14.133 desde 2023; planos anuais "
                                     "desde 2023, como publicados no PNCP."),
     ("Viagens", "Viagens a serviço (SCDP) com o Ibama como órgão solicitante, inclusive as não realizadas. Em 2019 a "
-                "origem não informa urgência."),
+                "origem não informa urgência. A página Quem viaja traz os totais por pessoa, só das viagens realizadas, e os "
+                "destinos do ano, sem datas nem motivo."),
     ("Acesso à informação", "Pedidos de LAI ao Ibama desde 2012 pelos dados abertos do Fala.BR (CGU), por mês de "
                             "registro, com decisão, assunto e prazo. Sem dados do solicitante nem texto das respostas."),
     ("Sinaflor", "Autorizações de supressão de vegetação, uso alternativo do solo, manejo (PMFS/POA) e floresta "
@@ -1161,8 +1236,9 @@ SOBRE = [
                     "iniciados no ano, cada um uma vez; muitos duram de 6 a 7 meses e terminam no ano seguinte."),
     ("Multas pagas", "A arrecadação vem do Portal da Transparência, sem ligação com cada auto. Os percentuais de pagamento no "
                      "próprio ano são os que o Ibama publica nos Relatórios de Gestão."),
-    ("Dados pessoais", "Nenhum nome ou CPF de servidor ou de autuado é publicado. Fornecedor pessoa física aparece como \"Pessoa "
-                       "física\", com CPF mascarado."),
+    ("Dados pessoais", "O nome só aparece em Quem viaja, com cargo e função, como o Portal da Transparência já publica; quem o "
+                       "Portal protege por sigilo não é listado. Nenhum CPF de servidor e nenhum dado de autuado é "
+                       "publicado. Fornecedor pessoa física aparece como \"Pessoa física\", com CPF mascarado."),
 ]
 
 
@@ -1185,6 +1261,6 @@ def sobre() -> Pagina:
 
 def paginas() -> list[Pagina]:
     todas = {p.nome: p for p in (visao(), orcamento(), arrecadacao(), pessoas(), contratos(), licitacoes(), pca(),
-                                 viagens(), estrutura(), lai(), sinaflor(), focos(), desmatamento(), multas(), desempenho(),
+                                 viagens(), viajantes(), estrutura(), lai(), sinaflor(), focos(), desmatamento(), multas(), desempenho(),
                                  desempenho_gestao(), ficha(), sobre())}
     return [todas[n] for n in ORDEM_PAGINAS]   # a ordem do relatório é a da navegação

@@ -4,15 +4,20 @@ Recorte: órgão solicitante 20701 (Ibama, com Sede e Superintendências; no SIA
 continuam no órgão 20701). A unidade da viagem é a UG que mais pagou por ela, com UF pelo cadastro de
 UASGs.
 
-LGPD: o arquivo de origem traz nome, CPF parcial, cargo e motivo de cada viajante. Nada disso é
-publicado. Só saem contagens e somas agregadas; o cargo vira grupo (analista ambiental, técnico
-ambiental etc.); motivo e justificativa de urgência (texto livre) ficam de fora.
+LGPD: o arquivo de origem traz nome, CPF parcial, cargo e motivo de cada viajante. O resumo e os destinos saem só
+agregados. As tabelas de viajantes trazem nome, cargo e função, que o Portal já publica (decisão de Adriano,
+28/12/2026), com totais por mês e destinos por ano. Nunca saem: CPF (nem o parcial), motivo, justificativa de urgência,
+número da viagem e datas. Quem a origem protege por sigilo vai numa linha única, sem nome.
 
 Tabelas:
 - viagens/viagens_resumo.csv: por ano, mês de início, unidade, situação, urgência, âmbito (nacional ou
   internacional), grupo de cargo e antecedência da compra da passagem: viagens, diárias (quantidade),
   valores de diárias, passagens, outros gastos, devolução e total.
 - viagens/destinos.csv: por ano, país, UF e cidade de destino: trechos e viagens.
+- viagens/viajantes.csv: uma linha por pessoa (chave, nome, cargo e função da viagem mais recente); `na_lista` = "Não"
+  para a linha do sigilo.
+- viagens/viajantes_mes.csv: por ano, mês de início, pessoa e unidade: viagens, dias fora e valores.
+- viagens/viajantes_destinos.csv: por ano, pessoa, unidade e destino: viagens realizadas.
 
 Cuidados com o arquivo do Portal:
 - zip de ~150 MB por ano, CSV em cp1252 com bytes fora da tabela (0x9d): leitura com substituição;
@@ -24,26 +29,40 @@ Cuidados com o arquivo do Portal:
 from __future__ import annotations
 
 import csv
+import hashlib
 import io
 import re
 import tempfile
+import unicodedata
 import zipfile
 from collections import defaultdict
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
+from .areas import UFS
 from .comum import ErroFonte, Saida, baixar_arquivo, hoje, ler_csv
+from .textos import legivel
 
 URL = "https://portaldatransparencia.gov.br/download-de-dados/viagens/{ano}"
 ORGAO = "20701"
 ANO_INICIAL = 2019
 ARQ_RESUMO = "viagens/viagens_resumo.csv"
 ARQ_DESTINOS = "viagens/destinos.csv"
+ARQ_VIAJANTES = "viagens/viajantes.csv"
+ARQ_VIAJANTES_MES = "viagens/viajantes_mes.csv"
+ARQ_VIAJANTES_DESTINOS = "viagens/viajantes_destinos.csv"
 
 COLUNAS_RESUMO = ["ano", "mes", "codigo_ug", "nome_ug", "uf_unidade", "situacao", "urgente", "ambito",
                   "grupo_cargo", "antecedencia_passagem", "viagens", "qtde_diarias", "valor_diarias",
                   "valor_passagens", "valor_outros", "valor_devolucao", "valor_total"]
 COLUNAS_DESTINOS = ["ano", "pais", "uf", "cidade", "ambito", "trechos", "viagens"]
+COLUNAS_VIAJANTES = ["chave", "nome", "cargo", "grupo_cargo", "funcao", "na_lista"]
+VALORES = ["valor_diarias", "valor_passagens", "valor_outros", "valor_devolucao"]
+COLUNAS_VIAJANTES_MES = ["ano", "mes", "chave", "codigo_ug", "viagens", "realizadas", "urgentes", "com_urgencia",
+                         "dias_fora", *VALORES, "valor_total"]
+COLUNAS_VIAJANTES_DESTINOS = ["ano", "chave", "codigo_ug", "destino", "viagens"]
+CHAVE_SIGILO, NOME_SIGILO = "sigilo", "Protegido por sigilo"
+MINUSCULAS = {"da", "de", "do", "das", "dos", "e"}
 SEM_INFO = {"", "sem informação", "sem informacao", "-1", "-"}
 
 
@@ -86,6 +105,38 @@ def faixa_antecedencia(dias: int | None) -> str:
     return "5. mais de 30 dias"
 
 
+def nome_proprio(nome: str) -> str:
+    """'MARIA D'AVILA DOS SANTOS' -> 'Maria D'Avila dos Santos'."""
+    palavras = [re.sub(r"[^\W\d_]+", lambda m: m.group().capitalize(), p) for p in nome.split()]
+    return " ".join(p.lower() if i and p.lower() in MINUSCULAS else p for i, p in enumerate(palavras))
+
+
+def chave_pessoa(nome: str, cpf: str) -> str:
+    """Código estável entre os anos. Do CPF parcial entra só um resto de 12 bits, que separa homônimos e não deixa
+    voltar ao número (cada resto serve a centenas de CPFs)."""
+    nome = " ".join(nome.upper().split())
+    resto = hashlib.sha256(cpf.encode()).hexdigest()[:3] if cpf else "---"
+    return hashlib.sha256(f"{nome}|{resto}".encode()).hexdigest()[:12]
+
+
+def cargo_legivel(cargo: str) -> str:
+    g = grupo_cargo(cargo)
+    return legivel(cargo.strip()) if g in ("Auxiliar", "Outros cargos") else g
+
+
+def funcao_legivel(funcao: str) -> str:
+    f = funcao.strip()
+    return "Sem função" if f in {"", "-1"} else f
+
+
+def nome_destino(pais: str, uf: str, cidade: str) -> str:
+    if pais not in ("Brasil", ""):
+        return f"{cidade} ({pais})"
+    limpa = unicodedata.normalize("NFD", uf.upper()).encode("ascii", "ignore").decode()
+    sigla = limpa if limpa in UFS else next((s for s, n in UFS.items() if n == limpa), "")
+    return f"{cidade}/{sigla}" if sigla else cidade
+
+
 def baixar(ano: int, pasta: Path) -> tuple[Path, str] | None:
     """Baixa o zip do ano; devolve (arquivo, data da base) ou None se o ano não existe no Portal."""
     destino = pasta / f"viagens_{ano}.zip"
@@ -118,8 +169,10 @@ def _col(cab: list[str], *trechos: str) -> int:
     raise ErroFonte(f"coluna com {trechos} não encontrada no arquivo de viagens: {cab}")
 
 
-def processar(caminho: Path, ano: int, cadastro_ug: dict[str, dict], ate: date | None = None) -> tuple[list[dict], list[dict]]:
-    """ate: viagens com início depois desta data ficam fora. O Portal publica também as marcadas para os meses seguintes (em
+def processar(caminho: Path, ano: int, cadastro_ug: dict[str, dict], ate: date | None = None) -> tuple[list[dict], ...]:
+    """(resumo, destinos, pessoas, pessoas por mês, destinos por pessoa).
+
+    ate: viagens com início depois desta data ficam fora. O Portal publica também as marcadas para os meses seguintes (em
     12/2026 já havia o arquivo de 2027), que ainda não aconteceram."""
     with zipfile.ZipFile(caminho) as z:
         # 1) viagens do Ibama
@@ -128,6 +181,10 @@ def processar(caminho: Path, ano: int, cadastro_ug: dict[str, dict], ate: date |
         i_org, i_cargo, i_ini = _col(cab, "digo", "solicitante"), _col(cab, "cargo"), _col(cab, "data de in")
         i_vd, i_vp = _col(cab, "valor di"), _col(cab, "valor passagens")
         i_dev, i_out = _col(cab, "valor devolu"), _col(cab, "valor outros")
+        i_cpf, i_fun, i_fim = _col(cab, "cpf"), _col(cab, "fun"), _col(cab, "data de fim")
+        if "Nome" not in cab:
+            raise ErroFonte(f"coluna Nome não encontrada no arquivo de viagens: {cab}")
+        i_nome = cab.index("Nome")
         viagens = {}
         for l in leitor:
             if len(l) <= i_out or l[i_org].strip() != ORGAO:
@@ -136,7 +193,8 @@ def processar(caminho: Path, ano: int, cadastro_ug: dict[str, dict], ate: date |
             if ate and ini and ini > ate:
                 continue
             viagens[l[i_id].strip()] = {
-                "inicio": ini, "situacao": l[i_sit].strip(),
+                "nome": l[i_nome].strip(), "cpf": l[i_cpf].strip(), "cargo": l[i_cargo], "funcao": l[i_fun],
+                "fim": data_br(l[i_fim]), "inicio": ini, "situacao": l[i_sit].strip(),
                 "urgente": "Sim" if l[i_urg].strip().upper().startswith("S") else "Não",
                 "grupo_cargo": grupo_cargo(l[i_cargo]), "valor_diarias": numero(l[i_vd]),
                 "valor_passagens": numero(l[i_vp]), "valor_outros": numero(l[i_out]),
@@ -187,7 +245,7 @@ def processar(caminho: Path, ano: int, cadastro_ug: dict[str, dict], ate: date |
             v["urgente"] = "Sem informação"
     resumo: dict[tuple, dict] = {}
     for v in viagens.values():
-        ug = max(v["ug"].items(), key=lambda x: x[1])[0] if v["ug"] else ""
+        ug = v["codigo_ug"] = max(v["ug"].items(), key=lambda x: x[1])[0] if v["ug"] else ""
         cad = cadastro_ug.get(ug, {})
         if not cad:  # sem pagamento (viagem sem custo) ou UG sob sigilo ("-11") no arquivo de origem
             cad = {"nome_uasg": "Sem pagamento registrado" if not ug else
@@ -212,6 +270,7 @@ def processar(caminho: Path, ano: int, cadastro_ug: dict[str, dict], ate: date |
 
     # destinos: trechos cujo destino não é a cidade de partida da viagem (exclui a volta para casa)
     dest: dict[tuple, dict] = {}
+    cidades = defaultdict(set)   # viagem -> destinos, para as tabelas por pessoa
     for idv, ts in trechos.items():
         ts.sort()
         casa = ts[0][1]
@@ -219,6 +278,7 @@ def processar(caminho: Path, ano: int, cadastro_ug: dict[str, dict], ate: date |
         for _, _, pais, uf, cidade in ts:
             if not cidade or cidade == casa or cidade.lower() in SEM_INFO:
                 continue
+            cidades[idv].add(nome_destino(pais, uf, cidade))
             k = (ano, pais, uf, cidade, "Nacional" if pais in ("Brasil", "") else "Internacional")
             d = dest.setdefault(k, {"trechos": 0, "viagens": 0})
             d["trechos"] += 1
@@ -226,7 +286,58 @@ def processar(caminho: Path, ano: int, cadastro_ug: dict[str, dict], ate: date |
                 d["viagens"] += 1
                 vistos.add(k)
     destinos = [dict(zip(COLUNAS_DESTINOS[:5], k)) | d for k, d in dest.items()]
-    return linhas, destinos
+    return linhas, destinos, *por_pessoa(viagens, cidades, ano, ate)
+
+
+def por_pessoa(viagens: dict[str, dict], cidades: dict[str, set], ano: int, ate: date | None) -> tuple[list[dict], ...]:
+    """(pessoas, pessoas por mês, destinos por pessoa). Viagem não realizada não conta em viagens realizadas, dias e destinos,
+    mas o que custou entra nos valores. Dias corridos, com ida e volta, no mês de início da viagem; o dia comum a duas
+    viagens da mesma pessoa conta uma vez."""
+    pessoas, meses, destinos = {}, {}, defaultdict(int)
+    dias_vistos = defaultdict(set)
+    for idv, v in sorted(viagens.items(), key=lambda x: (x[1]["inicio"] or date.min, x[1]["fim"] or date.min, x[0])):
+        sigilo = not v["nome"] or "SIGILO" in v["nome"].upper() or "SIGILO" in v["cargo"].upper()
+        chave = CHAVE_SIGILO if sigilo else chave_pessoa(v["nome"], v["cpf"])
+        pessoas[chave] = dict(zip(COLUNAS_VIAJANTES, (chave, NOME_SIGILO, NOME_SIGILO, NOME_SIGILO, NOME_SIGILO, "Não")
+                                  if sigilo else (chave, nome_proprio(v["nome"]), cargo_legivel(v["cargo"]),
+                                                  v["grupo_cargo"], funcao_legivel(v["funcao"]), "Sim")))
+        realizada = not v["situacao"].lower().startswith("n")
+        dias = set()
+        if realizada and v["inicio"]:
+            fim = max(v["inicio"], v["fim"] or v["inicio"])
+            fim = min(fim, ate) if ate else fim   # viagem em curso: só os dias que já passaram
+            dias = {v["inicio"] + timedelta(n) for n in range((fim - v["inicio"]).days + 1)}
+        vistos = dias_vistos[(v["nome"], v["cpf"])]
+        k = (ano, v["inicio"].month if v["inicio"] else "", chave, v["codigo_ug"])
+        a = meses.setdefault(k, dict.fromkeys(COLUNAS_VIAJANTES_MES[4:], 0))
+        for c, x in (("viagens", 1), ("realizadas", int(realizada)), ("urgentes", int(v["urgente"] == "Sim")),
+                     ("com_urgencia", int(v["urgente"] in ("Sim", "Não"))), ("dias_fora", len(dias - vistos)),
+                     *((c, v[c]) for c in VALORES)):
+            a[c] += x
+        vistos |= dias
+        if realizada:
+            for d in cidades.get(idv, ()):
+                destinos[(ano, chave, v["codigo_ug"], d)] += 1
+    linhas = []
+    for k, a in meses.items():
+        a["valor_total"] = a["valor_diarias"] + a["valor_passagens"] + a["valor_outros"] - a["valor_devolucao"]
+        linhas.append(dict(zip(COLUNAS_VIAJANTES_MES, k)) | {c: round(x, 2) for c, x in a.items()})
+    return (list(pessoas.values()), linhas,
+            [dict(zip(COLUNAS_VIAJANTES_DESTINOS, (*k, n))) for k, n in destinos.items()])
+
+
+def separar_homonimos(pessoas: list[dict]) -> list[dict]:
+    """Nome repetido com chaves diferentes ganha número: sem isso, o painel somaria duas pessoas numa linha só."""
+    por_nome = defaultdict(list)
+    for p in pessoas:
+        por_nome[re.sub(r" \(\d+\)$", "", p["nome"]).casefold()].append(p)
+    saida = []
+    for iguais in por_nome.values():
+        iguais.sort(key=lambda p: p["chave"])
+        for i, p in enumerate(iguais, 1):
+            nome = re.sub(r" \(\d+\)$", "", p["nome"])
+            saida.append(p | {"nome": f"{nome} ({i})" if len(iguais) > 1 else nome})
+    return sorted(saida, key=lambda p: (p["nome"], p["chave"]))
 
 
 def anos_a_coletar(carga_inicial: bool, ref: date) -> list[int]:
@@ -242,6 +353,8 @@ def coletar(contexto: dict) -> list[Saida]:
     cadastro_ug = {u["codigo_uasg"]: u for u in contexto.get("uasgs", [])}
     anos = anos_a_coletar(contexto.get("carga_inicial", False), ref)
     resumo, destinos, bases, obs, anos_ok = [], [], [], [], set()
+    pessoas = {l["chave"]: l for l in ler_csv(dir_dados / ARQ_VIAJANTES)}
+    por_mes, por_destino = [], []
     with tempfile.TemporaryDirectory() as tmp:
         for ano in anos:
             baixado = baixar(ano, Path(tmp))
@@ -251,29 +364,43 @@ def coletar(contexto: dict) -> list[Saida]:
                     continue
                 raise ErroFonte(f"arquivo de viagens de {ano} não encontrado no Portal")
             caminho, base = baixado
-            r, d = processar(caminho, ano, cadastro_ug, ref)
+            r, d, novas, pm, pd = processar(caminho, ano, cadastro_ug, ref)
             caminho.unlink()
             if not r and ano < ref.year:
                 raise ErroFonte(f"nenhuma viagem do Ibama no arquivo de {ano}; recorte ou layout mudou")
             resumo += r
             destinos += d
+            pessoas.update({p["chave"]: p for p in novas})   # do ano mais antigo ao mais novo: vale o cargo mais recente
+            por_mes += pm
+            por_destino += pd
             bases.append(base)
             anos_ok.add(ano)
             n = sum(x["viagens"] for x in r)
             obs.append(f"{ano}: {n} viagens (base {base or 'sem data'})")
             print(f"  {ano}: {n} viagens; base {base}", flush=True)
 
-    ant_r = [l for l in ler_csv(dir_dados / ARQ_RESUMO) if l.get("ano") and int(l["ano"]) not in anos_ok]
-    ant_d = [l for l in ler_csv(dir_dados / ARQ_DESTINOS) if l.get("ano") and int(l["ano"]) not in anos_ok]
+    def mantidas(arquivo):
+        return [l for l in ler_csv(dir_dados / arquivo) if l.get("ano") and int(l["ano"]) not in anos_ok]
+    ant_r, ant_d = mantidas(ARQ_RESUMO), mantidas(ARQ_DESTINOS)
+    por_mes, por_destino = mantidas(ARQ_VIAJANTES_MES) + por_mes, mantidas(ARQ_VIAJANTES_DESTINOS) + por_destino
+    citadas = {l["chave"] for l in por_mes}
+    viajantes = separar_homonimos([p for c, p in pessoas.items() if c in citadas])
+    if repetidos := sum(p["nome"].endswith(")") for p in viajantes):
+        obs.append(f"{repetidos} viajantes homônimos, numerados")
     sem_uf = sum(x["viagens"] for x in resumo if not x["uf_unidade"] and x["codigo_ug"]
                  and not str(x["codigo_ug"]).startswith("-"))
     if sem_uf:
         obs.append(f"aviso: {sem_uf} viagens sem UF da unidade (UG fora do cadastro do Ibama)")
     referencia = max((b for b in bases if b), default=ref.isoformat())
-    chave = lambda l: tuple(str(l.get(c, "")) for c in ("ano", "mes", "codigo_ug"))
+    chave = lambda l: tuple(str(l.get(c, "")) for c in ("ano", "mes", "codigo_ug", "chave", "destino"))
     return [
         Saida(ARQ_RESUMO, sorted(ant_r + resumo, key=chave), COLUNAS_RESUMO, minimo_linhas=100,
               referencia=referencia, observacao="; ".join(obs)),
         Saida(ARQ_DESTINOS, sorted(ant_d + destinos, key=lambda l: (str(l["ano"]), str(l["uf"]), str(l["cidade"]))),
               COLUNAS_DESTINOS, minimo_linhas=50, referencia=referencia),
+        Saida(ARQ_VIAJANTES, viajantes, COLUNAS_VIAJANTES, minimo_linhas=100, referencia=referencia),
+        Saida(ARQ_VIAJANTES_MES, sorted(por_mes, key=chave), COLUNAS_VIAJANTES_MES, minimo_linhas=100,
+              referencia=referencia),
+        Saida(ARQ_VIAJANTES_DESTINOS, sorted(por_destino, key=chave), COLUNAS_VIAJANTES_DESTINOS, minimo_linhas=100,
+              referencia=referencia),
     ]

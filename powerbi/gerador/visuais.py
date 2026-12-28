@@ -27,7 +27,7 @@ PASSO_FILTRO = 198          # filtro da página no cabeçalho (190 de largura: o
 NAVEGACAO = [
     ("gestao", [("visao", "Visão geral"), ("orcamento", "Orçamento"), ("arrecadacao", "Arrecadação"),
                 ("pessoas", "Pessoas"), ("contratos", "Contratos"), ("licitacoes", "Licitações"), ("pca", "PCA"),
-                ("viagens", "Viagens"), ("estrutura", "Estrutura"), ("lai", "Acesso à informação")]),
+                ("viagens", "Viagens"), ("viajantes", "Quem viaja"), ("estrutura", "Estrutura"), ("lai", "Acesso à informação")]),
     ("fim", [("sinaflor", "Sinaflor"), ("focos", "Focos e combate a incêndios"),
              ("desmatamento", "Desmatamento e fiscalização"), ("multas", "Multas: lavradas e pagas")]),
     ("indicadores", [("desempenho", "Desempenho: atividade-fim"), ("desempenho_gestao", "Desempenho: gestão"),
@@ -47,7 +47,7 @@ TODOS = ("ano", "mes_nome", "regiao", "uf", "tipo_area", "area_sigla")
 TEMPO, LOCAL = TODOS[:2], TODOS[2:4]
 FILTROS_DA_PAGINA = {   # página -> (campos, explicação do que falta)
     "visao": (TODOS, None), "orcamento": (TODOS, None), "pessoas": (TODOS, None), "licitacoes": (TODOS, None),
-    "viagens": (TODOS, None),
+    "viagens": (TODOS, None), "viajantes": (TODOS, None),
     "arrecadacao": (TEMPO, "Sem UF e área: toda a receita é lançada na unidade Matriz."),
     "contratos": (TODOS[2:], "Sem período: a página mostra os contratos vigentes hoje."),
     "pca": (("ano", *TODOS[2:]), None),
@@ -62,6 +62,8 @@ FILTROS_DA_PAGINA = {   # página -> (campos, explicação do que falta)
     "ficha": (("ano",), "Sem mês e UF: o mapa mostra as UFs, quando há."),
     "sobre": ((), None),
 }
+
+COM_BUSCA = {("Viajantes", "nome")}   # filtro com milhares de valores: abre com a caixa de busca
 
 PAPEIS_ATIVOS = {"slicer": ["Values"], "scatterChart": ["Category", "X"], "pivotTable": ["Rows", "Columns"],
                  **dict.fromkeys(("lineChart", "clusteredColumnChart", "clusteredBarChart", "columnChart",
@@ -335,6 +337,8 @@ class Pagina:
             "Version": 2, "From": [{"Name": "t", "Entity": tabela, "Type": 0}], "Where": [{"Condition": {"In": {
                 "Expressions": [{"Column": {"Expression": {"SourceRef": {"Source": "t"}}, "Property": campo}}],
                 "Values": [[{"Literal": {"Value": f"'{unico}'"}}]]}}}]}}}}]}
+        if (tabela, campo) in COM_BUSCA:
+            inicial = {"general": [{"properties": {"selfFilterEnabled": lit(True)}}]}
         return self.add("slicer", x, y, w, h, query={"Values": [coluna(tabela, campo, rotulo)]}, objetos={
             **inicial,
             "data": [{"properties": {"mode": lit("Dropdown")}}],

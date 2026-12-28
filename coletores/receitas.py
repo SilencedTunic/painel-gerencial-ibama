@@ -210,6 +210,9 @@ def coletar(contexto: dict) -> list[Saida]:
                 raise ErroFonte(f"arquivo de receitas de {ano} não encontrado no Portal")
             linhas, outros = processar(caminho, ano)
             caminho.unlink()
+            if not linhas and ano == ref.year and ref.month == 1:   # nos primeiros dias do ano pode sair só o cabeçalho
+                obs.append(f"aviso: arquivo de receitas de {ano} ainda sem lançamento do Ibama")
+                continue
             if not linhas:
                 raise ErroFonte(f"nenhuma linha do Ibama no arquivo de receitas de {ano}; recorte ou layout mudou")
             novas += linhas
