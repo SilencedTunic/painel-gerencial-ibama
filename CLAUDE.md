@@ -168,7 +168,7 @@ em `powerbi/.esquemas/`, campos, medidas, relações e referências DAX) e `powe
 ### Publicação (regras da TI, 30/12/2026)
 
 O painel está no workspace `PRESIDENCIA_GABIN` (Adriano é Contribuidor) e publicado na web pela TI; o link é aberto e está em
-`../LINKS.md` depois do lançamento. O "Meu workspace" de Adriano ficou com uma cópia antiga: não publicar mais lá.
+`../LINKS.md` e no card do hub. O "Meu workspace" de Adriano ficou com uma cópia antiga: não publicar mais lá.
 
 1. Claude: gerar, validar, copiar o projeto para `C:/Users/Ibama/painel_publicacao/` (fora do OneDrive e do git), abrir a cópia no
    Desktop, atualizar (`dax.ps1 -Atualizar`, credencial Anônima e privacidade Pública) e rodar `conferir.py`.
@@ -280,7 +280,7 @@ cargo e função, como o Portal da Transparência já publica; mantida em 30/12/
 - Viagens: antecedência medida pela 1ª emissão de passagem ("Sem passagem" ou "Sem data de emissão"); em 2019 o Portal não marca urgência (todas "NÃO") nem data de emissão: publicado como "Sem informação"; o ano anterior só é recoletado até março (carga inicial: desde 2019).
 - Área: aproximada (UASG pelo tipo e UF, sem separar diretorias da Sede; SIAPE por nome abreviado, cerca de 3% "Não identificada" em 11/2026). Cobertura no status de pessoas.
 - Pessoas: abono de permanência e aposentados não estão no arquivo de servidores ativos (há downloads próprios de aposentados e pensionistas); "saídas" só por saldo entre meses (não se guarda id de servidor).
-- Power BI: 2ª versão (modelo em estrela, nove páginas) aberta no Desktop com dados reais em 22/12/2026; números conferidos contra os CSVs. Publicado na web pela TI (aviso de 30/12/2026), com a versão de 28/12; a de 30/12 (botões de limpar filtros) espera a republicação. Acompanhar por 7 dias se a atualização das 16h pega a coleta do dia (em 28/12 ela só ficou pronta às 15:39); se não, pedir à TI uma terceira, às 19h.
+- Power BI: 2ª versão (modelo em estrela, nove páginas) aberta no Desktop com dados reais em 22/12/2026; números conferidos contra os CSVs. Publicado na web pela TI (aviso de 30/12/2026), e republicado por Adriano no mesmo dia com a versão de 30/12: mesmo link, 19 páginas sem erro e os dois botões de limpar filtros conferidos no ar; card ligado no hub. Acompanhar por 7 dias se a atualização das 16h pega a coleta do dia (em 28/12 ela só ficou pronta às 15:39); se não, pedir à TI uma terceira, às 19h.
 - Execução mensal: os 6 meses recusados na carga inicial foram recuperados pela execução diária; série completa de 01/2014 a 12/2026 (23/12/2026).
 - Filtro de área: orçamento, contratos, licitações, PCA e viagens só distinguem Sede e Superintendências (diretorias não têm unidade gestora); escolher uma diretoria deixa essas páginas vazias, como as notas das páginas avisam. Arrecadação, folha e ingressos não respondem a UF e área.
 - Auditoria da 3ª rodada (23/12/2026): `docs/20261223_auditoria_painel.md`.
