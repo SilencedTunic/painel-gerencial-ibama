@@ -1180,10 +1180,11 @@ def ficha() -> Pagina:
 SOBRE = [
     ("O que é", "Painel gerencial da Assessoria da Presidência do Ibama, feito só com dados públicos. Não substitui "
                 "as fontes oficiais."),
-    ("Atualização", "Todo dia de manhã, por programas automáticos, sem interpretação humana ou de inteligência "
-                    "artificial; se uma fonte falha, há novas tentativas ao longo do dia e o painel mantém o último dado "
-                    "bom. Se uma fonte passa mais de 2 dias sem coleta nova, o cabeçalho das páginas dela avisa. Cada "
-                    "página mostra até quando vai o dado de origem."),
+    ("Atualização", "Os dados são coletados todo dia, por programas automáticos, sem interpretação humana ou de inteligência "
+                    "artificial, e o painel se atualiza às 11h e às 16h (horário de Brasília). O link público pode levar cerca de "
+                    "uma hora para mostrar os números novos. Se uma fonte falha, há novas tentativas ao longo do dia e o "
+                    "painel mantém o último dado bom. Se uma fonte passa mais de 2 dias sem coleta nova, o cabeçalho das "
+                    "páginas dela avisa. Cada página mostra até quando vai o dado de origem."),
     ("Filtros", "Cada página traz só os filtros que mudam o que ela mostra, e a escolha vale para as outras páginas que "
                 "têm o mesmo filtro. \"Limpar filtros desta página\" limpa os da página aberta (ano, mês, UF e área, que são comuns, "
                 "saem também das outras; a Ficha volta ao primeiro indicador). \"Limpar todas as páginas\", na Visão geral, "
