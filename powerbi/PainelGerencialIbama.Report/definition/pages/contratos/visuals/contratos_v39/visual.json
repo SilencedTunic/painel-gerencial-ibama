@@ -42,7 +42,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Limpar filtros'"
+                  "Value": "'Limpar filtros desta página'"
                 }
               }
             },

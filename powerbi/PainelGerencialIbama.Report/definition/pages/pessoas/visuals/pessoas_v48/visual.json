@@ -188,6 +188,11 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "syncGroup": {
+      "groupName": "pagina_pessoas_Pessoas.categoria",
+      "fieldChanges": true,
+      "filterChanges": true
+    }
   }
 }

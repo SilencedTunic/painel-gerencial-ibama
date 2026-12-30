@@ -188,6 +188,11 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "syncGroup": {
+      "groupName": "pagina_orcamento_Execução.acao_rotulo",
+      "fieldChanges": true,
+      "filterChanges": true
+    }
   }
 }

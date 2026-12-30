@@ -95,7 +95,7 @@ em `powerbi/.esquemas/`, campos, medidas, relações e referências DAX) e `powe
 - Medidas: data de referência por fato = mês mais recente dentro da seleção (`ALLSELECTED`); "no ano" vai de janeiro
   até ela; "ano anterior" é o mesmo período um ano antes. Variação em texto com seta e cor por medida (navy
   favorável, terra desfavorável, cinza neutro; verde nunca em texto pequeno, regra da skill).
-- Relatório: coluna lateral fixa (logo, navegação, filtros sincronizados por `syncGroup`, "Limpar filtros"),
+- Relatório: coluna lateral fixa (logo, navegação, filtros sincronizados por `syncGroup`, botão de limpar),
   filtros da página no cabeçalho, indicadores com variação e minigráfico de 12 meses.
 - Painel "Filtros" nativo oculto para o leitor (`outspacePane` visível = falso em `report.json`); no Desktop o autor
   continua vendo o painel no modo de edição. Legenda sem o título do campo.
@@ -129,6 +129,14 @@ em `powerbi/.esquemas/`, campos, medidas, relações e referências DAX) e `powe
   largura inteira: menos que isso, o Power BI põe barra de rolagem dentro do gráfico.
 - Filtros (25/12/2026): a página só mostra filtro que muda algo nela (listas por página em `visuais.py`). Visual que ignora um
   filtro visível diz isso no subtítulo ("não muda com UF"); `tests/test_filtros.py` falha se faltar o aviso.
+- Limpar filtros (decisão de Adriano, 30/12/2026): "Limpar filtros desta página" em cada página limpa tudo que ela mostra
+  (os laterais são comuns e saem também das outras); "Limpar todas as páginas", só na Visão geral. A ação nativa
+  (`ClearAllSlicers`) só alcança a página aberta: por isso `espelhar_filtros` põe na Visão geral uma cópia de cada filtro
+  próprio, no mesmo `syncGroup`, atrás do fundo da coluna lateral (nunca `isHidden`: a ação ignora filtro oculto, segundo
+  relatos de usuários) e com `NoFilter` para tudo (`visualInteractions` no `page.json`). Filtro novo ganha espelho sozinho.
+  Na Ficha, o botão da página volta ao primeiro indicador; o da Visão geral não mexe nele. Clique em gráfico não é desfeito.
+- Clicar no Desktop por programa: abrir com `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--remote-debugging-port=9333` e dirigir a
+  página `reportView` com Playwright (`connect_over_cdp`); botão com Ctrl+clique.
 - Comparações (25/12/2026): a variação só conta meses já encerrados (medidas "Fechado X"). Contagem vazia sai "sem registro".
 - Mapas (24/12/2026): "Mapa de formas" nativo (`Pagina.mapa`), com os contornos embutidos no relatório, sem serviço externo
   (o do Bing está sendo desativado e o Azure Maps depende da TI). Não escreve valores sobre as UFs: vai sempre com barras ou

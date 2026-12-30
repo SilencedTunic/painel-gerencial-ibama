@@ -5,7 +5,7 @@
     "x": 236,
     "y": 90,
     "z": 36000,
-    "height": 1113,
+    "height": 1139,
     "width": 508,
     "tabOrder": 36000
   },
@@ -106,7 +106,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Cada página traz só os filtros que mudam o que ela mostra, e a escolha vale para as outras páginas que têm o mesmo filtro. Quando um número não muda com algum deles, o próprio cartão ou gráfico avisa. Sem filtro de período, cada indicador usa o dado mais recente; \"no ano\" soma de janeiro até o último mês disponível. O mês em curso é parcial: a variação compara só os meses já encerrados com os mesmos meses do ano anterior.",
+                    "value": "Cada página traz só os filtros que mudam o que ela mostra, e a escolha vale para as outras páginas que têm o mesmo filtro. \"Limpar filtros desta página\" limpa os da página aberta (ano, mês, UF e área, que são comuns, saem também das outras; a Ficha volta ao primeiro indicador). \"Limpar todas as páginas\", na Visão geral, limpa os de todas, menos o indicador escolhido na Ficha. Quando um número não muda com algum deles, o próprio cartão ou gráfico avisa. Sem filtro de período, cada indicador usa o dado mais recente; \"no ano\" soma de janeiro até o último mês disponível. O mês em curso é parcial: a variação compara só os meses já encerrados com os mesmos meses do ano anterior.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9.5pt",

@@ -188,6 +188,11 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "syncGroup": {
+      "groupName": "pagina_orcamento_Execução.grupo_nome",
+      "fieldChanges": true,
+      "filterChanges": true
+    }
   }
 }

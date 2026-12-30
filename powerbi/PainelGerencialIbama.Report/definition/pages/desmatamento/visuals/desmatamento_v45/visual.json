@@ -188,6 +188,11 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "syncGroup": {
+      "groupName": "pagina_desmatamento_Bioma.bioma_grupo",
+      "fieldChanges": true,
+      "filterChanges": true
+    }
   }
 }

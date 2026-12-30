@@ -2,12 +2,16 @@
 
 Grade da página (1280 de largura; a altura cresce com o conteúdo, mínimo 720, e o relatório rola na vertical):
 - régua de cinco cores no topo (6 px);
-- coluna lateral de 220 px: logo, navegação entre páginas, filtros sincronizados e "Limpar filtros";
+- coluna lateral de 220 px: logo, navegação entre páginas, filtros sincronizados e botão de limpar (desta página ou,
+  na Visão geral, de todas);
 - área de conteúdo de x = 236 a 1264: cabeçalho (título, subtítulo dinâmico, filtros da página),
   indicadores e gráficos em cartões brancos.
 """
 
 from __future__ import annotations
+
+import json
+from copy import deepcopy
 
 from .base import (AGUA, BORDA, BRANCO, CINZA_ESCURO, FAMILIAS, FONTE, NAVY, NAVY_CLARO, PRETO, SCHEMA, TERRA,
                    V_VISUAL, VERDE, coluna, cor, cor_medida, lit, medida, ref_medida, tag, texto_medida)
@@ -63,6 +67,9 @@ FILTROS_DA_PAGINA = {   # página -> (campos, explicação do que falta)
     "sobre": ((), None),
 }
 
+RESUMO = "visao"   # página do botão que limpa todas (espelhar_filtros)
+LIMPAR_PAGINA, LIMPAR_TODAS = "Limpar filtros desta página", "Limpar todas as páginas"
+
 COM_BUSCA = {("Viajantes", "nome")}   # filtro com milhares de valores: abre com a caixa de busca
 
 PAPEIS_ATIVOS = {"slicer": ["Values"], "scatterChart": ["Category", "X"], "pivotTable": ["Rows", "Columns"],
@@ -117,6 +124,7 @@ class Pagina:
         self.acento = FAMILIAS[self.familia][0] if self.familia else NAVY
         self.filtros_pagina = list(filtros_pagina)
         self.y, self.altura, self.altura_minima = Y_CONTEUDO, ALTURA, ALTURA
+        self.interacoes = []   # exceções à regra "todo filtro muda todo visual" (page.json, visualInteractions)
         self.trilho()
         self.cabecalho(exibicao, subtitulo_medida, filtros_pagina)
 
@@ -254,16 +262,21 @@ class Pagina:
         for rotulo, tabela, campo in (f for f in FILTROS_GLOBAIS if f[2] in campos):
             self.filtro(12, y, 196, 54, tabela, campo, rotulo, sync=f"global_{campo}")
             y += 56
+        todas = self.nome == RESUMO
         self.add("actionButton", 12, y + 2, 196, 26, objetos={
             "icon": [{"properties": {"show": lit(False)}}],
-            "text": [{"properties": {"show": lit(True), "text": lit("Limpar filtros"), "fontFamily": lit(FONTE),
-                                     "fontSize": lit(10), "fontColor": cor(NAVY)}}],
-            "fill": [{"properties": {"show": lit(True), "fillColor": cor(BRANCO), "transparency": lit(0)}}],
+            "text": [{"properties": {"show": lit(True), "text": lit(LIMPAR_TODAS if todas else LIMPAR_PAGINA),
+                                     "fontFamily": lit(FONTE), "fontSize": lit(10),
+                                     "fontColor": cor(BRANCO if todas else NAVY)}}],
+            "fill": [{"properties": {"show": lit(True), "fillColor": cor(NAVY if todas else BRANCO),
+                                     "transparency": lit(0)}}],
             "outline": [{"properties": {"show": lit(True), "lineColor": cor(NAVY), "weight": lit(1)}}],
             "shape": [{"properties": {"tileShape": lit("rectangleRounded"), "rectangleRoundedCurve": lit(6)}}]},
             container={**SEM_MOLDURA, "visualLink": [{"properties": {"show": lit(True),
                                                                       "type": lit("ClearAllSlicers")}}]})
         y += 2 + 26
+        if todas:
+            falta = "Limpa os filtros daqui e os de todas as outras páginas."
         if falta:
             self.caixa_texto(12, y + 6, 196, 46, [(falta, {"tamanho": 8, "cor": CINZA_ESCURO})])
             y += 52
@@ -568,6 +581,39 @@ def so_com(visual: dict, tabela: str, campo: str, valores: tuple[str, ...]) -> d
             "Expressions": [{"Column": {"Expression": {"SourceRef": {"Source": "t"}}, "Property": campo}}],
             "Values": [[{"Literal": {"Value": f"'{v}'"}}] for v in valores]}}}]}}]}
     return visual
+
+
+def espelhar_filtros(resumo: Pagina, paginas: list[Pagina]) -> None:
+    """Faz o "Limpar todas as páginas" alcançar os filtros próprios de cada página.
+
+    A ação nativa (ClearAllSlicers) só limpa os filtros da página aberta. Por isso cada filtro próprio ganha uma cópia
+    na página de resumo, no mesmo grupo de sincronização: limpar a cópia limpa o original. As cópias ficam atrás do fundo
+    branco da coluna lateral, e não ocultas (`isHidden`), porque a ação ignora filtro oculto; e não mudam nenhum visual do
+    resumo (NoFilter). Filtro de seleção única (Ficha) fica de fora: o
+    indicador escolhido não é recorte. Conferido no Desktop em 30/12/2026."""
+    fundo = resumo.visuais[0]
+    alvos = [v["name"] for v in resumo.visuais if '"Expression"' in json.dumps(v["visual"])]   # só o que lê dado
+    espelhos = []
+    for p in paginas:
+        for v in p.visuais:
+            vis = v["visual"]
+            if vis["visualType"] != "slicer" or "syncGroup" in vis or "singleSelect" in json.dumps(vis["objects"]):
+                continue
+            campo = vis["query"]["queryState"]["Values"]["projections"][0]["queryRef"]
+            vis["syncGroup"] = {"groupName": f"pagina_{p.nome}_{campo}", "fieldChanges": True, "filterChanges": True}
+            copia = deepcopy(v)
+            n = len(espelhos)
+            copia["name"] = f"{resumo.nome}_espelho{n:02d}"
+            for f in copia.get("filterConfig", {}).get("filters", ()):
+                f["name"] = tag("filtro", copia["name"], campo)[:20]
+            copia["position"] = {"x": 12, "y": 80, "z": n * 10, "height": 52, "width": 190,
+                                 "tabOrder": (len(resumo.visuais) + n) * 1000}
+            espelhos.append(copia)
+    fundo["position"]["z"] = 500   # acima dos espelhos (0 a 490), abaixo de todo o resto (1000 em diante)
+    assert len(espelhos) < 50, "espelhos demais para ficarem atrás do fundo: rever a ordem z"
+    nomes = [e["name"] for e in espelhos]
+    resumo.interacoes = [{"source": o, "target": d, "type": "NoFilter"} for o in nomes for d in alvos + nomes if d != o]
+    resumo.visuais += espelhos
 
 
 def altura_barras(n: int, por_item: int = 22) -> int:

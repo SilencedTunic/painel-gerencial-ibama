@@ -188,6 +188,11 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "syncGroup": {
+      "groupName": "pagina_sinaflor_Sinaflor.emissor_ibama",
+      "fieldChanges": true,
+      "filterChanges": true
+    }
   }
 }

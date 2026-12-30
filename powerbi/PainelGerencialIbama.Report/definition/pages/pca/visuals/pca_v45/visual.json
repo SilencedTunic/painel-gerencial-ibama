@@ -188,6 +188,11 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "syncGroup": {
+      "groupName": "pagina_pca_PCA.nome_uasg",
+      "fieldChanges": true,
+      "filterChanges": true
+    }
   }
 }

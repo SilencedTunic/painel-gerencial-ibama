@@ -13,7 +13,7 @@ from indicadores.catalogo import FIM, GESTAO, GRUPOS, INDICADORES
 
 from .base import AGUA, CINZA_ESCURO, NAVY, NAVY_CLARO, TERRA, VERDE, coluna, medida
 from .modelo import CALENDARIO as CAL, DESTAQUES, INICIO_INTEGRADO, NA_LISTA
-from .visuais import ORDEM_PAGINAS, VAO, X0, X1, Pagina, altura_barras, colunas_grade, so_com
+from .visuais import ORDEM_PAGINAS, RESUMO, VAO, X0, X1, Pagina, altura_barras, colunas_grade, espelhar_filtros, so_com
 
 MI, BI = 1e6, 1e9
 W = X1 - X0          # largura útil
@@ -1185,7 +1185,9 @@ SOBRE = [
                     "bom. Se uma fonte passa mais de 2 dias sem coleta nova, o cabeçalho das páginas dela avisa. Cada "
                     "página mostra até quando vai o dado de origem."),
     ("Filtros", "Cada página traz só os filtros que mudam o que ela mostra, e a escolha vale para as outras páginas que "
-                "têm o mesmo filtro. Quando um número não muda com algum deles, o próprio cartão ou gráfico avisa. Sem filtro de período, cada "
+                "têm o mesmo filtro. \"Limpar filtros desta página\" limpa os da página aberta (ano, mês, UF e área, que são comuns, "
+                "saem também das outras; a Ficha volta ao primeiro indicador). \"Limpar todas as páginas\", na Visão geral, "
+                "limpa os de todas, menos o indicador escolhido na Ficha. Quando um número não muda com algum deles, o próprio cartão ou gráfico avisa. Sem filtro de período, cada "
                 "indicador usa o dado mais recente; \"no ano\" soma de janeiro até o último mês disponível. O mês em "
                 "curso é parcial: a variação compara só os meses já encerrados com os mesmos meses do ano anterior."),
     ("Séries no tempo", "Onde há lançamentos pontuais (valor de licitações, gasto em fiscalização), a linha mostra a "
@@ -1263,4 +1265,5 @@ def paginas() -> list[Pagina]:
     todas = {p.nome: p for p in (visao(), orcamento(), arrecadacao(), pessoas(), contratos(), licitacoes(), pca(),
                                  viagens(), viajantes(), estrutura(), lai(), sinaflor(), focos(), desmatamento(), multas(), desempenho(),
                                  desempenho_gestao(), ficha(), sobre())}
+    espelhar_filtros(todas[RESUMO], list(todas.values()))
     return [todas[n] for n in ORDEM_PAGINAS]   # a ordem do relatório é a da navegação

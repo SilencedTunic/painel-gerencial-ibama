@@ -188,6 +188,11 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "syncGroup": {
+      "groupName": "pagina_viagens_Viagens.grupo_cargo",
+      "fieldChanges": true,
+      "filterChanges": true
+    }
   }
 }
