@@ -141,7 +141,7 @@ em `powerbi/.esquemas/`, campos, medidas, relações e referências DAX) e `powe
 - Mapas (24/12/2026): "Mapa de formas" nativo (`Pagina.mapa`), com os contornos embutidos no relatório, sem serviço externo
   (o do Bing está sendo desativado e o Azure Maps depende da TI). Não escreve valores sobre as UFs: vai sempre com barras ou
   quadro por UF. Nas páginas de gestão, só Superintendências (a Sede, no DF, apagaria o resto). As 27 UFs em barras horizontais
-  precisam de cerca de 680 px (`H_MAPA`). "Publicar na Web" com mapa próprio: conferir quando a TI autorizar.
+  precisam de cerca de 680 px (`H_MAPA`). Funcionam no "Publicar na Web" (conferido no link público em 30/12/2026).
 - Focos e brigadas (decisões de Adriano, 24/12/2026): os brigadistas ficam em Pessoas **e** na página de focos. "Contratados
   no ano" conta cada contrato uma vez, no ano de início; "em campo" são os ativos no mês, de qualquer ano (contratos de 6 a 7
   meses atravessam a virada). Focos e brigadistas em gráficos alinhados, nunca em eixo duplo. Páginas longas são bem-vindas.
@@ -165,8 +165,23 @@ em `powerbi/.esquemas/`, campos, medidas, relações e referências DAX) e `powe
   sem seletor (senão o Desktop desliga o texto do botão). Texto de medida alinhado à esquerda = título dinâmico de uma
   forma invisível (o cartão clássico só centraliza).
 
-Publicação (Adriano): abrir o .pbip, Atualizar, credencial Anônima e privacidade Pública para
-raw.githubusercontent.com, Publicar; no Service, atualização agendada às 08:00 e Arquivo > Inserir > Publicar na Web.
+### Publicação (regras da TI, 30/12/2026)
+
+O painel está no workspace `PRESIDENCIA_GABIN` (Adriano é Contribuidor) e publicado na web pela TI; o link é aberto e está em
+`../LINKS.md` depois do lançamento. O "Meu workspace" de Adriano ficou com uma cópia antiga: não publicar mais lá.
+
+1. Claude: gerar, validar, copiar o projeto para `C:/Users/Ibama/painel_publicacao/` (fora do OneDrive e do git), abrir a cópia no
+   Desktop, atualizar (`dax.ps1 -Atualizar`, credencial Anônima e privacidade Pública) e rodar `conferir.py`.
+2. Adriano: Salvar como **.pbix** com o nome exato `PRESIDENCIA_GABIN_publico_painel_gerencial_de_informacoes`, Publicar no
+   `PRESIDENCIA_GABIN` e confirmar a substituição. Sem a pergunta de substituir, o nome não bateu: parar, senão nasce um segundo
+   relatório e o link público não muda.
+3. Claude: conferir no link público (até uma hora de atraso) se as páginas abrem e se a mudança chegou.
+
+- O nome da TI fica só no .pbix: no projeto, levaria o caminho mais longo a 246 caracteres (o limite do Windows é 260).
+- Atualização no Service às 11h e às 16h (Brasília); mudar o horário é com a TI. O texto de "Sobre os dados" cita os dois.
+- CSV novo lido pelo modelo = fonte nova: configurar a credencial dela no modelo semântico, no Service, senão a atualização falha.
+- O repositório tem de continuar **público e com este nome**: o painel no ar lê dele.
+- Tudo o que está no modelo é visível a qualquer pessoa na internet, mesmo que nenhuma página mostre.
 
 ## Indicadores institucionais (decisões de Adriano, 25/12/2026)
 
@@ -252,7 +267,7 @@ vazio). Acentos chegam em UTF-8; "�" no terminal do Windows é só exibição.
 
 Painel público: fornecedor pessoa física sai com CPF mascarado (`***.456.789-**`) e nome substituído por
 "Pessoa física". Força de trabalho e folha só agregadas, sem nome. Exceção (Adriano, 28/12/2026): a página Quem viaja traz nome,
-cargo e função, como o Portal da Transparência já publica. Nunca saem: CPF (nem o parcial), motivo e justificativa de urgência
+cargo e função, como o Portal da Transparência já publica; mantida em 30/12/2026, já com o link aberto a qualquer pessoa. Nunca saem: CPF (nem o parcial), motivo e justificativa de urgência
 (texto livre), número e datas da viagem, nem o nome de quem a origem protege por sigilo.
 
 ## Pendências
@@ -265,7 +280,7 @@ cargo e função, como o Portal da Transparência já publica. Nunca saem: CPF (
 - Viagens: antecedência medida pela 1ª emissão de passagem ("Sem passagem" ou "Sem data de emissão"); em 2019 o Portal não marca urgência (todas "NÃO") nem data de emissão: publicado como "Sem informação"; o ano anterior só é recoletado até março (carga inicial: desde 2019).
 - Área: aproximada (UASG pelo tipo e UF, sem separar diretorias da Sede; SIAPE por nome abreviado, cerca de 3% "Não identificada" em 11/2026). Cobertura no status de pessoas.
 - Pessoas: abono de permanência e aposentados não estão no arquivo de servidores ativos (há downloads próprios de aposentados e pensionistas); "saídas" só por saldo entre meses (não se guarda id de servidor).
-- Power BI: 2ª versão (modelo em estrela, nove páginas) aberta no Desktop com dados reais em 22/12/2026; números conferidos contra os CSVs (orçamento, pessoas, contratos, licitações, viagens). Publicada no "Meu workspace" de Adriano em 23/12/2026 e compartilhada por link com o Ibama; 3ª versão (dez páginas, com Arrecadação, layout em fluxo e auditoria) republicada por cima em 23/12/2026. "Publicar na Web" aguarda autorização da TI.
+- Power BI: 2ª versão (modelo em estrela, nove páginas) aberta no Desktop com dados reais em 22/12/2026; números conferidos contra os CSVs. Publicado na web pela TI em 30/12/2026, com a versão de 28/12; a de 30/12 (botões de limpar filtros) espera a republicação. Acompanhar por 7 dias se a atualização das 16h pega a coleta do dia (em 28/12 ela só ficou pronta às 15:39); se não, pedir à TI uma terceira, às 19h.
 - Execução mensal: os 6 meses recusados na carga inicial foram recuperados pela execução diária; série completa de 01/2014 a 12/2026 (23/12/2026).
 - Filtro de área: orçamento, contratos, licitações, PCA e viagens só distinguem Sede e Superintendências (diretorias não têm unidade gestora); escolher uma diretoria deixa essas páginas vazias, como as notas das páginas avisam. Arrecadação, folha e ingressos não respondem a UF e área.
 - Auditoria da 3ª rodada (23/12/2026): `docs/20261223_auditoria_painel.md`.
