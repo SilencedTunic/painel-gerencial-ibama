@@ -273,8 +273,14 @@ cargo e função, como o Portal da Transparência já publica; mantida em 30/12/
 
 ## Pendências
 
-- **Backlog, entra junto com o próximo pedido de Adriano para o painel** (31/12/2026): o filtro de ano mostra a opção "(Em branco)". Descobrir
-  de que tabela vem, corrigir e conferir as outras listas de filtro. Exige nova publicação.
+- **Backlog, entra junto com o próximo pedido de Adriano para o painel** (31/12/2026; nada iniciado; exige nova publicação):
+  1. O filtro de ano mostra a opção "(Em branco)". Descobrir de que tabela vem, corrigir e conferir as outras listas de filtro.
+  2. Painel específico das Superintendências: todas as informações do painel por Supes, primeiro a visão global (todas) e depois um
+     filtro em que cada Superintendente vê as do seu estado. A definir com Adriano antes de construir: página nova neste relatório ou
+     relatório à parte, e o que fazer com o que não tem recorte por UF (arrecadação, multas arrecadadas, folha, ingressos).
+     Vale a regra de não fazer ranking de UF, salvo decisão nova dele.
+  3. Rótulo de dados nos gráficos onde couber: hoje 53 chamadas em `paginas.py` usam `rotulos=False`, muitas em séries mensais ou com
+     várias linhas. Ver uma a uma no Desktop, para o rótulo não se sobrepor.
 - Chave do Portal da Transparência: segredo `PORTAL_API_KEY`, aceita desde 22/12/2026. Só existe no Actions: o coletor de orçamento não roda localmente sem ela.
 - Orçamento: `valExecutado` do endpoint orcamento-despesa sem definição oficial confirmada; o acompanhamento diário só ganha "mesma data do ano anterior" depois de um ano de retratos.
 - DOU: fora do escopo por decisão de Adriano (22/12/2026). Se voltar: a Leitura do Jornal não entrega mais `<script id="params">`; caminho provável é o INLABS.
