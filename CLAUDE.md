@@ -275,12 +275,17 @@ cargo e função, como o Portal da Transparência já publica; mantida em 30/12/
 
 - **Backlog, entra junto com o próximo pedido de Adriano para o painel** (31/12/2026; nada iniciado; exige nova publicação):
   1. O filtro de ano mostra a opção "(Em branco)". Descobrir de que tabela vem, corrigir e conferir as outras listas de filtro.
-  2. Painel específico das Superintendências: todas as informações do painel por Supes, primeiro a visão global (todas) e depois um
-     filtro em que cada Superintendente vê as do seu estado. A definir com Adriano antes de construir: página nova neste relatório ou
-     relatório à parte, e o que fazer com o que não tem recorte por UF (arrecadação, multas arrecadadas, folha, ingressos).
-     Vale a regra de não fazer ranking de UF, salvo decisão nova dele.
+  2. Superintendências: **página nova neste relatório** (decisão de Adriano, 31/12/2026), com a visão global de todas as Supes e um
+     filtro em que cada Superintendente vê o seu estado. Entra tudo o que a estrutura dos dados permite filtrar por UF; o que não
+     permite sai com aviso na página. Pelas `RELACOES` de `modelo.py`, têm UF: execução, contratos, licitações, PCA, viagens (e quem
+     viaja), pessoas, estrutura, Sinaflor, focos, brigadistas, DETER, PRODES, autos, embargos e parte dos indicadores. Não têm:
+     orçamento anual e por ação (dotação), arrecadação (inclusive a de outros órgãos), folha, `Pessoas mensal` (ingressos), LAI,
+     `Destinos` e alterações na estrutura (só área). Cuidados: no DF, separar a Sede da Superintendência; na atividade-fim, a UF é a
+     do fato (infração, foco, empreendimento), não a da unidade. Sem ranking de UF, salvo decisão nova dele.
   3. Rótulo de dados nos gráficos onde couber: hoje 53 chamadas em `paginas.py` usam `rotulos=False`, muitas em séries mensais ou com
      várias linhas. Ver uma a uma no Desktop, para o rótulo não se sobrepor.
+  - Diretriz de Adriano para tudo (31/12/2026): "o painel como um todo deve ter uma visão sistêmica". Página nova conversa com as
+    outras (mesmos filtros, medidas e definições) e liga gestão e atividade-fim, em vez de virar um painel isolado.
 - Chave do Portal da Transparência: segredo `PORTAL_API_KEY`, aceita desde 22/12/2026. Só existe no Actions: o coletor de orçamento não roda localmente sem ela.
 - Orçamento: `valExecutado` do endpoint orcamento-despesa sem definição oficial confirmada; o acompanhamento diário só ganha "mesma data do ano anterior" depois de um ano de retratos.
 - DOU: fora do escopo por decisão de Adriano (22/12/2026). Se voltar: a Leitura do Jornal não entrega mais `<script id="params">`; caminho provável é o INLABS.
