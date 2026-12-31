@@ -177,6 +177,7 @@ O painel está no workspace `PRESIDENCIA_GABIN` (Adriano é Contribuidor) e publ
    relatório e o link público não muda.
 3. Claude: conferir no link público (até uma hora de atraso) se as páginas abrem e se a mudança chegou.
 
+- O .pbix publicado fica em `powerbi/` (escolha de Adriano, 30/12/2026): o .gitignore cobre `*.pbix` e o gerador não mexe nele.
 - O nome da TI fica só no .pbix: no projeto, levaria o caminho mais longo a 246 caracteres (o limite do Windows é 260).
 - Atualização no Service às 11h e às 16h (Brasília); mudar o horário é com a TI. O texto de "Sobre os dados" cita os dois.
 - CSV novo lido pelo modelo = fonte nova: configurar a credencial dela no modelo semântico, no Service, senão a atualização falha.
@@ -272,6 +273,8 @@ cargo e função, como o Portal da Transparência já publica; mantida em 30/12/
 
 ## Pendências
 
+- **Backlog, entra junto com o próximo pedido de Adriano para o painel** (31/12/2026): o filtro de ano mostra a opção "(Em branco)". Descobrir
+  de que tabela vem, corrigir e conferir as outras listas de filtro. Exige nova publicação.
 - Chave do Portal da Transparência: segredo `PORTAL_API_KEY`, aceita desde 22/12/2026. Só existe no Actions: o coletor de orçamento não roda localmente sem ela.
 - Orçamento: `valExecutado` do endpoint orcamento-despesa sem definição oficial confirmada; o acompanhamento diário só ganha "mesma data do ano anterior" depois de um ano de retratos.
 - DOU: fora do escopo por decisão de Adriano (22/12/2026). Se voltar: a Leitura do Jornal não entrega mais `<script id="params">`; caminho provável é o INLABS.
