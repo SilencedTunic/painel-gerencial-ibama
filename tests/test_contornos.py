@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 from coletores import comum, contratos, licitacoes
-from coletores.comum import ErroFonte, Saida, buscar_compras, dividir_por_data, mascarar_ni
+from coletores.comum import ErroFonte, Saida, buscar_compras, dividir_por_data, mascarar_ni, nome_sem_cpf
 from validacao import validar
 
 
@@ -60,6 +60,13 @@ def test_registros_identicos_sao_removidos(monkeypatch):
 def test_mascara_cpf_e_preserva_cnpj():
     assert mascarar_ni("12345678901") == ("***.456.789-**", True)
     assert mascarar_ni("03659166000102") == ("03659166000102", False)
+
+
+def test_razao_social_de_mei_sai_sem_o_cpf():
+    assert nome_sem_cpf("FULANO DE TAL 12345678901") == "FULANO DE TAL"
+    assert nome_sem_cpf("FULANO DE TAL - 123.456.789-01") == "FULANO DE TAL"
+    assert nome_sem_cpf("  POSTO  BR 101 LTDA 03659166000102 ") == "POSTO BR 101 LTDA 03659166000102"   # CNPJ não é CPF
+    assert nome_sem_cpf(None) == ""
 
 
 def test_faixas_de_vencimento():

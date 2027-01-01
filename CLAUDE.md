@@ -264,7 +264,7 @@ vazio). Acentos chegam em UTF-8; "�" no terminal do Windows é só exibição.
 ## Dados pessoais (LGPD)
 
 Painel público: fornecedor pessoa física sai com CPF mascarado (`***.456.789-**`) e nome substituído por
-"Pessoa física". Força de trabalho e folha só agregadas, sem nome. Exceção (Adriano, 28/12/2026): a página Quem viaja traz nome,
+"Pessoa física". Força de trabalho e folha só agregadas, sem nome. O CPF que a origem põe no fim da razão social de MEI é retirado (`nome_sem_cpf`, 01/01/2027). Exceção (Adriano, 28/12/2026): a página Quem viaja traz nome,
 cargo e função, como o Portal da Transparência já publica; mantida em 30/12/2026, já com o link aberto a qualquer pessoa. Nunca saem: CPF (nem o parcial), motivo e justificativa de urgência
 (texto livre), número e datas da viagem, nem o nome de quem a origem protege por sigilo.
 
@@ -305,6 +305,18 @@ cargo e função, como o Portal da Transparência já publica; mantida em 30/12/
   6. Rótulo de dados nos gráficos onde couber: hoje 53 chamadas em `paginas.py` usam `rotulos=False`, muitas em séries mensais ou com
      várias linhas. Ver uma a uma no Desktop, para o rótulo não se sobrepor.
   7. Depois de republicar: tirar do CSV as colunas vazias do PCA (`SEM_ORIGEM`) e conferir no ar.
+
+  **Achados da auditoria de 01/01/2027, a decidir** (ensaio do `auditor-do-painel`; contas refeitas)
+
+  8. Dezembro incompleto conta como mês encerrado: "Fechado X" (`modelo.py`) e `Dados.fechado` (`calcular.py`) olham a data da coleta, e não
+     até onde a fonte chegou. Viagens de 2026: -2,1% no ano, com dezembro parcial (246 contra 1.675), mas +4,6% até novembro. Afeta
+     também Quem viaja, Sinaflor e LAI. Nos indicadores, corrige-se sem publicar; nos cartões, exige publicar.
+  9. `lai_dias` divide também pelos 162 pedidos sem resposta: 14,3 dias, contra 15,4 na página (sem publicar).
+  10. `pca_fim_de_ano` passou a usar o plano de 2027, em montagem: 22,4%; o de 2026 tem 34,7% (sem publicar).
+  11. Textos que os dados desmentem (exige publicar): em Desmatamento, "Desde 2023, o gasto está no patamar mais alto da série e os alertas
+      caem" (o gasto subiu em 2022, e em 2026 a área caiu, mas o número de alertas subiu 25%); "em 2008, quase metade dos autos não tem tipo" (é
+      um terço); em Multas, autos que "diferem um pouco" da base (em 2019 e 2023, cerca de 15%); no Orçamento, dotação por ação "antes de
+      2025" (há desde 2014).
 
   **C. Acompanhar**: a atualização das 16h até 06/01/2027 (dados prontos às 10:20 em 30/12, 10:30 em 31/12 e 11:09 em 01/01: até aqui,
   basta). O que depende da TI, de Adriano ou das áreas está na ficha do tema, na Central.

@@ -18,7 +18,7 @@ from datetime import date
 from pathlib import Path
 
 from .comum import (COMPRAS, ORGAO_SIASG, Saida, buscar_compras, data_iso, dividir_por_data, hoje, ler_csv,
-                    mascarar_ni)
+                    mascarar_ni, nome_sem_cpf)
 
 COLUNAS = [
     "id_contrato", "codigo_ug", "nome_ug", "uf", "numero_contrato", "tipo", "eh_empenho", "categoria",
@@ -95,7 +95,7 @@ def transformar(c: dict, cadastro_ug: dict[str, dict], ref: date) -> dict | None
         "numero_compra": c.get("numeroCompra") or "",
         "receita_despesa": c.get("receitaDespesa") or "",
         "fornecedor_ni": ni,
-        "fornecedor_nome": "Pessoa física" if pf else (c.get("nomeRazaoSocialFornecedor") or "").strip(),
+        "fornecedor_nome": "Pessoa física" if pf else nome_sem_cpf(c.get("nomeRazaoSocialFornecedor")),
         "fornecedor_pf": pf,
         "processo": c.get("processo") or "",
         "objeto": " ".join((c.get("objeto") or "").split()),

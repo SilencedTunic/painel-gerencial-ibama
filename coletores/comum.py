@@ -9,6 +9,7 @@ from __future__ import annotations
 import csv
 import json
 import os
+import re
 import time
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
@@ -241,6 +242,11 @@ def mascarar_ni(ni) -> tuple[str, bool]:
     if len(d) == 11:
         return f"***.{d[3:6]}.{d[6:9]}-**", True
     return d, False
+
+
+def nome_sem_cpf(nome) -> str:
+    """Razão social sem o CPF: a do microempreendedor individual costuma terminar com o CPF do titular."""
+    return " ".join(re.sub(r"(?<!\d)\d{3}\.?\d{3}\.?\d{3}-?\d{2}(?!\d)", " ", str(nome or "")).split()).rstrip(" -")
 
 
 def data_iso(valor) -> str:
