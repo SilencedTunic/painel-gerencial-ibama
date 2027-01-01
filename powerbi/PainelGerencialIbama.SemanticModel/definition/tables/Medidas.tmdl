@@ -1275,7 +1275,7 @@ table Medidas
 		formatString: 0.0%
 		lineageTag: 098300ec-588f-502f-8e64-717b73fb55c2
 
-	measure 'Unidade do viajante' = VAR d = [Ref viajantes] VAR t = ADDCOLUMNS(CALCULATETABLE(FILTER(VALUES(Unidade[area_sigla]), NOT ISBLANK(Unidade[area_sigla])), CALCULATETABLE('Viajantes mensal', REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0))), "@v", CALCULATE(SUM('Viajantes mensal'[viagens]), REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0))) RETURN MAXX(TOPN(1, t, [@v], DESC, Unidade[area_sigla], ASC), Unidade[area_sigla])
+	measure 'Unidade do viajante' = VAR d = [Ref viajantes] VAR t = ADDCOLUMNS(CALCULATETABLE(FILTER(VALUES(Unidade[area_sigla]), NOT ISBLANK(Unidade[area_sigla])), CALCULATETABLE('Viajantes mensal', REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0))), "@v", CALCULATE(SUM('Viajantes mensal'[viagens]), REMOVEFILTERS('Calendário'), 'Calendário'[data] >= DATE(YEAR(d), 1, 1) && 'Calendário'[data] <= EOMONTH(d, 0))) RETURN IF(ISINSCOPE(Viajantes[nome]), MAXX(TOPN(1, t, [@v], DESC, Unidade[area_sigla], ASC), Unidade[area_sigla]))
 		lineageTag: 3d54426e-eff0-5c51-8262-c6f300b0d699
 
 	measure 'Viajantes por UF' = IF(NOT ISBLANK(SELECTEDVALUE(UF[uf])), [Viajantes no ano])
@@ -2851,6 +2851,10 @@ table Medidas
 	measure 'Passagens (mês, R$ mi)' = DIVIDE([Passagens (mês)], 1000000)
 		formatString: #,0.0
 		lineageTag: 9e6a6247-2cb8-56fd-9d32-a4d752cf884b
+
+	measure 'Gasto dos viajantes (mês, R$ mi)' = DIVIDE([Gasto dos viajantes (mês)], 1000000)
+		formatString: #,0.0
+		lineageTag: 581e6a7c-49b7-5846-8ef7-b68c16f04b56
 
 	measure 'Ind atual' = VAR o = MIN(Indicadores[ordem]) RETURN CALCULATE(MAX(Indicadores[indicador]), ALL(Indicadores), Indicadores[ordem] = o)
 		lineageTag: de60787e-be95-5668-a63d-7f1afa75a628

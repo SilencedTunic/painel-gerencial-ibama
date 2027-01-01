@@ -770,7 +770,7 @@ def medidas_viajantes() -> None:
       f"VAR d = [Ref viajantes] VAR t = ADDCOLUMNS(CALCULATETABLE(FILTER(VALUES(Unidade[area_sigla]), "
       f"NOT ISBLANK(Unidade[area_sigla])), CALCULATETABLE({f}, {datas})), "
       f"\"@v\", CALCULATE(SUM({f}[viagens]), {datas})) "
-      "RETURN MAXX(TOPN(1, t, [@v], DESC, Unidade[area_sigla], ASC), Unidade[area_sigla])")
+      "RETURN IF(ISINSCOPE(Viajantes[nome]), MAXX(TOPN(1, t, [@v], DESC, Unidade[area_sigla], ASC), Unidade[area_sigla]))")
     m("Viajantes por UF", "IF(NOT ISBLANK(SELECTEDVALUE(UF[uf])), [Viajantes no ano])", INTEIRO)
     d = q(DESTINOS_VIAJANTE)
     m("Viagens da pessoa ao destino", f"VAR a = YEAR([Ref viajantes]) RETURN CALCULATE(SUM({d}[viagens]), "
@@ -1476,7 +1476,8 @@ def montar_medidas() -> None:
     # em milhões ou bilhões, sem "R$" nem "Mi": é o que cabe sobre as colunas dos gráficos de meia largura (o subtítulo diz a unidade)
     for base, divisor, un in (("Supes: Pago (mês)", 1e6, "mi"), ("RAP pagos (mês)", 1e6, "mi"), ("Multas em Flora (mês)", 1e9, "bi"),
                               ("Multas (mês)", 1e6, "mi"), ("Multas no FNMA (mês)", 1e6, "mi"), ("TCFA (mês)", 1e6, "mi"),
-                              ("TCFA na União (mês)", 1e6, "mi"), ("Diárias (mês)", 1e6, "mi"), ("Passagens (mês)", 1e6, "mi")):
+                              ("TCFA na União (mês)", 1e6, "mi"), ("Diárias (mês)", 1e6, "mi"), ("Passagens (mês)", 1e6, "mi"),
+                              ("Gasto dos viajantes (mês)", 1e6, "mi")):
         m(f"{base[:-1]}, R$ {un})", f"DIVIDE([{base}], {divisor:.0f})", "#,0.0")
     medidas_indicadores()
 

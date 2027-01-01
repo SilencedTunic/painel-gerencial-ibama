@@ -610,7 +610,7 @@ def viajantes() -> Pagina:
                     "Quem viajou e quanto?", ordenar=(coluna("Viajantes", "nome"), "Ascending"),
                     subtitulo="No ano, por pessoa. Clique num nome para ver só ele no resto da página, ou no título de uma "
                               "coluna para mudar a ordem",
-                    larguras=[195, 165, 75, 75, 55, 45, 80, 80, 85, 70, 65]), "Viajantes", "na_lista", ("Sim",))
+                    larguras=[195, 120, 75, 75, 55, 55, 92, 92, 96, 70, 65]), "Viajantes", "na_lista", ("Sim",))
     y = p.linha(420)
     so_com(p.tabela(X0, y, W, 420,
                     [coluna("Viajantes", "nome", "Nome"), coluna("Viajantes", "cargo", "Cargo"),
@@ -625,8 +625,8 @@ def viajantes() -> Pagina:
              "clusteredColumnChart", x, y, w, h, "Quantas viagens por ano?", (CAL, "ano"), ["Viagens realizadas (mês)"],
              subtitulo="Viagens realizadas; com uma pessoa escolhida, é o histórico dela"),
          lambda x, y, w, h: p.grafico(
-             "clusteredColumnChart", x, y, w, h, "Quanto se gastou por ano?", (CAL, "ano"), ["Gasto dos viajantes (mês)"],
-             subtitulo="Diárias, passagens e outros gastos, menos devoluções, em valores da época", unidades="auto"))
+             "clusteredColumnChart", x, y, w, h, "Quanto se gastou por ano?", (CAL, "ano"), ["Gasto dos viajantes (mês, R$ mi)"],
+             subtitulo="R$ milhões: diárias, passagens e outros gastos, menos devoluções, em valores da época"))
     y = p.linha(H_LINHA)
     p.grafico("lineChart", X0, y, W, H_LINHA, "Quantas pessoas viajam por mês?", (CAL, "mes_ref"),
               [("Viajantes (mês)", "No mês"), ("Viajantes (média 12 meses)", "Média de 12 meses")],
