@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "desmatamento_v121",
   "position": {
-    "x": 236,
-    "y": 6554,
+    "x": 756,
+    "y": 6282,
     "z": 121000,
-    "height": 302,
+    "height": 260,
     "width": 508,
     "tabOrder": 121000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Bioma"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "bioma_grupo"
+                  "Property": "ano"
                 }
               },
-              "queryRef": "Bioma.bioma_grupo",
-              "nativeQueryRef": "bioma_grupo",
+              "queryRef": "Calendário.ano",
+              "nativeQueryRef": "ano",
               "active": true
             }
           ]
@@ -42,11 +42,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Embargos no ano"
+                  "Property": "Área embargada (mês)"
                 }
               },
-              "queryRef": "Medidas.Embargos no ano",
-              "nativeQueryRef": "Embargos no ano"
+              "queryRef": "Medidas.Área embargada (mês)",
+              "nativeQueryRef": "Área embargada (mês)"
             }
           ]
         }
@@ -55,16 +55,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Medidas"
+                    "Entity": "Calendário"
                   }
                 },
-                "Property": "Embargos no ano"
+                "Property": "ano"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ]
       }
@@ -76,7 +76,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -102,31 +102,6 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
-                }
-              }
-            },
-            "enableBackground": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "backgroundColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "backgroundTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
                 }
               }
             }
@@ -211,7 +186,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Embargos no ano"
+            "metadata": "Medidas.Área embargada (mês)"
           }
         }
       ],
@@ -225,10 +200,10 @@
                 }
               }
             },
-            "maxMarginFactor": {
+            "axisType": {
               "expr": {
                 "Literal": {
-                  "Value": "50D"
+                  "Value": "'Categorical'"
                 }
               }
             }
@@ -250,7 +225,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Em que bioma?'"
+                  "Value": "'Que área se embarga?'"
                 }
               }
             },
@@ -295,7 +270,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Embargos do ano por bioma'"
+                  "Value": "'Km² por ano, só dos termos que informam a área'"
                 }
               }
             },

@@ -2,18 +2,18 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "multas_v70",
   "position": {
-    "x": 236,
-    "y": 2262,
+    "x": 756,
+    "y": 1940,
     "z": 70000,
-    "height": 270,
-    "width": 1028,
+    "height": 310,
+    "width": 508,
     "tabOrder": 70000
   },
   "visual": {
-    "visualType": "tableEx",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
-        "Values": {
+        "Category": {
           "projections": [
             {
               "field": {
@@ -28,8 +28,12 @@
               },
               "queryRef": "Relatório de Gestão.ano",
               "nativeQueryRef": "ano",
-              "displayName": "Ano"
-            },
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
             {
               "field": {
                 "Measure": {
@@ -38,87 +42,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "RG autos lavrados"
+                  "Property": "RG % do valor pago no próprio ano"
                 }
               },
-              "queryRef": "Medidas.RG autos lavrados",
-              "nativeQueryRef": "RG autos lavrados",
-              "displayName": "Autos lavrados"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "RG valor lavrado"
-                }
-              },
-              "queryRef": "Medidas.RG valor lavrado",
-              "nativeQueryRef": "RG valor lavrado",
-              "displayName": "Valor lavrado"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "RG pagos no próprio ano"
-                }
-              },
-              "queryRef": "Medidas.RG pagos no próprio ano",
-              "nativeQueryRef": "RG pagos no próprio ano",
-              "displayName": "Pagos no próprio ano"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "RG valor pago no próprio ano"
-                }
-              },
-              "queryRef": "Medidas.RG valor pago no próprio ano",
-              "nativeQueryRef": "RG valor pago no próprio ano",
+              "queryRef": "Medidas.RG % do valor pago no próprio ano",
+              "nativeQueryRef": "RG % do valor pago no próprio ano",
               "displayName": "Valor pago no próprio ano"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "RG valor recolhido"
-                }
-              },
-              "queryRef": "Medidas.RG valor recolhido",
-              "nativeQueryRef": "RG valor recolhido",
-              "displayName": "Recolhido no ano, de autos de qualquer ano"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Relatório de Gestão"
-                    }
-                  },
-                  "Property": "fonte"
-                }
-              },
-              "queryRef": "Relatório de Gestão.fonte",
-              "nativeQueryRef": "fonte",
-              "displayName": "Fonte"
             }
           ]
         }
@@ -136,49 +65,93 @@
                 "Property": "ano"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ]
       }
     },
     "objects": {
-      "values": [
+      "labels": [
         {
           "properties": {
-            "wordWrap": {
+            "show": {
               "expr": {
                 "Literal": {
                   "Value": "true"
                 }
               }
             },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#595959'"
+                    }
+                  }
+                }
+              }
+            },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "8D"
                 }
               }
-            }
-          }
-        }
-      ],
-      "columnHeaders": [
-        {
-          "properties": {
-            "wordWrap": {
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "enableBackground": {
               "expr": {
                 "Literal": {
                   "Value": "true"
                 }
               }
+            },
+            "backgroundColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backgroundTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
+                }
+              }
             }
           }
         }
       ],
-      "total": [
+      "legend": [
         {
           "properties": {
-            "totals": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
+                }
+              }
+            },
+            "showTitle": {
               "expr": {
                 "Literal": {
                   "Value": "false"
@@ -188,103 +161,78 @@
           }
         }
       ],
-      "columnWidth": [
+      "valueAxis": [
         {
           "properties": {
-            "value": {
+            "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "50D"
+                  "Value": "1D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "Relatório de Gestão.ano"
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#16316F'"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         {
           "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "90D"
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#16316F'"
+                    }
+                  }
                 }
               }
             }
           },
           "selector": {
-            "metadata": "Medidas.RG autos lavrados"
+            "metadata": "Medidas.RG % do valor pago no próprio ano"
           }
-        },
+        }
+      ],
+      "categoryAxis": [
         {
           "properties": {
-            "value": {
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "140D"
+                  "Value": "9D"
+                }
+              }
+            },
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Categorical'"
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "Medidas.RG valor lavrado"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "100D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.RG pagos no próprio ano"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "140D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.RG valor pago no próprio ano"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "180D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.RG valor recolhido"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "270D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Relatório de Gestão.fonte"
           }
         }
       ]
@@ -303,7 +251,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'O que os Relatórios de Gestão informam'"
+                  "Value": "'E quanto isso é em valor?'"
                 }
               }
             },
@@ -348,7 +296,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Em branco: não informado (o de 2025 só traz os lavrados). Não muda com o ano'"
+                  "Value": "'% do valor lavrado no ano: as pagas logo são as pequenas. Não muda com o ano'"
                 }
               }
             },

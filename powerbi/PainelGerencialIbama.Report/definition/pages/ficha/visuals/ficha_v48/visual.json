@@ -3,9 +3,9 @@
   "name": "ficha_v48",
   "position": {
     "x": 254,
-    "y": 274,
+    "y": 250,
     "z": 48000,
-    "height": 22,
+    "height": 24,
     "width": 992,
     "tabOrder": 48000
   },
@@ -134,7 +134,7 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Ficha posição"
+                  "Property": "Ficha comparação"
                 }
               }
             },
@@ -142,8 +142,13 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#595959'"
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Ind cor"
                     }
                   }
                 }
@@ -152,7 +157,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9.5D"
+                  "Value": "11D"
                 }
               }
             },
@@ -166,7 +171,7 @@
             "bold": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },

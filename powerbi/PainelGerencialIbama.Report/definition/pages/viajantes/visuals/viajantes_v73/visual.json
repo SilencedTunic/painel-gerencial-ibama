@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "viajantes_v73",
   "position": {
-    "x": 236,
-    "y": 1532,
+    "x": 756,
+    "y": 1210,
     "z": 73000,
-    "height": 330,
-    "width": 1028,
+    "height": 310,
+    "width": 508,
     "tabOrder": 73000
   },
   "visual": {
-    "visualType": "lineChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -23,11 +23,11 @@
                       "Entity": "Calendário"
                     }
                   },
-                  "Property": "mes_ref"
+                  "Property": "ano"
                 }
               },
-              "queryRef": "Calendário.mes_ref",
-              "nativeQueryRef": "mes_ref",
+              "queryRef": "Calendário.ano",
+              "nativeQueryRef": "ano",
               "active": true
             }
           ]
@@ -42,27 +42,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Viajantes (mês)"
+                  "Property": "Gasto dos viajantes (mês)"
                 }
               },
-              "queryRef": "Medidas.Viajantes (mês)",
-              "nativeQueryRef": "Viajantes (mês)",
-              "displayName": "No mês"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Viajantes (média 12 meses)"
-                }
-              },
-              "queryRef": "Medidas.Viajantes (média 12 meses)",
-              "nativeQueryRef": "Viajantes (média 12 meses)",
-              "displayName": "Média de 12 meses"
+              "queryRef": "Medidas.Gasto dos viajantes (mês)",
+              "nativeQueryRef": "Gasto dos viajantes (mês)"
             }
           ]
         }
@@ -77,7 +61,7 @@
                     "Entity": "Calendário"
                   }
                 },
-                "Property": "mes_ref"
+                "Property": "ano"
               }
             },
             "direction": "Ascending"
@@ -92,7 +76,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -117,6 +101,38 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "enableBackground": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "backgroundColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backgroundTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
                   "Value": "1D"
                 }
               }
@@ -130,7 +146,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -147,13 +163,6 @@
                   "Value": "false"
                 }
               }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
-                }
-              }
             }
           }
         }
@@ -164,7 +173,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1D"
+                  "Value": "0D"
                 }
               }
             },
@@ -192,9 +201,6 @@
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "Medidas.Viajantes (mês)"
           }
         },
         {
@@ -204,7 +210,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#595959'"
+                      "Value": "'#16316F'"
                     }
                   }
                 }
@@ -212,7 +218,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Viajantes (média 12 meses)"
+            "metadata": "Medidas.Gasto dos viajantes (mês)"
           }
         }
       ],
@@ -225,48 +231,14 @@
                   "Value": "9D"
                 }
               }
-            }
-          }
-        }
-      ],
-      "lineStyles": [
-        {
-          "properties": {
-            "strokeWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "2D"
-                }
-              }
             },
-            "showMarker": {
+            "axisType": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "'Categorical'"
                 }
               }
             }
-          }
-        },
-        {
-          "properties": {
-            "strokeWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "2D"
-                }
-              }
-            },
-            "lineStyle": {
-              "expr": {
-                "Literal": {
-                  "Value": "'dashed'"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Viajantes (média 12 meses)"
           }
         }
       ]
@@ -285,7 +257,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quantas pessoas viajam por mês?'"
+                  "Value": "'Quanto se gastou por ano?'"
                 }
               }
             },
@@ -330,7 +302,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Pessoas diferentes com viagem iniciada no mês; a linha tracejada é a média dos 12 meses até cada mês'"
+                  "Value": "'Diárias, passagens e outros gastos, menos devoluções, em valores da época'"
                 }
               }
             },

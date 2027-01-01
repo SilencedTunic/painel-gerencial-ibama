@@ -3,7 +3,7 @@
   "name": "visao_v40",
   "position": {
     "x": 12,
-    "y": 956,
+    "y": 926,
     "z": 40000,
     "height": 54,
     "width": 196,
@@ -23,12 +23,12 @@
                       "Entity": "Área"
                     }
                   },
-                  "Property": "area_sigla"
+                  "Property": "tipo_area"
                 }
               },
-              "queryRef": "Área.area_sigla",
-              "nativeQueryRef": "area_sigla",
-              "displayName": "Área",
+              "queryRef": "Área.tipo_area",
+              "nativeQueryRef": "tipo_area",
+              "displayName": "Tipo de unidade",
               "active": true
             }
           ]
@@ -62,7 +62,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Área'"
+                  "Value": "'Tipo de unidade'"
                 }
               }
             },
@@ -228,10 +228,86 @@
       ]
     },
     "syncGroup": {
-      "groupName": "global_area_sigla",
+      "groupName": "global_tipo_area",
       "fieldChanges": true,
       "filterChanges": true
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "72e7b797-a031-5606-a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Área"
+              }
+            },
+            "Property": "tipo_area"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "t",
+              "Entity": "Área",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "t"
+                              }
+                            },
+                            "Property": "tipo_area"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "null"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
   }
 }

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 
+from indicadores.calcular import RECORTE_DA_ACAO
 from indicadores.catalogo import FIM, GESTAO, GRUPOS, INDICADORES
 
 from .base import AGUA, CINZA_ESCURO, NAVY, NAVY_CLARO, TERRA, VERDE, coluna, medida
@@ -21,8 +22,8 @@ H_LINHA = 330        # linha do tempo de largura inteira
 H_MEIA = 310         # gráficos lado a lado
 H_BAIXA = 260        # páginas longas em blocos
 LEITURA = ("Sem filtro de ano ou mês, cada indicador usa o mês mais recente da fonte; \"no ano\" soma de janeiro "
-           "até ele, com o mês em curso ainda parcial, e a variação compara só os meses já encerrados com os mesmos meses "
-           "do ano anterior.")
+           "até ele, mesmo que o mês ainda esteja parcial, e a variação compara só os meses que a fonte já completou com os "
+           "mesmos meses do ano anterior.")
 POR_UG = (" O filtro de área aqui só separa Sede e Superintendências: diretorias (Dipro, Dilic etc.) não têm unidade "
           "gestora própria e deixam a página vazia.")
 
@@ -50,13 +51,18 @@ def mapa_e_barras(p: Pagina, texto_mapa, texto_barras, valor, rotulo, sub_mapa, 
                                       subtitulo=sub_barras, ordem="valor", unidades=unidades, legenda=False))
 
 
+def lista_de_acoes(*recortes) -> str:
+    return ", ".join(a for a, r in RECORTE_DA_ACAO.items() if r in recortes)
+
+
+ACOES_DE_HOJE, ACOES_ANTIGAS = lista_de_acoes("Discricionária"), lista_de_acoes("Antecessora")
 SO_SUPES = "Só as Superintendências: a Sede, no DF, apagaria as outras UFs"
 
 
 def visao() -> Pagina:
     p = Pagina("visao", "Visão geral", "Subtítulo visão")
-    p.indicadores([("Empenhado sobre a dotação", "% empenhado (texto)", "% empenhado", "Empenhado (12 meses)"),
-                   ("Pago no ano", "Pago no ano (texto)", "Pago", "Pago (12 meses)"),
+    p.indicadores([("[Rótulo empenhado sobre dotação]", "% empenhado (texto)", "% empenhado", "Empenhado (12 meses)"),
+                   ("[Rótulo pago no ano]", "Pago no ano (texto)", "Pago", "Pago (12 meses)"),
                    ("Pessoas em exercício", "Pessoas no Ibama (texto)", "Pessoas no Ibama",
                     "Pessoas no Ibama (12 meses)"),
                    ("Brigadistas", "Brigadistas (texto)", "Brigadistas", "Brigadistas (12 meses)")])
@@ -76,7 +82,7 @@ def visao() -> Pagina:
              "lineChart", x, y, w, h, "A execução deste ano está à frente da do ano passado?", (CAL, "mes_nome"),
              [("Empenhado acumulado (ano de referência)", "Este ano"), ("Empenhado acumulado (ano anterior)",
                                                                        "Ano anterior")],
-             subtitulo="Empenhado acumulado de janeiro a cada mês", rotulos=False, unidades=MI,
+             subtitulo="[Subtítulo empenhado acumulado]", rotulos=False, unidades=MI,
              cores=[NAVY, CINZA_ESCURO]),
          lambda x, y, w, h: p.grafico(
              "lineChart", x, y, w, h, "E a arrecadação?", (CAL, "mes_nome"),
@@ -123,16 +129,16 @@ def orcamento() -> Pagina:
              "lineChart", x, y, w, h, "Quanto do empenhado já foi liquidado?", (CAL, "mes_nome"),
              [("% liquidado até o mês (ano de referência)", "Este ano"), ("% liquidado até o mês (ano anterior)", "Ano anterior"),
               ("% liquidado até o mês (média de 5 anos)", "Média dos 5 anteriores")],
-             subtitulo="Liquidado sobre empenhado, de janeiro a cada mês. Sem pessoal, salvo se filtrado", rotulos=False,
+             subtitulo="Liquidado sobre empenhado, de janeiro a cada mês. Nunca conta pessoal, salvo se filtrado", rotulos=False,
              cores=[NAVY, AGUA, CINZA_ESCURO], tracejadas=["% liquidado até o mês (média de 5 anos)"], eixo_max=1),
          lambda x, y, w, h: p.grafico(
              "clusteredColumnChart", x, y, w, h, "E em cada ano?", (CAL, "ano"), [("% liquidado no próprio ano", "Liquidado")],
-             subtitulo="Todos os anos até o último mês encerrado. Sem pessoal, salvo se filtrado", eixo_max=1))
+             subtitulo="Todos os anos até o último mês encerrado. Nunca conta pessoal, salvo se filtrado", eixo_max=1))
     duas(p, H_MEIA,
          lambda x, y, w, h: p.grafico(
              "clusteredColumnChart", x, y, w, h, "Quanto se executou em cada ano?", (CAL, "ano"),
              [("Empenhado (mês)", "Empenhado"), ("Liquidado (mês)", "Liquidado"), ("Pago (mês)", "Pago")],
-             subtitulo="Soma dos lançamentos do ano, em valores correntes", rotulos=False, unidades=BI),
+             subtitulo="Soma dos lançamentos do ano, em valores correntes", rotulos=False, unidades=MI),
          lambda x, y, w, h: p.grafico(
              "lineChart", x, y, w, h, "O ano está à frente do anterior?", (CAL, "mes_nome"),
              [("Empenhado acumulado (ano de referência)", "Este ano"), ("Empenhado acumulado (ano anterior)",
@@ -142,7 +148,7 @@ def orcamento() -> Pagina:
     y = p.linha(H_LINHA)
     p.grafico("clusteredColumnChart", X0, y, W, H_LINHA, "Quanto se pagou por ano, a preços de hoje?",
               (CAL, "ano"), [("Pago (a preços de hoje)", "Pago a preços de hoje")],
-              subtitulo="Pago de cada ano corrigido pelo IPCA até hoje", unidades=BI)
+              subtitulo="Pago de cada ano corrigido pelo IPCA até hoje", unidades=MI)
     # Área (28 itens) à esquerda; à direita, grupo de despesa, restos a pagar e emendas empilhados
     h_area = altura_barras(28)
     y = p.linha(h_area)
@@ -156,15 +162,15 @@ def orcamento() -> Pagina:
               ["Empenhado no ano"], subtitulo="Empenhado no ano por grupo de despesa", ordem="valor", unidades=MI,
               margem=50)
     p.grafico("clusteredColumnChart", x, y + h3 + VAO, w, h3, "Quanto de restos a pagar se pagou?", (CAL, "ano"),
-              [("RAP pagos (mês)", "Restos a pagar pagos")], subtitulo="Restos a pagar pagos em cada ano",
-              rotulos=False, unidades=MI, cores=[TERRA])
+              [("RAP pagos (mês, R$ mi)", "Restos a pagar pagos")], subtitulo="R$ milhões de restos a pagar pagos em cada ano",
+              cores=[TERRA])
     p.grafico("clusteredBarChart", x, y + 2 * (h3 + VAO), w, h3, "Quanto vem de emenda parlamentar?",
               ("Execução", "emenda"), ["Empenhado no ano"], subtitulo="Empenhado no ano, com e sem emenda",
               ordem="valor", unidades=MI, margem=45)
     mapa_e_barras(p, "Onde as Superintendências empenham?", "Quanto em cada uma?", "Empenhado nas Superintendências",
                   "Empenhado no ano", SO_SUPES, "Empenhado no ano, em R$ milhões, por UF da Superintendência",
                   dicas=[("Pago no ano", "Pago no ano")], unidades=MI)
-    h_acoes = 620   # as ações do ano corrente (26 com as zeradas) sem rolagem; anos antigos têm até 34
+    h_acoes = 420   # as discricionárias cabem sem rolagem; "Todas as despesas" tem 26 ações e rola
     y = p.linha(h_acoes)
     p.tabela(X0, y, W, h_acoes,
              [coluna("Execução", "acao_rotulo", "Ação orçamentária"), medida("Empenhado no ano", "Empenhado no ano"),
@@ -173,9 +179,111 @@ def orcamento() -> Pagina:
              subtitulo="Execução no ano por ação, da maior para a menor", larguras=[560, 140, 140, 140])
     return p.fechar("Fonte: Portal da Transparência (execução da despesa por mês e orçamento da despesa) e IPCA do Banco "
                     "Central. * Dotação atualizada sem a reserva de contingência, que não se executa. Dotação e percentual "
-                    "são do Ibama inteiro (unidade orçamentária 44201) e seguem os filtros de ação e de grupo de despesa; a fonte "
-                    "não separa a dotação por emenda nem a informa por ação antes de 2025. Os valores executados respondem aos filtros "
+                    "são do Ibama inteiro (unidade orçamentária 44201) e seguem os filtros de despesas do orçamento, de ação e de "
+                    "grupo; a fonte não separa a dotação por emenda. A página abre só com as ações discricionárias; \"Todas as "
+                    "despesas\" inclui pessoal, benefícios, sentenças e repasses. Ações discricionárias: " + ACOES_DE_HOJE + ". Em anos "
+                    "anteriores, também " + ACOES_ANTIGAS + ". O indicador de empenho liquidado, na página Desempenho da gestão, conta todas "
+                    "as ações, sem pessoal, e por isso difere do gráfico desta página. Os valores executados respondem aos filtros "
                     "de UF e área pela unidade gestora (a Sede paga despesas de todo o país). " + LEITURA + POR_UG)
+
+
+def superintendencias() -> Pagina:
+    """O estado inteiro numa página: a gestão da Superintendência e o que acontece no território dela. Sem UF escolhida, a soma
+    das 26; os dois quadros do fim mostram sempre todas, em ordem alfabética (sem ranking)."""
+    p = Pagina("superintendencias", "Superintendências", "Subtítulo superintendências")
+    uf = next(v for v in p.visuais if v["visual"].get("syncGroup", {}).get("groupName") == "global_uf")
+
+    p.secao("A Superintendência", "Gente, dinheiro e contratos das unidades da Superintendência. No DF não há: as unidades são da Sede")
+    p.indicadores([("Pessoas em exercício", "Supes: Pessoas no Ibama (texto)", "Supes: Pessoas no Ibama",
+                    "Supes: Pessoas no Ibama (12 meses)"),
+                   ("Efetivos", "Supes: Efetivos (texto)", "Supes: Efetivos", "Supes: Efetivos (12 meses)"),
+                   ("[Rótulo empenhado no ano]", "Supes: Empenhado no ano (texto)", "Supes: Empenhado", "Supes: Empenhado (12 meses)"),
+                   ("[Rótulo pago no ano]", "Supes: Pago no ano (texto)", "Supes: Pago", "Supes: Pago (12 meses)")])
+    p.indicadores([("Contratos vigentes", "Supes: Contratos vigentes (texto)", "Aviso periodo", None),
+                   ("Contratos que vencem em 90 dias", "Supes: Vencem em 90 dias (texto)", "Aviso periodo", None, True),
+                   ("Contratações no ano", "Supes: Contratações no ano (texto)", "Supes: Contratações",
+                    "Supes: Contratações (12 meses)"),
+                   ("Viagens no ano", "Supes: Viagens no ano (texto)", "Supes: Viagens", "Supes: Viagens (12 meses)")])
+    duas(p, H_MEIA,
+         lambda x, y, w, h: p.grafico(
+             "lineChart", x, y, w, h, "O quadro cresce ou encolhe?", (CAL, "mes_ref"),
+             [("Supes: Pessoas no Ibama (mês)", "Em exercício"), ("Supes: Efetivos (mês)", "Efetivos")],
+             subtitulo="Sem brigadistas. Nos degraus, o SIAPE não informou a unidade de parte do quadro",
+             rotulos=False, cores=[NAVY, AGUA], do_zero=True),
+         lambda x, y, w, h: p.grafico(
+             "clusteredColumnChart", x, y, w, h, "Quanto se gasta por ano?", (CAL, "ano"),
+             [("Supes: Pago (mês, R$ mi)", "Pago no ano")], subtitulo="[Subtítulo pago por ano]", legenda=False))
+    y = p.linha(330)
+    p.tabela(X0, y, W, 330,
+             [coluna("Contratos", "vigencia_fim", "Fim da vigência"), coluna("Contratos", "uf", "UF"),
+              coluna("Contratos", "fornecedor_nome", "Fornecedor"), coluna("Contratos", "objeto_resumo", "Objeto"),
+              medida("Supes: Valor do contrato", "Valor global")],
+             "Que contratos vencem primeiro?", ordenar=(coluna("Contratos", "vigencia_fim"), "Ascending"),
+             subtitulo="Retrato de hoje: não muda com ano ou mês", larguras=[90, 40, 230, 460, 130])
+
+    p.secao("O território", "O que acontece no estado e a resposta do Ibama ali, de qualquer unidade: a UF é a do fato, não a de quem agiu (a dos brigadistas é a da unidade)")
+    p.indicadores([("[Rótulo PRODES]", "Desmatamento PRODES no ano (texto)", "Desmatamento PRODES", None),
+                   ("Área em alertas DETER no ano (km²)", "Área desmatada DETER no ano (texto)", "Área desmatada DETER",
+                    "Área desmatada DETER (12 meses)"),
+                   ("Focos de calor no ano", "Focos no ano (texto)", "Focos", "Focos (12 meses)"),
+                   ("Brigadistas em campo", "Brigadistas em campo (texto)", "Brigadistas em campo", "Brigadistas em campo (12 meses)")])
+    p.indicadores([("Autos de infração no ano", "Autos no ano (texto)", "Autos", "Autos (12 meses)"),
+                   ("Multas aplicadas no ano", "Multas aplicadas no ano (texto)", "Multas aplicadas", "Multas aplicadas (12 meses)"),
+                   ("Embargos no ano", "Embargos no ano (texto)", "Embargos", "Embargos (12 meses)"),
+                   ("Autorizações do Sinaflor no ano", "Autorizações no ano (texto)", "Autorizações", "Autorizações (12 meses)")])
+    duas(p, H_MEIA,
+         lambda x, y, w, h: p.grafico(
+             "clusteredColumnChart", x, y, w, h, "Quanto se desmata e quanto se embarga?", (CAL, "ano_prodes"),
+             [("Desmatamento PRODES (ano PRODES)", "Desmatamento (PRODES)"), ("Área embargada (ano PRODES)", "Área embargada")],
+             subtitulo=f"Km² por ano PRODES (ago a jul), desde {INICIO_INTEGRADO}", rotulos=False, cores=[VERDE, NAVY]),
+         lambda x, y, w, h: p.grafico(
+             "clusteredColumnChart", x, y, w, h, "Quantos autos e embargos por ano?", (CAL, "ano"),
+             [("Autos (mês)", "Autos"), ("Embargos (mês)", "Embargos")],
+             subtitulo="Autos não cancelados, de todos os tipos, e termos de embargo", rotulos=False, cores=[NAVY, AGUA]))
+    duas(p, H_MEIA,
+         lambda x, y, w, h: p.grafico(
+             "clusteredColumnChart", x, y, w, h, "Quantos focos por ano?", (CAL, "ano"), [("Focos (mês, desde 2013, mil)", "Focos")],
+             subtitulo="Milhares de focos de calor pelo satélite de referência do INPE, desde 2013", cores=[VERDE], legenda=False),
+         lambda x, y, w, h: p.grafico(
+             "clusteredColumnChart", x, y, w, h, "E quantos brigadistas?", (CAL, "ano"),
+             [("Pico de brigadistas (por ano)", "Pico em campo")],
+             subtitulo="Maior número de brigadistas do Ibama em campo num mesmo mês de cada ano", legenda=False))
+    y = p.linha(altura_barras(6, 24))
+    so_com(p.tabela(X0, y, W, altura_barras(6, 24),
+                    [coluna("Indicadores", "nome", "Indicador"), medida("Ind período", "Período"),
+                     medida("Ind da UF (texto)", "No estado"), medida("Ind média da UF (texto)", "Média dos anos anteriores"),
+                     medida("Ind variação da UF", "Variação")],
+                    "Como está o estado, frente à própria história?", ordenar=(coluna("Indicadores", "nome"), "Ascending"),
+                    totais=False, subtitulo="Contra a média dos até 5 anos anteriores do mesmo estado. Contexto, não nota: muitos "
+                                            "atores pesam. O período não muda com UF nem com mês",
+                    larguras=[330, 180, 150, 190, 120]), "Indicadores", "por_uf", ("Sim",))
+
+    p.secao("Todas lado a lado", "Os 26 estados com Superintendência e o DF, sempre todos e em ordem alfabética: estes quadros não "
+                                 "mudam com o estado escolhido")
+    quadros = []
+    for titulo_q, sub, campos, larguras in (
+            ("Gestão das Superintendências", "No ano, até o último mês de cada fonte; plano de compras do ano do orçamento. A coluna de contratos é a de hoje: não muda com ano ou mês. Não muda com UF",
+             [medida("Supes: Pessoas no Ibama", "Pessoas"), medida("Supes: Efetivos", "Efetivos"),
+              medida("Supes: Empenhado no ano", "Empenhado"), medida("Supes: Pago no ano", "Pago"),
+              medida("Supes: Contratos vigentes", "Contratos vigentes"), medida("Supes: Contratações no ano", "Contratações"),
+              medida("Supes: Valor planejado", "Plano de compras"), medida("Supes: Viagens no ano", "Viagens"),
+              medida("Supes: Gasto com viagens no ano", "Gasto com viagens")], [50, 75, 75, 125, 125, 90, 100, 130, 75, 125]),
+            ("O território de cada uma", "No ano, até o último mês de cada fonte; PRODES no período do cartão acima. Não muda com UF",
+             [medida("Desmatamento PRODES por UF", "PRODES (km²)"), medida("Área desmatada DETER por UF", "DETER (km²)"),
+              medida("Focos por UF", "Focos"), medida("Brigadistas em campo", "Brigadistas"), medida("Autos no ano", "Autos"),
+              medida("Multas aplicadas no ano", "Multas aplicadas"), medida("Embargos no ano", "Embargos"),
+              medida("Área embargada no ano", "Embargada (km²)"), medida("Autorizações no ano", "Sinaflor")],
+             [50, 100, 95, 85, 95, 75, 160, 85, 110, 85])):
+        h = 110 + 28 * 20
+        y = p.linha(h)
+        quadros.append(p.tabela(X0, y, W, h, [coluna("UF", "uf", "UF"), *campos], titulo_q, totais=False,
+                                ordenar=(coluna("UF", "uf"), "Ascending"), subtitulo=sub, larguras=larguras))
+    p.interacoes = [{"source": uf["name"], "target": v["name"], "type": "NoFilter"} for v in quadros]
+    return p.fechar("Fontes: as mesmas das outras páginas (Portal da Transparência, Compras.gov.br, PNCP, INPE e PAMGIA/Ibama). Não se "
+                    "dividem por estado, e por isso não estão aqui: dotação do orçamento, arrecadação, folha de pagamento, ingressos e "
+                    "pedidos de informação. A despesa é a da unidade gestora da Superintendência: a Sede paga a folha de pessoal e também "
+                    "outras despesas dos estados. As contratações são as da Lei 14.133. Os autos e embargos são os feitos no estado por qualquer unidade do Ibama. PRODES, DETER, focos e Sinaflor são "
+                    "contexto do estado inteiro, não ação do Ibama; o DETER só cobre a Amazônia Legal e o Cerrado. " + LEITURA)
 
 
 def arrecadacao() -> Pagina:
@@ -192,7 +300,7 @@ def arrecadacao() -> Pagina:
     p.grafico("columnChart", X0, y, W, H_LINHA, "Quanto se arrecada por ano, e de quê?", (CAL, "ano"),
               ["Arrecadado (período)"], serie=("Arrecadação", "grupo"),
               subtitulo="Total de cada ano por grupo de receita; o ano corrente vai até o último mês publicado",
-              rotulos=False, unidades=MI)
+              rotulos="total", unidades=MI)
     duas(p, altura_barras(7, 44),
          lambda x, y, w, h: p.grafico(
              "lineChart", x, y, w, h, "O ano está à frente do anterior?", (CAL, "mes_nome"),
@@ -216,13 +324,13 @@ def arrecadacao() -> Pagina:
     duas(p, H_MEIA,
          lambda x, y, w, h: p.grafico(
              "columnChart", x, y, w, h, "Para onde vai o dinheiro das multas?", (CAL, "ano"),
-             [("Multas (mês)", "Fica no Ibama"), ("Multas no FNMA (mês)", "Vai para o FNMA")],
-             subtitulo="R$ milhões por ano; a parte do FNMA inclui a das multas do ICMBio", rotulos=False, unidades=MI,
+             [("Multas (mês, R$ mi)", "Fica no Ibama"), ("Multas no FNMA (mês, R$ mi)", "Vai para o FNMA")],
+             subtitulo="R$ milhões por ano; a parte do FNMA inclui a das multas do ICMBio", rotulos="total", casas=0,
              cores=[NAVY, AGUA]),
          lambda x, y, w, h: p.grafico(
              "columnChart", x, y, w, h, "E o da TCFA?", (CAL, "ano"),
-             [("TCFA (mês)", "Fica no Ibama"), ("TCFA na União (mês)", "Vai para a União")],
-             subtitulo="R$ milhões por ano; o Portal só separa a parte da União a partir de 2018", rotulos=False, unidades=MI,
+             [("TCFA (mês, R$ mi)", "Fica no Ibama"), ("TCFA na União (mês, R$ mi)", "Vai para a União")],
+             subtitulo="R$ milhões por ano; o Portal só separa a parte da União a partir de 2018", rotulos="total", casas=0,
              cores=[NAVY, AGUA]))
     p.secao("Receita por receita", "O detalhe do que fica no Ibama")
     h_tab = 1000
@@ -449,13 +557,13 @@ def viagens() -> Pagina:
              serie=(CAL, "ano"), subtitulo="Uma linha por ano", rotulos=False),
          lambda x, y, w, h: p.grafico(
              "columnChart", x, y, w, h, "Com o que se gasta?", (CAL, "ano"),
-             [("Diárias (mês)", "Diárias"), ("Passagens (mês)", "Passagens")], subtitulo="Diárias e passagens por ano",
-             rotulos=False, unidades=MI))
+             [("Diárias (mês, R$ mi)", "Diárias"), ("Passagens (mês, R$ mi)", "Passagens")],
+             subtitulo="R$ milhões por ano, antes de descontar as devoluções", rotulos="total"))
     y = p.linha(H_MEIA)
     p.grafico("hundredPercentStackedColumnChart", X0, y, W, H_MEIA, "Com quanta antecedência se compra?",
               (CAL, "ano"), ["Viagens com passagem (mês)"], serie=("Viagens", "antecedencia"),
               subtitulo="Só viagens com passagem emitida (a maioria viaja sem passagem), pela antecedência da 1ª "
-                        "emissão; em 2019 o Portal não traz a data de emissão", rotulos=False)
+                        "emissão; em 2019 o Portal não traz a data de emissão", casas=0)
     duas(p, altura_barras(10, 26),
          lambda x, y, w, h: p.grafico(
              "clusteredColumnChart", x, y, w, h, "A urgência está caindo?", (CAL, "ano"), ["% urgentes (período)"],
@@ -607,7 +715,7 @@ def lai() -> Pagina:
     y = p.linha(H_LINHA)   # largura inteira: em meia, a legenda cortava "Acesso concedido" e "Acesso negado" em "Acesso..."
     p.grafico("hundredPercentStackedColumnChart", X0, y, W, H_LINHA, "O que se decide?", (CAL, "ano"),
               ["Pedidos LAI (mês)"], serie=("LAI", "decisao_curta"), subtitulo="Pedidos por decisão, em cada ano",
-              rotulos=False)
+              casas=0)
     duas(p, H_MEIA,
          lambda x, y, w, h: p.grafico(
              "clusteredColumnChart", x, y, w, h, "Em quantos dias?", (CAL, "ano"),
@@ -650,7 +758,7 @@ def sinaflor() -> Pagina:
               tracejadas=["Autorizações (média 12 meses)"])
     y = p.linha(H_MEIA)   # largura inteira: em meia, a legenda cortava os tipos
     p.grafico("columnChart", X0, y, W, H_MEIA, "De que tipo?", (CAL, "ano"), ["Autorizações (mês)"],
-              serie=("Sinaflor", "tipo_atividade"), subtitulo="Autorizações por ano e tipo de atividade", rotulos=False)
+              serie=("Sinaflor", "tipo_atividade"), subtitulo="Autorizações por ano e tipo de atividade", rotulos="total")
     y = p.linha(H_MEIA)
     p.grafico("clusteredColumnChart", X0, y, W, H_MEIA, "Quanto se autoriza suprimir?", (CAL, "ano"),
               [("Área autorizada (mês)", "Supressão e uso alternativo"), ("Área de manejo (mês)", "Manejo (PMFS/POA)")],
@@ -773,7 +881,7 @@ def focos() -> Pagina:
     y = p.linha(H_MEIA)
     p.grafico("columnChart", X0, y, W, H_MEIA, "Quantos por ano, e em que bioma?", (CAL, "ano"), ["Focos (mês)"],
               serie=("Bioma", "bioma"), subtitulo="Focos em cada ano por bioma; o ano corrente vai até o último mês "
-                                                  "publicado", rotulos=False)
+                                                  "publicado", rotulos="total")
     duas(p, altura_barras(7, 34),
          lambda x, y, w, h: p.grafico(
              "clusteredBarChart", x, y, w, h, "Em que bioma, neste ano?", ("Bioma", "bioma"), ["Focos no ano"],
@@ -844,7 +952,7 @@ def multas() -> Pagina:
     p.grafico("columnChart", X0, y, W, H_BAIXA, "Quanto se arrecada em multas, e para onde vai?", (CAL, "ano"),
               [("Multas no Ibama (por ano)", "Fica no Ibama"), ("Multas no FNMA (por ano)", "Vai para o FNMA")],
               subtitulo="R$ milhões por ano, de autos de qualquer ano, em valores da época, pelo destino do dinheiro. Atenção: a "
-                        "escala não é a do gráfico de cima", rotulos=True, unidades=MI, cores=[VERDE, NAVY])
+                        "escala não é a do gráfico de cima", rotulos="total", casas=0, unidades=MI, cores=[VERDE, NAVY])
     y = p.linha(H_LINHA)
     p.grafico("clusteredColumnChart", X0, y, W, H_LINHA, "A cada R$ 100 lavrados, quanto foi arrecadado?", (CAL, "ano"),
               [("Arrecadado a cada R$ 100 lavrados (5 anos)", "Arrecadado a cada R$ 100 lavrados")],
@@ -855,7 +963,7 @@ def multas() -> Pagina:
     y = p.linha(H_MEIA)
     p.grafico("columnChart", X0, y, W, H_MEIA, "De onde vem o dinheiro?", (CAL, "ano"),
               [("Cobrança administrativa (por ano)", "Cobrança administrativa"), ("Dívida ativa (por ano)", "Dívida ativa")],
-              subtitulo="R$ milhões por ano", rotulos=False, unidades=MI, cores=[VERDE, NAVY])
+              subtitulo="R$ milhões por ano", rotulos="total", unidades=MI, casas=0, cores=[VERDE, NAVY])
     y = p.linha(H_MEIA)
     p.grafico("columnChart", X0, y, W, H_MEIA, "Quando entra?", (CAL, "mes_ref"),
               [("Cobrança administrativa (mês, desde 2016)", "Cobrança administrativa"),
@@ -895,8 +1003,8 @@ def multas() -> Pagina:
                     "\"multas previstas em legislação específica\" em dívida ativa entra como multa do Ibama, porque é na receita dele que está lançada. Os "
                     "relatórios não formam série: de cada um entra só o número do seu próprio exercício, e o sistema de extração mudou "
                     "(os de 2018 e 2019 contam o que estava pago na data da extração, no início do ano seguinte ou no fim do ano). O "
-                    "número de autos difere um pouco do da base pública e o valor lavrado, mais: autos cancelados depois da extração saem da base "
-                    "(2018 e 2019) e, em 2020, o relatório informa R$ 1,39 bilhão contra R$ 2,19 bilhões na base, diferença que a fonte pública não explica; em 2025, a base já tem 6% mais autos do que o relatório, publicado em abril de 2026. A arrecadação é toda lançada na Matriz, por isso a página não tem filtro de UF nem de área.")
+                    "número de autos não é o mesmo da base pública: a base tem 17% mais autos em 2019 e 15% menos em 2023; nos outros anos até 2024, a "
+                    "diferença não passa de 3%. No valor lavrado, a diferença é maior: em 2020, o relatório informa R$ 1,39 bilhão contra R$ 2,19 bilhões na base, diferença que a fonte pública não explica; em 2025, a base já tem 6% mais autos do que o relatório, publicado em abril de 2026. A arrecadação é toda lançada na Matriz, por isso a página não tem filtro de UF nem de área.")
 
 
 def desmatamento() -> Pagina:
@@ -944,9 +1052,8 @@ def desmatamento() -> Pagina:
                                                                        "Média de 12 meses")],
               subtitulo="Autos de Flora por mês, em todo o país; a linha tracejada é a média dos 12 meses até cada mês",
               rotulos=False, cores=[NAVY, CINZA_ESCURO], tracejadas=["Autos de Flora (média 12 meses)"])
-    p.secao("Gasto em fiscalização e alertas", "Desde 2023, o gasto está no patamar mais alto da série e os alertas do país caem. "
-                                               "Isso não prova que um causa o outro: clima, preços e outras políticas também "
-                                               "pesam")
+    p.secao("Gasto em fiscalização e alertas", "As duas séries nos mesmos meses. Andarem juntas ou em sentido contrário não prova que uma "
+                                               "causa a outra: clima, preços e outras políticas também pesam")
     y = p.linha(H_BAIXA)
     p.grafico("lineChart", X0, y, W, H_BAIXA, "Quanto se gasta em fiscalização?", (CAL, "mes_ref"),
               [("Gasto em fiscalização (12 meses móveis)", "Gasto em 12 meses")],
@@ -994,7 +1101,7 @@ def desmatamento() -> Pagina:
     p.grafico("columnChart", X0, y, W, H_LINHA, "Quanto o PRODES mapeou por ano?", (CAL, "ano"),
               ["Desmatamento PRODES (série)"], serie=("Bioma", "bioma"),
               subtitulo="Km² por ano PRODES (agosto a julho), nos anos com os seis biomas; com um bioma escolhido, a série dele "
-                        "inteira (nos primeiros anos, a barra junta mais de um ano)", rotulos=False)
+                        "inteira (nos primeiros anos, a barra junta mais de um ano)", rotulos="total")
     duas(p, altura_barras(8, 30),
          lambda x, y, w, h: p.grafico(
              "clusteredBarChart", x, y, w, h, "De que tipo?", ("DETER", "classe"), ["Área em alertas no ano"],
@@ -1014,8 +1121,8 @@ def desmatamento() -> Pagina:
                                  "multa paga (ver a página Multas)")
     y = p.linha(H_BAIXA)
     p.grafico("columnChart", X0, y, W, H_BAIXA, "Quantos autos, e de que tipo?", (CAL, "ano"), ["Autos (mês)"],
-              serie=("Autos", "tipo_grupo"), subtitulo="Autos por ano e tipo de infração; em 2008, quase metade dos autos não "
-                                                      "informa o tipo e cai em \"Demais tipos\"", rotulos=False)
+              serie=("Autos", "tipo_grupo"), subtitulo="Autos por ano e tipo de infração; em 2008, um terço dos autos não "
+                                                      "informa o tipo e cai em \"Demais tipos\"", rotulos="total")
     duas(p, altura_barras(13, 26),
          lambda x, y, w, h: p.grafico(
              "clusteredBarChart", x, y, w, h, "De que tipo, neste ano?", ("Autos", "tipo_infracao"), ["Autos no ano"],
@@ -1026,8 +1133,8 @@ def desmatamento() -> Pagina:
              unidades=1e6))
     duas(p, H_BAIXA,
          lambda x, y, w, h: p.grafico(
-             "clusteredColumnChart", x, y, w, h, "Quanto se multa em Flora?", (CAL, "ano"), ["Multas em Flora (mês)"],
-             subtitulo="Multas aplicadas por ano, em R$ bilhões, em valores da época", rotulos=False, unidades=1e9),
+             "clusteredColumnChart", x, y, w, h, "Quanto se multa em Flora?", (CAL, "ano"), ["Multas em Flora (mês, R$ bi)"],
+             subtitulo="Multas aplicadas por ano, em R$ bilhões, em valores da época"),
          lambda x, y, w, h: p.grafico(
              "clusteredColumnChart", x, y, w, h, "Quantos autos de Flora vêm com embargo?", (CAL, "ano"),
              ["% dos autos de Flora com embargo"], subtitulo="Parte dos autos de Flora de cada ano que cita termo de "
@@ -1189,8 +1296,9 @@ SOBRE = [
                 "têm o mesmo filtro. \"Limpar filtros desta página\" limpa os da página aberta (ano, mês, UF e área, que são comuns, "
                 "saem também das outras; a Ficha volta ao primeiro indicador). \"Limpar todas as páginas\", na Visão geral, "
                 "limpa os de todas, menos o indicador escolhido na Ficha. Quando um número não muda com algum deles, o próprio cartão ou gráfico avisa. Sem filtro de período, cada "
-                "indicador usa o dado mais recente; \"no ano\" soma de janeiro até o último mês disponível. O mês em "
-                "curso é parcial: a variação compara só os meses já encerrados com os mesmos meses do ano anterior."),
+                "indicador usa o dado mais recente; \"no ano\" soma de janeiro até o último mês disponível. O último mês "
+                "pode ser parcial: a variação compara só os meses que a fonte já completou com os mesmos meses do ano anterior. Viagens, "
+                "acesso à informação e Sinaflor levam de 20 a 30 dias para completar um mês."),
     ("Séries no tempo", "Onde há lançamentos pontuais (valor de licitações, gasto em fiscalização), a linha mostra a "
                         "soma dos 12 meses até cada mês. Onde só há sazonalidade (viagens, pedidos de LAI, Sinaflor, "
                         "brigada, focos de calor, alertas DETER), a linha tracejada é a média dos 12 meses até cada "
@@ -1201,6 +1309,8 @@ SOBRE = [
                 "embargos e brigadistas são só os do Ibama."),
     ("Mapas", "Contornos das UFs do IBGE. Passe o mouse para ver os valores e clique numa UF para filtrar os outros gráficos "
               "da página. Nas páginas de gestão, os mapas mostram só as Superintendências."),
+    ("Superintendências", "Uma página reúne o que se divide por estado: a gestão da unidade e o que acontece no território. Arrecadação, "
+                          "dotação, folha e pedidos de informação não têm essa divisão."),
     ("Famílias de páginas", "Gestão (faixa azul-escura), Atividade-fim (verde) e Indicadores (azul-clara), como na navegação."),
     ("Indicadores", "Calculados com as mesmas fontes das outras páginas e comparados com a média dos até 5 anos anteriores, no "
                     "mesmo período do ano. Sem meta, nota ou ranking. Uma página para a atividade-fim, por "
@@ -1210,7 +1320,8 @@ SOBRE = [
              "não têm unidade gestora própria). Em pessoas, a área sai do nome da unidade no SIAPE (cerca de 3% "
              "\"Não identificada\"); brigadas contam na Dipro, por causa do Prevfogo."),
     ("Orçamento", "Execução mensal desde 2014 (empenhado, liquidado, pago e restos a pagar) pelo Portal da "
-                  "Transparência. Dotação e percentuais são do Ibama inteiro, sem a reserva de contingência. Valores a preços de hoje pelo IPCA."),
+                  "Transparência. As páginas abrem só com as ações discricionárias; no filtro de despesas do orçamento, \"Todas as despesas\" inclui pessoal, "
+                  "benefícios e sentenças. Dotação e percentuais são do Ibama inteiro, sem a reserva de contingência. Valores a preços de hoje pelo IPCA."),
     ("Arrecadação", "Receitas que ficam no Ibama desde 2013 pelo Portal da Transparência: TCFA, multas, serviços, "
                     "compensação mineral e outras, por mês do lançamento. Tudo é lançado na unidade Matriz, por isso "
                     "não há recorte por UF ou área. À parte, o que vai por lei para outros órgãos: parte das multas para o "
@@ -1263,7 +1374,7 @@ def sobre() -> Pagina:
 
 
 def paginas() -> list[Pagina]:
-    todas = {p.nome: p for p in (visao(), orcamento(), arrecadacao(), pessoas(), contratos(), licitacoes(), pca(),
+    todas = {p.nome: p for p in (visao(), superintendencias(), orcamento(), arrecadacao(), pessoas(), contratos(), licitacoes(), pca(),
                                  viagens(), viajantes(), estrutura(), lai(), sinaflor(), focos(), desmatamento(), multas(), desempenho(),
                                  desempenho_gestao(), ficha(), sobre())}
     espelhar_filtros(todas[RESUMO], list(todas.values()))

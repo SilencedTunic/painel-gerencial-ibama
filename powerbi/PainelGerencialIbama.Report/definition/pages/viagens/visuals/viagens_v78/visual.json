@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "viagens_v78",
   "position": {
-    "x": 236,
-    "y": 2548,
+    "x": 756,
+    "y": 1856,
     "z": 78000,
-    "height": 310,
-    "width": 1028,
+    "height": 680,
+    "width": 508,
     "tabOrder": 78000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "clusteredBarChart",
     "query": {
       "queryState": {
         "Category": {
@@ -42,11 +42,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Viagens por UF"
+                  "Property": "Viagens das Superintendências"
                 }
               },
-              "queryRef": "Medidas.Viagens por UF",
-              "nativeQueryRef": "Viagens por UF"
+              "queryRef": "Medidas.Viagens das Superintendências",
+              "nativeQueryRef": "Viagens das Superintendências",
+              "displayName": "Viagens"
             }
           ]
         }
@@ -61,7 +62,7 @@
                     "Entity": "Medidas"
                   }
                 },
-                "Property": "Viagens por UF"
+                "Property": "Viagens das Superintendências"
               }
             },
             "direction": "Descending"
@@ -211,7 +212,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Viagens por UF"
+            "metadata": "Medidas.Viagens das Superintendências"
           }
         }
       ],
@@ -222,6 +223,13 @@
               "expr": {
                 "Literal": {
                   "Value": "9D"
+                }
+              }
+            },
+            "maxMarginFactor": {
+              "expr": {
+                "Literal": {
+                  "Value": "40D"
                 }
               }
             }
@@ -243,7 +251,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'De onde se viaja, com a Sede?'"
+                  "Value": "'Quantas viagens em cada uma?'"
                 }
               }
             },
@@ -288,7 +296,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Viagens no ano pela UF da unidade solicitante; as de unidades protegidas por sigilo, sem UF, ficam fora'"
+                  "Value": "'Viagens no ano por UF da Superintendência'"
                 }
               }
             },

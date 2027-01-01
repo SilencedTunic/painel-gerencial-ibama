@@ -3,9 +3,9 @@
   "name": "viajantes_v70",
   "position": {
     "x": 236,
-    "y": 778,
+    "y": 206,
     "z": 70000,
-    "height": 420,
+    "height": 560,
     "width": 1028,
     "tabOrder": 70000
   },
@@ -50,15 +50,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Destinos do viajante"
+                      "Entity": "Viajantes"
                     }
                   },
-                  "Property": "destino"
+                  "Property": "funcao"
                 }
               },
-              "queryRef": "Destinos do viajante.destino",
-              "nativeQueryRef": "destino",
-              "displayName": "Destino"
+              "queryRef": "Viajantes.funcao",
+              "nativeQueryRef": "funcao",
+              "displayName": "Função"
             },
             {
               "field": {
@@ -68,12 +68,117 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Viagens da pessoa ao destino"
+                  "Property": "Unidade do viajante"
                 }
               },
-              "queryRef": "Medidas.Viagens da pessoa ao destino",
-              "nativeQueryRef": "Viagens da pessoa ao destino",
+              "queryRef": "Medidas.Unidade do viajante",
+              "nativeQueryRef": "Unidade do viajante",
+              "displayName": "Unidade"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Viagens realizadas no ano"
+                }
+              },
+              "queryRef": "Medidas.Viagens realizadas no ano",
+              "nativeQueryRef": "Viagens realizadas no ano",
               "displayName": "Viagens"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Dias fora no ano"
+                }
+              },
+              "queryRef": "Medidas.Dias fora no ano",
+              "nativeQueryRef": "Dias fora no ano",
+              "displayName": "Dias fora"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Diárias dos viajantes no ano"
+                }
+              },
+              "queryRef": "Medidas.Diárias dos viajantes no ano",
+              "nativeQueryRef": "Diárias dos viajantes no ano",
+              "displayName": "Diárias"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Passagens dos viajantes no ano"
+                }
+              },
+              "queryRef": "Medidas.Passagens dos viajantes no ano",
+              "nativeQueryRef": "Passagens dos viajantes no ano",
+              "displayName": "Passagens"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Gasto dos viajantes no ano"
+                }
+              },
+              "queryRef": "Medidas.Gasto dos viajantes no ano",
+              "nativeQueryRef": "Gasto dos viajantes no ano",
+              "displayName": "Gasto total"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Custo por dia fora"
+                }
+              },
+              "queryRef": "Medidas.Custo por dia fora",
+              "nativeQueryRef": "Custo por dia fora",
+              "displayName": "Por dia fora"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "% urgentes do viajante"
+                }
+              },
+              "queryRef": "Medidas.% urgentes do viajante",
+              "nativeQueryRef": "% urgentes do viajante",
+              "displayName": "Urgentes"
             }
           ]
         }
@@ -82,16 +187,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Medidas"
+                    "Entity": "Viajantes"
                   }
                 },
-                "Property": "Viagens da pessoa ao destino"
+                "Property": "nome"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ]
       }
@@ -130,26 +235,13 @@
           }
         }
       ],
-      "total": [
-        {
-          "properties": {
-            "totals": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
       "columnWidth": [
         {
           "properties": {
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "310D"
+                  "Value": "195D"
                 }
               }
             }
@@ -163,7 +255,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "240D"
+                  "Value": "165D"
                 }
               }
             }
@@ -177,13 +269,13 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "310D"
+                  "Value": "75D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "Destinos do viajante.destino"
+            "metadata": "Viajantes.funcao"
           }
         },
         {
@@ -191,13 +283,111 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "100D"
+                  "Value": "75D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "Medidas.Viagens da pessoa ao destino"
+            "metadata": "Medidas.Unidade do viajante"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "55D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Viagens realizadas no ano"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "45D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Dias fora no ano"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "80D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Diárias dos viajantes no ano"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "80D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Passagens dos viajantes no ano"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "85D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Gasto dos viajantes no ano"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "70D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Custo por dia fora"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "65D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.% urgentes do viajante"
           }
         }
       ]
@@ -216,7 +406,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Para onde foi cada pessoa?'"
+                  "Value": "'Quem viajou e quanto?'"
                 }
               }
             },
@@ -261,7 +451,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cidades de destino das viagens do ano inteiro, sem datas: não muda com o mês. Uma viagem com duas cidades aparece nas duas'"
+                  "Value": "'No ano, por pessoa. Clique num nome para ver só ele no resto da página, ou no título de uma coluna para mudar a ordem'"
                 }
               }
             },

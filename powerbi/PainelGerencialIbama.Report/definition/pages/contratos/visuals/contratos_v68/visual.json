@@ -3,7 +3,7 @@
   "name": "contratos_v68",
   "position": {
     "x": 236,
-    "y": 1208,
+    "y": 850,
     "z": 68000,
     "height": 346,
     "width": 1028,
@@ -23,11 +23,11 @@
                       "Entity": "Contratos"
                     }
                   },
-                  "Property": "categoria"
+                  "Property": "fornecedor_nome"
                 }
               },
-              "queryRef": "Contratos.categoria",
-              "nativeQueryRef": "categoria",
+              "queryRef": "Contratos.fornecedor_nome",
+              "nativeQueryRef": "fornecedor_nome",
               "active": true
             }
           ]
@@ -42,11 +42,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Valor global vigente"
+                  "Property": "Valor dos 10 maiores fornecedores"
                 }
               },
-              "queryRef": "Medidas.Valor global vigente",
-              "nativeQueryRef": "Valor global vigente"
+              "queryRef": "Medidas.Valor dos 10 maiores fornecedores",
+              "nativeQueryRef": "Valor dos 10 maiores fornecedores"
             }
           ]
         }
@@ -61,7 +61,7 @@
                     "Entity": "Medidas"
                   }
                 },
-                "Property": "Valor global vigente"
+                "Property": "Valor dos 10 maiores fornecedores"
               }
             },
             "direction": "Descending"
@@ -218,7 +218,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Valor global vigente"
+            "metadata": "Medidas.Valor dos 10 maiores fornecedores"
           }
         }
       ],
@@ -235,7 +235,7 @@
             "maxMarginFactor": {
               "expr": {
                 "Literal": {
-                  "Value": "30D"
+                  "Value": "60D"
                 }
               }
             }
@@ -257,7 +257,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Em que se gasta?'"
+                  "Value": "'Quem são os maiores fornecedores?'"
                 }
               }
             },
@@ -302,7 +302,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Valor global vigente por categoria'"
+                  "Value": "'Os maiores por valor global vigente'"
                 }
               }
             },

@@ -3,7 +3,7 @@
   "name": "licitacoes_v37",
   "position": {
     "x": 12,
-    "y": 788,
+    "y": 758,
     "z": 37000,
     "height": 54,
     "width": 196,
@@ -20,15 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "UF"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "regiao"
+                  "Property": "mes_nome"
                 }
               },
-              "queryRef": "UF.regiao",
-              "nativeQueryRef": "regiao",
-              "displayName": "Região",
+              "queryRef": "Calendário.mes_nome",
+              "nativeQueryRef": "mes_nome",
+              "displayName": "Mês",
               "active": true
             }
           ]
@@ -62,7 +62,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Região'"
+                  "Value": "'Mês'"
                 }
               }
             },
@@ -228,10 +228,86 @@
       ]
     },
     "syncGroup": {
-      "groupName": "global_regiao",
+      "groupName": "global_mes_nome",
       "fieldChanges": true,
       "filterChanges": true
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "3a78875f-26cb-5e02-9",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Calendário"
+              }
+            },
+            "Property": "mes_nome"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "t",
+              "Entity": "Calendário",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "t"
+                              }
+                            },
+                            "Property": "mes_nome"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "null"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
   }
 }

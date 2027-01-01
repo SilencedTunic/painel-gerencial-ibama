@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "pessoas_v83",
   "position": {
-    "x": 756,
+    "x": 236,
     "y": 870,
     "z": 83000,
     "height": 440,
@@ -41,12 +41,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Brigadistas por UF"
+                  "Property": "Efetivos nas Superintendências"
                 }
               },
-              "queryRef": "Medidas.Brigadistas por UF",
-              "nativeQueryRef": "Brigadistas por UF",
-              "displayName": "Brigadistas"
+              "queryRef": "Medidas.Efetivos nas Superintendências",
+              "nativeQueryRef": "Efetivos nas Superintendências",
+              "displayName": "Efetivos"
             }
           ]
         }
@@ -108,7 +108,7 @@
                               "Entity": "Medidas"
                             }
                           },
-                          "Property": "Brigadistas por UF"
+                          "Property": "Efetivos nas Superintendências"
                         }
                       },
                       "FillRule": {
@@ -250,7 +250,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Onde estão os brigadistas?'"
+                  "Value": "'Onde estão os efetivos?'"
                 }
               }
             },
@@ -295,7 +295,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Brigadistas no mês de referência, pela UF da unidade'"
+                  "Value": "'Só as Superintendências: a Sede, no DF, apagaria as outras UFs'"
                 }
               }
             },

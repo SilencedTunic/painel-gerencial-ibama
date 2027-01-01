@@ -3,10 +3,10 @@
   "name": "estrutura_v59",
   "position": {
     "x": 236,
-    "y": 1360,
+    "y": 206,
     "z": 59000,
-    "height": 266,
-    "width": 508,
+    "height": 1142,
+    "width": 1028,
     "tabOrder": 59000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "Estrutura"
                     }
                   },
-                  "Property": "categoria"
+                  "Property": "sigla_nivel1"
                 }
               },
-              "queryRef": "Estrutura.categoria",
-              "nativeQueryRef": "categoria",
+              "queryRef": "Estrutura.sigla_nivel1",
+              "nativeQueryRef": "sigla_nivel1",
               "active": true
             }
           ]
@@ -228,7 +228,7 @@
             "maxMarginFactor": {
               "expr": {
                 "Literal": {
-                  "Value": "45D"
+                  "Value": "15D"
                 }
               }
             }
@@ -250,7 +250,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'De que tipo são?'"
+                  "Value": "'Como as unidades se distribuem?'"
                 }
               }
             },
@@ -295,7 +295,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Unidades por categoria no Siorg'"
+                  "Value": "'Unidades por unidade de 1º nível'"
                 }
               }
             },

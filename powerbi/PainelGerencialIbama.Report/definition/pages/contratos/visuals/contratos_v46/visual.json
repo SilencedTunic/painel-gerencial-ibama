@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "contratos_v46",
   "position": {
-    "x": 868,
+    "x": 1066,
     "y": 12,
     "z": 46000,
     "height": 52,
@@ -23,12 +23,12 @@
                       "Entity": "Contratos"
                     }
                   },
-                  "Property": "prazo_vencimento"
+                  "Property": "modalidade_compra"
                 }
               },
-              "queryRef": "Contratos.prazo_vencimento",
-              "nativeQueryRef": "prazo_vencimento",
-              "displayName": "Vencimento",
+              "queryRef": "Contratos.modalidade_compra",
+              "nativeQueryRef": "modalidade_compra",
+              "displayName": "Modalidade",
               "active": true
             }
           ]
@@ -62,7 +62,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Vencimento'"
+                  "Value": "'Modalidade'"
                 }
               }
             },
@@ -190,9 +190,85 @@
     },
     "drillFilterOtherVisuals": true,
     "syncGroup": {
-      "groupName": "pagina_contratos_Contratos.prazo_vencimento",
+      "groupName": "pagina_contratos_Contratos.modalidade_compra",
       "fieldChanges": true,
       "filterChanges": true
     }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "4b4c3fc6-72dd-5f5b-8",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Contratos"
+              }
+            },
+            "Property": "modalidade_compra"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "t",
+              "Entity": "Contratos",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "t"
+                              }
+                            },
+                            "Property": "modalidade_compra"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "null"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
   }
 }

@@ -3,9 +3,9 @@
   "name": "desempenho_v43",
   "position": {
     "x": 236,
-    "y": 202,
+    "y": 90,
     "z": 43000,
-    "height": 48,
+    "height": 92,
     "width": 1028,
     "tabOrder": 43000
   },
@@ -19,10 +19,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "A situação ambiental melhorou?",
+                    "value": "Como ler",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "13pt",
+                      "fontSize": "11pt",
                       "color": "#16316F",
                       "fontWeight": "bold"
                     }
@@ -32,10 +32,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Os três retratos do país para os quais a ação do Ibama contribui",
+                    "value": "Cada número é comparado com a própria história: a média dos até 5 anos anteriores, no mesmo período do ano. Não há meta, nota nem ranking. A situação ambiental depende de muitos atores: os indicadores de efetividade mostram onde o Ibama contribui, não o que ele causa sozinho. Azul: melhor que a média; marrom: pior; cinza: o sentido não é único, ou não há com que comparar.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
+                      "fontSize": "9.5pt",
                       "color": "#595959"
                     }
                   }
@@ -47,66 +47,6 @@
       ]
     },
     "visualContainerObjects": {
-      "background": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "border": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "padding": [
-        {
-          "properties": {
-            "top": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
-                }
-              }
-            },
-            "bottom": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
-                }
-              }
-            },
-            "left": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
-                }
-              }
-            },
-            "right": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
-                }
-              }
-            }
-          }
-        }
-      ],
       "title": [
         {
           "properties": {

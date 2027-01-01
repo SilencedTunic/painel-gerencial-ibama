@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "licitacoes_v66",
   "position": {
-    "x": 756,
+    "x": 236,
     "y": 548,
     "z": 66000,
     "height": 310,
@@ -10,7 +10,7 @@
     "tabOrder": 66000
   },
   "visual": {
-    "visualType": "lineChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -23,11 +23,11 @@
                       "Entity": "Calendário"
                     }
                   },
-                  "Property": "mes_ref"
+                  "Property": "trimestre_ano"
                 }
               },
-              "queryRef": "Calendário.mes_ref",
-              "nativeQueryRef": "mes_ref",
+              "queryRef": "Calendário.trimestre_ano",
+              "nativeQueryRef": "trimestre_ano",
               "active": true
             }
           ]
@@ -42,27 +42,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Valor estimado (12 meses móveis)"
+                  "Property": "% contratação direta (período)"
                 }
               },
-              "queryRef": "Medidas.Valor estimado (12 meses móveis)",
-              "nativeQueryRef": "Valor estimado (12 meses móveis)",
-              "displayName": "Estimado"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Valor homologado (12 meses móveis)"
-                }
-              },
-              "queryRef": "Medidas.Valor homologado (12 meses móveis)",
-              "nativeQueryRef": "Valor homologado (12 meses móveis)",
-              "displayName": "Homologado"
+              "queryRef": "Medidas.% contratação direta (período)",
+              "nativeQueryRef": "% contratação direta (período)"
             }
           ]
         }
@@ -77,7 +61,7 @@
                     "Entity": "Calendário"
                   }
                 },
-                "Property": "mes_ref"
+                "Property": "trimestre_ano"
               }
             },
             "direction": "Ascending"
@@ -117,13 +101,6 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000.0D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
                   "Value": "1D"
                 }
               }
@@ -137,7 +114,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -154,13 +131,6 @@
                   "Value": "false"
                 }
               }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
-                }
-              }
             }
           }
         }
@@ -171,7 +141,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000.0D"
+                  "Value": "1D"
                 }
               }
             },
@@ -199,9 +169,6 @@
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "Medidas.Valor estimado (12 meses móveis)"
           }
         },
         {
@@ -211,7 +178,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0093DD'"
+                      "Value": "'#16316F'"
                     }
                   }
                 }
@@ -219,7 +186,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Valor homologado (12 meses móveis)"
+            "metadata": "Medidas.% contratação direta (período)"
           }
         }
       ],
@@ -230,26 +197,6 @@
               "expr": {
                 "Literal": {
                   "Value": "9D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "lineStyles": [
-        {
-          "properties": {
-            "strokeWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "2D"
-                }
-              }
-            },
-            "showMarker": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
                 }
               }
             }
@@ -271,7 +218,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quanto se estima e quanto se homologa?'"
+                  "Value": "'A contratação direta está caindo?'"
                 }
               }
             },
@@ -316,7 +263,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Soma dos 12 meses até cada mês de publicação'"
+                  "Value": "'Dispensa e inexigibilidade sobre o total, por trimestre'"
                 }
               }
             },

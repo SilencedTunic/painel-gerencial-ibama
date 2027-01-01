@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "orcamento_v84",
   "position": {
-    "x": 756,
-    "y": 1450,
+    "x": 236,
+    "y": 870,
     "z": 84000,
-    "height": 226,
-    "width": 508,
+    "height": 330,
+    "width": 1028,
     "tabOrder": 84000
   },
   "visual": {
@@ -42,12 +42,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "RAP pagos (mês)"
+                  "Property": "Pago (a preços de hoje)"
                 }
               },
-              "queryRef": "Medidas.RAP pagos (mês)",
-              "nativeQueryRef": "RAP pagos (mês)",
-              "displayName": "Restos a pagar pagos"
+              "queryRef": "Medidas.Pago (a preços de hoje)",
+              "nativeQueryRef": "Pago (a preços de hoje)",
+              "displayName": "Pago a preços de hoje"
             }
           ]
         }
@@ -77,7 +77,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -103,6 +103,31 @@
               "expr": {
                 "Literal": {
                   "Value": "1000000.0D"
+                }
+              }
+            },
+            "enableBackground": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "backgroundColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backgroundTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
                 }
               }
             },
@@ -171,7 +196,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#9E441D'"
+                      "Value": "'#16316F'"
                     }
                   }
                 }
@@ -186,7 +211,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#9E441D'"
+                      "Value": "'#16316F'"
                     }
                   }
                 }
@@ -194,7 +219,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.RAP pagos (mês)"
+            "metadata": "Medidas.Pago (a preços de hoje)"
           }
         }
       ],
@@ -233,7 +258,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quanto de restos a pagar se pagou?'"
+                  "Value": "'Quanto se pagou por ano, a preços de hoje?'"
                 }
               }
             },
@@ -278,7 +303,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Restos a pagar pagos em cada ano'"
+                  "Value": "'Pago de cada ano corrigido pelo IPCA até hoje'"
                 }
               }
             },

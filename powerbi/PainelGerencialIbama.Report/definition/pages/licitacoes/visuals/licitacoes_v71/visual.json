@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "licitacoes_v71",
   "position": {
-    "x": 236,
-    "y": 1796,
+    "x": 756,
+    "y": 1104,
     "z": 71000,
-    "height": 310,
-    "width": 1028,
+    "height": 680,
+    "width": 508,
     "tabOrder": 71000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "clusteredBarChart",
     "query": {
       "queryState": {
         "Category": {
@@ -42,11 +42,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Contratações (período)"
+                  "Property": "Contratações das Superintendências"
                 }
               },
-              "queryRef": "Medidas.Contratações (período)",
-              "nativeQueryRef": "Contratações (período)"
+              "queryRef": "Medidas.Contratações das Superintendências",
+              "nativeQueryRef": "Contratações das Superintendências",
+              "displayName": "Contratações"
             }
           ]
         }
@@ -61,7 +62,7 @@
                     "Entity": "Medidas"
                   }
                 },
-                "Property": "Contratações (período)"
+                "Property": "Contratações das Superintendências"
               }
             },
             "direction": "Descending"
@@ -211,7 +212,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Contratações (período)"
+            "metadata": "Medidas.Contratações das Superintendências"
           }
         }
       ],
@@ -222,6 +223,13 @@
               "expr": {
                 "Literal": {
                   "Value": "9D"
+                }
+              }
+            },
+            "maxMarginFactor": {
+              "expr": {
+                "Literal": {
+                  "Value": "40D"
                 }
               }
             }
@@ -243,7 +251,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Onde se contrata, com a Sede?'"
+                  "Value": "'Quantas contratações em cada uma?'"
                 }
               }
             },
@@ -288,7 +296,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Contratações publicadas no período, pela UF da unidade compradora'"
+                  "Value": "'Contratações publicadas no período, por UF da Superintendência'"
                 }
               }
             },

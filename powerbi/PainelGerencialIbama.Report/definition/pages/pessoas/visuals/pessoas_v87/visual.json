@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "pessoas_v87",
   "position": {
-    "x": 756,
+    "x": 236,
     "y": 2798,
     "z": 87000,
     "height": 294,
@@ -23,11 +23,11 @@
                       "Entity": "Pessoas"
                     }
                   },
-                  "Property": "tempo_ibama"
+                  "Property": "tempo_servico"
                 }
               },
-              "queryRef": "Pessoas.tempo_ibama",
-              "nativeQueryRef": "tempo_ibama",
+              "queryRef": "Pessoas.tempo_servico",
+              "nativeQueryRef": "tempo_servico",
               "active": true
             }
           ]
@@ -61,7 +61,7 @@
                     "Entity": "Pessoas"
                   }
                 },
-                "Property": "tempo_ibama"
+                "Property": "tempo_servico"
               }
             },
             "direction": "Ascending"
@@ -250,7 +250,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Há quanto tempo no Ibama?'"
+                  "Value": "'Há quanto tempo no serviço público?'"
                 }
               }
             },
@@ -295,7 +295,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Efetivos por tempo no Ibama'"
+                  "Value": "'Efetivos por tempo de serviço público'"
                 }
               }
             },

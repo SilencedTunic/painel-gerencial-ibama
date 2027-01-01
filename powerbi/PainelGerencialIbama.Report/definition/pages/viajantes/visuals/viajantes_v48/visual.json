@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "viajantes_v48",
   "position": {
-    "x": 670,
+    "x": 868,
     "y": 12,
     "z": 48000,
     "height": 52,
@@ -23,12 +23,12 @@
                       "Entity": "Viajantes"
                     }
                   },
-                  "Property": "nome"
+                  "Property": "grupo_cargo"
                 }
               },
-              "queryRef": "Viajantes.nome",
-              "nativeQueryRef": "nome",
-              "displayName": "Pessoa",
+              "queryRef": "Viajantes.grupo_cargo",
+              "nativeQueryRef": "grupo_cargo",
+              "displayName": "Cargo",
               "active": true
             }
           ]
@@ -36,19 +36,6 @@
       }
     },
     "objects": {
-      "general": [
-        {
-          "properties": {
-            "selfFilterEnabled": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ],
       "data": [
         {
           "properties": {
@@ -75,7 +62,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Pessoa'"
+                  "Value": "'Cargo'"
                 }
               }
             },
@@ -203,7 +190,7 @@
     },
     "drillFilterOtherVisuals": true,
     "syncGroup": {
-      "groupName": "pagina_viajantes_Viajantes.nome",
+      "groupName": "pagina_viajantes_Viajantes.grupo_cargo",
       "fieldChanges": true,
       "filterChanges": true
     }
@@ -211,7 +198,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "e36bd640-a26c-54c3-8",
+        "name": "fc6f8372-e7f6-536e-8",
         "field": {
           "Column": {
             "Expression": {
@@ -219,7 +206,7 @@
                 "Entity": "Viajantes"
               }
             },
-            "Property": "na_lista"
+            "Property": "grupo_cargo"
           }
         },
         "type": "Categorical",
@@ -235,28 +222,47 @@
           "Where": [
             {
               "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "t"
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "t"
+                              }
+                            },
+                            "Property": "grupo_cargo"
                           }
-                        },
-                        "Property": "na_lista"
-                      }
-                    }
-                  ],
-                  "Values": [
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'Sim'"
                         }
-                      }
-                    ]
-                  ]
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "null"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
                 }
               }
             }

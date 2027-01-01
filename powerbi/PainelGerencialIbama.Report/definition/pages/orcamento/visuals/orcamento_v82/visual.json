@@ -3,14 +3,14 @@
   "name": "orcamento_v82",
   "position": {
     "x": 236,
-    "y": 1212,
+    "y": 548,
     "z": 82000,
-    "height": 702,
+    "height": 310,
     "width": 508,
     "tabOrder": 82000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Área"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "area_sigla"
+                  "Property": "ano"
                 }
               },
-              "queryRef": "Área.area_sigla",
-              "nativeQueryRef": "area_sigla",
+              "queryRef": "Calendário.ano",
+              "nativeQueryRef": "ano",
               "active": true
             }
           ]
@@ -42,11 +42,42 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Empenhado no ano"
+                  "Property": "Empenhado (mês)"
                 }
               },
-              "queryRef": "Medidas.Empenhado no ano",
-              "nativeQueryRef": "Empenhado no ano"
+              "queryRef": "Medidas.Empenhado (mês)",
+              "nativeQueryRef": "Empenhado (mês)",
+              "displayName": "Empenhado"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Liquidado (mês)"
+                }
+              },
+              "queryRef": "Medidas.Liquidado (mês)",
+              "nativeQueryRef": "Liquidado (mês)",
+              "displayName": "Liquidado"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Pago (mês)"
+                }
+              },
+              "queryRef": "Medidas.Pago (mês)",
+              "nativeQueryRef": "Pago (mês)",
+              "displayName": "Pago"
             }
           ]
         }
@@ -55,16 +86,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Medidas"
+                    "Entity": "Calendário"
                   }
                 },
-                "Property": "Empenhado no ano"
+                "Property": "ano"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ]
       }
@@ -76,7 +107,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -105,31 +136,6 @@
                 }
               }
             },
-            "enableBackground": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "backgroundColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "backgroundTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
-                }
-              }
-            },
             "labelPrecision": {
               "expr": {
                 "Literal": {
@@ -146,7 +152,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -161,6 +167,13 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
                 }
               }
             }
@@ -201,6 +214,9 @@
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "Medidas.Empenhado (mês)"
           }
         },
         {
@@ -210,7 +226,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#16316F'"
+                      "Value": "'#0093DD'"
                     }
                   }
                 }
@@ -218,7 +234,25 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Empenhado no ano"
+            "metadata": "Medidas.Liquidado (mês)"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#8EA0C8'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Pago (mês)"
           }
         }
       ],
@@ -232,10 +266,10 @@
                 }
               }
             },
-            "maxMarginFactor": {
+            "axisType": {
               "expr": {
                 "Literal": {
-                  "Value": "40D"
+                  "Value": "'Categorical'"
                 }
               }
             }
@@ -257,7 +291,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Onde se empenha?'"
+                  "Value": "'Quanto se executou em cada ano?'"
                 }
               }
             },
@@ -302,7 +336,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Empenhado no ano por Sede e Superintendência (pela unidade gestora)'"
+                  "Value": "'Soma dos lançamentos do ano, em valores correntes'"
                 }
               }
             },

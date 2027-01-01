@@ -6,7 +6,7 @@ Repositório público: `SilencedTunic/painel-gerencial-ibama`.
 ## O que é
 
 Painel gerencial aberto a todo o Ibama (link público), só com dados públicos. Três famílias de páginas:
-**Gestão** (orçamento, arrecadação, pessoas, licitações, contratos, PCA, viagens, quem viaja, Siorg e LAI), **Atividade-fim**
+**Gestão** (visão geral, Superintendências, orçamento, arrecadação, pessoas, licitações, contratos, PCA, viagens, quem viaja, Siorg e LAI), **Atividade-fim**
 (Sinaflor, focos de calor e brigadas, desmatamento e fiscalização: PRODES, DETER, autos de infração e embargos, e multas
 lavradas x arrecadadas; na fila: CTF) e **Indicadores** (desempenho institucional, calculado a partir de todas as fontes). Levantamento das bases da
 atividade-fim: `docs/20261223_levantamento_atividade_fim.md`.
@@ -76,9 +76,9 @@ Teste local grava fora do OneDrive (ex.: scratchpad), nunca em `dados/` dentro d
 | `coletores/autos.py` | autos de infração pelo PAMGIA (`app_dadosabertos/adm_auto_infracao_p`), desde 2008: por mês, UF da infração, tipo, objeto (desmatamento, queimada), bioma, cancelado e se cita termo de embargo; autos e valor das multas aplicadas; sem dado do autuado; cerca de 3 min (mês a mês, por causa do limite de 2.000 grupos) |
 | `coletores/embargos.py` | termos de embargo pelo PAMGIA (`01_Publicacoes_Bases/adm_embargos_ibama_a`), desde 2008: por mês, UF, bioma e objeto; termos, termos com área e área embargada (ha); sem dado do embargado |
 | `coletores/lai.py` | pedidos de acesso à informação ao Ibama pelo download do Fala.BR (CGU, sem chave), desde 2012: por mês de registro, situação, decisão, assunto, prazo e faixa de tempo de resposta; sem solicitante e sem texto livre (motivo, detalhamento); `ano` = ano do arquivo da CGU |
-| `powerbi/gerar_pbip.py` e `powerbi/gerador/` | geram o projeto Power BI (PBIP): modelo em estrela (`modelo.py`), tema (`tema.py`), blocos visuais (`visuais.py`), dezenove páginas em três famílias (`paginas.py`); contornos das UFs em `powerbi/recursos/brasil_uf.json` (malha do IBGE, com a sigla). Não editar os arquivos gerados à mão |
+| `powerbi/gerar_pbip.py` e `powerbi/gerador/` | geram o projeto Power BI (PBIP): modelo em estrela (`modelo.py`), tema (`tema.py`), blocos visuais (`visuais.py`), vinte páginas em três famílias (`paginas.py`); contornos das UFs em `powerbi/recursos/brasil_uf.json` (malha do IBGE, com a sigla). Não editar os arquivos gerados à mão |
 | `powerbi/validar.py` e `powerbi/validar_tmdl.ps1` | validação do PBIP (esquemas oficiais, campos, medidas, relações, DAX; TMDL pela biblioteca do Desktop); `validar.py <pasta>` valida uma cópia de teste |
-| `powerbi/conferir.py` e `powerbi/dax.ps1` | recalcula cada número em Python e compara com o DAX do Desktop aberto, em nove cenários de filtro, mais os indicadores (também recalculados em pandas, sem `calcular.py`) e as séries de % liquidado e de gasto x DETER, ponto a ponto (2.839 valores em 25/12/2026). Página nova entra aqui: o PCA ficou de fora e foi onde o erro passou |
+| `powerbi/conferir.py` e `powerbi/dax.ps1` | recalcula cada número em Python e compara com o DAX do Desktop aberto, em catorze cenários de filtro (com e sem o recorte do orçamento), a página das Superintendências, o último mês completo de cada fonte e os indicadores (também recalculados em pandas, sem `calcular.py`) e as séries de % liquidado e de gasto x DETER, ponto a ponto (4.063 valores em 01/01/2027); as partes rodam em paralelo, três por vez. Página nova entra aqui: o PCA ficou de fora e foi onde o erro passou |
 | `sonda/sonda.py` | teste de acesso a todas as fontes (workflow "Sonda das fontes") |
 | `tests/` | testes dos contornos, sem rede |
 
@@ -97,6 +97,19 @@ em `powerbi/.esquemas/`, campos, medidas, relações e referências DAX) e `powe
   favorável, terra desfavorável, cinza neutro; verde nunca em texto pequeno, regra da skill).
 - Relatório: coluna lateral fixa (logo, navegação, filtros sincronizados por `syncGroup`, botão de limpar),
   filtros da página no cabeçalho, indicadores com variação e minigráfico de 12 meses.
+- Recorte do orçamento (decisões de Adriano, 01/01/2027): filtro "Despesas do orçamento", **mais um item da lista
+  lateral, sem botão nem destaque**, em Visão geral, Superintendências e Orçamento, que abre em "Ações
+  discricionárias". São nove ações e dez antecessoras, em `config/acoes_discricionarias.csv`; ação nova sem classificação vira aviso
+  da conferência. Tabela `RECORTE` ligada por `natureza`, de muitos para muitos (`RELACOES_NN`), porque "Todas as despesas" alcança
+  as duas naturezas. Todo cartão ou gráfico que muda com ele diz o recorte (teste). O indicador "Dotação empenhada" também só conta
+  as discricionárias. Os botões de limpar não mexem nele (`strictSingleSelect`): com a
+  seleção única comum, limpar deixaria "Todos", que é tudo com pessoal.
+- Superintendências (01/01/2027): as medidas "Supes: ..." são as das outras páginas, só com as unidades das Superintendências; sem UF,
+  a soma das 26. No DF não há Superintendência. Os dois quadros do fim ignoram a UF escolhida (`NoFilter`) e vêm em ordem alfabética.
+- Mês completo: "Completo <fonte>" usa `CARENCIA` (a mesma dos indicadores; Sinaflor, 25 dias), e "Fechado <fato>" nunca passa dele.
+- Rótulos (01/01/2027): coluna por ano tem rótulo; empilhada, só o total (`rotulos="total"`); série mensal e várias linhas, sem.
+  Em meia largura, o valor vai em R$ milhões, com a unidade no subtítulo (medidas "..., R$ mi").
+- Nenhum filtro mostra "(Em branco)": `sem_vazio` põe o filtro no próprio visual, sem esticar o Calendário.
 - Painel "Filtros" nativo oculto para o leitor (`outspacePane` visível = falso em `report.json`); no Desktop o autor
   continua vendo o painel no modo de edição. Legenda sem o título do campo.
 - Séries no tempo (decisão de Adriano, 23/12/2026): onde há lançamento pontual (valor de licitações, gasto em fiscalização), o
@@ -273,53 +286,17 @@ cargo e função, como o Portal da Transparência já publica; mantida em 30/12/
 
 ## Pendências
 
-- **Backlog** (levantado em 01/01/2027; grupo A feito no mesmo dia). O grupo B entra junto com o próximo pedido de Adriano para o painel.
+- **Backlog** (levantado em 01/01/2027; grupo A feito no mesmo dia).
 
   **A. Corrigir primeiro**: feito em 01/01/2027. O empenhado de 2026 (defeito nº 32) voltou a 97,6% da dotação, e o erro da conferência
   passou a avisar na hora. Quando a mensagem de `orcamento_mensal` no `_status.csv` deixar de citar meses retidos, o Portal corrigiu:
   apagar `config/execucao_meses_retidos.csv`. Resíduo: o retrato de 31/12 em `historico/orcamento_acompanhamento.csv` ficou com o
   total inflado (o painel não o usa).
 
-  **B. Próxima versão do painel (uma publicação só)**
+  **B. Próxima versão do painel**: construída em 01/01/2027 (recorte do orçamento, página das Superintendências, filtro de ano sem
+  "(Em branco)", rótulos, meses completos nos cartões e textos que os dados desmentiam), à espera de Adriano publicar o .pbix. Depois:
 
-  3. Botão "Só ações discricionárias", **ligado ao abrir** (Adriano, 01/01/2027), no Orçamento e na Visão geral, sincronizado. Motivo:
-     o orçamento com salários diz pouco.
-     - Ações: 214M, 218R, 6925, 20WH, 214N, 214O, 2000, 21I5 e 168N. Em 2026, só custeio e investimento, sem pessoal. Na UO 44201:
-       dotação de R$ 954,2 mi, empenhado de R$ 895,6 mi (93,9%), liquidado de R$ 723,9 mi e pago de R$ 691,2 mi.
-     - Anos antigos: as nove mais as antecessoras, estas só nos anos em que existiram (decisão dele). Candidatas: 21EK (2023 e 2024),
-       6307, 6074, 6329, 6037, 20WE e 21AB. Levar a lista final para ele aprovar antes de construir.
-     - Lista em `config/acoes_discricionarias.csv`, com aviso na conferência para ação sem classificação (a LOA 2027 pode trazer códigos novos).
-     - Modelo: tabela de recorte ("Ações discricionárias" e "Todas as despesas") ligada a Execução e a Orçamento por ação. `dotacao()`,
-       em `modelo.py`, só reconhece filtro de ação e de grupo: tem de reconhecer o recorte.
-     - Visual: escolha única (`Pagina.filtro(..., unico=...)`), para "Limpar filtros" voltar ao botão ligado, como na Ficha. Testar no
-       Desktop. A página diz sempre qual recorte está na tela; rever "Sem pessoal, salvo se filtrado".
-     - Falta decidir: os indicadores são pré-calculados e não respondem ao botão. Ou `dotacao_empenhada` adota o recorte, ou a página
-       explica a diferença.
-     - Pronto quando `conferir.py` bater nos dois recortes e `tests/test_filtros.py` passar.
-  4. O filtro de ano mostra a opção "(Em branco)". Causa provável: 71 contratos vigentes terminam depois de 2030, último ano do
-     Calendário. Testar um filtro no próprio visual, sem esticar o Calendário até 2099, e conferir as outras listas de filtro.
-  5. Superintendências: **página nova neste relatório** (decisão de Adriano, 31/12/2026), com a visão global de todas as Supes e um
-     filtro em que cada Superintendente vê o seu estado. Entra tudo o que a estrutura dos dados permite filtrar por UF; o que não
-     permite sai com aviso na página. Pelas `RELACOES` de `modelo.py`, têm UF: execução, contratos, licitações, PCA, viagens (e quem
-     viaja), pessoas, estrutura, Sinaflor, focos, brigadistas, DETER, PRODES, autos, embargos e parte dos indicadores. Não têm:
-     orçamento anual e por ação (dotação), arrecadação (inclusive a de outros órgãos), folha, `Pessoas mensal` (ingressos), LAI,
-     `Destinos` e alterações na estrutura (só área). Cuidados: no DF, separar a Sede da Superintendência; na atividade-fim, a UF é a
-     do fato (infração, foco, empreendimento), não a da unidade. Sem ranking de UF, salvo decisão nova dele.
-  6. Rótulo de dados nos gráficos onde couber: hoje 53 chamadas em `paginas.py` usam `rotulos=False`, muitas em séries mensais ou com
-     várias linhas. Ver uma a uma no Desktop, para o rótulo não se sobrepor.
-  7. Depois de republicar: tirar do CSV as colunas vazias do PCA (`SEM_ORIGEM`) e conferir no ar.
-
-  **Achados da auditoria de 01/01/2027, a decidir** (ensaio do `auditor-do-painel`; contas refeitas)
-
-  8. Dezembro incompleto conta como mês encerrado nos **cartões e gráficos das páginas**: "Fechado X" (`modelo.py`) olha a data da coleta, e
-     não até onde a fonte chegou. Viagens de 2026: -2,1% no ano, com dezembro parcial (246 contra 1.675), mas +4,6% até novembro. Afeta
-     também Quem viaja, Sinaflor e LAI (exige publicar). Nos indicadores de viagens, LAI e DETER, feito em 01/01/2027
-     (`CARENCIA`).
-  9. e 10. `lai_dias` e `pca_fim_de_ano`: feitos em 01/01/2027.
-  11. Textos que os dados desmentem (exige publicar): em Desmatamento, "Desde 2023, o gasto está no patamar mais alto da série e os alertas
-      caem" (o gasto subiu em 2022, e em 2026 a área caiu, mas o número de alertas subiu 25%); "em 2008, quase metade dos autos não tem tipo" (é
-      um terço); em Multas, autos que "diferem um pouco" da base (em 2019 e 2023, cerca de 15%); no Orçamento, dotação por ação "antes de
-      2025" (há desde 2014).
+  7. Com a versão no ar, tirar do CSV as colunas vazias do PCA (`SEM_ORIGEM`) e conferir.
 
   **C. Acompanhar**: a atualização das 16h até 06/01/2027 (dados prontos às 10:20 em 30/12, 10:30 em 31/12 e 11:09 em 01/01: até aqui,
   basta). O que depende da TI, de Adriano ou das áreas está na ficha do tema, na Central.

@@ -3,10 +3,10 @@
   "name": "viagens_v70",
   "position": {
     "x": 236,
-    "y": 548,
+    "y": 206,
     "z": 70000,
-    "height": 310,
-    "width": 508,
+    "height": 330,
+    "width": 1028,
     "tabOrder": 70000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "Calendário"
                     }
                   },
-                  "Property": "mes_nome"
+                  "Property": "mes_ref"
                 }
               },
-              "queryRef": "Calendário.mes_nome",
-              "nativeQueryRef": "mes_nome",
+              "queryRef": "Calendário.mes_ref",
+              "nativeQueryRef": "mes_ref",
               "active": true
             }
           ]
@@ -46,25 +46,23 @@
                 }
               },
               "queryRef": "Medidas.Viagens (mês)",
-              "nativeQueryRef": "Viagens (mês)"
-            }
-          ]
-        },
-        "Series": {
-          "projections": [
+              "nativeQueryRef": "Viagens (mês)",
+              "displayName": "No mês"
+            },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Calendário"
+                      "Entity": "Medidas"
                     }
                   },
-                  "Property": "ano"
+                  "Property": "Viagens (média 12 meses)"
                 }
               },
-              "queryRef": "Calendário.ano",
-              "nativeQueryRef": "ano"
+              "queryRef": "Medidas.Viagens (média 12 meses)",
+              "nativeQueryRef": "Viagens (média 12 meses)",
+              "displayName": "Média de 12 meses"
             }
           ]
         }
@@ -79,7 +77,7 @@
                     "Entity": "Calendário"
                   }
                 },
-                "Property": "mes_nome"
+                "Property": "mes_ref"
               }
             },
             "direction": "Ascending"
@@ -180,6 +178,44 @@
           }
         }
       ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#16316F'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Viagens (mês)"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#595959'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Viagens (média 12 meses)"
+          }
+        }
+      ],
       "categoryAxis": [
         {
           "properties": {
@@ -211,6 +247,27 @@
               }
             }
           }
+        },
+        {
+          "properties": {
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "lineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dashed'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Viagens (média 12 meses)"
+          }
         }
       ]
     },
@@ -228,7 +285,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Em que meses se viaja mais?'"
+                  "Value": "'Como evoluem as viagens?'"
                 }
               }
             },
@@ -273,7 +330,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Uma linha por ano'"
+                  "Value": "'Viagens por mês de início, desde 2019; a linha tracejada é a média dos 12 meses até cada mês'"
                 }
               }
             },

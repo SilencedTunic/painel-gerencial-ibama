@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "pca_v46",
   "position": {
-    "x": 868,
+    "x": 1066,
     "y": 12,
     "z": 46000,
     "height": 52,
@@ -23,12 +23,12 @@
                       "Entity": "PCA"
                     }
                   },
-                  "Property": "tipo_item"
+                  "Property": "nome_uasg"
                 }
               },
-              "queryRef": "PCA.tipo_item",
-              "nativeQueryRef": "tipo_item",
-              "displayName": "Tipo de item",
+              "queryRef": "PCA.nome_uasg",
+              "nativeQueryRef": "nome_uasg",
+              "displayName": "Unidade",
               "active": true
             }
           ]
@@ -62,7 +62,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tipo de item'"
+                  "Value": "'Unidade'"
                 }
               }
             },
@@ -190,9 +190,85 @@
     },
     "drillFilterOtherVisuals": true,
     "syncGroup": {
-      "groupName": "pagina_pca_PCA.tipo_item",
+      "groupName": "pagina_pca_PCA.nome_uasg",
       "fieldChanges": true,
       "filterChanges": true
     }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "c6fa8c5a-6a7c-5d44-9",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "PCA"
+              }
+            },
+            "Property": "nome_uasg"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "t",
+              "Entity": "PCA",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "t"
+                              }
+                            },
+                            "Property": "nome_uasg"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "null"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
   }
 }

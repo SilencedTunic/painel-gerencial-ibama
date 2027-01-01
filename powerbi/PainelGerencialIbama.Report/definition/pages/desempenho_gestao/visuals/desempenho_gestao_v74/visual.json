@@ -3,71 +3,33 @@
   "name": "desempenho_gestao_v74",
   "position": {
     "x": 236,
-    "y": 1094,
+    "y": 410,
     "z": 74000,
-    "height": 500,
+    "height": 672,
     "width": 1028,
     "tabOrder": 74000
   },
   "visual": {
-    "visualType": "lineChart",
+    "visualType": "tableEx",
     "query": {
       "queryState": {
-        "Category": {
+        "Values": {
           "projections": [
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Valores"
+                      "Entity": "Indicadores"
                     }
                   },
-                  "Property": "ano"
+                  "Property": "grupo"
                 }
               },
-              "queryRef": "Valores.ano",
-              "nativeQueryRef": "ano",
-              "active": true
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Ind índice"
-                }
-              },
-              "queryRef": "Medidas.Ind índice",
-              "nativeQueryRef": "Ind índice",
-              "displayName": "Indicador"
+              "queryRef": "Indicadores.grupo",
+              "nativeQueryRef": "grupo",
+              "displayName": "Assunto"
             },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Ind índice da média"
-                }
-              },
-              "queryRef": "Medidas.Ind índice da média",
-              "nativeQueryRef": "Ind índice da média",
-              "displayName": "Média dos anos anteriores = 100"
-            }
-          ]
-        },
-        "Rows": {
-          "projections": [
             {
               "field": {
                 "Column": {
@@ -80,7 +42,83 @@
                 }
               },
               "queryRef": "Indicadores.nome",
-              "nativeQueryRef": "nome"
+              "nativeQueryRef": "nome",
+              "displayName": "Indicador"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Ind período"
+                }
+              },
+              "queryRef": "Medidas.Ind período",
+              "nativeQueryRef": "Ind período",
+              "displayName": "Período"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Ind valor (texto)"
+                }
+              },
+              "queryRef": "Medidas.Ind valor (texto)",
+              "nativeQueryRef": "Ind valor (texto)",
+              "displayName": "Valor"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Ind média (texto)"
+                }
+              },
+              "queryRef": "Medidas.Ind média (texto)",
+              "nativeQueryRef": "Ind média (texto)",
+              "displayName": "Média dos anos anteriores"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Ind variação"
+                }
+              },
+              "queryRef": "Medidas.Ind variação",
+              "nativeQueryRef": "Ind variação",
+              "displayName": "Variação"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Ind posição"
+                }
+              },
+              "queryRef": "Medidas.Ind posição",
+              "nativeQueryRef": "Ind posição",
+              "displayName": "Frente aos anos anteriores"
             }
           ]
         }
@@ -92,10 +130,10 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Valores"
+                    "Entity": "Indicadores"
                   }
                 },
-                "Property": "ano"
+                "Property": "nome"
               }
             },
             "direction": "Ascending"
@@ -104,170 +142,20 @@
       }
     },
     "objects": {
-      "labels": [
+      "values": [
         {
           "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#595959'"
-                    }
-                  }
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "8D"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "legend": [
-        {
-          "properties": {
-            "show": {
+            "wordWrap": {
               "expr": {
                 "Literal": {
                   "Value": "true"
                 }
               }
             },
-            "position": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Top'"
-                }
-              }
-            },
-            "showTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
             "fontSize": {
               "expr": {
                 "Literal": {
                   "Value": "9D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "valueAxis": [
-        {
-          "properties": {
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "8D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#0093DD'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Ind índice"
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#595959'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Ind índice da média"
-          }
-        }
-      ],
-      "categoryAxis": [
-        {
-          "properties": {
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
-                }
-              }
-            },
-            "axisType": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Categorical'"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "lineStyles": [
-        {
-          "properties": {
-            "strokeWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "2D"
-                }
-              }
-            },
-            "showMarker": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
                 }
               }
             }
@@ -275,92 +163,38 @@
         },
         {
           "properties": {
-            "strokeWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "2D"
-                }
-              }
-            },
-            "lineStyle": {
-              "expr": {
-                "Literal": {
-                  "Value": "'dashed'"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Ind índice da média"
-          }
-        }
-      ],
-      "smallMultiplesLayout": [
-        {
-          "properties": {
-            "gridLineType": {
-              "expr": {
-                "Literal": {
-                  "Value": "'inner'"
-                }
-              }
-            },
-            "gridLineColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#E3E8F0'"
-                    }
-                  }
-                }
-              }
-            },
-            "columnCount": {
-              "expr": {
-                "Literal": {
-                  "Value": "3L"
-                }
-              }
-            },
-            "rowCount": {
-              "expr": {
-                "Literal": {
-                  "Value": "3L"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "subheader": [
-        {
-          "properties": {
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
-                }
-              }
-            },
             "fontColor": {
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#16316F'"
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Ind cor"
                     }
                   }
                 }
               }
-            },
-            "bold": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
                 }
               }
-            },
+            ],
+            "metadata": "Medidas.Ind variação"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
             "wordWrap": {
               "expr": {
                 "Literal": {
@@ -368,6 +202,119 @@
                 }
               }
             }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "98D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Indicadores.grupo"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "298D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Indicadores.nome"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "130D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Ind período"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "100D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Ind valor (texto)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "108D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Ind média (texto)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "84D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Ind variação"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "178D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Ind posição"
           }
         }
       ]
@@ -386,7 +333,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Orçamento: como cada um evoluiu?'"
+                  "Value": "'Como está cada indicador?'"
                 }
               }
             },
@@ -431,7 +378,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Os anos comparados e o mais recente, com a média anterior = 100: 120 é 20% acima dela. A série longa está na Ficha'"
+                  "Value": "'Do orçamento à transparência. A conta, a fonte e os limites de cada um estão na Ficha do indicador'"
                 }
               }
             },
@@ -462,7 +409,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "5015365d-8488-565b-b",
+        "name": "d7d7e1e8-3e4d-5f3f-8",
         "field": {
           "Column": {
             "Expression": {
@@ -470,7 +417,7 @@
                 "Entity": "Indicadores"
               }
             },
-            "Property": "grupo"
+            "Property": "area"
           }
         },
         "type": "Categorical",
@@ -495,7 +442,7 @@
                             "Source": "t"
                           }
                         },
-                        "Property": "grupo"
+                        "Property": "area"
                       }
                     }
                   ],
@@ -503,7 +450,7 @@
                     [
                       {
                         "Literal": {
-                          "Value": "'Orçamento'"
+                          "Value": "'Gestão'"
                         }
                       }
                     ]

@@ -1,0 +1,126 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "orcamento_v92",
+  "position": {
+    "x": 236,
+    "y": 3050,
+    "z": 92000,
+    "height": 130,
+    "width": 1028,
+    "tabOrder": 92000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Fonte: Portal da Transparência (execução da despesa por mês e orçamento da despesa) e IPCA do Banco Central. * Dotação atualizada sem a reserva de contingência, que não se executa. Dotação e percentual são do Ibama inteiro (unidade orçamentária 44201) e seguem os filtros de despesas do orçamento, de ação e de grupo; a fonte não separa a dotação por emenda. A página abre só com as ações discricionárias; \"Todas as despesas\" inclui pessoal, benefícios, sentenças e repasses. Ações discricionárias: 168N, 2000, 20WH, 214M, 214N, 214O, 218R, 21I5, 6925. Em anos anteriores, também 20WE, 20WG, 21AB, 21EK, 4969, 6037, 6074, 6307, 6329, 8296. O indicador de empenho liquidado, na página Desempenho da gestão, conta todas as ações, sem pessoal, e por isso difere do gráfico desta página. Os valores executados respondem aos filtros de UF e área pela unidade gestora (a Sede paga despesas de todo o país). Sem filtro de ano ou mês, cada indicador usa o mês mais recente da fonte; \"no ano\" soma de janeiro até ele, mesmo que o mês ainda esteja parcial, e a variação compara só os meses que a fonte já completou com os mesmos meses do ano anterior. O filtro de área aqui só separa Sede e Superintendências: diretorias (Dipro, Dilic etc.) não têm unidade gestora própria e deixam a página vazia.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "8pt",
+                      "color": "#595959"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -3,14 +3,14 @@
   "name": "desmatamento_v113",
   "position": {
     "x": 236,
-    "y": 5234,
+    "y": 4962,
     "z": 113000,
-    "height": 424,
-    "width": 508,
+    "height": 260,
+    "width": 1028,
     "tabOrder": 113000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "columnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Autos"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "tipo_infracao"
+                  "Property": "ano"
                 }
               },
-              "queryRef": "Autos.tipo_infracao",
-              "nativeQueryRef": "tipo_infracao",
+              "queryRef": "Calendário.ano",
+              "nativeQueryRef": "ano",
               "active": true
             }
           ]
@@ -42,11 +42,29 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Autos no ano"
+                  "Property": "Autos (mês)"
                 }
               },
-              "queryRef": "Medidas.Autos no ano",
-              "nativeQueryRef": "Autos no ano"
+              "queryRef": "Medidas.Autos (mês)",
+              "nativeQueryRef": "Autos (mês)"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Autos"
+                    }
+                  },
+                  "Property": "tipo_grupo"
+                }
+              },
+              "queryRef": "Autos.tipo_grupo",
+              "nativeQueryRef": "tipo_grupo"
             }
           ]
         }
@@ -55,22 +73,94 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Medidas"
+                    "Entity": "Calendário"
                   }
                 },
-                "Property": "Autos no ano"
+                "Property": "ano"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ]
       }
     },
     "objects": {
       "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#595959'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
+                }
+              }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "totals": [
         {
           "properties": {
             "show": {
@@ -104,58 +194,6 @@
                   "Value": "1D"
                 }
               }
-            },
-            "enableBackground": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "backgroundColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "backgroundTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "legend": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "position": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Top'"
-                }
-              }
-            },
-            "showTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
             }
           }
         }
@@ -180,41 +218,6 @@
           }
         }
       ],
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1DA838'"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1DA838'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Autos no ano"
-          }
-        }
-      ],
       "categoryAxis": [
         {
           "properties": {
@@ -225,10 +228,10 @@
                 }
               }
             },
-            "maxMarginFactor": {
+            "axisType": {
               "expr": {
                 "Literal": {
-                  "Value": "50D"
+                  "Value": "'Categorical'"
                 }
               }
             }
@@ -250,7 +253,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'De que tipo, neste ano?'"
+                  "Value": "'Quantos autos, e de que tipo?'"
                 }
               }
             },
@@ -295,7 +298,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Autos do ano por tipo de infração'"
+                  "Value": "'Autos por ano e tipo de infração; em 2008, um terço dos autos não informa o tipo e cai em \"Demais tipos\"'"
                 }
               }
             },

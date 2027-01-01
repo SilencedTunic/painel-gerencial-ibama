@@ -19,6 +19,7 @@ from pathlib import Path
 
 from coletores.comum import ler_csv
 from coletores.orcamento_mensal import ARQ_RETIDOS, excesso_retido
+from indicadores.calcular import RECORTE_DA_ACAO
 
 FOLGA = 3          # quantas vezes acima do maior (ou abaixo do menor) valor já visto na mesma época do ano
 MINIMO_ANOS = 4    # anos de história para falar em salto
@@ -115,6 +116,10 @@ def conferir(pasta: Path, status: dict[str, dict]) -> list[tuple[str, str, str]]
         acima = [a for a in sorted(dot) if dot[a] and emp.get(a, 0) > 1.01 * dot[a]]   # em janeiro a LOA pode não ter entrado
         if acima:
             anotar("orcamento", [("erro", f"empenhado maior que a dotação em {', '.join(acima)}")])
+    if execucao or dotacao:   # código novo (LOA nova): o painel o trata como "Demais" até alguém classificar
+        novas = {l["acao_codigo"] for l in execucao + dotacao if l.get("acao_codigo")} - set(RECORTE_DA_ACAO)
+        if novas:
+            anotar("orcamento", [("aviso", f"ação sem classificação em config/acoes_discricionarias.csv: {', '.join(sorted(novas))}")])
     forca, serie, brigada = ler("pessoas/forca_trabalho.csv"), ler("historico/pessoas_serie.csv"), ler(
         "atividade_fim/brigadistas.csv")
     if forca and serie:

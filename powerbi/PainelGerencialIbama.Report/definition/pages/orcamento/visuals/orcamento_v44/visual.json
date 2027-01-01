@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "orcamento_v44",
   "position": {
-    "x": 248,
-    "y": 20,
+    "x": 12,
+    "y": 1128,
     "z": 44000,
-    "height": 44,
-    "width": 410,
+    "height": 64,
+    "width": 196,
     "tabOrder": 44000
   },
   "visual": {
@@ -19,12 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Orçamento",
+                    "value": "O botão não muda as despesas do orçamento.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "18pt",
-                      "color": "#16316F",
-                      "fontWeight": "bold"
+                      "fontSize": "8pt",
+                      "color": "#595959"
                     }
                   }
                 ]

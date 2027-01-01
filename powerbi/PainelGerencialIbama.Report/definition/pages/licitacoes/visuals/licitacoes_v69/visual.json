@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "licitacoes_v69",
   "position": {
-    "x": 236,
-    "y": 1104,
+    "x": 756,
+    "y": 870,
     "z": 69000,
-    "height": 680,
+    "height": 222,
     "width": 508,
     "tabOrder": 69000
   },
   "visual": {
-    "visualType": "shapeMap",
+    "visualType": "clusteredBarChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,18 +20,19 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "UF"
+                      "Entity": "Licitações"
                     }
                   },
-                  "Property": "uf"
+                  "Property": "situacao"
                 }
               },
-              "queryRef": "UF.uf",
-              "nativeQueryRef": "uf"
+              "queryRef": "Licitações.situacao",
+              "nativeQueryRef": "situacao",
+              "active": true
             }
           ]
         },
-        "Value": {
+        "Y": {
           "projections": [
             {
               "field": {
@@ -41,173 +42,91 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Contratações das Superintendências"
+                  "Property": "Contratações (período)"
                 }
               },
-              "queryRef": "Medidas.Contratações das Superintendências",
-              "nativeQueryRef": "Contratações das Superintendências",
-              "displayName": "Contratações"
-            }
-          ]
-        },
-        "Tooltips": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Valor homologado (período)"
-                }
-              },
-              "queryRef": "Medidas.Valor homologado (período)",
-              "nativeQueryRef": "Valor homologado (período)",
-              "displayName": "Valor homologado"
+              "queryRef": "Medidas.Contratações (período)",
+              "nativeQueryRef": "Contratações (período)"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Medidas"
+                  }
+                },
+                "Property": "Contratações (período)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
       }
     },
     "objects": {
-      "shape": [
+      "labels": [
         {
           "properties": {
-            "map": {
-              "geoJson": {
-                "type": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'packaged'"
-                    }
-                  }
-                },
-                "name": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'brasil_uf.json'"
-                    }
-                  }
-                },
-                "content": {
-                  "expr": {
-                    "ResourcePackageItem": {
-                      "PackageName": "RegisteredResources",
-                      "PackageType": 1,
-                      "ItemName": "brasil_uf.json"
-                    }
-                  }
-                }
-              }
-            },
-            "projectionEnum": {
-              "expr": {
-                "Literal": {
-                  "Value": "'mercator'"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "FillRule": {
-                      "Input": {
-                        "Measure": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "Medidas"
-                            }
-                          },
-                          "Property": "Contratações das Superintendências"
-                        }
-                      },
-                      "FillRule": {
-                        "linearGradient2": {
-                          "min": {
-                            "color": {
-                              "Literal": {
-                                "Value": "'#DDE4F3'"
-                              }
-                            }
-                          },
-                          "max": {
-                            "color": {
-                              "Literal": {
-                                "Value": "'#16316F'"
-                              }
-                            }
-                          },
-                          "nullColoringStrategy": {
-                            "strategy": {
-                              "Literal": {
-                                "Value": "'noColor'"
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
-                }
-              }
-            ]
-          }
-        }
-      ],
-      "defaultColors": [
-        {
-          "properties": {
-            "defaultShow": {
+            "show": {
               "expr": {
                 "Literal": {
                   "Value": "true"
                 }
               }
             },
-            "defaultColor": {
+            "color": {
               "solid": {
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#ECEEF2'"
+                      "Value": "'#595959'"
                     }
                   }
                 }
               }
             },
-            "borderColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#A6AEBD'"
-                    }
-                  }
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
                 }
               }
             },
-            "borderThickness": {
+            "labelDisplayUnits": {
               "expr": {
                 "Literal": {
                   "Value": "1D"
+                }
+              }
+            },
+            "enableBackground": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "backgroundColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backgroundTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
                 }
               }
             }
@@ -223,31 +142,93 @@
                   "Value": "false"
                 }
               }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
+                }
+              }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
             }
           }
         }
       ],
-      "zoom": [
+      "valueAxis": [
         {
           "properties": {
-            "autoZoom": {
+            "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "1D"
                 }
               }
             },
-            "selectionZoom": {
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#16316F'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#16316F'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Contratações (período)"
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
                 }
               }
             },
-            "manualZoom": {
+            "maxMarginFactor": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "45D"
                 }
               }
             }
@@ -269,7 +250,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Que Superintendências contratam mais?'"
+                  "Value": "'Em que situação estão?'"
                 }
               }
             },
@@ -314,7 +295,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Só as Superintendências: a Sede, no DF, apagaria as outras UFs'"
+                  "Value": "'Contratações publicadas no período'"
                 }
               }
             },

@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "viajantes_v77",
   "position": {
-    "x": 756,
+    "x": 236,
     "y": 2196,
     "z": 77000,
     "height": 294,
@@ -42,11 +42,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Dias fora por pessoa"
+                  "Property": "Viajantes no ano"
                 }
               },
-              "queryRef": "Medidas.Dias fora por pessoa",
-              "nativeQueryRef": "Dias fora por pessoa"
+              "queryRef": "Medidas.Viajantes no ano",
+              "nativeQueryRef": "Viajantes no ano"
             }
           ]
         }
@@ -61,7 +61,7 @@
                     "Entity": "Medidas"
                   }
                 },
-                "Property": "Dias fora por pessoa"
+                "Property": "Viajantes no ano"
               }
             },
             "direction": "Descending"
@@ -211,7 +211,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Dias fora por pessoa"
+            "metadata": "Medidas.Viajantes no ano"
           }
         }
       ],
@@ -250,7 +250,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quem passa mais dias fora?'"
+                  "Value": "'Que cargos viajam?'"
                 }
               }
             },
@@ -295,7 +295,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Média de dias em viagem por pessoa no ano'"
+                  "Value": "'Pessoas no ano; sem cargo efetivo: colaborador, militar ou comissionado'"
                 }
               }
             },

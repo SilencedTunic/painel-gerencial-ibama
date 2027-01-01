@@ -242,3 +242,13 @@ relationship 8b46fe19-1f22-50cd-b177-5acedcc2a20a
 relationship ee8c6cc3-91e0-53ef-a749-5642a050d1b8
 	fromColumn: Valores.uf
 	toColumn: UF.uf
+
+relationship 1680df1f-5825-5669-823b-79605859034d
+	toCardinality: many
+	fromColumn: 'Execução'.natureza
+	toColumn: 'Recorte do orçamento'.natureza
+
+relationship c43d54c9-046d-5523-b613-df9e1d47c56a
+	toCardinality: many
+	fromColumn: 'Orçamento por ação'.natureza
+	toColumn: 'Recorte do orçamento'.natureza

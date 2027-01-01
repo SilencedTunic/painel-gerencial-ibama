@@ -3,9 +3,9 @@
   "name": "ficha_v46",
   "position": {
     "x": 254,
-    "y": 202,
+    "y": 176,
     "z": 46000,
-    "height": 44,
+    "height": 24,
     "width": 992,
     "tabOrder": 46000
   },
@@ -134,7 +134,7 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Ind valor (texto)"
+                  "Property": "Ficha pergunta"
                 }
               }
             },
@@ -143,7 +143,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#16316F'"
+                      "Value": "'#595959'"
                     }
                   }
                 }
@@ -152,7 +152,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "24D"
+                  "Value": "10D"
                 }
               }
             },
@@ -166,7 +166,7 @@
             "bold": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },

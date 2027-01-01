@@ -2,64 +2,38 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "viajantes_v69",
   "position": {
-    "x": 236,
-    "y": 206,
+    "x": 1202,
+    "y": 118,
     "z": 69000,
-    "height": 560,
-    "width": 1028,
+    "height": 42,
+    "width": 52,
     "tabOrder": 69000
   },
   "visual": {
-    "visualType": "tableEx",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
-        "Values": {
+        "Category": {
           "projections": [
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Viajantes"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "nome"
+                  "Property": "mes_ref"
                 }
               },
-              "queryRef": "Viajantes.nome",
-              "nativeQueryRef": "nome",
-              "displayName": "Nome"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Viajantes"
-                    }
-                  },
-                  "Property": "cargo"
-                }
-              },
-              "queryRef": "Viajantes.cargo",
-              "nativeQueryRef": "cargo",
-              "displayName": "Cargo"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Viajantes"
-                    }
-                  },
-                  "Property": "funcao"
-                }
-              },
-              "queryRef": "Viajantes.funcao",
-              "nativeQueryRef": "funcao",
-              "displayName": "Função"
-            },
+              "queryRef": "Calendário.mes_ref",
+              "nativeQueryRef": "mes_ref",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
             {
               "field": {
                 "Measure": {
@@ -68,117 +42,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Unidade do viajante"
+                  "Property": "Gasto por pessoa (12 meses)"
                 }
               },
-              "queryRef": "Medidas.Unidade do viajante",
-              "nativeQueryRef": "Unidade do viajante",
-              "displayName": "Unidade"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Viagens realizadas no ano"
-                }
-              },
-              "queryRef": "Medidas.Viagens realizadas no ano",
-              "nativeQueryRef": "Viagens realizadas no ano",
-              "displayName": "Viagens"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Dias fora no ano"
-                }
-              },
-              "queryRef": "Medidas.Dias fora no ano",
-              "nativeQueryRef": "Dias fora no ano",
-              "displayName": "Dias fora"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Diárias dos viajantes no ano"
-                }
-              },
-              "queryRef": "Medidas.Diárias dos viajantes no ano",
-              "nativeQueryRef": "Diárias dos viajantes no ano",
-              "displayName": "Diárias"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Passagens dos viajantes no ano"
-                }
-              },
-              "queryRef": "Medidas.Passagens dos viajantes no ano",
-              "nativeQueryRef": "Passagens dos viajantes no ano",
-              "displayName": "Passagens"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Gasto dos viajantes no ano"
-                }
-              },
-              "queryRef": "Medidas.Gasto dos viajantes no ano",
-              "nativeQueryRef": "Gasto dos viajantes no ano",
-              "displayName": "Gasto total"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Custo por dia fora"
-                }
-              },
-              "queryRef": "Medidas.Custo por dia fora",
-              "nativeQueryRef": "Custo por dia fora",
-              "displayName": "Por dia fora"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "% urgentes do viajante"
-                }
-              },
-              "queryRef": "Medidas.% urgentes do viajante",
-              "nativeQueryRef": "% urgentes do viajante",
-              "displayName": "Urgentes"
+              "queryRef": "Medidas.Gasto por pessoa (12 meses)",
+              "nativeQueryRef": "Gasto por pessoa (12 meses)"
             }
           ]
         }
@@ -190,10 +58,10 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Viajantes"
+                    "Entity": "Calendário"
                   }
                 },
-                "Property": "nome"
+                "Property": "mes_ref"
               }
             },
             "direction": "Ascending"
@@ -202,274 +70,171 @@
       }
     },
     "objects": {
-      "values": [
+      "categoryAxis": [
         {
           "properties": {
-            "wordWrap": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             },
-            "fontSize": {
+            "gridlineShow": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "false"
                 }
               }
             }
           }
         }
       ],
-      "columnHeaders": [
+      "legend": [
         {
           "properties": {
-            "wordWrap": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }
           }
         }
       ],
-      "columnWidth": [
+      "dataPoint": [
         {
           "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "195D"
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0093DD'"
+                    }
+                  }
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "Viajantes.nome"
           }
-        },
+        }
+      ],
+      "lineStyles": [
         {
           "properties": {
-            "value": {
+            "strokeWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "165D"
+                  "Value": "2D"
+                }
+              }
+            },
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "Viajantes.cargo"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "75D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Viajantes.funcao"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "75D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Unidade do viajante"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "55D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Viagens realizadas no ano"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "45D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Dias fora no ano"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "80D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Diárias dos viajantes no ano"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "80D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Passagens dos viajantes no ano"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "85D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Gasto dos viajantes no ano"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "70D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Custo por dia fora"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "65D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.% urgentes do viajante"
           }
         }
       ]
     },
     "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
       "title": [
         {
           "properties": {
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Quem viajou e quanto?'"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#16316F'"
-                    }
-                  }
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "11D"
-                }
-              }
-            },
-            "bold": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }
           }
         }
       ],
-      "subTitle": [
+      "dropShadow": [
         {
           "properties": {
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'No ano, por pessoa. Clique num nome para ver só ele no resto da página, ou no título de uma coluna para mudar a ordem'"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#595959'"
-                    }
-                  }
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
+                  "Value": "false"
                 }
               }
             }
@@ -478,62 +243,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "d1743600-c460-56ad-9",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Viajantes"
-              }
-            },
-            "Property": "na_lista"
-          }
-        },
-        "type": "Categorical",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "t",
-              "Entity": "Viajantes",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "t"
-                          }
-                        },
-                        "Property": "na_lista"
-                      }
-                    }
-                  ],
-                  "Values": [
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'Sim'"
-                        }
-                      }
-                    ]
-                  ]
-                }
-              }
-            }
-          ]
-        }
-      }
-    ]
   }
 }

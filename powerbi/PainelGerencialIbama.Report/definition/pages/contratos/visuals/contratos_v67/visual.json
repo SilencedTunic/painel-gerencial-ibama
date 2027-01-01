@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "contratos_v67",
   "position": {
-    "x": 236,
-    "y": 850,
+    "x": 756,
+    "y": 528,
     "z": 67000,
-    "height": 346,
-    "width": 1028,
+    "height": 310,
+    "width": 508,
     "tabOrder": 67000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -23,11 +23,11 @@
                       "Entity": "Contratos"
                     }
                   },
-                  "Property": "fornecedor_nome"
+                  "Property": "prazo_vencimento"
                 }
               },
-              "queryRef": "Contratos.fornecedor_nome",
-              "nativeQueryRef": "fornecedor_nome",
+              "queryRef": "Contratos.prazo_vencimento",
+              "nativeQueryRef": "prazo_vencimento",
               "active": true
             }
           ]
@@ -42,11 +42,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Valor dos 10 maiores fornecedores"
+                  "Property": "Contratos vigentes"
                 }
               },
-              "queryRef": "Medidas.Valor dos 10 maiores fornecedores",
-              "nativeQueryRef": "Valor dos 10 maiores fornecedores"
+              "queryRef": "Medidas.Contratos vigentes",
+              "nativeQueryRef": "Contratos vigentes"
             }
           ]
         }
@@ -55,16 +55,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Medidas"
+                    "Entity": "Contratos"
                   }
                 },
-                "Property": "Valor dos 10 maiores fornecedores"
+                "Property": "prazo_vencimento"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ]
       }
@@ -101,7 +101,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000.0D"
+                  "Value": "1D"
                 }
               }
             },
@@ -127,13 +127,6 @@
               "expr": {
                 "Literal": {
                   "Value": "15D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
                 }
               }
             }
@@ -173,7 +166,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000.0D"
+                  "Value": "1D"
                 }
               }
             },
@@ -218,7 +211,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Valor dos 10 maiores fornecedores"
+            "metadata": "Medidas.Contratos vigentes"
           }
         }
       ],
@@ -229,13 +222,6 @@
               "expr": {
                 "Literal": {
                   "Value": "9D"
-                }
-              }
-            },
-            "maxMarginFactor": {
-              "expr": {
-                "Literal": {
-                  "Value": "60D"
                 }
               }
             }
@@ -257,7 +243,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quem são os maiores fornecedores?'"
+                  "Value": "'Quanto falta para vencer?'"
                 }
               }
             },
@@ -302,7 +288,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Os maiores por valor global vigente'"
+                  "Value": "'Contratos vigentes por prazo até o fim da vigência'"
                 }
               }
             },

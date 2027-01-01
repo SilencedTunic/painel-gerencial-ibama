@@ -7,7 +7,7 @@
     "z": 200,
     "height": 52,
     "width": 190,
-    "tabOrder": 130000
+    "tabOrder": 132000
   },
   "visual": {
     "visualType": "slicer",
@@ -211,7 +211,79 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "dbe5ed28-b143-5cf4-a",
+        "name": "cba0c9e6-f465-5f2c-9",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Viajantes"
+              }
+            },
+            "Property": "nome"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "t",
+              "Entity": "Viajantes",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "t"
+                              }
+                            },
+                            "Property": "nome"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "null"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "2f0dfe7a-9a95-5794-a",
         "field": {
           "Column": {
             "Expression": {

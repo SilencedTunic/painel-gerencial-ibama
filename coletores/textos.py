@@ -21,7 +21,7 @@ remuneração representação requalificação reserva resíduos restituição r
 serviços sócio socioambiental situação substâncias sustentável união autárquicas depósitos distância país próprio
 próprios próprias judicial câmbio títulos líquida pré responsabilidade alimentar odontológica agrária agropecuária
 inspeção ocupação participação participações subvenção renováveis áreas água ameaçadas primárias aluguéis
-transferências convênio convênios amapá pará paraná piauí ceará goiás maranhão rondônia paraíba espírito são joão
+transferências convênio convênios amapá paraná piauí ceará goiás maranhão rondônia paraíba espírito são joão
 antônio município municípios agência secretário bônus missão funções função técnica técnico licitações licitação
 obrigatórios benfeitorias produtos única único aérea operação operações comunicação divulgação publicação articulação
 integração cooperação informações manutenções modernização magistério aviação rodoviário ciência médico veterinário
@@ -90,8 +90,8 @@ def _todo_maiusculo(texto: str) -> bool:
 
 def legivel(texto: str) -> str:
     """'PREVENCAO E CONTROLE DE INCENDIOS' -> 'Prevenção e controle de incêndios'."""
-    if not _todo_maiusculo(texto):
-        return texto
+    if not _todo_maiusculo(texto):   # até 01/01/2027 a preposição saía "pará": o que já foi publicado se conserta aqui
+        return re.sub(r"\bpará\b", "para", texto or "")
     visto = False
 
     def troca(m):
@@ -102,6 +102,7 @@ def legivel(texto: str) -> str:
     t = re.sub(r"[^\W\d_]+", troca, " ".join(texto.split()))
     t = re.sub(r"\bpre-", "pré-", t).replace("Amazônia legal", "Amazônia Legal").replace("Apoio a criação", "Apoio à criação")
     t = re.sub(r"\blei n\. ", "Lei nº ", t)
+    t = re.sub(r"\b(superintendência do|estado do) para\b", r"\1 Pará", t, flags=re.I)   # "para" sozinho é a preposição
     return re.sub(r"\brelacionada a proteção", "relacionada à proteção", t)
 
 
@@ -135,6 +136,8 @@ def orgao(texto: str) -> str:
             return p
         if p in UFS and m.end() == len(texto):   # "... RECURSOS NATURAIS DO MA"
             return p
+        if p == "PARA" and re.search(r"\bDO $", texto[:m.start()]):   # o estado; sem "do", é a preposição
+            return "Pará"
         baixo = ACENTOS.get(p.lower(), p.lower())
         return baixo if baixo in LIGACAO and m.start() else baixo[:1].upper() + baixo[1:]
     return re.sub(r"[^\W\d_]+", troca, texto)

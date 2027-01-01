@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "viagens_v72",
   "position": {
-    "x": 236,
-    "y": 870,
+    "x": 756,
+    "y": 548,
     "z": 72000,
     "height": 310,
-    "width": 1028,
+    "width": 508,
     "tabOrder": 72000
   },
   "visual": {
-    "visualType": "hundredPercentStackedColumnChart",
+    "visualType": "columnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -42,29 +42,27 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Viagens com passagem (mês)"
+                  "Property": "Diárias (mês, R$ mi)"
                 }
               },
-              "queryRef": "Medidas.Viagens com passagem (mês)",
-              "nativeQueryRef": "Viagens com passagem (mês)"
-            }
-          ]
-        },
-        "Series": {
-          "projections": [
+              "queryRef": "Medidas.Diárias (mês, R$ mi)",
+              "nativeQueryRef": "Diárias (mês, R$ mi)",
+              "displayName": "Diárias"
+            },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Viagens"
+                      "Entity": "Medidas"
                     }
                   },
-                  "Property": "antecedencia"
+                  "Property": "Passagens (mês, R$ mi)"
                 }
               },
-              "queryRef": "Viagens.antecedencia",
-              "nativeQueryRef": "antecedencia"
+              "queryRef": "Medidas.Passagens (mês, R$ mi)",
+              "nativeQueryRef": "Passagens (mês, R$ mi)",
+              "displayName": "Passagens"
             }
           ]
         }
@@ -160,6 +158,44 @@
           }
         }
       ],
+      "totals": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#595959'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
       "valueAxis": [
         {
           "properties": {
@@ -177,6 +213,44 @@
                 }
               }
             }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#16316F'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Diárias (mês, R$ mi)"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0093DD'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Passagens (mês, R$ mi)"
           }
         }
       ],
@@ -215,7 +289,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Com quanta antecedência se compra?'"
+                  "Value": "'Com o que se gasta?'"
                 }
               }
             },
@@ -260,7 +334,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Só viagens com passagem emitida (a maioria viaja sem passagem), pela antecedência da 1ª emissão; em 2019 o Portal não traz a data de emissão'"
+                  "Value": "'R$ milhões por ano, antes de descontar as devoluções'"
                 }
               }
             },

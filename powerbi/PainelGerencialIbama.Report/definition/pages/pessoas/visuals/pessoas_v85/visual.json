@@ -3,14 +3,14 @@
   "name": "pessoas_v85",
   "position": {
     "x": 236,
-    "y": 1644,
+    "y": 1322,
     "z": 85000,
-    "height": 1142,
+    "height": 310,
     "width": 1028,
     "tabOrder": 85000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Área"
+                      "Entity": "UF"
                     }
                   },
-                  "Property": "area_sigla"
+                  "Property": "uf"
                 }
               },
-              "queryRef": "Área.area_sigla",
-              "nativeQueryRef": "area_sigla",
+              "queryRef": "UF.uf",
+              "nativeQueryRef": "uf",
               "active": true
             }
           ]
@@ -42,11 +42,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Pessoas no Ibama"
+                  "Property": "Pessoas por UF"
                 }
               },
-              "queryRef": "Medidas.Pessoas no Ibama",
-              "nativeQueryRef": "Pessoas no Ibama"
+              "queryRef": "Medidas.Pessoas por UF",
+              "nativeQueryRef": "Pessoas por UF"
             }
           ]
         }
@@ -61,7 +61,7 @@
                     "Entity": "Medidas"
                   }
                 },
-                "Property": "Pessoas no Ibama"
+                "Property": "Pessoas por UF"
               }
             },
             "direction": "Descending"
@@ -211,7 +211,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Pessoas no Ibama"
+            "metadata": "Medidas.Pessoas por UF"
           }
         }
       ],
@@ -222,13 +222,6 @@
               "expr": {
                 "Literal": {
                   "Value": "9D"
-                }
-              }
-            },
-            "maxMarginFactor": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
                 }
               }
             }
@@ -250,7 +243,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Em que área?'"
+                  "Value": "'Quantos em cada UF, com a Sede?'"
                 }
               }
             },
@@ -295,7 +288,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Em exercício por unidade de 1º nível (aproximada, pelo nome da unidade no SIAPE)'"
+                  "Value": "'Em exercício por UF da unidade (sem as poucas pessoas sem UF no SIAPE)'"
                 }
               }
             },

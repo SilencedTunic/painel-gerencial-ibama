@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "desmatamento_v120",
   "position": {
-    "x": 756,
+    "x": 236,
     "y": 6282,
     "z": 120000,
     "height": 260,
@@ -42,11 +42,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Área embargada (mês)"
+                  "Property": "Embargos (mês)"
                 }
               },
-              "queryRef": "Medidas.Área embargada (mês)",
-              "nativeQueryRef": "Área embargada (mês)"
+              "queryRef": "Medidas.Embargos (mês)",
+              "nativeQueryRef": "Embargos (mês)"
             }
           ]
         }
@@ -186,7 +186,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Área embargada (mês)"
+            "metadata": "Medidas.Embargos (mês)"
           }
         }
       ],
@@ -225,7 +225,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Que área se embarga?'"
+                  "Value": "'Quantos embargos por ano?'"
                 }
               }
             },
@@ -270,7 +270,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Km² por ano, só dos termos que informam a área'"
+                  "Value": "'Termos por ano; anos antigos podem estar subestimados'"
                 }
               }
             },

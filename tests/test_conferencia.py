@@ -30,6 +30,14 @@ def test_serie_curta_nao_julga_salto():
     assert conferir_serie(s, "2024-01", "2026-12") == []
 
 
+def test_acao_orcamentaria_sem_classificacao_vira_aviso(tmp_path):
+    linha = {"mes": "2027-01", "codigo_uo": "44201", "empenhado": 1, "pago": 1}
+    gravar_csv(tmp_path / "orcamento/execucao_mensal.csv", [linha | {"acao_codigo": a} for a in ("214N", "99ZZ")],
+               [*linha, "acao_codigo"])
+    avisos = [t for f, n, t in conferir(tmp_path, {}) if f == "orcamento" and n == "aviso"]
+    assert len(avisos) == 1 and avisos[0].endswith(": 99ZZ")
+
+
 def test_soma_que_nao_bate():
     assert comparar("x", {"2024": 100, "2025": 100}, {"2024": 100.5, "2025": 103}, 0.01) == [("erro", "x: não bate em 2025")]
 

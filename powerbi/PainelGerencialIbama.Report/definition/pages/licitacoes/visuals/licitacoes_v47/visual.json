@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "licitacoes_v47",
   "position": {
-    "x": 868,
+    "x": 1066,
     "y": 12,
     "z": 47000,
     "height": 52,
@@ -23,12 +23,12 @@
                       "Entity": "Licitações"
                     }
                   },
-                  "Property": "modalidade"
+                  "Property": "situacao"
                 }
               },
-              "queryRef": "Licitações.modalidade",
-              "nativeQueryRef": "modalidade",
-              "displayName": "Modalidade",
+              "queryRef": "Licitações.situacao",
+              "nativeQueryRef": "situacao",
+              "displayName": "Situação",
               "active": true
             }
           ]
@@ -62,7 +62,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Modalidade'"
+                  "Value": "'Situação'"
                 }
               }
             },
@@ -190,9 +190,85 @@
     },
     "drillFilterOtherVisuals": true,
     "syncGroup": {
-      "groupName": "pagina_licitacoes_Licitações.modalidade",
+      "groupName": "pagina_licitacoes_Licitações.situacao",
       "fieldChanges": true,
       "filterChanges": true
     }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "e372c77f-0b3c-5ad4-b",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Licitações"
+              }
+            },
+            "Property": "situacao"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "t",
+              "Entity": "Licitações",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "t"
+                              }
+                            },
+                            "Property": "situacao"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "null"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
   }
 }

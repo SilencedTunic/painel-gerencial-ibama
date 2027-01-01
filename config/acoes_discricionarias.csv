@@ -1,0 +1,75 @@
+acao_codigo,acao_nome,recorte,sucessora,primeiro_ano,ultimo_ano
+0005,Cumprimento de sentenca judicial transitada em julgado (precatorios),Demais,,2014,2022
+00G5,"Contribuição da União, de suas autarquias e fundações para o custeio do regime de previdência dos servidores públicos federais decorrente do pagamento de precatorios e requisicoes de pequeno valor",Demais,,2014,2016
+00M1,Benefícios assistenciais decorrentes do auxílio-funeral e natalidade,Demais,,2014,2017
+00OM,"Indenização a servidores em exercicio em localidades de fronteira (Lei nº 12.855, de 2013)",Demais,,2026,2026
+00S6,Benefício especial e demais complementacoes de aposentadorias,Demais,,2021,2026
+0181,Pagamento de aposentadorias e pensões - servidores civis,Demais,,2014,2026
+0536,Pensões decorrentes de legislação especial e/ou decisoes judiciais,Demais,,2014,2026
+09HB,"Contribuição da União, de suas autarquias e fundações para o custeio do regime de previdência dos servidores públicos federais",Demais,,2014,2026
+0Z00,Reserva de contingencia - financeira,Demais,,2014,2026
+0Z01,Reserva de contingencia fiscal - primaria,Demais,,2020,2020
+155X,Construção do edificio sede da superintendencia do Ibama no estado do mato grosso,Demais,,2015,2015
+155Y,Construção do edificio sede da supeintendencia do Ibama no estado do paraná,Demais,,2015,2015
+155Z,Construção do edificio sede da supeintendencia do Ibama no estado de santa catarina,Demais,,2015,2015
+156A,Construção do edificio sede da supeintendencia do Ibama no estado da bahia,Demais,,2015,2015
+156B,Construção do edifidio sede da superintendencia do Ibama no estado do maranhão,Demais,,2015,2015
+156C,Reforma do edificio sede da superintendencia do Ibama no estado do rio grande do norte,Demais,,2015,2015
+156D,Reforma do edificio sede da superintendencia do Ibama no estado de tocantins,Demais,,2015,2015
+156E,Construção do edificio sede da superintendencia do Ibama no estado do mato grosso do sul,Demais,,2015,2015
+156F,Reforma do edificio seda da superintendencia do Ibama no estado do amapá,Demais,,2015,2015
+156G,Construção da sede do centro nacional de prevenção e combate aos incêndios florestais - Prevfogo,Demais,,2015,2023
+168N,Fortalecimento da fiscalização ambiental para o controle do desmatamento ilegal na Amazônia,Discricionária,,2026,2026
+2000,Administração da unidade,Discricionária,,2014,2026
+2004,"Assistência médica e odontológica aos servidores civis, empregados, militares e seus dependentes",Demais,,2014,2026
+2010,"Assistência pré-escolar aos dependentes dos servidores civis, empregados e militares",Demais,,2014,2017
+2011,"Auxílio-transporte aos servidores civis, empregados e militares",Demais,,2014,2017
+2012,"Auxílio-alimentação aos servidores civis, empregados e militares",Demais,,2014,2017
+2088,Concessão e regulação dos serviços e da exploração da infraestrutura do transporte aquaviário,Demais,,2023,2023
+2090,Fiscalização dos serviços e da exploração da infraestrutura do transporte aquaviário,Demais,,2021,2026
+20MM,"Promoção de ações de gestão de riscos, preparação e atendimento a emergências ambientais",Demais,,2014,2016
+20RK,Funcionamento de instituições federais de ensino superior,Demais,,2018,2019
+20TP,Pagamento de pessoal ativo da União,Demais,,2014,2026
+20U9,Desenvolvimento de competências de agentes públicos,Demais,,2021,2026
+20VR,Conservação e recuperação de bacias hidrográficas,Demais,,2014,2015
+20VY,Implementação de ações de cidadania e educação ambiental,Demais,,2023,2026
+20W9,Modernização da gestão de atividades ligadas ao meio ambiente,Demais,,2014,2015
+20WE,Fiscalização dos recursos da biodiversidade,Antecessora,214N,2014,2016
+20WF,Avaliação dos estoques e do potencial sustentável dos recursos pesqueiros,Demais,,2014,2015
+20WG,Estruturação da gestão nacional dos recursos faunísticos,Antecessora,214O,2014,2019
+20WH,"Avaliação de periculosidade e controle de produtos, substâncias quimicas e resíduos perigosos",Discricionária,,2014,2026
+20WI,Implementação da política nacional de recursos hídricos,Demais,,2014,2018
+20WM,"Apoio à criação, gestão e implementação das unidades de conservação federais",Demais,,2014,2025
+20WN,"Execução de pesquisa, monitoramento e conservação de espécies e do patrimônio espeleológico",Demais,,2014,2018
+212B,"Benefícios obrigatórios aos servidores civis, empregados, militares e seus dependentes",Demais,,2018,2026
+212R,Avaliação das medidas de ordenamento do uso de recursos pesqueiros,Demais,,2014,2015
+214M,"Monitoramento ambiental, prevenção e controle de incêndios florestais",Discricionária,,2016,2026
+214N,Controle e fiscalização ambiental,Discricionária,,2016,2026
+214O,Gestão do uso sustentável da biodiversidade,Discricionária,,2016,2026
+216H,Ajuda de custo para moradia ou auxílio-moradia a agentes públicos,Demais,,2016,2026
+218R,Monitoramento ambiental e gestão da informação sobre o meio ambiente e educação ambiental,Discricionária,,2018,2026
+21AB,"Monitoramento, avaliação e controle de substâncias, produtos químicos e biológicos e de atividades potencialmente poluidoras e utilizadoras de recursos ambientais",Antecessora,20WH,2020,2026
+21BS,"Prevenção, fiscalização, combate e controle ao desmatamento ilegal, aos incêndios florestais e aos demais ilícitos ambientais na Amazônia Legal e sua região fronteiriça",Demais,,2019,2022
+21EK,"Fiscalização ambiental relacionada à proteção da vida, da saúde e da segurança em terras indígenas",Antecessora,214N,2023,2026
+21HW,"Proteção aos povos e terras indígenas - ADPFs 709, 743, 760 e 991",Demais,,2025,2025
+21I5,Educação ambiental,Discricionária,,2026,2026
+2674,Representação judicial e extrajudicial da União e suas autarquias e fundações federais,Demais,,2023,2025
+2798,Aquisição e distribuição de alimentos da agricultura familiar para promoção da segurança alimentar e nutricional,Demais,,2024,2024
+2976,Conservação e uso sustentável de espécies ameaçadas de extinção,Demais,,2014,2015
+4572,Capacitação de servidores públicos federais em processo de qualificação e requalificação,Demais,,2023,2024
+4926,"Regulação e fiscalização dos usos de recursos hídricos, dos serviços de irrigação e adução de água bruta e da segurança de barragens",Demais,,2015,2017
+4969,"Controle, monitoramento, triagem, recuperação e destinação de animais silvestres",Antecessora,214O,2014,2017
+6037,Fortalecimento e aprimoramento da fiscalização ambiental,Antecessora,214N,2014,2016
+6067,Apoio e fomento a projetos de defesa de direitos difusos,Demais,,2019,2025
+6074,Prevenção e combate a incêndios florestais e controle de queimadas,Antecessora,214M,2014,2016
+6124,"Fiscalização de atividades degradadoras, poluentes e contaminantes",Demais,,2014,2015
+6307,Fiscalização de atividades de desmatamento,Antecessora,214N,2014,2016
+6328,Universidade aberta e a distância,Demais,,2014,2014
+6329,Monitoramento e controle do desmatamento e dos incêndios florestais,Antecessora,214M,2014,2016
+6925,Licenciamento ambiental federal,Discricionária,,2014,2026
+7V72,Construção do edificio sede da superintendencia do Ibama no estado de sergipe,Demais,,2015,2015
+7X17,Reformas das edificacoes das superintendencias do Ibama nos estados,Demais,,2017,2017
+8286,Educação ambiental para grupos em situação de vulnerabilidade socioambiental,Demais,,2014,2015
+8294,Estruturação dos órgãos do sistema nacional de meio ambiente para a gestão florestal compartilhada,Demais,,2014,2016
+8296,Autorização e controle das atividades florestais,Antecessora,214O,2014,2016
+8499,Apoio a projetos de gestão integrada do meio ambiente (PNMA II),Demais,,2014,2016

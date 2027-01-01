@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "viajantes_v72",
   "position": {
-    "x": 756,
+    "x": 236,
     "y": 1210,
     "z": 72000,
     "height": 310,
@@ -42,11 +42,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Gasto dos viajantes (mês)"
+                  "Property": "Viagens realizadas (mês)"
                 }
               },
-              "queryRef": "Medidas.Gasto dos viajantes (mês)",
-              "nativeQueryRef": "Gasto dos viajantes (mês)"
+              "queryRef": "Medidas.Viagens realizadas (mês)",
+              "nativeQueryRef": "Viagens realizadas (mês)"
             }
           ]
         }
@@ -101,7 +101,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "1D"
                 }
               }
             },
@@ -127,13 +127,6 @@
               "expr": {
                 "Literal": {
                   "Value": "15D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
                 }
               }
             }
@@ -173,7 +166,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "1D"
                 }
               }
             },
@@ -218,7 +211,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Gasto dos viajantes (mês)"
+            "metadata": "Medidas.Viagens realizadas (mês)"
           }
         }
       ],
@@ -257,7 +250,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quanto se gastou por ano?'"
+                  "Value": "'Quantas viagens por ano?'"
                 }
               }
             },
@@ -302,7 +295,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Diárias, passagens e outros gastos, menos devoluções, em valores da época'"
+                  "Value": "'Viagens realizadas; com uma pessoa escolhida, é o histórico dela'"
                 }
               }
             },

@@ -3,14 +3,14 @@
   "name": "orcamento_v87",
   "position": {
     "x": 756,
-    "y": 1926,
+    "y": 1450,
     "z": 87000,
-    "height": 680,
+    "height": 226,
     "width": 508,
     "tabOrder": 87000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "UF"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "uf"
+                  "Property": "ano"
                 }
               },
-              "queryRef": "UF.uf",
-              "nativeQueryRef": "uf",
+              "queryRef": "Calendário.ano",
+              "nativeQueryRef": "ano",
               "active": true
             }
           ]
@@ -42,12 +42,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Empenhado nas Superintendências"
+                  "Property": "RAP pagos (mês, R$ mi)"
                 }
               },
-              "queryRef": "Medidas.Empenhado nas Superintendências",
-              "nativeQueryRef": "Empenhado nas Superintendências",
-              "displayName": "Empenhado no ano"
+              "queryRef": "Medidas.RAP pagos (mês, R$ mi)",
+              "nativeQueryRef": "RAP pagos (mês, R$ mi)",
+              "displayName": "Restos a pagar pagos"
             }
           ]
         }
@@ -56,16 +56,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Medidas"
+                    "Entity": "Calendário"
                   }
                 },
-                "Property": "Empenhado nas Superintendências"
+                "Property": "ano"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ]
       }
@@ -102,7 +102,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000.0D"
+                  "Value": "1D"
                 }
               }
             },
@@ -128,13 +128,6 @@
               "expr": {
                 "Literal": {
                   "Value": "15D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
                 }
               }
             }
@@ -174,7 +167,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000.0D"
+                  "Value": "1D"
                 }
               }
             },
@@ -196,7 +189,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#16316F'"
+                      "Value": "'#9E441D'"
                     }
                   }
                 }
@@ -211,7 +204,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#16316F'"
+                      "Value": "'#9E441D'"
                     }
                   }
                 }
@@ -219,7 +212,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Empenhado nas Superintendências"
+            "metadata": "Medidas.RAP pagos (mês, R$ mi)"
           }
         }
       ],
@@ -233,10 +226,10 @@
                 }
               }
             },
-            "maxMarginFactor": {
+            "axisType": {
               "expr": {
                 "Literal": {
-                  "Value": "40D"
+                  "Value": "'Categorical'"
                 }
               }
             }
@@ -258,7 +251,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quanto em cada uma?'"
+                  "Value": "'Quanto de restos a pagar se pagou?'"
                 }
               }
             },
@@ -303,7 +296,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Empenhado no ano, em R$ milhões, por UF da Superintendência'"
+                  "Value": "'R$ milhões de restos a pagar pagos em cada ano'"
                 }
               }
             },

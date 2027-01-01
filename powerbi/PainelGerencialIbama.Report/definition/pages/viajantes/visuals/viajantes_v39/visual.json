@@ -3,7 +3,7 @@
   "name": "viajantes_v39",
   "position": {
     "x": 12,
-    "y": 900,
+    "y": 870,
     "z": 39000,
     "height": 54,
     "width": 196,
@@ -20,15 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Área"
+                      "Entity": "UF"
                     }
                   },
-                  "Property": "tipo_area"
+                  "Property": "uf"
                 }
               },
-              "queryRef": "Área.tipo_area",
-              "nativeQueryRef": "tipo_area",
-              "displayName": "Tipo de unidade",
+              "queryRef": "UF.uf",
+              "nativeQueryRef": "uf",
+              "displayName": "UF",
               "active": true
             }
           ]
@@ -62,7 +62,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tipo de unidade'"
+                  "Value": "'UF'"
                 }
               }
             },
@@ -228,10 +228,86 @@
       ]
     },
     "syncGroup": {
-      "groupName": "global_tipo_area",
+      "groupName": "global_uf",
       "fieldChanges": true,
       "filterChanges": true
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "6ac9b399-aada-5d16-a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "UF"
+              }
+            },
+            "Property": "uf"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "t",
+              "Entity": "UF",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "t"
+                              }
+                            },
+                            "Property": "uf"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "null"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
   }
 }

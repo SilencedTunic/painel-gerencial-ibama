@@ -3,9 +3,9 @@
   "name": "visao_v55",
   "position": {
     "x": 508,
-    "y": 164,
+    "y": 96,
     "z": 55000,
-    "height": 28,
+    "height": 21,
     "width": 224,
     "tabOrder": 55000
   },
@@ -134,7 +134,7 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Var Pago (texto)"
+                  "Property": "Rótulo pago no ano"
                 }
               }
             },
@@ -142,13 +142,8 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Medidas"
-                        }
-                      },
-                      "Property": "Var Pago (cor)"
+                    "Literal": {
+                      "Value": "'#595959'"
                     }
                   }
                 }
@@ -157,7 +152,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "9D"
                 }
               }
             },
@@ -185,7 +180,7 @@
             "titleWrap": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }

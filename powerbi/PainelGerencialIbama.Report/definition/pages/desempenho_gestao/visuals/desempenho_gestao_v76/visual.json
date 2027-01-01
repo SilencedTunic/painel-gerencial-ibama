@@ -3,9 +3,9 @@
   "name": "desempenho_gestao_v76",
   "position": {
     "x": 236,
-    "y": 2118,
+    "y": 1606,
     "z": 76000,
-    "height": 630,
+    "height": 500,
     "width": 1028,
     "tabOrder": 76000
   },
@@ -326,7 +326,7 @@
             "rowCount": {
               "expr": {
                 "Literal": {
-                  "Value": "4L"
+                  "Value": "3L"
                 }
               }
             }
@@ -386,7 +386,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Compras, viagens e transparência: como cada um evoluiu?'"
+                  "Value": "'Arrecadação e pessoas: como cada um evoluiu?'"
                 }
               }
             },
@@ -503,21 +503,14 @@
                     [
                       {
                         "Literal": {
-                          "Value": "'Compras'"
+                          "Value": "'Arrecadação'"
                         }
                       }
                     ],
                     [
                       {
                         "Literal": {
-                          "Value": "'Viagens'"
-                        }
-                      }
-                    ],
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'Transparência'"
+                          "Value": "'Pessoas'"
                         }
                       }
                     ]

@@ -42,7 +42,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quem viaja'"
+                  "Value": "'Viagens'"
                 }
               }
             },
@@ -266,7 +266,7 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'viajantes'"
+                  "Value": "'viagens'"
                 }
               }
             }

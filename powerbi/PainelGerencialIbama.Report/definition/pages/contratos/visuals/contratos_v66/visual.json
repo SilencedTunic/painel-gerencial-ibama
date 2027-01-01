@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "contratos_v66",
   "position": {
-    "x": 756,
+    "x": 236,
     "y": 528,
     "z": 66000,
     "height": 310,
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Contratos"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "prazo_vencimento"
+                  "Property": "ano"
                 }
               },
-              "queryRef": "Contratos.prazo_vencimento",
-              "nativeQueryRef": "prazo_vencimento",
+              "queryRef": "Calendário.ano",
+              "nativeQueryRef": "ano",
               "active": true
             }
           ]
@@ -42,11 +42,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Contratos vigentes"
+                  "Property": "Contratos por ano de início"
                 }
               },
-              "queryRef": "Medidas.Contratos vigentes",
-              "nativeQueryRef": "Contratos vigentes"
+              "queryRef": "Medidas.Contratos por ano de início",
+              "nativeQueryRef": "Contratos por ano de início"
             }
           ]
         }
@@ -58,10 +58,10 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Contratos"
+                    "Entity": "Calendário"
                   }
                 },
-                "Property": "prazo_vencimento"
+                "Property": "ano"
               }
             },
             "direction": "Ascending"
@@ -211,7 +211,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Contratos vigentes"
+            "metadata": "Medidas.Contratos por ano de início"
           }
         }
       ],
@@ -222,6 +222,13 @@
               "expr": {
                 "Literal": {
                   "Value": "9D"
+                }
+              }
+            },
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Categorical'"
                 }
               }
             }
@@ -243,7 +250,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quanto falta para vencer?'"
+                  "Value": "'Quando começaram?'"
                 }
               }
             },
@@ -288,7 +295,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Contratos vigentes por prazo até o fim da vigência'"
+                  "Value": "'Pelo ano de início; inclui os já assinados que ainda vão começar'"
                 }
               }
             },

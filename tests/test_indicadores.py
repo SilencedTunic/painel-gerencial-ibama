@@ -101,6 +101,14 @@ def test_liquidado_sem_pessoal_e_restos_sobre_o_que_ficou_do_ano_anterior(tmp_pa
     assert restos[2026] == (3000, 40)   # empenhado 100 menos pago 60 em 2025
 
 
+def test_dotacao_empenhada_so_com_as_discricionarias_e_as_antecessoras(tmp_path):
+    d = dados(tmp_path, orcamento__execucao_mensal=[
+        {**execucao("2026-03", e, 0, 0), "codigo_uo": "44201", "acao_codigo": a} for a, e in (("214N", 50), ("21EK", 10), ("20TP", 900))],
+        orcamento__orcamento_despesa=[{"ano": 2026, "grupo_despesa_codigo": g, "acao_codigo": a, "dotacao_atualizada": v}
+                                      for a, g, v in (("214N", "3", 80), ("214N", "9", 500), ("21EK", "3", 20), ("20TP", "1", 1000))])
+    assert [(l["numerador"], l["denominador"]) for l in calcular.dotacao_empenhada(d)] == [(6000, 100)]
+
+
 def test_superintendencias_so_com_local_de_90_por_cento_dos_efetivos(tmp_path):
     base = {"cedidos": 10, "nas_supes": 60, "mais_30_anos": 20, "com_tempo": 100}
     d = dados(tmp_path, historico__efetivos_junho=[

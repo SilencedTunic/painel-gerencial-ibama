@@ -3,10 +3,10 @@
   "name": "pessoas_v86",
   "position": {
     "x": 236,
-    "y": 2798,
+    "y": 1644,
     "z": 86000,
-    "height": 294,
-    "width": 508,
+    "height": 1142,
+    "width": 1028,
     "tabOrder": 86000
   },
   "visual": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Pessoas"
+                      "Entity": "Área"
                     }
                   },
-                  "Property": "tempo_servico"
+                  "Property": "area_sigla"
                 }
               },
-              "queryRef": "Pessoas.tempo_servico",
-              "nativeQueryRef": "tempo_servico",
+              "queryRef": "Área.area_sigla",
+              "nativeQueryRef": "area_sigla",
               "active": true
             }
           ]
@@ -42,11 +42,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Efetivos"
+                  "Property": "Pessoas no Ibama"
                 }
               },
-              "queryRef": "Medidas.Efetivos",
-              "nativeQueryRef": "Efetivos"
+              "queryRef": "Medidas.Pessoas no Ibama",
+              "nativeQueryRef": "Pessoas no Ibama"
             }
           ]
         }
@@ -55,16 +55,16 @@
         "sort": [
           {
             "field": {
-              "Column": {
+              "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Pessoas"
+                    "Entity": "Medidas"
                   }
                 },
-                "Property": "tempo_servico"
+                "Property": "Pessoas no Ibama"
               }
             },
-            "direction": "Ascending"
+            "direction": "Descending"
           }
         ]
       }
@@ -211,7 +211,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Efetivos"
+            "metadata": "Medidas.Pessoas no Ibama"
           }
         }
       ],
@@ -228,7 +228,7 @@
             "maxMarginFactor": {
               "expr": {
                 "Literal": {
-                  "Value": "40D"
+                  "Value": "15D"
                 }
               }
             }
@@ -250,7 +250,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Há quanto tempo no serviço público?'"
+                  "Value": "'Em que área?'"
                 }
               }
             },
@@ -295,7 +295,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Efetivos por tempo de serviço público'"
+                  "Value": "'Em exercício por unidade de 1º nível (aproximada, pelo nome da unidade no SIAPE)'"
                 }
               }
             },

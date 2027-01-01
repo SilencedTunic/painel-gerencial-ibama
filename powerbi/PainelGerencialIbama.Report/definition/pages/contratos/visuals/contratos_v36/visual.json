@@ -3,7 +3,7 @@
   "name": "contratos_v36",
   "position": {
     "x": 12,
-    "y": 732,
+    "y": 702,
     "z": 36000,
     "height": 54,
     "width": 196,
@@ -23,12 +23,12 @@
                       "Entity": "UF"
                     }
                   },
-                  "Property": "uf"
+                  "Property": "regiao"
                 }
               },
-              "queryRef": "UF.uf",
-              "nativeQueryRef": "uf",
-              "displayName": "UF",
+              "queryRef": "UF.regiao",
+              "nativeQueryRef": "regiao",
+              "displayName": "Região",
               "active": true
             }
           ]
@@ -62,7 +62,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'UF'"
+                  "Value": "'Região'"
                 }
               }
             },
@@ -228,10 +228,86 @@
       ]
     },
     "syncGroup": {
-      "groupName": "global_uf",
+      "groupName": "global_regiao",
       "fieldChanges": true,
       "filterChanges": true
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "9595ca58-e501-588e-9",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "UF"
+              }
+            },
+            "Property": "regiao"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "t",
+              "Entity": "UF",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "t"
+                              }
+                            },
+                            "Property": "regiao"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "null"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
   }
 }

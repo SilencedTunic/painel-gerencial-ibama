@@ -3,14 +3,14 @@
   "name": "lai_v66",
   "position": {
     "x": 236,
-    "y": 548,
+    "y": 206,
     "z": 66000,
-    "height": 310,
+    "height": 330,
     "width": 1028,
     "tabOrder": 66000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
         "Category": {
@@ -23,11 +23,11 @@
                       "Entity": "Calendário"
                     }
                   },
-                  "Property": "ano"
+                  "Property": "mes_ref"
                 }
               },
-              "queryRef": "Calendário.ano",
-              "nativeQueryRef": "ano",
+              "queryRef": "Calendário.mes_ref",
+              "nativeQueryRef": "mes_ref",
               "active": true
             }
           ]
@@ -46,7 +46,23 @@
                 }
               },
               "queryRef": "Medidas.Pedidos LAI (mês)",
-              "nativeQueryRef": "Pedidos LAI (mês)"
+              "nativeQueryRef": "Pedidos LAI (mês)",
+              "displayName": "No mês"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Pedidos LAI (média 12 meses)"
+                }
+              },
+              "queryRef": "Medidas.Pedidos LAI (média 12 meses)",
+              "nativeQueryRef": "Pedidos LAI (média 12 meses)",
+              "displayName": "Média de 12 meses"
             }
           ]
         }
@@ -61,7 +77,7 @@
                     "Entity": "Calendário"
                   }
                 },
-                "Property": "ano"
+                "Property": "mes_ref"
               }
             },
             "direction": "Ascending"
@@ -76,7 +92,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -104,31 +120,6 @@
                   "Value": "1D"
                 }
               }
-            },
-            "enableBackground": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "backgroundColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "backgroundTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
-                }
-              }
             }
           }
         }
@@ -139,7 +130,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -154,6 +145,13 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
                 }
               }
             }
@@ -194,6 +192,9 @@
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "Medidas.Pedidos LAI (mês)"
           }
         },
         {
@@ -203,7 +204,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#16316F'"
+                      "Value": "'#595959'"
                     }
                   }
                 }
@@ -211,7 +212,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Pedidos LAI (mês)"
+            "metadata": "Medidas.Pedidos LAI (média 12 meses)"
           }
         }
       ],
@@ -224,14 +225,48 @@
                   "Value": "9D"
                 }
               }
-            },
-            "axisType": {
+            }
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "strokeWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "'Categorical'"
+                  "Value": "2D"
+                }
+              }
+            },
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
+          }
+        },
+        {
+          "properties": {
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "lineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dashed'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Pedidos LAI (média 12 meses)"
           }
         }
       ]
@@ -250,7 +285,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quantos por ano?'"
+                  "Value": "'Quantos pedidos chegam?'"
                 }
               }
             },
@@ -295,7 +330,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Pedidos registrados em cada ano (2012 a partir de maio, quando a LAI entrou em vigor)'"
+                  "Value": "'Pedidos de acesso à informação por mês de registro, desde 2012; a linha tracejada é a média dos 12 meses até cada mês'"
                 }
               }
             },

@@ -111,15 +111,18 @@ INDICADORES = [
         "Portal da Transparência (SIAFI) e INPE, DETER", ("orcamento_mensal", "orcamento", "deter"), NEUTRO, prefixo="R$",
         sufixo=" mil", casas=1),
     Indicador(
-        "dotacao_empenhada", "Dotação empenhada", "O orçamento disponível foi comprometido?",
+        "dotacao_empenhada", "Dotação empenhada (discricionárias)", "O orçamento disponível foi comprometido?",
         "Orçamento",
-        "Valor empenhado de janeiro até o último mês encerrado ÷ dotação atualizada do ano, sem a reserva de contingência.",
-        "A dotação dos anos anteriores é a do fim do ano, e a deste ano é a de hoje. Empenhar não é entregar.",
+        "Valor empenhado de janeiro até o último mês encerrado ÷ dotação atualizada do ano, só nas ações discricionárias (sem pessoal, "
+        "benefícios e sentenças judiciais) e sem a reserva de contingência.",
+        "A dotação dos anos anteriores é a do fim do ano, e a deste ano é a de hoje. Nos anos antigos, entram as ações que deram "
+        "origem às atuais. Empenhar não é entregar.",
         "Portal da Transparência (SIAFI)", ("orcamento", "orcamento_mensal"), MAIOR, sufixo="%", casas=1),
     Indicador(
         "liquidado_empenhado", "Empenho liquidado no próprio ano", "Do que se empenhou, quanto já foi entregue?",
         "Orçamento",
         "Valor liquidado ÷ valor empenhado, os dois de janeiro até o último mês encerrado, sem as despesas de pessoal.",
+        "Inclui benefícios, sentenças e repasses; a página Orçamento abre só com as ações discricionárias, e por isso difere. "
         "Liquidar é reconhecer que o serviço ou o bem foi entregue. A folha de pessoal fica fora porque se liquida quase inteira e "
         "esconderia o resto. Empenho grande feito no fim do ano baixa o percentual sem ser atraso.",
         "Portal da Transparência (SIAFI)", ("orcamento_mensal",), MAIOR, sufixo="%", casas=1),

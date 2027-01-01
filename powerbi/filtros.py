@@ -16,7 +16,7 @@ from functools import lru_cache
 
 from gerador import modelo
 from gerador.paginas import paginas
-from gerador.visuais import FILTROS_DA_PAGINA, FILTROS_GLOBAIS
+from gerador.visuais import FILTROS_DA_PAGINA, FILTROS_GLOBAIS, UNICO
 
 CAL = modelo.CALENDARIO
 # palavra que o aviso precisa conter para cada campo de filtro
@@ -47,7 +47,8 @@ def chega(origem: str, fato: str, barrada: frozenset) -> bool:
         return False
     if origem == fato:
         return True
-    return any(chega(de, fato, barrada) for de, _, para, _, ativa in modelo.RELACOES if para == origem and ativa)
+    return any(chega(de, fato, barrada) for de, _, para, _, ativa in
+               modelo.RELACOES + [(*r, True) for r in modelo.RELACOES_NN] if para == origem and ativa)
 
 
 def tabelas_usadas(dax: str) -> set[str]:
@@ -81,7 +82,7 @@ def expressao_responde(dax: str, tabela: str, barrada: frozenset) -> bool:
     if any(chega(tabela, f, barrada) for f in tabelas_usadas(fora)):
         return True
     for outra in set(MEDIDA.findall(fora)) & set(medidas()):
-        if outra.startswith(("Ref ", "Fechado ", "Ano do ")) and tabela != CAL:
+        if outra.startswith(("Ref ", "Fechado ", "Completo ", "Ano do ")) and tabela != CAL:
             continue   # a data de referência não é o número: não conta como resposta a UF, área etc.
         if responde(outra, tabela, barrada):
             return True
@@ -95,11 +96,12 @@ def responde(medida: str, tabela: str, barrada: frozenset = frozenset()) -> bool
 
 def filtros_da(pagina) -> list[tuple[str, str]]:
     campos = FILTROS_DA_PAGINA[pagina.nome][0]
-    return [(t, c) for _, t, c in FILTROS_GLOBAIS if c in campos] + [(t, c) for _, t, c in pagina.filtros_pagina]
+    # o recorte fica fora: o nome dele já diz que só muda o orçamento, e um teste exige o recorte escrito nesses visuais
+    return [(t, c) for _, t, c in FILTROS_GLOBAIS if c in campos and c not in UNICO] + [(t, c) for _, t, c in pagina.filtros_pagina]
 
 
 def rotulos(pagina) -> dict[tuple[str, str], tuple[str, ...]]:
-    r = {(t, c): PALAVRA[c] for _, t, c in FILTROS_GLOBAIS}
+    r = {(t, c): PALAVRA[c] for _, t, c in FILTROS_GLOBAIS if c not in UNICO}
     r.update({(t, c): (rot.lower().split()[0], "filtros") for rot, t, c in pagina.filtros_pagina})
     return r
 

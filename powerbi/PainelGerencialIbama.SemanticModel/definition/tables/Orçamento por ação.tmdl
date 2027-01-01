@@ -207,6 +207,14 @@ table 'Orçamento por ação'
 
 		annotation SummarizationSetBy = Automatic
 
+	column natureza
+		dataType: string
+		lineageTag: 158a1276-39b9-5ec4-b3c4-e9fdd7126885
+		summarizeBy: none
+		sourceColumn: natureza
+
+		annotation SummarizationSetBy = Automatic
+
 	column acao
 		dataType: string
 		lineageTag: 6477dcdb-b7ac-5e1b-be0f-9bb556d2faf1
@@ -224,8 +232,9 @@ table 'Orçamento por ação'
 				    SemVazio = Table.TransformColumns(Cabecalho, List.Transform(Table.ColumnNames(Cabecalho), (c) => {c, each if _ = "" then null else _})),
 				    Tipos = Table.TransformColumnTypes(SemVazio, {{"id", type text}, {"ano", Int64.Type}, {"orgao_codigo", type text}, {"orgao_nome", type text}, {"uo_codigo", type text}, {"uo_nome", type text}, {"funcao_codigo", type text}, {"funcao_nome", type text}, {"subfuncao_codigo", type text}, {"subfuncao_nome", type text}, {"programa_codigo", type text}, {"programa_nome", type text}, {"acao_codigo", type text}, {"acao_nome", type text}, {"categoria_economica_codigo", type text}, {"categoria_economica_nome", type text}, {"grupo_despesa_codigo", type text}, {"grupo_despesa_nome", type text}, {"elemento_despesa_codigo", type text}, {"elemento_despesa_nome", type text}, {"dotacao_inicial", type number}, {"dotacao_atualizada", type number}, {"empenhado", type number}, {"executado", type number}}, "en-US"),
 				    D0 = Table.AddColumn(Tipos, "data_ref", each if [ano] = null then null else #date([ano], 1, 1), type date),
-				    D1 = Table.AddColumn(D0, "acao", each [acao_codigo] & " " & [acao_nome], type text)
+				    D1 = Table.AddColumn(D0, "natureza", each if List.Contains({"168N", "2000", "20WE", "20WG", "20WH", "214M", "214N", "214O", "218R", "21AB", "21EK", "21I5", "4969", "6037", "6074", "6307", "6329", "6925", "8296"}, [acao_codigo]) then "Discricionária" else "Demais", type text),
+				    D2 = Table.AddColumn(D1, "acao", each [acao_codigo] & " " & [acao_nome], type text)
 				in
-				    D1
+				    D2
 
 	annotation PBI_ResultType = Table

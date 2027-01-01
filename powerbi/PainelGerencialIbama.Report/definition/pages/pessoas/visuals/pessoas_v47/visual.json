@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "pessoas_v47",
   "position": {
-    "x": 868,
+    "x": 1066,
     "y": 12,
     "z": 47000,
     "height": 52,
@@ -23,12 +23,12 @@
                       "Entity": "Pessoas"
                     }
                   },
-                  "Property": "grupo_cargo"
+                  "Property": "funcao"
                 }
               },
-              "queryRef": "Pessoas.grupo_cargo",
-              "nativeQueryRef": "grupo_cargo",
-              "displayName": "Cargo",
+              "queryRef": "Pessoas.funcao",
+              "nativeQueryRef": "funcao",
+              "displayName": "Função",
               "active": true
             }
           ]
@@ -62,7 +62,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cargo'"
+                  "Value": "'Função'"
                 }
               }
             },
@@ -190,9 +190,85 @@
     },
     "drillFilterOtherVisuals": true,
     "syncGroup": {
-      "groupName": "pagina_pessoas_Pessoas.grupo_cargo",
+      "groupName": "pagina_pessoas_Pessoas.funcao",
       "fieldChanges": true,
       "filterChanges": true
     }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "85808577-c0d8-55db-a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Pessoas"
+              }
+            },
+            "Property": "funcao"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "t",
+              "Entity": "Pessoas",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "t"
+                              }
+                            },
+                            "Property": "funcao"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "null"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
   }
 }

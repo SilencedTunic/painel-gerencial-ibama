@@ -15,7 +15,7 @@ from copy import deepcopy
 
 from .base import (AGUA, BORDA, BRANCO, CINZA_ESCURO, FAMILIAS, FONTE, NAVY, NAVY_CLARO, PRETO, SCHEMA, TERRA,
                    V_VISUAL, VERDE, coluna, cor, cor_medida, lit, medida, ref_medida, tag, texto_medida)
-from .modelo import CALENDARIO
+from .modelo import CALENDARIO, RECORTE, SO_DISCRICIONARIAS
 
 LARGURA, ALTURA = 1280, 740   # ALTURA: mínima; cresce até o fim da coluna lateral e com o conteúdo
 Y_CONTEUDO = 90               # primeira linha abaixo do cabeçalho
@@ -29,7 +29,8 @@ PASSO_FILTRO = 198          # filtro da página no cabeçalho (190 de largura: o
 
 # navegação em grupos, na ordem do relatório: (família ou None, [(nome interno, rótulo do botão)])
 NAVEGACAO = [
-    ("gestao", [("visao", "Visão geral"), ("orcamento", "Orçamento"), ("arrecadacao", "Arrecadação"),
+    ("gestao", [("visao", "Visão geral"), ("superintendencias", "Superintendências"),
+                ("orcamento", "Orçamento"), ("arrecadacao", "Arrecadação"),
                 ("pessoas", "Pessoas"), ("contratos", "Contratos"), ("licitacoes", "Licitações"), ("pca", "PCA"),
                 ("viagens", "Viagens"), ("viajantes", "Quem viaja"), ("estrutura", "Estrutura"), ("lai", "Acesso à informação")]),
     ("fim", [("sinaflor", "Sinaflor"), ("focos", "Focos e combate a incêndios"),
@@ -45,13 +46,18 @@ ORDEM_PAGINAS = [nome for _, itens in NAVEGACAO for nome, _ in itens]
 # (FILTROS_DA_PAGINA): filtro que não faz nada parece defeito
 FILTROS_GLOBAIS = [("Ano", CALENDARIO, "ano"), ("Mês", CALENDARIO, "mes_nome"), ("Região", "UF", "regiao"),
                    ("UF", "UF", "uf"), ("Tipo de unidade", "Área", "tipo_area"),
-                   ("Área", "Área", "area_sigla")]
+                   ("Área", "Área", "area_sigla"), ("Despesas do orçamento", RECORTE, "recorte")]
+# filtro que só aceita um valor e já abre nele (Adriano, 01/01/2027: discreto, na lista). Seleção rígida (strictSingleSelect): o botão
+# de limpar não mexe nele; com a comum, limpar deixaria "Todos", que é tudo com pessoal (testado no Desktop em 01/01/2027)
+UNICO = {"recorte": SO_DISCRICIONARIAS}
+FICA = "O botão não muda as despesas do orçamento."
 
 TODOS = ("ano", "mes_nome", "regiao", "uf", "tipo_area", "area_sigla")
 TEMPO, LOCAL = TODOS[:2], TODOS[2:4]
 FILTROS_DA_PAGINA = {   # página -> (campos, explicação do que falta)
-    "visao": (TODOS, None), "orcamento": (TODOS, None), "pessoas": (TODOS, None), "licitacoes": (TODOS, None),
+    "visao": ((*TODOS, "recorte"), None), "orcamento": ((*TODOS, "recorte"), FICA), "pessoas": (TODOS, None), "licitacoes": (TODOS, None),
     "viagens": (TODOS, None), "viajantes": (TODOS, None),
+    "superintendencias": ((*TEMPO, "uf", "recorte"), "Escolha a UF para ver só a Superintendência dela. " + FICA),
     "arrecadacao": (TEMPO, "Sem UF e área: toda a receita é lançada na unidade Matriz."),
     "contratos": (TODOS[2:], "Sem período: a página mostra os contratos vigentes hoje."),
     "pca": (("ano", *TODOS[2:]), None),
@@ -260,7 +266,7 @@ class Pagina:
         self.caixa_texto(16, y, 190, 20, [("FILTROS", {"tamanho": 8, "cor": CINZA_ESCURO, "negrito": True})])
         y += 22
         for rotulo, tabela, campo in (f for f in FILTROS_GLOBAIS if f[2] in campos):
-            self.filtro(12, y, 196, 54, tabela, campo, rotulo, sync=f"global_{campo}")
+            self.filtro(12, y, 196, 54, tabela, campo, rotulo, sync=f"global_{campo}", unico=UNICO.get(campo))
             y += 56
         todas = self.nome == RESUMO
         self.add("actionButton", 12, y + 2, 196, 26, objetos={
@@ -276,10 +282,10 @@ class Pagina:
                                                                       "type": lit("ClearAllSlicers")}}]})
         y += 2 + 26
         if todas:
-            falta = "Limpa os filtros daqui e os de todas as outras páginas."
+            falta = "Limpa os filtros daqui e os de todas as outras páginas. Não muda as despesas do orçamento."
         if falta:
-            self.caixa_texto(12, y + 6, 196, 46, [(falta, {"tamanho": 8, "cor": CINZA_ESCURO})])
-            y += 52
+            self.caixa_texto(12, y + 6, 196, 64, [(falta, {"tamanho": 8, "cor": CINZA_ESCURO})])
+            y += 70
         self.altura_minima = max(ALTURA, y + 14)
 
     def faixa(self, x, y, w, h, c):
@@ -352,15 +358,15 @@ class Pagina:
                 "Values": [[{"Literal": {"Value": f"'{unico}'"}}]]}}}]}}}}]}
         if (tabela, campo) in COM_BUSCA:
             inicial = {"general": [{"properties": {"selfFilterEnabled": lit(True)}}]}
-        return self.add("slicer", x, y, w, h, query={"Values": [coluna(tabela, campo, rotulo)]}, objetos={
+        return sem_vazio(self.add("slicer", x, y, w, h, query={"Values": [coluna(tabela, campo, rotulo)]}, objetos={
             **inicial,
             "data": [{"properties": {"mode": lit("Dropdown")}}],
             "header": [{"properties": {"show": lit(True), "text": lit(rotulo), "fontColor": cor(CINZA_ESCURO),
                                        "textSize": lit(8), "fontFamily": lit(FONTE)}}],   # no filtro é textSize
             "items": [{"properties": {"fontColor": cor(PRETO), "textSize": lit(9), "fontFamily": lit(FONTE)}}],
-            "selection": [{"properties": {"singleSelect": lit(True)} if unico else
+            "selection": [{"properties": {"strictSingleSelect" if campo in UNICO else "singleSelect": lit(True)} if unico else
                            {"selectAllCheckboxEnabled": lit(True)}}]},
-            container=cont, sync=sync)
+            container=cont, sync=sync), tabela, campo)
 
     def indicador(self, x, y, w, h, rotulo: str, valor: str, variacao: str | None, serie: str | None,
                   destaque=False):
@@ -373,7 +379,10 @@ class Pagina:
             container=SEM_MOLDURA)
         if self.familia in ("fim", "indicadores"):
             self.faixa(x + 1, y + 10, 4, h - 20, self.acento)
-        self.caixa_texto(x + 12, y + 6, w - 24, 21, [(rotulo, {"tamanho": 9, "cor": CINZA_ESCURO})])
+        if rotulo.startswith("["):   # rótulo que muda com um filtro: texto de uma medida
+            self.texto_medida_esquerda(x + 12, y + 6, w - 24, 21, rotulo[1:-1])
+        else:
+            self.caixa_texto(x + 12, y + 6, w - 24, 21, [(rotulo, {"tamanho": 9, "cor": CINZA_ESCURO})])
         largo = w >= 220
         cor_valor = TERRA if destaque else NAVY
         if largo:
@@ -408,9 +417,11 @@ class Pagina:
 
     def grafico(self, tipo, x, y, w, h, texto, categoria, medidas, serie=None, subtitulo=None, ordem=None,
                 rotulos=True, unidades=None, cores=None, legenda=None, empilhar_series=False, margem=40,
-                tracejadas=(), eixo_max=None, quadros=None, do_zero=False):
+                tracejadas=(), eixo_max=None, quadros=None, do_zero=False, casas=None):
         """quadros: (tabela, coluna) que divide o gráfico em pequenos quadros, um por valor. categoria: (tabela, coluna); medidas: lista de nomes; serie: (tabela, coluna) opcional;
-        tracejadas: medidas de linha em traço fino (média de 12 meses sobre a série mensal)."""
+        tracejadas: medidas de linha em traço fino (média de 12 meses sobre a série mensal). rotulos="total": em colunas
+        empilhadas, só a soma no topo de cada uma. casas: decimais do rótulo."""
+        so_total, rotulos = rotulos == "total", rotulos is True
         rotulos_medidas = {}
         if any(isinstance(mm, tuple) for mm in medidas):   # (medida, rótulo na legenda)
             rotulos_medidas = {mm[0]: mm[1] for mm in medidas if isinstance(mm, tuple)}
@@ -430,10 +441,16 @@ class Pagina:
                         "backgroundTransparency": lit(15)})
         if unidades:
             rot["labelPrecision"] = lit(1 if unidades == "auto" or unidades >= 1e6 else 0)
+        if casas is not None:
+            rot["labelPrecision"] = lit(casas)
+        if tipo == "hundredPercentStackedColumnChart":   # rótulo dentro da faixa: a cor fica com o Power BI, clara ou escura
+            rot.pop("color")
         objetos = {"labels": [{"properties": rot}],
                    "legend": [{"properties": {"show": lit(bool(serie) or len(medidas) > 1 if legenda is None
                                                        else legenda), "position": lit("Top"),
                                          "showTitle": lit(False)}}]}   # sem o nome do campo ("grupo") na legenda
+        if so_total:
+            objetos["totals"] = [{"properties": {**rot, "show": lit(True)}}]
         objetos["valueAxis"] = [{"properties": {"labelDisplayUnits": rot["labelDisplayUnits"], "fontSize": lit(8)}}]
         if eixo_max is not None:   # percentual perto do topo: sem teto fixo, o rótulo da barra alta some
             objetos["valueAxis"][0]["properties"].update({"start": lit(0), "end": lit(eixo_max)})
@@ -573,13 +590,26 @@ class Pagina:
         return self.texto_dinamico(x, y, w, h, nome_medida, tamanho=9, cor_texto=CINZA_ESCURO)
 
 
+def sem_vazio(visual: dict, tabela: str, campo: str) -> dict:
+    """Tira "(Em branco)" da lista do filtro. Ele aparece quando um fato aponta para fora da dimensão: há contratos que vencem
+    depois do último ano do Calendário."""
+    alvo = {"Expressions": [{"Column": {"Expression": {"SourceRef": {"Source": "t"}}, "Property": campo}}],
+            "Values": [[{"Literal": {"Value": "null"}}]]}
+    visual["filterConfig"] = {"filters": [{
+        "name": tag("vazio", visual["name"], campo)[:20], "field": coluna(tabela, campo)["field"], "type": "Categorical",
+        "filter": {"Version": 2, "From": [{"Name": "t", "Entity": tabela, "Type": 0}],
+                   "Where": [{"Condition": {"Not": {"Expression": {"In": alvo}}}}]},
+        "objects": {"general": [{"properties": {"isInvertedSelectionMode": lit(True)}}]}}]}
+    return visual
+
+
 def so_com(visual: dict, tabela: str, campo: str, valores: tuple[str, ...]) -> dict:
     """Filtro fixo do visual, que o leitor não vê nem muda: só as linhas com um dos valores."""
-    visual["filterConfig"] = {"filters": [{
+    visual.setdefault("filterConfig", {"filters": []})["filters"] += [{
         "name": tag("filtro", visual["name"], campo)[:20], "field": coluna(tabela, campo)["field"], "type": "Categorical",
         "filter": {"Version": 2, "From": [{"Name": "t", "Entity": tabela, "Type": 0}], "Where": [{"Condition": {"In": {
             "Expressions": [{"Column": {"Expression": {"SourceRef": {"Source": "t"}}, "Property": campo}}],
-            "Values": [[{"Literal": {"Value": f"'{v}'"}}] for v in valores]}}}]}}]}
+            "Values": [[{"Literal": {"Value": f"'{v}'"}}] for v in valores]}}}]}}]
     return visual
 
 
@@ -597,7 +627,7 @@ def espelhar_filtros(resumo: Pagina, paginas: list[Pagina]) -> None:
     for p in paginas:
         for v in p.visuais:
             vis = v["visual"]
-            if vis["visualType"] != "slicer" or "syncGroup" in vis or "singleSelect" in json.dumps(vis["objects"]):
+            if vis["visualType"] != "slicer" or "syncGroup" in vis or "ingleSelect" in json.dumps(vis["objects"]):
                 continue
             campo = vis["query"]["queryState"]["Values"]["projections"][0]["queryRef"]
             vis["syncGroup"] = {"groupName": f"pagina_{p.nome}_{campo}", "fieldChanges": True, "filterChanges": True}
@@ -605,14 +635,14 @@ def espelhar_filtros(resumo: Pagina, paginas: list[Pagina]) -> None:
             n = len(espelhos)
             copia["name"] = f"{resumo.nome}_espelho{n:02d}"
             for f in copia.get("filterConfig", {}).get("filters", ()):
-                f["name"] = tag("filtro", copia["name"], campo)[:20]
+                f["name"] = tag("filtro", copia["name"], f["name"])[:20]
             copia["position"] = {"x": 12, "y": 80, "z": n * 10, "height": 52, "width": 190,
                                  "tabOrder": (len(resumo.visuais) + n) * 1000}
             espelhos.append(copia)
     fundo["position"]["z"] = 500   # acima dos espelhos (0 a 490), abaixo de todo o resto (1000 em diante)
     assert len(espelhos) < 50, "espelhos demais para ficarem atrás do fundo: rever a ordem z"
     nomes = [e["name"] for e in espelhos]
-    resumo.interacoes = [{"source": o, "target": d, "type": "NoFilter"} for o in nomes for d in alvos + nomes if d != o]
+    resumo.interacoes += [{"source": o, "target": d, "type": "NoFilter"} for o in nomes for d in alvos + nomes if d != o]
     resumo.visuais += espelhos
 
 

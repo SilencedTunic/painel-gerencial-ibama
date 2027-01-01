@@ -224,6 +224,14 @@ table 'Execução'
 
 		annotation SummarizationSetBy = Automatic
 
+	column natureza
+		dataType: string
+		lineageTag: d81b3126-dd09-5c46-ab14-2e11f76c3938
+		summarizeBy: none
+		sourceColumn: natureza
+
+		annotation SummarizationSetBy = Automatic
+
 	column acao
 		dataType: string
 		lineageTag: 745e6f08-6779-53d7-a169-a85fc64e0a56
@@ -265,11 +273,12 @@ table 'Execução'
 				    SemVazio = Table.TransformColumns(Cabecalho, List.Transform(Table.ColumnNames(Cabecalho), (c) => {c, each if _ = "" then null else _})),
 				    Tipos = Table.TransformColumnTypes(SemVazio, {{"mes", type text}, {"uf_ug", type text}, {"codigo_ug", type text}, {"nome_ug", type text}, {"codigo_uo", type text}, {"nome_uo", type text}, {"programa_codigo", type text}, {"programa_nome", type text}, {"acao_codigo", type text}, {"acao_nome", type text}, {"po_codigo", type text}, {"po_nome", type text}, {"grupo_codigo", type text}, {"grupo_nome", type text}, {"elemento_codigo", type text}, {"elemento_nome", type text}, {"modalidade_codigo", type text}, {"modalidade_nome", type text}, {"emenda_codigo", type text}, {"emenda_autor", type text}, {"empenhado", type number}, {"liquidado", type number}, {"pago", type number}, {"rap_inscritos", type number}, {"rap_cancelados", type number}, {"rap_pagos", type number}}, "en-US"),
 				    D0 = Table.AddColumn(Tipos, "competencia", each if [mes] = null then null else #date(Number.From(Text.Start([mes], 4)), Number.From(Text.End([mes], 2)), 1), type date),
-				    D1 = Table.AddColumn(D0, "acao", each [acao_codigo] & " " & [acao_nome], type text),
-				    D2 = Table.AddColumn(D1, "acao_nome_legivel", each if [acao_nome] = null or [acao_nome] <> Text.Upper([acao_nome]) then [acao_nome] else Text.Upper(Text.Start([acao_nome], 1)) & Text.Lower(Text.Middle([acao_nome], 1)), type text),
-				    D3 = Table.AddColumn(D2, "acao_rotulo", each [acao_codigo] & " · " & [acao_nome_legivel], type text),
-				    D4 = Table.AddColumn(D3, "emenda", each if [emenda_codigo] = null then "Sem emenda" else "Emenda parlamentar", type text)
+				    D1 = Table.AddColumn(D0, "natureza", each if List.Contains({"168N", "2000", "20WE", "20WG", "20WH", "214M", "214N", "214O", "218R", "21AB", "21EK", "21I5", "4969", "6037", "6074", "6307", "6329", "6925", "8296"}, [acao_codigo]) then "Discricionária" else "Demais", type text),
+				    D2 = Table.AddColumn(D1, "acao", each [acao_codigo] & " " & [acao_nome], type text),
+				    D3 = Table.AddColumn(D2, "acao_nome_legivel", each if [acao_nome] = null or [acao_nome] <> Text.Upper([acao_nome]) then [acao_nome] else Text.Upper(Text.Start([acao_nome], 1)) & Text.Lower(Text.Middle([acao_nome], 1)), type text),
+				    D4 = Table.AddColumn(D3, "acao_rotulo", each [acao_codigo] & " · " & [acao_nome_legivel], type text),
+				    D5 = Table.AddColumn(D4, "emenda", each if [emenda_codigo] = null then "Sem emenda" else "Emenda parlamentar", type text)
 				in
-				    D4
+				    D5
 
 	annotation PBI_ResultType = Table

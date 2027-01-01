@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "desmatamento_v102",
   "position": {
-    "x": 236,
-    "y": 2318,
+    "x": 756,
+    "y": 1886,
     "z": 102000,
     "height": 420,
     "width": 508,
@@ -41,12 +41,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Embargos no último ano PRODES"
+                  "Property": "Autos de Flora no último ano PRODES"
                 }
               },
-              "queryRef": "Medidas.Embargos no último ano PRODES",
-              "nativeQueryRef": "Embargos no último ano PRODES",
-              "displayName": "Termos de embargo"
+              "queryRef": "Medidas.Autos de Flora no último ano PRODES",
+              "nativeQueryRef": "Autos de Flora no último ano PRODES",
+              "displayName": "Autos de Flora"
             }
           ]
         }
@@ -108,7 +108,7 @@
                               "Entity": "Medidas"
                             }
                           },
-                          "Property": "Embargos no último ano PRODES"
+                          "Property": "Autos de Flora no último ano PRODES"
                         }
                       },
                       "FillRule": {
@@ -250,7 +250,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Onde se embarga?'"
+                  "Value": "'Onde se autua?'"
                 }
               }
             },
@@ -295,7 +295,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Termos de embargo por UF, no último ano PRODES'"
+                  "Value": "'Autos de Flora por UF, no último ano PRODES'"
                 }
               }
             },

@@ -3,10 +3,10 @@
   "name": "desempenho_v40",
   "position": {
     "x": 248,
-    "y": 20,
+    "y": 7,
     "z": 40000,
-    "height": 44,
-    "width": 1004,
+    "height": 20,
+    "width": 240,
     "tabOrder": 40000
   },
   "visual": {
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Desempenho na atividade-fim",
+                    "value": "INDICADORES",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "18pt",
-                      "color": "#16316F",
+                      "fontSize": "7pt",
+                      "color": "#595959",
                       "fontWeight": "bold"
                     }
                   }

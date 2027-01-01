@@ -3,10 +3,10 @@
   "name": "arrecadacao_v72",
   "position": {
     "x": 248,
-    "y": 1438,
+    "y": 1390,
     "z": 72000,
-    "height": 28,
-    "width": 484,
+    "height": 36,
+    "width": 364,
     "tabOrder": 72000
   },
   "visual": {
@@ -134,7 +134,7 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Var Multas no FNMA (texto)"
+                  "Property": "Multas no FNMA no ano (texto)"
                 }
               }
             },
@@ -142,13 +142,8 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Medidas"
-                        }
-                      },
-                      "Property": "Var Multas no FNMA (cor)"
+                    "Literal": {
+                      "Value": "'#16316F'"
                     }
                   }
                 }
@@ -157,7 +152,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "19D"
                 }
               }
             },
@@ -171,7 +166,7 @@
             "bold": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -185,7 +180,7 @@
             "titleWrap": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }

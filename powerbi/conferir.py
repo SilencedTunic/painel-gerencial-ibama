@@ -7,10 +7,14 @@ Uso: abrir o projeto de teste no Desktop, atualizar (powerbi/dax.ps1 -Atualizar)
 
 from __future__ import annotations
 
+import contextlib
+import csv
+import io
 import json
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import pandas as pd
@@ -18,12 +22,23 @@ import pandas as pd
 AQUI = Path(__file__).resolve().parent
 T_ANO, T_MES, T_REG, T_UF, T_TIPO, T_AREA = ("'Calendário'[ano]", "'Calendário'[mes]", "UF[regiao]", "UF[uf]",
                                              "'Área'[tipo_area]", "'Área'[area_sigla]")
+T_REC, SO, TUDO = "'Recorte do orçamento'[recorte]", "Ações discricionárias", "Todas as despesas"
+with (AQUI.parent / "config/acoes_discricionarias.csv").open(encoding="utf-8") as arq:
+    DISCRICIONARIAS = {l["acao_codigo"] for l in csv.DictReader(arq) if l["recorte"] != "Demais"}
 # nome -> filtros globais {coluna do modelo: valor}
 CENARIOS = {
     "sem filtro": {}, "ano 2025": {T_ANO: 2025}, "2025, março": {T_ANO: 2025, T_MES: 3}, "ano 2024": {T_ANO: 2024},
     "UF PA": {T_UF: "PA"}, "região Norte": {T_REG: "Norte"}, "Superintendências": {T_TIPO: "Superintendência"},
     "área Supes-MT": {T_AREA: "Supes-MT"}, "2025 em MT": {T_ANO: 2025, T_UF: "MT"},
+    "só discricionárias": {T_REC: SO}, "todas as despesas": {T_REC: TUDO}, "discricionárias, 2020": {T_REC: SO, T_ANO: 2020},
+    "discricionárias no PA": {T_REC: SO, T_UF: "PA"}, "discricionárias no DF, 2025": {T_REC: SO, T_UF: "DF", T_ANO: 2025},
 }
+
+
+# dias que os registros de cada mês levam para chegar à base (decisão de 01/01/2027; escrito de novo aqui, de propósito)
+ESPERA = {"viagens": 20, "lai": 30, "sinaflor": 25, "deter": 0}
+EM_PONTOS = {"embargo_flora"}   # indicador por UF medido em %: a variação sai em pontos percentuais
+FONTES_COMPLETO = ["orcamento_mensal", "receitas", "licitacoes", "viagens", "lai", "sinaflor", "focos", "deter", "autos", "embargos"]
 
 
 class Base:
@@ -63,7 +78,9 @@ class Base:
         return d
 
     def recortar(self, d: pd.DataFrame, cen: dict) -> pd.DataFrame:
-        """Filtros de local; tabela sem UF ou área ignora o filtro que não chega a ela."""
+        """Filtros de local e o recorte do orçamento; tabela sem a coluna ignora o filtro que não chega a ela."""
+        if cen.get(T_REC) == SO and "acao_codigo" in d:
+            d = d[d.acao_codigo.isin(DISCRICIONARIAS)]
         if "_uf" in d:
             if T_UF in cen:
                 d = d[d._uf == cen[T_UF]]
@@ -124,10 +141,10 @@ def esperado(b: Base, cen: dict) -> dict[str, float | None]:
         soma(f"{rot} no ano", x, col, "ano")
     ref = referencia(b.recortar(x, cen), cen)
     o = b.fato("orcamento/orcamento_despesa.csv", None, ("dotacao_atualizada",))
-    o = o[(o.ano == str(ref.year)) & (o.grupo_despesa_codigo != "9")] if not pd.isna(ref) else o.iloc[0:0]
+    o = b.recortar(o[(o.ano == str(ref.year)) & (o.grupo_despesa_codigo != "9")], cen) if not pd.isna(ref) else o.iloc[0:0]
     e["Dotação atualizada"] = float(o.dotacao_atualizada.sum()) if len(o) else None
     for col, rot in (("empenhado", "% empenhado"), ("pago", "% pago")):
-        n = janela(x, ref, "ano")
+        n = janela(b.recortar(x, {k: v for k, v in cen.items() if k == T_REC}), ref, "ano")
         razao(rot, float(n[n.codigo_uo == "44201"][col].sum()), e["Dotação atualizada"])
     # arrecadação
     a = b.fato("receitas/arrecadacao_mensal.csv", "mes", ("realizado", "previsto"))
@@ -243,7 +260,7 @@ def esperado(b: Base, cen: dict) -> dict[str, float | None]:
     dt = b.fato("atividade_fim/deter_alertas.csv", "mes_ref", ("alertas", "area_km2"), uf="uf")
     soma("Alertas DETER no ano", dt, "alertas", "ano")
     soma("Área desmatada DETER no ano", dt, "area_km2", "ano", lambda t: t.grupo == "Desmatamento")
-    pr = no_periodo(b.recortar(b.fato("atividade_fim/prodes_desmatamento.csv", "data_ref", ("area_km2",), uf="uf"), cen), cen)
+    pr = no_periodo(b.fato("atividade_fim/prodes_desmatamento.csv", "data_ref", ("area_km2",), uf="uf"), cen)   # a UF não conta
     ap = pr.groupby("bioma")._data.max().min().year if len(pr) else None
     pr = b.recortar(b.fato("atividade_fim/prodes_desmatamento.csv", "data_ref", ("area_km2",), uf="uf"), cen)
     e["Desmatamento PRODES no ano"] = float(pr[pr._data.dt.year == ap].area_km2.sum()) if ap else None
@@ -260,7 +277,8 @@ def esperado(b: Base, cen: dict) -> dict[str, float | None]:
         px = lambda d: b.recortar(d, cen)[lambda t: (t._data > pd.Timestamp(ap - 1, 7, 31)) & (t._data <= pd.Timestamp(ap, 7, 31))]
         k = px(au)
         e["Autos de Flora no último ano PRODES"] = float(k[flora(k)].autos.sum()) or None
-        razao("Autos de Flora por 100 km²", e["Autos de Flora no último ano PRODES"], e["Desmatamento PRODES no ano"] / 100)
+        km2 = e["Desmatamento PRODES no ano"]   # abaixo de 100 km² o painel não mostra a razão
+        razao("Autos de Flora por 100 km²", e["Autos de Flora no último ano PRODES"], km2 / 100 if km2 >= 100 else None)
     # multas (nacional): 12 meses encerrados e razão de cinco anos corrigida
     if T_ANO not in cen and T_MES not in cen:
         st = b.ler("_status.csv").set_index("fonte")
@@ -278,7 +296,87 @@ def esperado(b: Base, cen: dict) -> dict[str, float | None]:
         cinco = lambda d, col: sum(d[d._data.dt.year == y][col].sum() * ip[y] for y in range(fim.year - 4, fim.year + 1))
         razao("Arrecadado a cada R$ 100 lavrados", 100 * (cinco(pag, "realizado") + cinco(fn, "realizado")),
               cinco(lav, "valor_multas"))
+    superintendencias(b, cen, e)
     return {k: v for k, v in e.items() if not k.startswith("_")}
+
+
+def superintendencias(b: Base, cen: dict, e: dict) -> None:
+    """Medidas "Supes: ...": só unidades das Superintendências; o mês de referência é o da seleção inteira, com a Sede."""
+    def supes(rot, d, col, modo="ano", filtro=None):
+        r = b.recortar(d, cen)
+        ref = referencia(r, cen)
+        r = r[r._area.str.startswith("Supes-")]
+        r = r if filtro is None else r[filtro(r)]
+        for atras, nome in ((0, rot), (1, f"{rot} anterior" if modo == "ano" else f"{rot} há 12 meses")):
+            x = janela(r, ref if pd.isna(ref) else ref - pd.DateOffset(years=atras), modo)
+            e[f"Supes: {nome}"] = float(x[col].sum()) if len(x) else None
+    x = b.fato("orcamento/execucao_mensal.csv", "mes", ("empenhado", "liquidado", "pago", "rap_pagos"), local="codigo_ug")
+    v = b.fato("viagens/viagens_resumo.csv", "_ref", ("viagens", "valor_total"), local="codigo_ug")
+    li = b.fato("licitacoes/contratacoes_14133.csv", "data_publicacao", ("valor_homologado", "valor_estimado"), local="codigo_uasg")
+    p = b.fato("pessoas/forca_trabalho.csv", "mes", ("pessoas",), uf="uf_unidade", area="area_sigla")
+    supes("Empenhado no ano", x, "empenhado")
+    supes("Pago no ano", x, "pago")
+    supes("Viagens no ano", v, "viagens")
+    supes("Gasto com viagens no ano", v, "valor_total")
+    supes("Contratações no ano", li, "_1")
+    supes("Pessoas no Ibama", p, "pessoas", "mes", lambda t: t.em_exercicio_no_ibama == "Sim")
+    supes("Efetivos", p, "pessoas", "mes", lambda t: t.categoria == "Efetivo")
+    c = b.fato("contratos/contratos_vigentes.csv", None, ("valor_global", "dias_para_vencer"), local="codigo_ug")
+    c = b.recortar(c[(c.eh_empenho == "False") & c._area.str.startswith("Supes-")], cen)
+    e["Supes: Contratos vigentes"] = len(c) or None
+    e["Supes: Vencem em 90 dias"] = int((c.dias_para_vencer <= 90).sum()) or None
+    e["Supes: Valor global vigente"] = float(c.valor_global.sum()) if len(c) else None
+    pc = b.recortar(b.fato("pca/pca_itens.csv", None, ("valor_total",), local="codigo_uasg"), cen)
+    pc = pc[(pc.ano_pca == str(referencia(b.recortar(x, cen), cen).year)) & pc._area.str.startswith("Supes-")]
+    e["Supes: Valor planejado"] = float(pc.valor_total.sum()) if len(pc) else None
+
+
+def conferir_superintendencias(b: Base) -> tuple[int, int]:
+    """Os indicadores de cada UF contra a média dela e o último mês completo de cada fonte."""
+    v = b.ler("indicadores/valores.csv").copy()
+    v["x"], v["ano"] = pd.to_numeric(v.numerador) / pd.to_numeric(v.denominador), v.ano.astype(int)
+    r = dax({"uf": "EVALUATE SUMMARIZECOLUMNS(Indicadores[indicador], UF[uf], \"v\", [Ind da UF], \"m\", [Ind média da UF], "
+                   "\"t\", [Ind variação da UF], \"s\", [Ind sufixo])",
+             "f": "EVALUATE ROW(" + ", ".join(f'"{f}", [Completo {f}]' for f in FONTES_COMPLETO) + ")"})
+    painel = {(l[0], l[1]): l[2:] for l in r["uf"]}
+    st = b.ler("_status.csv").set_index("fonte")
+    difere = total = 0
+    for i, d in v.groupby("indicador"):
+        ref = d[d.nivel == "Total"].ano.max()
+        for uf, k in d[(d.nivel == "UF") & d.uf.isin(list(b.regiao))].groupby("uf"):
+            t = k.set_index("ano").x
+            antes = [t[a] for a in range(ref - 5, ref) if a in t.index]
+            for x, y in zip([t.get(ref), sum(antes) / len(antes) if len(antes) >= 3 else None], painel.get((i, uf), [None] * 4)):
+                total += 1
+                if abs((x or 0) - (y or 0)) > max(1e-6 * abs(x or 0), 1e-4):
+                    difere += 1
+                    print(f"    {i}, {uf}: CSV {x} x painel {y}")
+            if t.get(ref) is not None and len(antes) >= 3:
+                media = sum(antes) / len(antes)
+                x = t[ref] - media if i in EM_PONTOS else 100 * (t[ref] - media) / media
+                texto = str(painel.get((i, uf), [None] * 4)[2])
+                y = float("".join(c for c in texto if c.isdigit() or c == ",").replace(",", ".") or 0) * (-1 if "▼" in texto else 1)
+                total += 1
+                if abs(x - y) > 0.0501 or texto.endswith("p.p.") != (i in EM_PONTOS):
+                    difere += 1
+                    print(f"    {i}, {uf}: variação {x} x painel {texto}")
+    for f, y in zip(FONTES_COMPLETO, r["f"][0]):
+        x = completo(st, f).strftime("%Y-%m-%d")
+        total += 1
+        if x != y:
+            difere += 1
+            print(f"    último mês completo de {f}: {x} x painel {y}")
+    print(f"superintendências e meses completos: {total - difere}/{total} iguais")
+    return difere, total
+
+
+def completo(st: pd.DataFrame, fonte: str) -> pd.Timestamp:
+    """Último dia do último mês completo: com espera, pela data da base; sem ela, o mês antes da coleta."""
+    espera, l = ESPERA.get(fonte), st.loc[fonte]
+    base = l.referencia if espera is not None and len(l.referencia) == 10 else l.ultima_coleta_ok[:10]
+    limite = pd.Timestamp(base) - pd.Timedelta(days=espera or 0) + pd.Timedelta(days=0 if espera is not None else -1)
+    meses = pd.date_range("2000-01-31", limite, freq="ME")
+    return meses[-1]
 
 
 def dax(consultas: dict[str, str]) -> dict:
@@ -369,7 +467,11 @@ def recalcular(b: Base) -> dict[str, dict[int, float]]:
     sobra = (ano_todo.empenhado - ano_todo.pago).rename(lambda a: a + 1)
     j = b.ler("historico/efetivos_junho.csv").set_index("ano").apply(pd.to_numeric)
     j.index = j.index.astype(int)
-    r = {"liquidado_empenhado": 100 * ate(x, "liquidado", c, livre) / ate(x, "empenhado", c, livre),
+    d = b.ler("orcamento/orcamento_despesa.csv")
+    d = d[d.acao_codigo.isin(DISCRICIONARIAS) & (d.grupo_despesa_codigo != "9")]
+    dot = pd.to_numeric(d.dotacao_atualizada).groupby(d.ano.astype(int)).sum()
+    r = {"dotacao_empenhada": 100 * ate(x, "empenhado", c, x.acao_codigo.isin(DISCRICIONARIAS) & (x.codigo_uo == "44201")) / dot,
+         "liquidado_empenhado": 100 * ate(x, "liquidado", c, livre) / ate(x, "empenhado", c, livre),
          "restos_pagos": 100 * ate(x, "rap_pagos", c) / sobra,
          "acoes_finalisticas": 100 * ate(x, "gasto", c, livre & ~beneficios & ~interna) / ate(x, "gasto", c, livre & ~beneficios),
          "investimento": 100 * ate(x, "empenhado", c, x.grupo_codigo == "4") / ate(x, "empenhado", c, livre),
@@ -434,7 +536,7 @@ def conferir_calculo(b: Base) -> tuple[int, int]:
 
 def conferir_series(b: Base) -> tuple[int, int]:
     """As linhas novas, ponto a ponto: % liquidado por mês e por ano, e gasto em fiscalização ao lado do DETER em 12 meses."""
-    status = b.ler("_status.csv").set_index("fonte").ultima_coleta_ok.str[:7]
+    st = b.ler("_status.csv").set_index("fonte")
     ipca = b.ler("orcamento/serie_anual.csv")
     ipca = pd.to_numeric(ipca[ipca.ipca_fator != ""].set_index("ano").ipca_fator)
     x = b.fato("orcamento/execucao_mensal.csv", "mes", ("empenhado", "liquidado", "pago", "rap_pagos"), local="codigo_ug")
@@ -450,7 +552,7 @@ def conferir_series(b: Base) -> tuple[int, int]:
         r = b.recortar(x, cen)
         s = r[r.grupo_codigo == "1"] if cen_grupo in cen else r[r.grupo_codigo != "1"]
         ref = referencia(s if cen_grupo in cen else r, cen)
-        fechado = lambda ref, f: min(ref, pd.Timestamp(status[f] + "-01") - pd.DateOffset(months=1))
+        fechado = lambda ref, f: min(ref, completo(st, f).replace(day=1))
         u = fechado(ref, "orcamento_mensal")
 
         def pct(ano, mes, s=s):
@@ -467,7 +569,7 @@ def conferir_series(b: Base) -> tuple[int, int]:
         fim_g = fechado(referencia(r, cen), "orcamento_mensal")
         fim_d = fechado(referencia(b.recortar(dt, cen), cen), "deter")
         for m in pd.date_range("2018-01-01", "2026-12-01", freq="MS"):
-            if cen_grupo in cen:   # filtro que só existe na página Orçamento, sem estas séries
+            if cen_grupo in cen or T_REC in cen:   # filtros que não existem na página destas séries
                 break
             if (T_ANO in cen and m.year != cen[T_ANO]) or (T_MES in cen and m.month != cen[T_MES]):
                 continue
@@ -503,16 +605,16 @@ def conferir_series(b: Base) -> tuple[int, int]:
     return difere, total
 
 
-def main(pasta: Path) -> int:
-    b = Base(pasta)
-    esp = {nome: esperado(b, cen) for nome, cen in CENARIOS.items()}
-    res = dax({n: consulta(list(esp[n]), c) for n, c in CENARIOS.items()})
+def conferir_cenarios(b: Base, nomes: list[str]) -> tuple[int, int]:
+    """Todas as medidas em cada cenário de filtro."""
+    esp = {nome: esperado(b, CENARIOS[nome]) for nome in nomes}
+    res = dax({n: consulta(list(esp[n]), CENARIOS[n]) for n in nomes})
     difere = total = 0
     for n, e in esp.items():
         linhas = res[n]
         if isinstance(linhas, dict):
             print(f"{n}: ERRO {linhas['erro'][:300]}")
-            difere += 1
+            difere, total = difere + 1, total + 1
             continue
         obtido = (linhas[0] if linhas else [None] * len(e))
         ruins = []
@@ -524,11 +626,27 @@ def main(pasta: Path) -> int:
         difere += len(ruins)
         print(f"{n}: {len(e) - len(ruins)}/{len(e)} iguais")
         print("\n".join(ruins)) if ruins else None
-    d, t = conferir_indicadores(b)
-    difere, total = difere + d, total + t
-    for conferencia in (conferir_calculo, conferir_series):
-        d, t = conferencia(b)
-        difere, total = difere + d, total + t
+    return difere, total
+
+
+def parte(pasta: Path, nome: str, args: tuple = ()) -> tuple[int, int, str]:
+    """Uma parte da conferência, num processo só dela; devolve também o que ela escreveu, para a saída não se misturar."""
+    saida = io.StringIO()
+    with contextlib.redirect_stdout(saida):
+        d, t = globals()[nome](Base(pasta), *args)
+    return d, t, saida.getvalue()
+
+
+def main(pasta: Path) -> int:
+    nomes = list(CENARIOS)
+    partes = [("conferir_series", ()), ("conferir_cenarios", (nomes[::2],)), ("conferir_cenarios", (nomes[1::2],)),
+              ("conferir_calculo", ()), ("conferir_superintendencias", ()), ("conferir_indicadores", ())]
+    difere = total = 0
+    with ProcessPoolExecutor(3) as ex:   # três por vez: cada parte carrega os CSVs, e o Desktop já ocupa a memória
+        for f in [ex.submit(parte, pasta, *p) for p in partes]:
+            d, t, texto = f.result()
+            difere, total = difere + d, total + t
+            print(texto, end="")
     print(f"{total - difere}/{total} iguais")
     return bool(difere)
 

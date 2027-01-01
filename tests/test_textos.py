@@ -34,3 +34,10 @@ def test_orgao_emissor():
 
 def test_frase():
     assert frase("Acesso Parcialmente Concedido") == "Acesso parcialmente concedido"
+
+
+def test_para_preposicao_nao_vira_o_estado():
+    assert legivel("Educação ambiental pará grupos") == "Educação ambiental para grupos"
+    assert legivel("EDUCACAO AMBIENTAL PARA GRUPOS") == "Educação ambiental para grupos"
+    assert orgao("SECRETARIA DE MEIO AMBIENTE DO PARA") == "Secretaria de Meio Ambiente do Pará"
+    assert orgao("INSTITUTO PARA A CONSERVACAO") == "Instituto para a Conservação"

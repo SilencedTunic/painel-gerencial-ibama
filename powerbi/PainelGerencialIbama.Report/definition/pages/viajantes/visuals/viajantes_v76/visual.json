@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "viajantes_v76",
   "position": {
-    "x": 236,
-    "y": 2196,
+    "x": 756,
+    "y": 1874,
     "z": 76000,
-    "height": 294,
+    "height": 310,
     "width": 508,
     "tabOrder": 76000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Viajantes"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "grupo_cargo"
+                  "Property": "ano"
                 }
               },
-              "queryRef": "Viajantes.grupo_cargo",
-              "nativeQueryRef": "grupo_cargo",
+              "queryRef": "Calendário.ano",
+              "nativeQueryRef": "ano",
               "active": true
             }
           ]
@@ -42,11 +42,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Viajantes no ano"
+                  "Property": "% do gasto nos 10% que mais gastam"
                 }
               },
-              "queryRef": "Medidas.Viajantes no ano",
-              "nativeQueryRef": "Viajantes no ano"
+              "queryRef": "Medidas.% do gasto nos 10% que mais gastam",
+              "nativeQueryRef": "% do gasto nos 10% que mais gastam"
             }
           ]
         }
@@ -55,16 +55,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Medidas"
+                    "Entity": "Calendário"
                   }
                 },
-                "Property": "Viajantes no ano"
+                "Property": "ano"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ]
       }
@@ -176,6 +176,20 @@
                   "Value": "8D"
                 }
               }
+            },
+            "start": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "end": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
             }
           }
         }
@@ -211,7 +225,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Viajantes no ano"
+            "metadata": "Medidas.% do gasto nos 10% que mais gastam"
           }
         }
       ],
@@ -225,10 +239,10 @@
                 }
               }
             },
-            "maxMarginFactor": {
+            "axisType": {
               "expr": {
                 "Literal": {
-                  "Value": "50D"
+                  "Value": "'Categorical'"
                 }
               }
             }
@@ -250,7 +264,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Que cargos viajam?'"
+                  "Value": "'O gasto é concentrado?'"
                 }
               }
             },
@@ -295,7 +309,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Pessoas no ano; sem cargo efetivo: colaborador, militar ou comissionado'"
+                  "Value": "'Parte do gasto que cabe aos 10% de viajantes com maior gasto'"
                 }
               }
             },

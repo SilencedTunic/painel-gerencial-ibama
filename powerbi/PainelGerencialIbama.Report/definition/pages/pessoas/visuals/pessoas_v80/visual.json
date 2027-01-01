@@ -3,14 +3,14 @@
   "name": "pessoas_v80",
   "position": {
     "x": 236,
-    "y": 548,
+    "y": 206,
     "z": 80000,
-    "height": 310,
-    "width": 508,
+    "height": 330,
+    "width": 1028,
     "tabOrder": 80000
   },
   "visual": {
-    "visualType": "lineChart",
+    "visualType": "columnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -42,27 +42,29 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Brigadistas (mês)"
+                  "Property": "Pessoas no Ibama (mês)"
                 }
               },
-              "queryRef": "Medidas.Brigadistas (mês)",
-              "nativeQueryRef": "Brigadistas (mês)",
-              "displayName": "No mês"
-            },
+              "queryRef": "Medidas.Pessoas no Ibama (mês)",
+              "nativeQueryRef": "Pessoas no Ibama (mês)"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
             {
               "field": {
-                "Measure": {
+                "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Medidas"
+                      "Entity": "Pessoas"
                     }
                   },
-                  "Property": "Brigadistas (média 12 meses)"
+                  "Property": "categoria"
                 }
               },
-              "queryRef": "Medidas.Brigadistas (média 12 meses)",
-              "nativeQueryRef": "Brigadistas (média 12 meses)",
-              "displayName": "Média de 12 meses"
+              "queryRef": "Pessoas.categoria",
+              "nativeQueryRef": "categoria"
             }
           ]
         }
@@ -178,44 +180,6 @@
           }
         }
       ],
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#9E441D'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Brigadistas (mês)"
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#595959'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Brigadistas (média 12 meses)"
-          }
-        }
-      ],
       "categoryAxis": [
         {
           "properties": {
@@ -226,47 +190,6 @@
                 }
               }
             }
-          }
-        }
-      ],
-      "lineStyles": [
-        {
-          "properties": {
-            "strokeWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "2D"
-                }
-              }
-            },
-            "showMarker": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        },
-        {
-          "properties": {
-            "strokeWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "2D"
-                }
-              }
-            },
-            "lineStyle": {
-              "expr": {
-                "Literal": {
-                  "Value": "'dashed'"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Brigadistas (média 12 meses)"
           }
         }
       ]
@@ -285,7 +208,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quando a brigada cresce?'"
+                  "Value": "'Como se compõe a força de trabalho, mês a mês?'"
                 }
               }
             },
@@ -330,7 +253,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Brigadistas temporários por mês (sazonalidade do fogo); tracejado: média de 12 meses'"
+                  "Value": "'Pessoas em exercício por categoria'"
                 }
               }
             },

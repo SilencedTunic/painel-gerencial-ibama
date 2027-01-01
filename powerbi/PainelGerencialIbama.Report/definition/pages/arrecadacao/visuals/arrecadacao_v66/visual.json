@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "arrecadacao_v66",
   "position": {
-    "x": 756,
+    "x": 236,
     "y": 548,
     "z": 66000,
     "height": 394,
@@ -10,7 +10,7 @@
     "tabOrder": 66000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Arrecadação"
+                      "Entity": "Calendário"
                     }
                   },
-                  "Property": "grupo"
+                  "Property": "mes_nome"
                 }
               },
-              "queryRef": "Arrecadação.grupo",
-              "nativeQueryRef": "grupo",
+              "queryRef": "Calendário.mes_nome",
+              "nativeQueryRef": "mes_nome",
               "active": true
             }
           ]
@@ -42,12 +42,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Arrecadado no ano"
+                  "Property": "Arrecadado acumulado (ano de referência)"
                 }
               },
-              "queryRef": "Medidas.Arrecadado no ano",
-              "nativeQueryRef": "Arrecadado no ano",
-              "displayName": "Arrecadado no ano"
+              "queryRef": "Medidas.Arrecadado acumulado (ano de referência)",
+              "nativeQueryRef": "Arrecadado acumulado (ano de referência)",
+              "displayName": "Este ano"
             },
             {
               "field": {
@@ -57,12 +57,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Previsto no ano"
+                  "Property": "Arrecadado acumulado (ano anterior)"
                 }
               },
-              "queryRef": "Medidas.Previsto no ano",
-              "nativeQueryRef": "Previsto no ano",
-              "displayName": "Previsto no ano"
+              "queryRef": "Medidas.Arrecadado acumulado (ano anterior)",
+              "nativeQueryRef": "Arrecadado acumulado (ano anterior)",
+              "displayName": "Ano anterior"
             }
           ]
         }
@@ -71,16 +71,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Medidas"
+                    "Entity": "Calendário"
                   }
                 },
-                "Property": "Arrecadado no ano"
+                "Property": "mes_nome"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ]
       }
@@ -92,7 +92,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -118,31 +118,6 @@
               "expr": {
                 "Literal": {
                   "Value": "1000000.0D"
-                }
-              }
-            },
-            "enableBackground": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "backgroundColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "backgroundTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
                 }
               }
             },
@@ -226,7 +201,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Arrecadado no ano"
+            "metadata": "Medidas.Arrecadado acumulado (ano de referência)"
           }
         },
         {
@@ -236,7 +211,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#8EA0C8'"
+                      "Value": "'#595959'"
                     }
                   }
                 }
@@ -244,7 +219,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Previsto no ano"
+            "metadata": "Medidas.Arrecadado acumulado (ano anterior)"
           }
         }
       ],
@@ -257,11 +232,24 @@
                   "Value": "9D"
                 }
               }
-            },
-            "maxMarginFactor": {
+            }
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "strokeWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "45D"
+                  "Value": "2D"
+                }
+              }
+            },
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -283,7 +271,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quanto se previu e quanto entrou?'"
+                  "Value": "'O ano está à frente do anterior?'"
                 }
               }
             },
@@ -328,7 +316,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Por grupo de receita, no ano de referência'"
+                  "Value": "'Arrecadado acumulado de janeiro a cada mês'"
                 }
               }
             },

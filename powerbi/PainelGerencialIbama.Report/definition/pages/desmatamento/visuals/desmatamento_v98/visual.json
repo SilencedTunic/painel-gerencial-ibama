@@ -3,7 +3,7 @@
   "name": "desmatamento_v98",
   "position": {
     "x": 236,
-    "y": 1546,
+    "y": 1274,
     "z": 98000,
     "height": 260,
     "width": 1028,
@@ -42,12 +42,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Área desmatada DETER (12 meses móveis)"
+                  "Property": "Gasto em fiscalização (12 meses móveis)"
                 }
               },
-              "queryRef": "Medidas.Área desmatada DETER (12 meses móveis)",
-              "nativeQueryRef": "Área desmatada DETER (12 meses móveis)",
-              "displayName": "Alertas em 12 meses"
+              "queryRef": "Medidas.Gasto em fiscalização (12 meses móveis)",
+              "nativeQueryRef": "Gasto em fiscalização (12 meses móveis)",
+              "displayName": "Gasto em 12 meses"
             }
           ]
         }
@@ -102,6 +102,13 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
+                  "Value": "1000000.0D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
                   "Value": "1D"
                 }
               }
@@ -142,7 +149,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1D"
+                  "Value": "1000000.0D"
                 }
               }
             },
@@ -171,7 +178,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1DA838'"
+                      "Value": "'#16316F'"
                     }
                   }
                 }
@@ -186,7 +193,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1DA838'"
+                      "Value": "'#16316F'"
                     }
                   }
                 }
@@ -194,7 +201,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Área desmatada DETER (12 meses móveis)"
+            "metadata": "Medidas.Gasto em fiscalização (12 meses móveis)"
           }
         }
       ],
@@ -246,7 +253,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'E quanto o DETER alerta?'"
+                  "Value": "'Quanto se gasta em fiscalização?'"
                 }
               }
             },
@@ -291,7 +298,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Km² em alertas de desmatamento nos 12 meses até cada mês, na Amazônia Legal e no Cerrado, desde que o DETER cobre os dois'"
+                  "Value": "'R$ milhões pagos nos 12 meses até cada mês, a preços de hoje, nas ações 214N, 21EK e 168N. É do Ibama inteiro: não muda com UF ou bioma'"
                 }
               }
             },

@@ -4,12 +4,13 @@
 - modelo.py: tabelas, dimensões, relações e medidas (TMDL);
 - tema.py: tema do relatório e régua de cinco cores;
 - visuais.py: página com coluna lateral, indicadores, gráficos, tabelas e filtros (PBIR);
-- paginas.py: as dezenove páginas, em três famílias (gestão, atividade-fim e indicadores);
+- paginas.py: as vinte páginas, em três famílias (gestão, atividade-fim e indicadores);
 - relatorio.py: grava o relatório.
 """
 
 from __future__ import annotations
 
+import io
 import json
 import shutil
 import sys
@@ -23,6 +24,7 @@ from .relatorio import gerar_relatorio
 
 
 def gerar_pbip(destino: Path, logo: Path | None) -> str:
+    imagem = io.BytesIO(logo.read_bytes()) if logo else None   # antes de limpar: o logo pode estar na própria pasta do relatório
     for sufixo in (".SemanticModel", ".Report"):
         alvo = destino / f"{NOME}{sufixo}"
         identidade = alvo / ".platform"   # criado pelo Desktop, com o identificador do item: não é gerado aqui
@@ -39,7 +41,7 @@ def gerar_pbip(destino: Path, logo: Path | None) -> str:
             identidade.write_bytes(guardada)
     destino.mkdir(parents=True, exist_ok=True)
     gerar_modelo(destino)
-    escritos = gerar_relatorio(destino, logo)
+    escritos = gerar_relatorio(destino, imagem)
     (destino / f"{NOME}.pbip").write_text(json.dumps({
         "$schema": SCHEMA + "pbip/pbipProperties/1.0.0/schema.json", "version": "1.0",
         "artifacts": [{"report": {"path": f"{NOME}.Report"}}], "settings": {"enableAutoRecovery": True}}, indent=2),

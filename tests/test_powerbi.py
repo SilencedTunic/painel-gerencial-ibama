@@ -93,6 +93,48 @@ def test_multas_na_atividade_fim_e_focos_com_brigadas():
     assert "rigadista" in ps["pessoas"]   # os brigadistas continuam também em Pessoas
 
 
+def test_recorte_do_orcamento_abre_nas_discricionarias_e_e_o_mesmo_nas_paginas():
+    """O filtro abre marcado, num grupo só; na Visão geral e nas Superintendências, todo visual que muda com ele diz o recorte."""
+    import json
+    import filtros
+    from gerador.modelo import RECORTE
+    com = {}
+    for p in _paginas():
+        for v in p.visuais:
+            vis = v["visual"]
+            if vis["visualType"] == "slicer" and f'"Entity": "{RECORTE}"' in json.dumps(vis, ensure_ascii=False):
+                assert "'Ações discricionárias'" in json.dumps(vis["objects"], ensure_ascii=False)
+                assert "strictSingleSelect" in json.dumps(vis["objects"]) and p.nome not in com
+                com[p.nome] = vis["syncGroup"]["groupName"]
+    assert com == dict.fromkeys(("visao", "superintendencias", "orcamento"), "global_recorte")
+    for p in (p for p in _paginas() if p.nome in ("visao", "superintendencias")):
+        for i, v in enumerate(p.visuais):
+            bruto = json.dumps(v["visual"], ensure_ascii=False)
+            nomes = [n for n in __import__("re").findall(r'"Property": "([^"]+)"', bruto) if n in filtros.medidas()]
+            if "(12 meses)" in bruto or not any(filtros.responde(n, RECORTE) for n in nomes) or '"Var ' in bruto:
+                continue
+            perto = bruto + (json.dumps(p.visuais[i - 1]["visual"], ensure_ascii=False) if i else "")
+            assert "Rótulo " in perto or "Subtítulo " in perto or "Gestão das Superintendências" in perto, (p.nome, nomes)
+
+
+def test_lista_de_acoes_do_recorte():
+    import csv
+    linhas = list(csv.DictReader((RAIZ.parent / "config" / "acoes_discricionarias.csv").open(encoding="utf-8")))
+    por = {r: {l["acao_codigo"] for l in linhas if l["recorte"] == r} for r in ("Discricionária", "Antecessora", "Demais")}
+    assert por["Discricionária"] == set("214M 218R 6925 20WH 214N 214O 2000 21I5 168N".split())   # Adriano, 01/01/2027
+    assert por["Antecessora"] == set("6307 6037 20WE 6074 6329 4969 8296 20WG 21EK 21AB".split())
+    assert all(l["sucessora"] in por["Discricionária"] for l in linhas if l["recorte"] == "Antecessora")
+    assert sum(map(len, por.values())) == len(linhas) and {"20TP", "09HB", "0181", "21BS"} <= por["Demais"]
+
+
+def test_nenhum_filtro_mostra_em_branco():
+    import json
+    for p in _paginas():
+        for v in p.visuais:
+            if v["visual"]["visualType"] == "slicer":
+                assert '"Value": "null"' in json.dumps(v["filterConfig"]), f"{p.nome}/{v['name']}"
+
+
 def test_relatorio_de_gestao_com_fonte():
     import csv
     linhas = list(csv.DictReader((RAIZ.parent / "config" / "multas_relatorio_gestao.csv").open(encoding="utf-8")))

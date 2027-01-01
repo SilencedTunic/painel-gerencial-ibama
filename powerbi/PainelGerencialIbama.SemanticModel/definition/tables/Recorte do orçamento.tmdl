@@ -1,0 +1,33 @@
+table 'Recorte do orçamento'
+	lineageTag: 100d01b0-22c4-5dce-a962-7db049f64a35
+
+	column recorte
+		dataType: string
+		lineageTag: aca11dcd-bcaa-518f-b501-66eb31b355db
+		summarizeBy: none
+		sourceColumn: recorte
+
+		annotation SummarizationSetBy = Automatic
+
+	column natureza
+		dataType: string
+		isHidden
+		lineageTag: ebec7992-9b22-545e-811d-5c88fcf6ac70
+		summarizeBy: none
+		sourceColumn: natureza
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Recorte do orçamento' = m
+		mode: import
+		source =
+				let
+				    Fonte = #table(type table [recorte = text, natureza = text], {
+				        {"Ações discricionárias", "Discricionária"},
+				        {"Todas as despesas", "Discricionária"},
+				        {"Todas as despesas", "Demais"}
+				    })
+				in
+				    Fonte
+
+	annotation PBI_ResultType = Table

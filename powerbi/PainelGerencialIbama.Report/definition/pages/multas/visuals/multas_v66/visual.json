@@ -3,7 +3,7 @@
   "name": "multas_v66",
   "position": {
     "x": 236,
-    "y": 1550,
+    "y": 1228,
     "z": 66000,
     "height": 310,
     "width": 1028,
@@ -23,11 +23,11 @@
                       "Entity": "Calendário"
                     }
                   },
-                  "Property": "mes_ref"
+                  "Property": "ano"
                 }
               },
-              "queryRef": "Calendário.mes_ref",
-              "nativeQueryRef": "mes_ref",
+              "queryRef": "Calendário.ano",
+              "nativeQueryRef": "ano",
               "active": true
             }
           ]
@@ -42,11 +42,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Cobrança administrativa (mês, desde 2016)"
+                  "Property": "Cobrança administrativa (por ano)"
                 }
               },
-              "queryRef": "Medidas.Cobrança administrativa (mês, desde 2016)",
-              "nativeQueryRef": "Cobrança administrativa (mês, desde 2016)",
+              "queryRef": "Medidas.Cobrança administrativa (por ano)",
+              "nativeQueryRef": "Cobrança administrativa (por ano)",
               "displayName": "Cobrança administrativa"
             },
             {
@@ -57,11 +57,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Dívida ativa (mês, desde 2016)"
+                  "Property": "Dívida ativa (por ano)"
                 }
               },
-              "queryRef": "Medidas.Dívida ativa (mês, desde 2016)",
-              "nativeQueryRef": "Dívida ativa (mês, desde 2016)",
+              "queryRef": "Medidas.Dívida ativa (por ano)",
+              "nativeQueryRef": "Dívida ativa (por ano)",
               "displayName": "Dívida ativa"
             }
           ]
@@ -77,7 +77,7 @@
                     "Entity": "Calendário"
                   }
                 },
-                "Property": "mes_ref"
+                "Property": "ano"
               }
             },
             "direction": "Ascending"
@@ -124,7 +124,7 @@
             "labelPrecision": {
               "expr": {
                 "Literal": {
-                  "Value": "1D"
+                  "Value": "0D"
                 }
               }
             }
@@ -159,6 +159,51 @@
               "expr": {
                 "Literal": {
                   "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "totals": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#595959'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000000.0D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }
@@ -201,7 +246,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Cobrança administrativa (mês, desde 2016)"
+            "metadata": "Medidas.Cobrança administrativa (por ano)"
           }
         },
         {
@@ -219,7 +264,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Dívida ativa (mês, desde 2016)"
+            "metadata": "Medidas.Dívida ativa (por ano)"
           }
         }
       ],
@@ -230,6 +275,13 @@
               "expr": {
                 "Literal": {
                   "Value": "9D"
+                }
+              }
+            },
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Categorical'"
                 }
               }
             }
@@ -251,7 +303,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quando entra?'"
+                  "Value": "'De onde vem o dinheiro?'"
                 }
               }
             },
@@ -296,7 +348,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'R$ milhões por mês do lançamento, desde 2016 (antes, o Portal lança o ano inteiro em dezembro)'"
+                  "Value": "'R$ milhões por ano'"
                 }
               }
             },

@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "viajantes_v78",
   "position": {
-    "x": 236,
-    "y": 2502,
+    "x": 756,
+    "y": 2196,
     "z": 78000,
-    "height": 310,
-    "width": 1028,
+    "height": 294,
+    "width": 508,
     "tabOrder": 78000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "clusteredBarChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "UF"
+                      "Entity": "Viajantes"
                     }
                   },
-                  "Property": "uf"
+                  "Property": "grupo_cargo"
                 }
               },
-              "queryRef": "UF.uf",
-              "nativeQueryRef": "uf",
+              "queryRef": "Viajantes.grupo_cargo",
+              "nativeQueryRef": "grupo_cargo",
               "active": true
             }
           ]
@@ -42,11 +42,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Viajantes por UF"
+                  "Property": "Dias fora por pessoa"
                 }
               },
-              "queryRef": "Medidas.Viajantes por UF",
-              "nativeQueryRef": "Viajantes por UF"
+              "queryRef": "Medidas.Dias fora por pessoa",
+              "nativeQueryRef": "Dias fora por pessoa"
             }
           ]
         }
@@ -61,7 +61,7 @@
                     "Entity": "Medidas"
                   }
                 },
-                "Property": "Viajantes por UF"
+                "Property": "Dias fora por pessoa"
               }
             },
             "direction": "Descending"
@@ -211,7 +211,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Viajantes por UF"
+            "metadata": "Medidas.Dias fora por pessoa"
           }
         }
       ],
@@ -222,6 +222,13 @@
               "expr": {
                 "Literal": {
                   "Value": "9D"
+                }
+              }
+            },
+            "maxMarginFactor": {
+              "expr": {
+                "Literal": {
+                  "Value": "50D"
                 }
               }
             }
@@ -243,7 +250,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'De que unidades são as viagens?'"
+                  "Value": "'Quem passa mais dias fora?'"
                 }
               }
             },
@@ -288,7 +295,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Pessoas que viajaram no ano, pela UF da unidade que pagou (a Sede está no DF); quem viajou por duas UFs conta nas duas'"
+                  "Value": "'Média de dias em viagem por pessoa no ano'"
                 }
               }
             },

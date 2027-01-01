@@ -3,93 +3,37 @@
   "name": "licitacoes_v72",
   "position": {
     "x": 236,
-    "y": 2118,
+    "y": 1796,
     "z": 72000,
-    "height": 560,
+    "height": 310,
     "width": 1028,
     "tabOrder": 72000
   },
   "visual": {
-    "visualType": "tableEx",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
-        "Values": {
+        "Category": {
           "projections": [
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Licitações"
-                    }
-                  },
-                  "Property": "data_publicacao"
-                }
-              },
-              "queryRef": "Licitações.data_publicacao",
-              "nativeQueryRef": "data_publicacao",
-              "displayName": "Publicação"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Licitações"
+                      "Entity": "UF"
                     }
                   },
                   "Property": "uf"
                 }
               },
-              "queryRef": "Licitações.uf",
+              "queryRef": "UF.uf",
               "nativeQueryRef": "uf",
-              "displayName": "UF"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Licitações"
-                    }
-                  },
-                  "Property": "modalidade"
-                }
-              },
-              "queryRef": "Licitações.modalidade",
-              "nativeQueryRef": "modalidade",
-              "displayName": "Modalidade"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Licitações"
-                    }
-                  },
-                  "Property": "objeto_resumo"
-                }
-              },
-              "queryRef": "Licitações.objeto_resumo",
-              "nativeQueryRef": "objeto_resumo",
-              "displayName": "Objeto"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Licitações"
-                    }
-                  },
-                  "Property": "situacao"
-                }
-              },
-              "queryRef": "Licitações.situacao",
-              "nativeQueryRef": "situacao",
-              "displayName": "Situação"
-            },
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
             {
               "field": {
                 "Measure": {
@@ -98,27 +42,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Estimado da contratação"
+                  "Property": "Contratações (período)"
                 }
               },
-              "queryRef": "Medidas.Estimado da contratação",
-              "nativeQueryRef": "Estimado da contratação",
-              "displayName": "Estimado"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Licitações"
-                    }
-                  },
-                  "Property": "valor_homologado"
-                }
-              },
-              "queryRef": "Licitações.valor_homologado",
-              "nativeQueryRef": "valor_homologado",
-              "displayName": "Homologado"
+              "queryRef": "Medidas.Contratações (período)",
+              "nativeQueryRef": "Contratações (período)"
             }
           ]
         }
@@ -127,13 +55,13 @@
         "sort": [
           {
             "field": {
-              "Column": {
+              "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Licitações"
+                    "Entity": "Medidas"
                   }
                 },
-                "Property": "data_publicacao"
+                "Property": "Contratações (período)"
               }
             },
             "direction": "Descending"
@@ -142,16 +70,154 @@
       }
     },
     "objects": {
-      "values": [
+      "labels": [
         {
           "properties": {
-            "wordWrap": {
+            "show": {
               "expr": {
                 "Literal": {
                   "Value": "true"
                 }
               }
             },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#595959'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "enableBackground": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "backgroundColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backgroundTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
+                }
+              }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#16316F'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#16316F'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Contratações (período)"
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
             "fontSize": {
               "expr": {
                 "Literal": {
@@ -159,119 +225,6 @@
                 }
               }
             }
-          }
-        }
-      ],
-      "columnHeaders": [
-        {
-          "properties": {
-            "wordWrap": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "columnWidth": [
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "85D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Licitações.data_publicacao"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "35D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Licitações.uf"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "140D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Licitações.modalidade"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "380D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Licitações.objeto_resumo"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "120D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Licitações.situacao"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "95D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Estimado da contratação"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "95D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Licitações.valor_homologado"
           }
         }
       ]
@@ -290,7 +243,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'O que foi publicado por último?'"
+                  "Value": "'Onde se contrata, com a Sede?'"
                 }
               }
             },
@@ -316,6 +269,44 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Contratações publicadas no período, pela UF da unidade compradora'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#595959'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
                 }
               }
             }

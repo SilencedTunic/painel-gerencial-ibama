@@ -13,6 +13,7 @@ Indicador que não puder ser calculado mantém as linhas da versão anterior, co
 
 from __future__ import annotations
 
+import csv
 import statistics
 from collections import defaultdict
 from datetime import date
@@ -41,7 +42,13 @@ BIOMAS = 6
 # dias entre o fim do mês e a data da base (`referencia`) para o mês contar: fontes em que o registro chega depois do fato
 CARENCIA = {"viagens": 20,   # base de 20/12/2026: novembro com volume normal, 1 a 20/12 com 246 viagens (1.675 em 12/2025)
             "lai": 30,       # prazo da lei: 20 dias, mais 10 de prorrogação
+            "sinaflor": 25,  # base de 25/12/2026: novembro já estável; dezembro ainda recebe autorizações
             "deter": 0}      # basta a base (data do último alerta, no bioma mais atrasado) alcançar o fim do mês
+ARQ_ACOES = Path(__file__).resolve().parent.parent / "config" / "acoes_discricionarias.csv"
+with ARQ_ACOES.open(encoding="utf-8", newline="") as _f:
+    RECORTE_DA_ACAO = {l["acao_codigo"]: l["recorte"] for l in csv.DictReader(_f)}
+# as nove ações de Adriano e as que elas sucederam (01/01/2027): sem pessoal, benefícios, sentenças e repasses a estados
+DISCRICIONARIAS = {a for a, r in RECORTE_DA_ACAO.items() if r != "Demais"}
 LAI_DECIDIDOS = ("Acesso Concedido", "Acesso Parcialmente Concedido", "Acesso Negado", "Informação Inexistente")
 
 
@@ -74,7 +81,8 @@ class Dados:
         status = self.status.get(fonte, {})
         coleta = status.get("ultima_coleta_ok") or agora_iso()
         if fonte in CARENCIA:
-            base = date.fromisoformat((status.get("referencia") or coleta)[:10])
+            ref = status.get("referencia") or ""
+            base = date.fromisoformat((ref if len(ref) == 10 else coleta)[:10])   # só o mês ("2026-12"): vale a coleta
             limite = date.fromordinal(base.toordinal() - CARENCIA[fonte]).isoformat()
             validos = [m for m in meses if fim_do_mes(int(m[:4]), int(m[5:7])) <= limite]
         else:
@@ -326,9 +334,9 @@ def gasto_fiscalizacao_alerta(d: Dados) -> list[dict]:
 def dotacao_empenhada(d: Dados) -> list[dict]:
     dotacao: dict = defaultdict(float)
     for l in d.ler("orcamento/orcamento_despesa.csv"):
-        if l["grupo_despesa_codigo"] != RESERVA:
+        if l["grupo_despesa_codigo"] != RESERVA and l["acao_codigo"] in DISCRICIONARIAS:
             dotacao[int(l["ano"])] += float(l["dotacao_atualizada"] or 0)
-    emp = execucao(d, "empenhado", lambda l: l["codigo_uo"] == UO_IBAMA)
+    emp = execucao(d, "empenhado", lambda l: l["codigo_uo"] == UO_IBAMA and l["acao_codigo"] in DISCRICIONARIAS)
     linhas = anual(d.fechado("orcamento_mensal", meses(emp)), min(dotacao), emp, escala=100)
     for l in linhas:
         l["denominador"] = round(dotacao[l["ano"]], 2)
