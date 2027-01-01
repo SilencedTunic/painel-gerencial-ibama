@@ -102,7 +102,8 @@ def test_coletar_recoleta_meses_mantem_antigos_e_tolera_mes_corrente_ausente(tmp
     monkeypatch.setattr(om, "PAUSA_DOWNLOADS", 0)
     monkeypatch.setattr(om, "meses_a_coletar", lambda carga, ref: ["202601", "202602"])
     monkeypatch.setattr(om, "MES_INICIAL", "202512")
-    [saida] = om.coletar({"dir_dados": str(dados), "uasgs": []})
+    monkeypatch.setattr(om, "hoje", lambda: date(2026, 2, 5))   # janeiro ainda aberto: pode mudar à vontade
+    saida, _ = om.coletar({"dir_dados": str(dados), "uasgs": []})
     por_mes = {l["mes"]: l for l in saida.linhas}
     assert sorted(por_mes) == ["2025-12", "2026-01"]
     assert por_mes["2026-01"]["empenhado"] == 2800.0  # recoletado, substitui o valor antigo
@@ -138,8 +139,59 @@ def test_lacunas_antigas_sao_retomadas_aos_poucos(tmp_path, monkeypatch):
     monkeypatch.setattr(om, "baixar", falso_baixar)
     monkeypatch.setattr(om, "PAUSA_DOWNLOADS", 0)
     monkeypatch.setattr(om, "meses_a_coletar", lambda carga, ref: ["202601"])
-    [saida] = om.coletar({"dir_dados": str(dados), "uasgs": []})
+    saida, _ = om.coletar({"dir_dados": str(dados), "uasgs": []})
     assert pedidos == ["202508", "202510", "202512", "202601"]
     meses = {l["mes"] for l in saida.linhas}
     assert {"2025-08", "2025-12"} <= meses and "2025-10" not in meses
     assert "202510 não baixou" in saida.observacao and "1 meses antigos ainda sem dado (202510)" in saida.observacao
+
+
+def mes_de(mes, valores):
+    """Uma linha por ação: (empenhado, liquidado, pago)."""
+    return [{c: "" for c in om.COLUNAS} | {"mes": mes, "acao_codigo": str(i), "empenhado": e, "liquidado": l, "pago": p}
+            for i, (e, l, p) in enumerate(valores)]
+
+
+HOJE = date(2027, 1, 1)
+BOM = [(100.5 + i, 50.0, 40.0) for i in range(20)]
+
+
+def test_republicacao_em_dobro_fica_retida_mesmo_mudando_pouco_o_total():
+    dobro = [(2 * e, l, p) if i < 5 else (e, l, p) for i, (e, l, p) in enumerate([(1.0, 50.0, 40.0)] * 5 + BOM)]
+    antes = mes_de("2026-04", [(1.0, 50.0, 40.0)] * 5 + BOM)
+    linhas, [r] = om.reter(mes_de("2026-04", dobro), antes, [], HOJE)
+    assert linhas == antes and r["motivo"] == "5 valores em dobro"
+    assert r["empenhado_portal"] - r["empenhado_mantido"] == 5
+
+
+def test_salto_em_mes_encerrado_fica_retido_e_ajuste_pequeno_passa():
+    antes = mes_de("2026-03", BOM)
+    salto = mes_de("2026-03", BOM + [(9000.0, 0.0, 0.0)])
+    assert om.reter(salto, antes, [], HOJE)[0] == antes
+    ajuste = mes_de("2026-03", BOM + [(100.0, 0.0, 0.0)])
+    assert om.reter(ajuste, antes, [], HOJE) == (ajuste, [])
+
+
+def test_mes_ainda_aberto_nunca_e_retido():
+    salto = mes_de("2026-12", BOM + [(9000.0, 0.0, 0.0)])
+    assert om.reter(salto, mes_de("2026-12", BOM), [], HOJE) == (salto, [])
+    assert om.reter(salto, mes_de("2026-12", BOM), [], date(2027, 1, 16))[1]
+    assert [om.encerrado(m, date(2026, 12, 15)) for m in ("2026-10", "2026-11", "2026-12")] == [True, False, False]
+
+
+def test_versao_boa_vale_mais_que_a_publicada_ate_o_portal_corrigir(monkeypatch):
+    bom, ruim = mes_de("2026-03", BOM), mes_de("2026-03", BOM + [(9000.0, 0.0, 0.0)])
+    linhas, retidos = om.reter(ruim, ruim, bom, HOJE)   # a publicada já estava contaminada
+    assert linhas == bom and len(retidos) == 1
+    assert om.reter(bom, ruim, bom, HOJE) == (bom, [])   # corrigido na origem: entra sozinho
+    monkeypatch.setattr(om, "REVISOES_ACEITAS", {"2026-03"})
+    assert om.reter(ruim, bom, bom, HOJE) == (ruim, [])
+
+
+def test_serie_anual_com_mes_retido_ainda_confere():
+    linhas = [{"mes": f"2026-{m:02d}", "empenhado": 100, "liquidado": 50, "pago": 50} for m in range(1, 13)]
+    serie = [{"ano": "2026", "empenhado": "1700", "liquidado": "600", "pago": "600"}]
+    retido = {"mes": "2026-03", "empenhado_portal": "600", "empenhado_mantido": "100", "liquidado_portal": "50",
+              "liquidado_mantido": "50", "pago_portal": "50", "pago_mantido": "50"}
+    assert om.conferir_serie_anual(linhas, serie, [retido]) == []
+    assert len(om.conferir_serie_anual(linhas, serie)) == 1

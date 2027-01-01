@@ -18,6 +18,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from coletores.comum import ler_csv
+from coletores.orcamento_mensal import ARQ_RETIDOS, excesso_retido
 
 FOLGA = 3          # quantas vezes acima do maior (ou abaixo do menor) valor já visto na mesma época do ano
 MINIMO_ANOS = 4    # anos de história para falar em salto
@@ -102,8 +103,10 @@ def conferir(pasta: Path, status: dict[str, dict]) -> list[tuple[str, str, str]]
     execucao, anual, dotacao = (ler(f"orcamento/{a}.csv") for a in ("execucao_mensal", "serie_anual", "orcamento_despesa"))
     if execucao and anual:   # o ano corrente pode ter um dia de diferença entre os dois
         fechados = {l["ano"]: l for l in anual if l["ano_parcial"] == "não"}
+        excesso = excesso_retido(ler(ARQ_RETIDOS))   # a série anual traz o defeito dos meses retidos na mensal
         for col in ("empenhado", "pago"):
             por_ano = soma_por(execucao, lambda l: l["mes"][:4], col)
+            por_ano = {a: v + excesso[a, col] for a, v in por_ano.items()}
             anotar("orcamento_mensal", comparar(f"{col} por ano x série anual", por_ano,
                                                 {a: numero(l[col]) for a, l in fechados.items()}, 0.01))
     if execucao and dotacao:

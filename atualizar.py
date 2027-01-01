@@ -10,8 +10,8 @@ Cada fonte roda isolada: a falha de uma não derruba as outras. Toda tabela pass
 antes de substituir a versão publicada em dados/. O resultado de cada fonte vai para
 dados/_status.csv (alimenta a "saúde das fontes" no painel) e o resumo para dados/_meta.json.
 
-Código de saída: 0 se todas as fontes atualizaram; 1 se alguma ficou desatualizada ou deu erro, ou se a conferência entre
-tabelas (conferencia.py) achou erro
+Código de saída: 0 se todas as fontes atualizaram; 1 se alguma ficou desatualizada ou deu erro; 2 se a conferência entre
+tabelas (conferencia.py) achou erro ainda não avisado hoje: tentar de novo não resolve, e o workflow avisa na hora
 (o workflow publica o que deu certo e depois falha, para o GitHub avisar por e-mail).
 Sem IA: só requisições, transformações e regras fixas.
 """
@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 import time
 import traceback
@@ -142,6 +143,7 @@ def main() -> int:
     dir_dados = Path(args.dir_dados)
     dir_dados.mkdir(parents=True, exist_ok=True)
     status = {s["fonte"]: s for s in ler_csv(dir_dados / "_status.csv")}
+    anterior = {f: dict(s) for f, s in status.items()}
     contexto = carregar_contexto(dir_dados, args.carga_inicial)
 
     ordem = [f for f in FONTES if f in args.fontes]
@@ -161,10 +163,16 @@ def main() -> int:
               f"{status[nome].get('mensagem', '')}", flush=True)
 
     # o que só aparece ao comparar tabelas; o achado fica na mensagem da fonte e, se for erro, a execução termina em falha
-    achados = conferir(dir_dados, status)
+    for s in status.values():   # o achado de uma execução anterior pode já ter sido resolvido
+        s["mensagem"] = re.sub(r"^(conferência, (erro|aviso): [^;]*; ?)+", "", s.get("mensagem") or "")
+    achados, avisar = conferir(dir_dados, status), False
     for fonte, nivel, texto in achados:
+        antes = anterior.get(fonte, {})   # um aviso por dia: a tentativa seguinte do mesmo dia não repete o e-mail
+        ja_avisado = (texto in (antes.get("mensagem") or "")
+                      and (antes.get("ultima_tentativa") or "")[:10] == agora_iso()[:10])
+        avisar = avisar or (nivel == "erro" and not ja_avisado)
         print(f"CONFERÊNCIA, {nivel} [{fonte}]: {texto}", flush=True)
-        if fonte in ordem:   # as outras já levam o achado na mensagem da própria coleta
+        if fonte in status:
             status[fonte]["mensagem"] = f"conferência, {nivel}: {texto}; {status[fonte].get('mensagem') or ''}"[:500]
 
     contexto["status"] = status
@@ -183,8 +191,9 @@ def main() -> int:
                  "não substitui as fontes oficiais.",
     }, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    erro = any(nivel == "erro" for _, nivel, _ in achados)
-    return 1 if erro or any(status[f]["situacao"] != "atualizado" for f in ordem) else 0
+    if avisar:
+        return 2
+    return 1 if any(status[f]["situacao"] != "atualizado" for f in ordem) else 0
 
 
 if __name__ == "__main__":

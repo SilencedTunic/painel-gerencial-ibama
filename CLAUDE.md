@@ -41,7 +41,7 @@ No Actions: workflow "Atualizar dados" (diário ou manual, com opção de carga 
 Agendamento (25/12/2026): o GitHub atrasa ou descarta agendamentos sem log (em 25/12 o primeiro disparo foi às 12:41). Por
 isso são dez tentativas (02:07 a 17:49 BRT, minuto quebrado; as duas da madrugada entraram em 28/12/2026, porque o atraso
 foi de 7 a 10 horas de 26 a 28/12 e os dados só ficavam prontos entre 11:50 e 15:39), cada uma só com as fontes sem coleta boa no dia; o e-mail de
-falha sai só a partir das 15h BRT e nas execuções manuais. Conferir: `gh run list --event schedule`. O workflow se religa sozinho
+falha de fonte sai só a partir das 15h BRT e nas execuções manuais; erro da conferência (código 2) avisa na hora, uma vez por dia. Conferir: `gh run list --event schedule`. O workflow se religa sozinho
 no último passo (o GitHub desliga agendamentos após 60 dias sem atividade). O segundo disparador, pelo hub, foi retirado em
 25/12/2026: basta uma das dez tentativas.
 Teste local grava fora do OneDrive (ex.: scratchpad), nunca em `dados/` dentro da pasta sincronizada.
@@ -170,12 +170,8 @@ em `powerbi/.esquemas/`, campos, medidas, relações e referências DAX) e `powe
 O painel está no workspace `PRESIDENCIA_GABIN` (Adriano é Contribuidor) e publicado na web pela TI; o link é aberto e está em
 `../LINKS.md` e no card do hub. O "Meu workspace" de Adriano ficou com uma cópia antiga: não publicar mais lá.
 
-1. Claude: gerar, validar, copiar o projeto para `C:/Users/Ibama/painel_publicacao/` (fora do OneDrive e do git), abrir a cópia no
-   Desktop, atualizar (`dax.ps1 -Atualizar`, credencial Anônima e privacidade Pública) e rodar `conferir.py`.
-2. Adriano: Salvar como **.pbix** com o nome exato `PRESIDENCIA_GABIN_publico_painel_gerencial_de_informacoes`, Publicar no
-   `PRESIDENCIA_GABIN` e confirmar a substituição. Sem a pergunta de substituir, o nome não bateu: parar, senão nasce um segundo
-   relatório e o link público não muda.
-3. Claude: conferir no link público (até uma hora de atraso) se as páginas abrem e se a mudança chegou.
+Passo a passo: skill `publicar-painel` (`.claude/skills/`). Claude gera, valida, audita (agente `auditor-do-painel`), confere no Desktop
+e no ar; Adriano salva o .pbix com o nome exato e publica. Sem a pergunta de substituir, parar.
 
 - O .pbix publicado fica em `powerbi/` (escolha de Adriano, 30/12/2026): o .gitignore cobre `*.pbix` e o gerador não mexe nele.
 - O nome da TI fica só no .pbix: no projeto, levaria o caminho mais longo a 246 caracteres (o limite do Windows é 260).
@@ -257,7 +253,8 @@ Achados ao testar com dados reais. Toda mudança nos coletores deve preservar es
 | 27 | Módulo PGC do Compras.gov.br traz só parte do PCA e repete itens em dois CNPJs | 2025: 624 itens (R$ 219 mi) contra 2.062 (R$ 1,20 bi) no plano publicado; 93/2026 e 170/2026 nos CNPJs 0019-31 e 0021-56 (25/12/2026) | PCA pelo PNCP (`coletores/pca.py`) |
 | 28 | CSV do PCA no PNCP traz aspas soltas (polegadas) | tratar aspas como delimitador perdia 120 dos 3.363 itens de 2024 | leitura com `QUOTE_NONE` |
 | 29 | Contrato por prazo indeterminado vem com fim em 2070 ou 2099 | o limite antigo (2060) deixava 36 contratos fora | `VIGENCIA_MAXIMA` 2199 |
-| 30 | API orcamento-despesa não desconta estornos de pessoal no ano corrente | 2026: empenhado de R$ 2,99 bi contra dotação de R$ 2,66 bi (ações 20TP e 09HB) | dessa API só se usa a dotação; empenhado vem da execução mensal |
+| 30 | API orcamento-despesa não desconta estornos de pessoal no ano corrente | 2026: empenhado de R$ 2,99 bi contra dotação de R$ 2,66 bi (ações 20TP e 09HB) | dessa API só se usa a dotação; empenhado vem da execução mensal. (com a trava do nº 32) |
+| 32 | Portal republica mês antigo da execução com lançamentos em dobro | em 31/12/2026, março, abril e novembro de 2026: o empenhado de março foi de R$ 292 mi para R$ 821 mi, e o do ano passou da dotação (118,9%); a série anual traz o mesmo erro | mês encerrado que volta com valores em dobro ou mudança acima de 10% fica retido (`reter`, em `orcamento_mensal.py`): vale a versão anterior, com aviso no status e registro em `orcamento/meses_retidos.csv`; a corrigida entra sozinha. Versões boas de 30/12 em `config/execucao_meses_retidos.csv`. Mudança grande e verdadeira: conferir e pôr o mês em `REVISOES_ACEITAS` |
 | 31 | API do Compras.gov.br não traz as compras feitas pelo Contrata+Brasil; a consulta do PNCP por período leva 30 s ou não responde e limita a taxa | 47 inexigibilidades e 4 dispensas de 2026 ausentes (25/12/2026) | busca, um a um, dos números que faltam na sequência do PNCP por CNPJ e ano (`complemento_pncp`); 404 e 410 = não existe; falha vira aviso e não derruba a fonte |
 | 13 | PNCP instável | cadastro de órgãos respondeu 503 ao Actions e ficou fora do ar em 22/12/2026 | disjuntor por servidor (após esgotar tentativas, não chama mais nesta execução); cadastro segue com SIASG, UASGs e a lista de CNPJs da versão anterior |
 
@@ -273,19 +270,51 @@ cargo e função, como o Portal da Transparência já publica; mantida em 30/12/
 
 ## Pendências
 
-- **Backlog, entra junto com o próximo pedido de Adriano para o painel** (31/12/2026; nada iniciado; exige nova publicação):
-  1. O filtro de ano mostra a opção "(Em branco)". Descobrir de que tabela vem, corrigir e conferir as outras listas de filtro.
-  2. Superintendências: **página nova neste relatório** (decisão de Adriano, 31/12/2026), com a visão global de todas as Supes e um
+- **Backlog** (levantado em 01/01/2027; grupo A feito no mesmo dia). O grupo B entra junto com o próximo pedido de Adriano para o painel.
+
+  **A. Corrigir primeiro**: feito em 01/01/2027. O empenhado de 2026 (defeito nº 32) voltou a 97,6% da dotação, e o erro da conferência
+  passou a avisar na hora. Quando a mensagem de `orcamento_mensal` no `_status.csv` deixar de citar meses retidos, o Portal corrigiu:
+  apagar `config/execucao_meses_retidos.csv`. Resíduo: o retrato de 31/12 em `historico/orcamento_acompanhamento.csv` ficou com o
+  total inflado (o painel não o usa).
+
+  **B. Próxima versão do painel (uma publicação só)**
+
+  3. Botão "Só ações discricionárias", **ligado ao abrir** (Adriano, 01/01/2027), no Orçamento e na Visão geral, sincronizado. Motivo:
+     o orçamento com salários diz pouco.
+     - Ações: 214M, 218R, 6925, 20WH, 214N, 214O, 2000, 21I5 e 168N. Em 2026, só custeio e investimento, sem pessoal. Na UO 44201:
+       dotação de R$ 954,2 mi, empenhado de R$ 895,6 mi (93,9%), liquidado de R$ 723,9 mi e pago de R$ 691,2 mi.
+     - Anos antigos: as nove mais as antecessoras, estas só nos anos em que existiram (decisão dele). Candidatas: 21EK (2023 e 2024),
+       6307, 6074, 6329, 6037, 20WE e 21AB. Levar a lista final para ele aprovar antes de construir.
+     - Lista em `config/acoes_discricionarias.csv`, com aviso na conferência para ação sem classificação (a LOA 2027 pode trazer códigos novos).
+     - Modelo: tabela de recorte ("Ações discricionárias" e "Todas as despesas") ligada a Execução e a Orçamento por ação. `dotacao()`,
+       em `modelo.py`, só reconhece filtro de ação e de grupo: tem de reconhecer o recorte.
+     - Visual: escolha única (`Pagina.filtro(..., unico=...)`), para "Limpar filtros" voltar ao botão ligado, como na Ficha. Testar no
+       Desktop. A página diz sempre qual recorte está na tela; rever "Sem pessoal, salvo se filtrado".
+     - Falta decidir: os indicadores são pré-calculados e não respondem ao botão. Ou `dotacao_empenhada` adota o recorte, ou a página
+       explica a diferença.
+     - Pronto quando `conferir.py` bater nos dois recortes e `tests/test_filtros.py` passar.
+  4. O filtro de ano mostra a opção "(Em branco)". Causa provável: 71 contratos vigentes terminam depois de 2030, último ano do
+     Calendário. Testar um filtro no próprio visual, sem esticar o Calendário até 2099, e conferir as outras listas de filtro.
+  5. Superintendências: **página nova neste relatório** (decisão de Adriano, 31/12/2026), com a visão global de todas as Supes e um
      filtro em que cada Superintendente vê o seu estado. Entra tudo o que a estrutura dos dados permite filtrar por UF; o que não
      permite sai com aviso na página. Pelas `RELACOES` de `modelo.py`, têm UF: execução, contratos, licitações, PCA, viagens (e quem
      viaja), pessoas, estrutura, Sinaflor, focos, brigadistas, DETER, PRODES, autos, embargos e parte dos indicadores. Não têm:
      orçamento anual e por ação (dotação), arrecadação (inclusive a de outros órgãos), folha, `Pessoas mensal` (ingressos), LAI,
      `Destinos` e alterações na estrutura (só área). Cuidados: no DF, separar a Sede da Superintendência; na atividade-fim, a UF é a
      do fato (infração, foco, empreendimento), não a da unidade. Sem ranking de UF, salvo decisão nova dele.
-  3. Rótulo de dados nos gráficos onde couber: hoje 53 chamadas em `paginas.py` usam `rotulos=False`, muitas em séries mensais ou com
+  6. Rótulo de dados nos gráficos onde couber: hoje 53 chamadas em `paginas.py` usam `rotulos=False`, muitas em séries mensais ou com
      várias linhas. Ver uma a uma no Desktop, para o rótulo não se sobrepor.
+  7. Depois de republicar: tirar do CSV as colunas vazias do PCA (`SEM_ORIGEM`) e conferir no ar.
+
+  **C. Acompanhar**: a atualização das 16h até 06/01/2027 (dados prontos às 10:20 em 30/12, 10:30 em 31/12 e 11:09 em 01/01: até aqui,
+  basta). O que depende da TI, de Adriano ou das áreas está na ficha do tema, na Central.
+
+  **D. Fontes futuras**: CTF é a próxima; a lista do que ainda não se mede está na ficha.
+
   - Diretriz de Adriano para tudo (31/12/2026): "o painel como um todo deve ter uma visão sistêmica". Página nova conversa com as
     outras (mesmos filtros, medidas e definições) e liga gestão e atividade-fim, em vez de virar um painel isolado.
+- Agentes (avaliação de 01/01/2027): bastam o `auditor-do-painel` e a skill `publicar-painel`. Coleta, DAX, design e indicadores já têm
+  testes, contrato e validadores, e a rotina diária é sem IA: quem vigia todo dia é o alarme em Python, não um agente.
 - Chave do Portal da Transparência: segredo `PORTAL_API_KEY`, aceita desde 22/12/2026. Só existe no Actions: o coletor de orçamento não roda localmente sem ela.
 - Orçamento: `valExecutado` do endpoint orcamento-despesa sem definição oficial confirmada; o acompanhamento diário só ganha "mesma data do ano anterior" depois de um ano de retratos.
 - DOU: fora do escopo por decisão de Adriano (22/12/2026). Se voltar: a Leitura do Jornal não entrega mais `<script id="params">`; caminho provável é o INLABS.

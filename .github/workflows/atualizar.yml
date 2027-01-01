@@ -4,7 +4,8 @@ name: Atualizar dados
 # (em 25/12/2026, dois de três não dispararam; de 26 a 28/12, a das 04:23 saiu entre 11:20 e 14:58, por isso as duas de
 # madrugada): cada uma roda só as fontes ainda sem coleta boa no dia (--pendentes),
 # e a que não tem o que fazer termina em segundos.
-# O e-mail de falha sai só a partir das 15h de Brasília; antes, o erro fica no resumo e a tentativa seguinte resolve.
+# O e-mail de fonte que falhou sai só a partir das 15h de Brasília; antes, a tentativa seguinte costuma resolver. Erro da
+# conferência entre tabelas (código 2) avisa na hora, uma vez por dia: nova tentativa não o resolve.
 # Publica as tabelas no branch órfão `dados` (sem histórico: cada execução substitui a anterior), que é o que o
 # Power BI lê, e só se elas cumprirem o contrato com o relatório (contrato.py).
 on:
@@ -99,6 +100,7 @@ jobs:
           python atualizar.py --dir-dados dados $ARGS || codigo=$?
           # sem pendência, o _status.csv não muda e não há o que publicar
           if ! cmp -s dados/_status.csv dados_anterior/_status.csv; then echo "coletou=sim" >> "$GITHUB_OUTPUT"; fi
+          echo "codigo=$codigo" >> "$GITHUB_OUTPUT"
           exit $codigo
 
       - name: Resumo
@@ -150,7 +152,13 @@ jobs:
         if: steps.coleta.outcome == 'failure'
         env:
           AUTOMATICA: ${{ github.event_name == 'schedule' || inputs.pendentes }}
+          CODIGO: ${{ steps.coleta.outputs.codigo }}
         run: |
+          if [ "$CODIGO" = "2" ]; then
+            python -c "import csv;[print('::error title=Conferência dos dados::'+x['fonte']+': '+x['mensagem']) for x in csv.DictReader(open('dados/_status.csv',encoding='utf-8')) if 'conferência, erro' in x['mensagem']]"
+            echo "A conferência entre tabelas achou erro; os dados foram publicados, mas alguém precisa olhar."
+            exit 1
+          fi
           echo "Uma ou mais fontes ficaram desatualizadas ou deram erro; ver o resumo."
           if [ "$AUTOMATICA" = "true" ] && [ "$(date +%-H)" -lt 15 ]; then
             echo "Ainda há tentativas hoje: sem e-mail por enquanto."

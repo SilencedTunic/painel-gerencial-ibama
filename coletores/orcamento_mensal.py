@@ -13,6 +13,12 @@ lançados no mês. Valores negativos são anulações e estornos do próprio mê
 
 Conferência: a soma dos meses de cada ano completo é comparada com orcamento/serie_anual.csv (outro endpoint
 do mesmo Portal). Diferença acima de 1% vira aviso no status; o dado não é alterado.
+
+Republicação com defeito: em 31/12/2026 o Portal republicou março, abril e novembro de 2026 com lançamentos em dobro (o
+empenhado de março foi de R$ 292 mi para R$ 821 mi, e o do ano passou da dotação). Por isso um mês já encerrado só é
+substituído se a versão nova não trouxer linhas exatamente em dobro nem mudar mais de 10%: senão vale a anterior, com aviso
+no status e registro em orcamento/meses_retidos.csv. Quando o Portal corrigir, a nova entra sozinha. As versões boas
+daqueles três meses ficam em config/execucao_meses_retidos.csv, porque a cópia publicada já estava contaminada.
 """
 
 from __future__ import annotations
@@ -36,6 +42,12 @@ PAUSA_DOWNLOADS = 2.0  # o Portal responde 405 depois de rajadas de downloads
 ARQ = "orcamento/execucao_mensal.csv"
 ARQ_SERIE_ANUAL = "orcamento/serie_anual.csv"
 TOLERANCIA_CONFERENCIA = 0.01
+ARQ_RETIDOS = "orcamento/meses_retidos.csv"
+VERSOES_BOAS = Path(__file__).resolve().parent.parent / "config" / "execucao_meses_retidos.csv"
+REVISOES_ACEITAS: set[str] = set()   # "AAAA-MM" que uma pessoa conferiu e a trava deve deixar passar
+MUDANCA_MAXIMA = 0.10         # de um mês já encerrado, sobre o maior total dele
+MINIMO_EM_DOBRO = 5           # valores exatamente em dobro que denunciam a republicação com defeito
+DIA_FECHAMENTO = 15           # até este dia, o mês anterior ainda recebe lançamentos
 LACUNAS_POR_EXECUCAO = 6      # meses antigos que faltam, tentados a cada execução diária
 
 # (coluna de saída do código, coluna de saída do nome, trechos do código na origem, trechos do nome na origem)
@@ -58,6 +70,8 @@ VALORES = [
     ("rap_cancelados", ("restos a pagar cancelado",)),
     ("rap_pagos", ("restos a pagar pagos",)),
 ]
+TOTAIS = ("empenhado", "liquidado", "pago")
+COLUNAS_RETIDOS = ["mes", "motivo"] + [f"{v}_{o}" for v in TOTAIS for o in ("portal", "mantido")]
 COLUNAS = (["mes", "uf_ug"] + [c for d in DIMENSOES for c in d[:2]] + [v for v, _ in VALORES])
 
 
@@ -161,8 +175,67 @@ def baixar(mes: str, pasta: Path) -> Path | None:
     return destino
 
 
-def conferir_serie_anual(linhas: list[dict], serie: list[dict]) -> list[str]:
-    """Compara a soma dos 12 meses de cada ano com a série anual do endpoint despesas/por-orgao."""
+def encerrado(mes: str, ref: date) -> bool:
+    """O mês ("AAAA-MM") não deve mais mudar na origem."""
+    anterior = f"{ref.year - 1}-12" if ref.month == 1 else f"{ref.year}-{ref.month - 1:02d}"
+    return mes < anterior or (mes == anterior and ref.day > DIA_FECHAMENTO)
+
+
+def somar(linhas: list[dict], valor: str) -> float:
+    return sum(float(l[valor] or 0) for l in linhas)
+
+
+def motivo_para_reter(novas: list[dict], antes: list[dict]) -> str:
+    """Por que a versão nova de um mês encerrado não pode substituir a anterior (vazio = pode)."""
+    def por_chave(linhas):
+        return {tuple(l[d[0]] for d in DIMENSOES): l for l in linhas}
+    velhas, dobro = por_chave(antes), 0
+    for chave, l in por_chave(novas).items():
+        for v in TOTAIS if chave in velhas else ():
+            a, b = float(velhas[chave][v] or 0), float(l[v] or 0)
+            dobro += abs(a) >= 1 and abs(b - 2 * a) < 0.01
+    if dobro >= MINIMO_EM_DOBRO:
+        return f"{dobro} valores em dobro"
+    base = max(abs(somar(antes, v)) for v in TOTAIS)
+    for v in TOTAIS:
+        mudou = somar(novas, v) - somar(antes, v)
+        if abs(mudou) > MUDANCA_MAXIMA * base:
+            return f"{v} mudou R$ {mudou / 1e6:+,.1f} mi"
+    return ""
+
+
+def reter(novas: list[dict], previas: list[dict], boas: list[dict], ref: date) -> tuple[list[dict], list[dict]]:
+    """(linhas a publicar, registro dos meses retidos). boas: versões conferidas, que valem mais do que a publicada."""
+    def por_mes(linhas):
+        s = defaultdict(list)
+        for l in linhas:
+            s[l["mes"]].append(l)
+        return s
+    antes, saida, retidos = {**por_mes(previas), **por_mes(boas)}, [], []
+    for mes, linhas in por_mes(novas).items():
+        motivo = ""
+        if mes in antes and mes not in REVISOES_ACEITAS and encerrado(mes, ref):
+            motivo = motivo_para_reter(linhas, antes[mes])
+        if motivo:
+            retidos.append({"mes": mes, "motivo": motivo}
+                           | {f"{v}_{o}": round(somar(ls, v), 2) for v in TOTAIS
+                              for o, ls in (("portal", linhas), ("mantido", antes[mes]))})
+        saida += antes[mes] if motivo else linhas
+    return saida, retidos
+
+
+def excesso_retido(retidos: list[dict]) -> dict[tuple[str, str], float]:
+    """(ano, valor) -> quanto a série anual do Portal traz a mais do que a execução mensal publicada."""
+    s: dict[tuple[str, str], float] = defaultdict(float)
+    for r in retidos:
+        for v in TOTAIS:
+            s[r["mes"][:4], v] += float(r[f"{v}_portal"]) - float(r[f"{v}_mantido"])
+    return s
+
+
+def conferir_serie_anual(linhas: list[dict], serie: list[dict], retidos: list[dict] = ()) -> list[str]:
+    """Compara a soma dos 12 meses de cada ano com a série anual do endpoint despesas/por-orgao, que traz os meses retidos
+    como o Portal os publica."""
     meses_por_ano: dict[str, set] = defaultdict(set)
     total: dict[str, dict] = defaultdict(lambda: defaultdict(float))
     for l in linhas:
@@ -170,6 +243,8 @@ def conferir_serie_anual(linhas: list[dict], serie: list[dict]) -> list[str]:
         meses_por_ano[ano].add(l["mes"])
         for v in ("empenhado", "liquidado", "pago"):
             total[ano][v] += float(l[v] or 0)
+    for (ano, v), x in excesso_retido(retidos).items():
+        total[ano][v] += x
     avisos = []
     for s in serie:
         ano = str(s.get("ano", ""))
@@ -222,6 +297,10 @@ def coletar(contexto: dict) -> list[Saida]:
     if not ok:
         raise ErroFonte("nenhum mês de execução foi coletado")
 
+    novas, retidos = reter(novas, previas, ler_csv(VERSOES_BOAS), ref)
+    if retidos:
+        obs.append("aviso: o Portal republicou com defeito e vale a versão anterior de "
+                   + ", ".join(f"{r['mes']} ({r['motivo']})" for r in retidos))
     anteriores = [l for l in previas if l.get("mes") and l["mes"] not in ok]
     for l in anteriores + novas:   # o Portal publica sem acento e em caixa alta; o código da ação é a chave
         l["acao_nome"] = legivel(l["acao_nome"])
@@ -229,7 +308,7 @@ def coletar(contexto: dict) -> list[Saida]:
                                                       l["elemento_codigo"], l["modalidade_codigo"],
                                                       l["emenda_codigo"], l["grupo_codigo"], l["codigo_uo"],
                                                       l["programa_codigo"]))
-    obs += conferir_serie_anual(todas, ler_csv(dir_dados / ARQ_SERIE_ANUAL))
+    obs += conferir_serie_anual(todas, ler_csv(dir_dados / ARQ_SERIE_ANUAL), retidos)
     sem_uf = {l["codigo_ug"] for l in novas if not l["uf_ug"]}
     if sem_uf:
         obs.append(f"aviso: UGs sem UF no cadastro: {', '.join(sorted(sem_uf))}")
@@ -239,4 +318,5 @@ def coletar(contexto: dict) -> list[Saida]:
         obs.append(f"aviso: {len(faltando)} meses antigos ainda sem dado ({', '.join(faltando)}); "
                    "a execução diária tenta de novo")
     obs.insert(0, f"{len(ok)} meses coletados, de {min(ok)} a {ultimo}")
-    return [Saida(ARQ, todas, COLUNAS, minimo_linhas=300, referencia=ultimo, observacao="; ".join(obs))]
+    return [Saida(ARQ, todas, COLUNAS, minimo_linhas=300, referencia=ultimo, observacao="; ".join(obs)),
+            Saida(ARQ_RETIDOS, retidos, COLUNAS_RETIDOS, minimo_linhas=0, tolerancia_queda=None, referencia=ultimo)]
