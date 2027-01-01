@@ -25,6 +25,18 @@ Fontes públicas → GitHub Actions (dez tentativas por dia, atualizar.py --pend
 - `main`: só código. `dados`: só tabelas (nunca commitar CSV no `main`; `dados/` está no .gitignore).
 - URL de leitura: `https://raw.githubusercontent.com/SilencedTunic/painel-gerencial-ibama/dados/<arquivo>`.
 - No Power Query: uma consulta por arquivo, URL literal (URL dinâmica quebra a atualização agendada).
+- **O Power BI não é o único leitor (desde 31/12/2026).** Uma automação privada de Adriano, fora deste repositório, também lê o branch
+  `dados`. Antes de renomear, mover ou retirar qualquer item abaixo, avisar Adriano e ajustar o leitor (`painel.py`) no mesmo dia. O
+  `contrato.py` só protege o que o Power BI lê.
+
+  | Arquivo | O que o leitor usa |
+  |---|---|
+  | `_meta.json` | `gerado_em` |
+  | `_status.csv` | `fonte`, `situacao` (valor `atualizado`), `ultima_coleta_ok`, `referencia` |
+  | `indicadores/catalogo.csv` | `indicador`, `nome`, `pergunta`, `area` (valor `Atividade-fim`), `grupo`, `ordem_grupo`, `ordem`, `formula`, `limites`, `fonte`, `sentido`, `sinal`, `prefixo`, `sufixo`, `casas` |
+  | `indicadores/valores.csv` | `indicador`, `nivel` (valor `Total`), `ano`, `numerador`, `denominador`, `periodo`, `data_ref` |
+  | `contratos/contratos_vigentes.csv` | `eh_empenho`, `vigencia_fim`, `numero_contrato`, `nome_ug`, `uf`, `fornecedor_pf`, `fornecedor_nome`, `valor_global`, `processo`, `objeto` |
+  | `historico/orcamento_acompanhamento.csv` | a última linha: data na primeira coluna, `dotacao_atualizada`, `empenhado`, `liquidado`, `pago` |
 
 ## Como rodar
 
