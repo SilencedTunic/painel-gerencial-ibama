@@ -185,6 +185,9 @@ e no ar; Adriano salva o .pbix com o nome exato e publica. Sem a pergunta de sub
 - Duas páginas: atividade-fim (por dimensão) e gestão (por assunto, `GRUPOS` em `catalogo.py`). Publicam-se todos, com cor também
   quando desfavoráveis. Nada se chama "experimental", nem o painel; os limites ficam na Ficha. O que ainda não se mede não tem
   página: a lista está na ficha do tema, na Central.
+- Viagens e LAI só contam o mês com carência depois do fim dele (`CARENCIA`, 01/01/2027): 20 dias até a data da base do Portal nas
+  viagens; 30 dias, o prazo da lei com a prorrogação, na LAI. Pedido sem resposta não entra no tempo médio. PCA: só planos de anos
+  já encerrados.
 - Gasto em fiscalização x DETER: gráficos alinhados, eixos do zero, **sem coeficiente de correlação** e com a nota de que uma
   coisa não prova a outra. A frase do bloco cita um fato da série (desde 2023): conferir se continua verdadeira.
 - Só tendência histórica: cada indicador contra a média dos até 5 anos anteriores (mínimo de 3), no mesmo período do ano, até o
@@ -308,11 +311,12 @@ cargo e função, como o Portal da Transparência já publica; mantida em 30/12/
 
   **Achados da auditoria de 01/01/2027, a decidir** (ensaio do `auditor-do-painel`; contas refeitas)
 
-  8. Dezembro incompleto conta como mês encerrado: "Fechado X" (`modelo.py`) e `Dados.fechado` (`calcular.py`) olham a data da coleta, e não
-     até onde a fonte chegou. Viagens de 2026: -2,1% no ano, com dezembro parcial (246 contra 1.675), mas +4,6% até novembro. Afeta
-     também Quem viaja, Sinaflor e LAI. Nos indicadores, corrige-se sem publicar; nos cartões, exige publicar.
-  9. `lai_dias` divide também pelos 162 pedidos sem resposta: 14,3 dias, contra 15,4 na página (sem publicar).
-  10. `pca_fim_de_ano` passou a usar o plano de 2027, em montagem: 22,4%; o de 2026 tem 34,7% (sem publicar).
+  8. Dezembro incompleto conta como mês encerrado nos **cartões e gráficos das páginas**: "Fechado X" (`modelo.py`) olha a data da coleta, e
+     não até onde a fonte chegou. Viagens de 2026: -2,1% no ano, com dezembro parcial (246 contra 1.675), mas +4,6% até novembro. Afeta
+     também Quem viaja, Sinaflor e LAI (exige publicar). Nos indicadores de viagens e LAI, feito em 01/01/2027 (`CARENCIA`). Falta
+     decidir o DETER: a base de 01/01 ia só até 25/12, e `alertas_deter` e `gasto_fiscalizacao_alerta` comparam esse dezembro com
+     dezembros inteiros.
+  9. e 10. `lai_dias` e `pca_fim_de_ano`: feitos em 01/01/2027.
   11. Textos que os dados desmentem (exige publicar): em Desmatamento, "Desde 2023, o gasto está no patamar mais alto da série e os alertas
       caem" (o gasto subiu em 2022, e em 2026 a área caiu, mas o número de alertas subiu 25%); "em 2008, quase metade dos autos não tem tipo" (é
       um terço); em Multas, autos que "diferem um pouco" da base (em 2019 e 2023, cerca de 15%); no Orçamento, dotação por ação "antes de

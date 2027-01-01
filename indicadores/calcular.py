@@ -5,8 +5,9 @@ Saídas (formato longo, lidas por visuais genéricos do painel):
   por isso continua certo quando se somam UFs;
 - indicadores/catalogo.csv: textos do catálogo.
 
-Regra de comparação: o ano corrente só vai até o último mês encerrado e todos os anos são cortados no mesmo mês
-(`numerador`, `denominador`); o ano inteiro fica em `numerador_ano`, `denominador_ano`, vazio no ano em curso.
+Regra de comparação: o ano corrente só vai até o último mês encerrado (viagens e LAI esperam a `CARENCIA`) e todos os
+anos são cortados no mesmo mês (`numerador`, `denominador`); o ano inteiro fica em `numerador_ano`,
+`denominador_ano`, vazio no ano em curso.
 Indicador que não puder ser calculado mantém as linhas da versão anterior, com aviso no status.
 """
 
@@ -37,6 +38,9 @@ LOCAL_MINIMO = 0.9        # abaixo disso, o nome das unidades do ano não diz qu
 MULTAS = {"Multas ambientais", "Multas (legislação específica)"}   # os mesmos grupos da página Multas
 PRODES_MINIMO_KM2 = 100   # abaixo disso, a razão de autos por área dispara e não diz nada
 BIOMAS = 6
+# dias entre o fim do mês e a data da base (`referencia`) para o mês contar: fontes em que o registro chega depois do fato
+CARENCIA = {"viagens": 20,   # base de 20/12/2026: novembro com volume normal, 1 a 20/12 com 246 viagens (1.675 em 12/2025)
+            "lai": 30}       # prazo da lei: 20 dias, mais 10 de prorrogação
 LAI_DECIDIDOS = ("Acesso Concedido", "Acesso Parcialmente Concedido", "Acesso Negado", "Informação Inexistente")
 
 
@@ -64,9 +68,16 @@ class Dados:
         return self._tabelas[arquivo]
 
     def fechado(self, fonte: str, meses) -> tuple[int, int]:
-        """(ano, mês) do último mês com dado que já tinha acabado quando a fonte foi coletada."""
-        coleta = (self.status.get(fonte, {}).get("ultima_coleta_ok") or agora_iso())[:7]
-        validos = [m for m in meses if m < coleta]
+        """(ano, mês) do último mês com dado que já tinha acabado quando a fonte foi coletada. Nas fontes com carência, conta a
+        data da base, e não a da coleta: o Portal entrega em janeiro viagens só até 20/12."""
+        status = self.status.get(fonte, {})
+        coleta = status.get("ultima_coleta_ok") or agora_iso()
+        if fonte in CARENCIA:
+            base = date.fromisoformat((status.get("referencia") or coleta)[:10])
+            limite = date.fromordinal(base.toordinal() - CARENCIA[fonte]).isoformat()
+            validos = [m for m in meses if fim_do_mes(int(m[:4]), int(m[5:7])) <= limite]
+        else:
+            validos = [m for m in meses if m < coleta[:7]]
         if not validos:
             raise ErroFonte(f"{fonte}: nenhum mês encerrado")
         ultimo = max(validos)
@@ -442,7 +453,8 @@ def direta_valor(d: Dados) -> list[dict]:
 
 
 def pca_fim_de_ano(d: Dados) -> list[dict]:
-    """Itens de cada plano, do ano inteiro: o plano do ano seguinte, ainda em montagem, fica de fora."""
+    """Itens de cada plano, só de anos encerrados: o plano do ano corrente ainda recebe itens (em 01/01/2027, 908; 2026 fechou com
+    2.438)."""
     itens, no_fim = defaultdict(int), defaultdict(int)
     for l in d.ler("pca/pca_itens.csv"):
         if l["data_prevista_formalizacao"]:
@@ -450,7 +462,7 @@ def pca_fim_de_ano(d: Dados) -> list[dict]:
             no_fim[int(l["ano_pca"])] += l["data_prevista_formalizacao"][5:7] in ("10", "11", "12")
     coleta = int((d.status.get("pca", {}).get("ultima_coleta_ok") or agora_iso())[:4])
     return [linha("", a, f"{a}-12-31", f"plano de {a}", 100 * no_fim[a], n, 100 * no_fim[a], n)
-            for a, n in sorted(itens.items()) if a <= coleta]
+            for a, n in sorted(itens.items()) if a < coleta]
 
 
 def desconto_pregao(d: Dados) -> list[dict]:
@@ -483,7 +495,7 @@ def lai_prazo(d: Dados) -> list[dict]:
 
 
 def lai_dias(d: Dados) -> list[dict]:
-    v = [l for l in d.ler("atividade_fim/lai_pedidos.csv") if l["dias_resposta"] != ""]
+    v = [l for l in d.ler("atividade_fim/lai_pedidos.csv") if l["no_prazo"] in ("Sim", "Não")]   # sem resposta vem com 0 dia
     todos = somar(v, "pedidos", mes="mes")
     return anual(d.fechado("lai", meses(todos)), 2013, somar(v, "dias_resposta", mes="mes"), todos)
 

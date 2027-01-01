@@ -110,7 +110,26 @@ def test_superintendencias_so_com_local_de_90_por_cento_dos_efetivos(tmp_path):
     assert calcular.cedidos(d)[0]["denominador"] == 110
 
 
-def test_pca_fim_de_ano_deixa_de_fora_o_plano_do_ano_seguinte(tmp_path):
+def test_pca_fim_de_ano_so_com_planos_de_anos_encerrados(tmp_path):
     d = dados(tmp_path, pca__pca_itens=[{"ano_pca": a, "data_prevista_formalizacao": x} for a, x in (
-        (2026, "2026-03-01"), (2026, "2026-11-01"), (2026, ""), (2027, "2027-12-01"))])
-    assert [(l["ano"], l["numerador"], l["denominador"]) for l in calcular.pca_fim_de_ano(d)] == [(2026, 100, 2)]
+        (2025, "2025-03-01"), (2025, "2025-11-01"), (2025, ""), (2026, "2026-12-01"), (2027, "2027-12-01"))])
+    assert [(l["ano"], l["numerador"], l["denominador"]) for l in calcular.pca_fim_de_ano(d)] == [(2025, 100, 2)]
+
+
+@pytest.mark.parametrize("base, periodo", [("2026-12-20", "jan a nov/2026"), ("2026-12-31", "jan a nov/2026"),
+                                           ("2027-01-19", "jan a nov/2026"), ("2027-01-20", "2026")])
+def test_viagens_seguem_a_data_da_base_do_portal_e_nao_a_da_coleta(tmp_path, base, periodo):
+    d = dados(tmp_path, viagens__viagens_resumo=[
+        {"ano": a, "mes": m, "viagens": 10, "urgente": "Sim"} for a in (2025, 2026) for m in range(1, 13)])
+    d.status = {"viagens": {"ultima_coleta_ok": "2027-01-21T05:00:00-03:00", "referencia": base}}
+    assert calcular.viagens_urgentes(d)[-1]["periodo"] == periodo
+
+
+def test_lai_espera_o_prazo_de_resposta_e_nao_conta_dias_de_pedido_sem_resposta(tmp_path):
+    d = dados(tmp_path, atividade_fim__lai_pedidos=[
+        {"mes": m, "pedidos": n, "dias_resposta": dias, "no_prazo": p} for m, n, dias, p in (
+            ("2026-11", 2, 30, "Sim"), ("2026-11", 3, 0, "Sem resposta"), ("2026-12", 1, 1, "Sim"))])
+    d.status = {"lai": {"ultima_coleta_ok": "2027-01-01T05:00:00-03:00", "referencia": "2026-12-30"}}
+    assert [(l["periodo"], l["numerador"], l["denominador"]) for l in calcular.lai_dias(d)] == [("jan a nov/2026", 30, 2)]
+    d.status["lai"]["referencia"] = "2027-01-30"
+    assert [(l["periodo"], l["numerador"], l["denominador"]) for l in calcular.lai_dias(d)] == [("2026", 31, 3)]

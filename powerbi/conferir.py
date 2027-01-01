@@ -346,6 +346,12 @@ def recalcular(b: Base) -> dict[str, dict[int, float]]:
     def fim(d, *fontes):
         return min(d[d.m < status[f]].m.max() for f in fontes)
 
+    def fim_da_base(d, fonte, dias):
+        """Último mês que acabou pelo menos `dias` antes da data da base."""
+        st = b.ler("_status.csv").set_index("fonte").loc[fonte]
+        limite = pd.Timestamp(st.referencia or st.ultima_coleta_ok[:10]) - pd.Timedelta(days=dias)
+        return d.m[pd.to_datetime(d.m + "-01") + pd.offsets.MonthEnd(0) <= limite].max()
+
     def ate(d, col, corte, se=None):
         """ano -> soma de janeiro ao mês do corte."""
         d = d if se is None else d[se]
@@ -387,14 +393,16 @@ def recalcular(b: Base) -> dict[str, dict[int, float]]:
     cl = fim(li, "licitacoes")
     r["direta_valor"] = 100 * ate(li, "valor_homologado", cl, li.contratacao_direta == "True") / ate(li, "valor_homologado", cl)
     pc = b.ler("pca/pca_itens.csv")
-    pc = pc[(pc.data_prevista_formalizacao != "") & (pc.ano_pca <= status["pca"][:4])]
+    pc = pc[(pc.data_prevista_formalizacao != "") & (pc.ano_pca < status["pca"][:4])]
     r["pca_fim_de_ano"] = 100 * (pc.data_prevista_formalizacao.str[5:7] >= "10").groupby(pc.ano_pca.astype(int)).mean()
     v = fato("viagens/viagens_resumo.csv", lambda d: d.ano + "-" + d.mes.str.zfill(2), ("viagens",))
     v = v[v.urgente.isin(["Sim", "Não"])]
-    cv = fim(v, "viagens")
+    cv = fim_da_base(v, "viagens", 20)
     r["viagens_urgentes"] = 100 * ate(v, "viagens", cv, v.urgente == "Sim") / ate(v, "viagens", cv)
-    q = fato("atividade_fim/lai_pedidos.csv", lambda d: d.mes, ("pedidos",))
-    cq = fim(q, "lai")
+    q = fato("atividade_fim/lai_pedidos.csv", lambda d: d.mes, ("pedidos", "dias_resposta"))
+    cq = fim_da_base(q, "lai", 30)
+    com_resposta = q.faixa_resposta != "5. Sem resposta"
+    r["lai_dias"] = ate(q, "dias_resposta", cq, com_resposta) / ate(q, "pedidos", cq, com_resposta)
     com = q.decisao == "Acesso Concedido"
     decididos = com | q.decisao.isin(["Acesso Parcialmente Concedido", "Acesso Negado", "Informação Inexistente"])
     r["lai_concedido"] = 100 * ate(q, "pedidos", cq, com) / ate(q, "pedidos", cq, decididos)

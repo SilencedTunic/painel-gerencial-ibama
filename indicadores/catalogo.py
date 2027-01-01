@@ -246,27 +246,29 @@ INDICADORES = [
     Indicador(
         "pca_fim_de_ano", "Compras planejadas para o fim do ano", "O plano se concentra no último trimestre?",
         "Compras",
-        "Itens do plano de contratações anual previstos para outubro a dezembro ÷ itens do plano com data prevista.",
+        "Itens do plano de contratações anual previstos para outubro a dezembro ÷ itens do plano com data prevista, "
+        "só de planos de anos já encerrados.",
         "Conta itens, não valor. Mostra o que se planejou, não o que se contratou. Série desde 2023.",
         "PNCP (plano de contratações anual)", ("pca",), MENOR, sufixo="%", casas=1),
     Indicador(
         "passagem_antecedencia", "Passagens compradas até 10 dias antes", "As viagens são planejadas a tempo?",
         "Viagens",
         "Viagens com a 1ª passagem emitida até 10 dias antes da partida ÷ viagens com passagem, de janeiro até o último mês "
-        "encerrado.",
+        "com dados completos no Portal.",
         "Fiscalização e emergência não têm como planejar toda viagem. Série desde 2020; a pandemia afeta 2020 e 2021.",
         "Portal da Transparência (SCDP)", ("viagens",), MENOR, sufixo="%", casas=1),
     Indicador(
         "viagens_urgentes", "Viagens marcadas como urgentes", "Quantas viagens saem fora do prazo normal?",
         "Viagens",
-        "Viagens registradas como urgentes ÷ viagens com essa informação, de janeiro até o último mês encerrado.",
+        "Viagens registradas como urgentes ÷ viagens com essa informação, de janeiro até o último mês com dados "
+        "completos no Portal.",
         "Fiscalização, incêndio e emergência são urgentes por natureza. Série desde 2020; antes, a origem não informa.",
         "Portal da Transparência (SCDP)", ("viagens",), MENOR, sufixo="%", casas=1),
     Indicador(
         "custo_viagem", "Custo médio por viagem", "Viajar ficou mais caro?",
         "Viagens",
         "Valor total das viagens (diárias, passagens e outros) ÷ número de viagens, corrigido pelo IPCA, de janeiro até o último "
-        "mês encerrado.",
+        "mês com dados completos no Portal.",
         "Depende da duração e do destino: viagem mais longa custa mais sem ser desperdício. Inclui as poucas viagens não "
         "realizadas (menos de 5% em todos os anos).",
         "Portal da Transparência (SCDP)", ("viagens", "orcamento"), NEUTRO, prefixo="R$"),
@@ -274,28 +276,30 @@ INDICADORES = [
         "lai_prazo", "Pedidos de informação respondidos no prazo", "O cidadão recebe a resposta no prazo da lei?",
         "Transparência",
         "Pedidos respondidos dentro do prazo, já com a prorrogação ÷ pedidos respondidos, pelos registrados de janeiro até o "
-        "último mês encerrado.",
+        "último mês com o prazo de resposta (30 dias) já vencido.",
         "Mede o prazo, não a qualidade da resposta. Pedido ainda sem resposta fica fora da conta.",
         "CGU, Fala.BR", ("lai",), MAIOR, sufixo="%", casas=1),
     Indicador(
         "lai_dias", "Tempo de resposta aos pedidos de informação", "Quantos dias leva a resposta?",
         "Transparência",
-        "Média de dias entre o registro e a resposta, pelos pedidos registrados de janeiro até o último mês encerrado.",
-        "Pedidos recentes ainda sem resposta ficam fora, o que pode baixar um pouco a média do ano corrente.",
+        "Média de dias entre o registro e a resposta, pelos pedidos respondidos, registrados de janeiro até o último mês com o "
+        "prazo de resposta (30 dias) já vencido.",
+        "Pedido ainda sem resposta fica fora da conta, o que pode baixar um pouco a média do ano corrente.",
         "CGU, Fala.BR", ("lai",), MENOR, sufixo=" dias", casas=1),
     Indicador(
         "lai_concedido", "Pedidos com acesso concedido", "O cidadão recebe o que pediu?",
         "Transparência",
         "Pedidos com acesso concedido por inteiro ÷ pedidos com acesso concedido, parcial, negado ou de informação inexistente, pelos "
-        "registrados de janeiro até o último mês encerrado.",
+        "registrados de janeiro até o último mês com o prazo de resposta (30 dias) já vencido.",
         "Há negativas previstas em lei (sigilo, dado pessoal). Ficam fora pedidos repetidos, os que não são da LAI e os de outro "
         "órgão.",
         "CGU, Fala.BR", ("lai",), MAIOR, sufixo="%", casas=1),
     Indicador(
         "lai_prorrogado", "Pedidos com prazo prorrogado", "Quantas respostas precisam de mais prazo?",
         "Transparência",
-        "Pedidos com prazo prorrogado ÷ todos os pedidos, pelos registrados de janeiro até o último mês encerrado.",
-        "A lei permite prorrogar por 10 dias, com justificativa. Pedido recente ainda pode ser prorrogado.",
+        "Pedidos com prazo prorrogado ÷ todos os pedidos, pelos registrados de janeiro até o último mês com o prazo de resposta "
+        "(30 dias) já vencido.",
+        "A lei permite prorrogar por 10 dias, com justificativa.",
         "CGU, Fala.BR", ("lai",), MENOR, sufixo="%", casas=1),
 ]
 
