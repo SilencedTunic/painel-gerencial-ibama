@@ -31,6 +31,7 @@ CENARIOS = {
     "UF PA": {T_UF: "PA"}, "região Norte": {T_REG: "Norte"}, "Superintendências": {T_TIPO: "Superintendência"},
     "área Supes-MT": {T_AREA: "Supes-MT"}, "2025 em MT": {T_ANO: 2025, T_UF: "MT"},
     "só discricionárias": {T_REC: SO}, "todas as despesas": {T_REC: TUDO}, "discricionárias, 2020": {T_REC: SO, T_ANO: 2020},
+    "ano 2026": {T_ANO: 2026}, "2026 no AM": {T_ANO: 2026, T_UF: "AM"}, "2026 em MT": {T_ANO: 2026, T_UF: "MT"},
     "discricionárias no PA": {T_REC: SO, T_UF: "PA"}, "discricionárias no DF, 2025": {T_REC: SO, T_UF: "DF", T_ANO: 2025},
 }
 
@@ -260,9 +261,13 @@ def esperado(b: Base, cen: dict) -> dict[str, float | None]:
     dt = b.fato("atividade_fim/deter_alertas.csv", "mes_ref", ("alertas", "area_km2"), uf="uf")
     soma("Alertas DETER no ano", dt, "alertas", "ano")
     soma("Área desmatada DETER no ano", dt, "area_km2", "ano", lambda t: t.grupo == "Desmatamento")
-    pr = no_periodo(b.fato("atividade_fim/prodes_desmatamento.csv", "data_ref", ("area_km2",), uf="uf"), cen)   # a UF não conta
+    # último ano que todos os biomas já têm até o fim do período escolhido; a UF não conta
+    fim = fim_do_mes(pd.Timestamp(cen.get(T_ANO, 2030), cen.get(T_MES, 12), 1))
+    pr = b.fato("atividade_fim/prodes_desmatamento.csv", "data_ref", ("area_km2",), uf="uf")
+    pr = pr[pr._data <= fim]
     ap = pr.groupby("bioma")._data.max().min().year if len(pr) else None
     pr = b.recortar(b.fato("atividade_fim/prodes_desmatamento.csv", "data_ref", ("area_km2",), uf="uf"), cen)
+    e["Desmatamento PRODES no ano anterior"] = float(pr[pr._data.dt.year == ap - 1].area_km2.sum()) if ap else None
     e["Desmatamento PRODES no ano"] = float(pr[pr._data.dt.year == ap].area_km2.sum()) if ap else None
     au = b.fato("atividade_fim/autos_infracao.csv", "mes_ref", ("autos", "valor_multas"), uf="uf")
     val, flora = (lambda t: t.cancelado == "Não"), (lambda t: (t.cancelado == "Não") & (t.tipo_infracao == "Flora"))

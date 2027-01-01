@@ -208,7 +208,7 @@ def superintendencias() -> Pagina:
          lambda x, y, w, h: p.grafico(
              "lineChart", x, y, w, h, "O quadro cresce ou encolhe?", (CAL, "mes_ref"),
              [("Supes: Pessoas no Ibama (mês)", "Em exercício"), ("Supes: Efetivos (mês)", "Efetivos")],
-             subtitulo="Sem brigadistas. Nos degraus, o SIAPE não informou a unidade de parte do quadro",
+             subtitulo="Sem brigadistas. Parte dos degraus é unidade que o SIAPE não informou naquele mês",
              rotulos=False, cores=[NAVY, AGUA], do_zero=True),
          lambda x, y, w, h: p.grafico(
              "clusteredColumnChart", x, y, w, h, "Quanto se gasta por ano?", (CAL, "ano"),
@@ -1014,7 +1014,7 @@ def desmatamento() -> Pagina:
     p.indicadores([("Área em alertas DETER no ano (km²)", "Área desmatada DETER no ano (texto)",
                     "Área desmatada DETER", "Área desmatada DETER (12 meses)"),
                    ("Alertas DETER no ano", "Alertas DETER no ano (texto)", "Alertas DETER", "Alertas DETER (12 meses)"),
-                   ("PRODES no último ano (km²)", "Desmatamento PRODES no ano (texto)",
+                   ("[Rótulo PRODES]", "Desmatamento PRODES no ano (texto)",
                     "Desmatamento PRODES", None),
                    ("Ano PRODES", "Ano PRODES (texto)", None, None)])
     p.indicadores([("Autos de infração de Flora no ano", "Autos de Flora no ano (texto)", "Autos de Flora",
@@ -1295,7 +1295,7 @@ SOBRE = [
     ("Filtros", "Cada página traz só os filtros que mudam o que ela mostra, e a escolha vale para as outras páginas que "
                 "têm o mesmo filtro. \"Limpar filtros desta página\" limpa os da página aberta (ano, mês, UF e área, que são comuns, "
                 "saem também das outras; a Ficha volta ao primeiro indicador). \"Limpar todas as páginas\", na Visão geral, "
-                "limpa os de todas, menos o indicador escolhido na Ficha. Quando um número não muda com algum deles, o próprio cartão ou gráfico avisa. Sem filtro de período, cada "
+                "limpa os de todas, menos o indicador escolhido na Ficha. Nenhum dos dois muda as despesas do orçamento. Quando um número não muda com algum deles, o próprio cartão ou gráfico avisa. Sem filtro de período, cada "
                 "indicador usa o dado mais recente; \"no ano\" soma de janeiro até o último mês disponível. O último mês "
                 "pode ser parcial: a variação compara só os meses que a fonte já completou com os mesmos meses do ano anterior. Viagens, "
                 "acesso à informação e Sinaflor levam de 20 a 30 dias para completar um mês."),

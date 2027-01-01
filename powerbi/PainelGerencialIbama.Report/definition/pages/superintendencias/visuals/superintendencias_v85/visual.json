@@ -316,7 +316,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Sem brigadistas. Nos degraus, o SIAPE não informou a unidade de parte do quadro'"
+                  "Value": "'Sem brigadistas. Parte dos degraus é unidade que o SIAPE não informou naquele mês'"
                 }
               }
             },

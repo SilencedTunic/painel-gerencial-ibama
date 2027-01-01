@@ -1329,8 +1329,10 @@ def montar_medidas() -> None:
       "#,0.0")
 
     # último ano que todos os biomas da seleção já têm (o Cerrado publica antes: 2026 enquanto os outros param em 2025). A UF não
-    # conta: o DF, só com Cerrado, ficaria um ano à frente das outras
-    m("Ref PRODES", "CALCULATE(CALCULATE(MINX(VALUES(PRODES[bioma]), CALCULATE(MAX(PRODES[data_ref]))), REMOVEFILTERS(UF)), "
+    # conta: o DF, só com Cerrado, ficaria um ano à frente das outras. O período escolhido só limita o fim: com 2026, que só o Cerrado
+    # tem, vale 2025 (antes, comparava o Cerrado de 2026 com os seis biomas de 2025 e dava queda de 65%; auditoria de 01/01/2027)
+    m("Ref PRODES", f"VAR fim = CALCULATE(MAX({CAL}[data]), ALLSELECTED()) RETURN CALCULATE(CALCULATE(MINX(VALUES(PRODES[bioma]), "
+                    f"CALCULATE(MAX(PRODES[data_ref]))), REMOVEFILTERS(UF), REMOVEFILTERS({CAL}), PRODES[data_ref] <= fim), "
                     "ALLSELECTED())", "yyyy")
     m("Desmatamento PRODES (km²)", "SUM(PRODES[area_km2])", "#,0")
     m("Desmatamento PRODES no ano",

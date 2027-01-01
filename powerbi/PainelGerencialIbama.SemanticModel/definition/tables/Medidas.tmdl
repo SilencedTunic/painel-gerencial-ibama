@@ -2143,7 +2143,7 @@ table Medidas
 		formatString: #,0.0
 		lineageTag: a98cc333-798b-5b51-a7aa-51cd932f588b
 
-	measure 'Ref PRODES' = CALCULATE(CALCULATE(MINX(VALUES(PRODES[bioma]), CALCULATE(MAX(PRODES[data_ref]))), REMOVEFILTERS(UF)), ALLSELECTED())
+	measure 'Ref PRODES' = VAR fim = CALCULATE(MAX('Calendário'[data]), ALLSELECTED()) RETURN CALCULATE(CALCULATE(MINX(VALUES(PRODES[bioma]), CALCULATE(MAX(PRODES[data_ref]))), REMOVEFILTERS(UF), REMOVEFILTERS('Calendário'), PRODES[data_ref] <= fim), ALLSELECTED())
 		formatString: yyyy
 		lineageTag: 54103ac4-7a2d-5441-9d90-cfb87da1a6d4
 
