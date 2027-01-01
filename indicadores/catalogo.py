@@ -58,7 +58,7 @@ INDICADORES = [
     Indicador(
         "alertas_deter", "Alertas de desmatamento (DETER)", "Os alertas do ano estão abaixo do histórico?",
         "Efetividade",
-        "Soma da área dos alertas de corte raso e mineração, de janeiro até o último mês encerrado.",
+        "Soma da área dos alertas de corte raso e mineração, de janeiro até o último mês com alertas publicados até o fim.",
         "Alerta não é medição: serve para orientar a fiscalização. Só a Amazônia Legal e o Cerrado. Nuvens escondem parte do "
         "desmatamento, que aparece meses depois.",
         "INPE, DETER", ("deter",), MENOR, sufixo=" km²", por_uf=True),
@@ -105,7 +105,7 @@ INDICADORES = [
         "gasto_fiscalizacao_alerta", "Gasto em fiscalização por km² de alerta", "Quanto se gasta em fiscalização para cada área sob alerta?",
         "Eficiência",
         "Valor pago nas ações de fiscalização (214N, 21EK e 168N), com restos a pagar e corrigido pelo IPCA ÷ área dos alertas de "
-        "desmatamento do DETER, de janeiro até o último mês encerrado.",
+        "desmatamento do DETER, de janeiro até o último mês com alertas publicados até o fim.",
         "Sobe quando o gasto cresce e também quando o desmatamento cai: não é custo de fiscalizar um km². O gasto é de todo o país e de "
         "todo tipo de fiscalização; o DETER só cobre a Amazônia Legal e o Cerrado. Gasto e alerta andarem juntos não prova causa.",
         "Portal da Transparência (SIAFI) e INPE, DETER", ("orcamento_mensal", "orcamento", "deter"), NEUTRO, prefixo="R$",

@@ -379,9 +379,11 @@ def recalcular(b: Base) -> dict[str, dict[int, float]]:
          "efetivos": j.efetivos, "efetivos_supes": (100 * j.nas_supes / j.com_local)[j.com_local / j.efetivos >= 0.9],
          "efetivos_30_anos": 100 * j.mais_30_anos / j.com_tempo, "cedidos": 100 * j.cedidos / (j.cedidos + j.efetivos)}
     dt = fato("atividade_fim/deter_alertas.csv", lambda d: d.mes_ref, ("area_km2",))
-    cd = min(c, fim(dt, "deter"))
+    fd, desmate = fim_da_base(dt, "deter", 0), dt.grupo == "Desmatamento"
+    cd = min(c, fd)
+    r["alertas_deter"] = ate(dt, "area_km2", fd, desmate)[lambda s: s.index >= 2019]
     r["gasto_fiscalizacao_alerta"] = ate(x, "gasto", cd, x.acao_codigo.isin(["214N", "21EK", "168N"])) * ipca / 1e3 / ate(
-        dt, "area_km2", cd, dt.grupo == "Desmatamento")
+        dt, "area_km2", cd, desmate)
     a = fato("receitas/arrecadacao_mensal.csv", lambda d: d.mes, ("realizado", "previsto"))
     o = fato("receitas/arrecadacao_outros_orgaos.csv", lambda d: d.mes, ("realizado",))
     ca = fim(a, "receitas")

@@ -125,6 +125,14 @@ def test_viagens_seguem_a_data_da_base_do_portal_e_nao_a_da_coleta(tmp_path, bas
     assert calcular.viagens_urgentes(d)[-1]["periodo"] == periodo
 
 
+@pytest.mark.parametrize("base, periodo", [("2026-12-25", "jan a nov/2026"), ("2026-12-31", "2026"), ("2027-01-04", "2026")])
+def test_deter_so_conta_o_mes_quando_a_base_chega_ao_fim_dele(tmp_path, base, periodo):
+    d = dados(tmp_path, atividade_fim__deter_alertas=[
+        {"mes_ref": f"{a}-{m:02d}", "uf": "PA", "grupo": "Desmatamento", "area_km2": 1} for a in (2025, 2026) for m in range(1, 13)])
+    d.status = {"deter": {"ultima_coleta_ok": "2027-01-06T05:00:00-03:00", "referencia": base}}
+    assert calcular.alertas_deter(d)[-1]["periodo"] == periodo
+
+
 def test_lai_espera_o_prazo_de_resposta_e_nao_conta_dias_de_pedido_sem_resposta(tmp_path):
     d = dados(tmp_path, atividade_fim__lai_pedidos=[
         {"mes": m, "pedidos": n, "dias_resposta": dias, "no_prazo": p} for m, n, dias, p in (

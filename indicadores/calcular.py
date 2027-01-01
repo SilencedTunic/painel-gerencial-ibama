@@ -5,7 +5,7 @@ Saídas (formato longo, lidas por visuais genéricos do painel):
   por isso continua certo quando se somam UFs;
 - indicadores/catalogo.csv: textos do catálogo.
 
-Regra de comparação: o ano corrente só vai até o último mês encerrado (viagens e LAI esperam a `CARENCIA`) e todos os
+Regra de comparação: o ano corrente só vai até o último mês encerrado (viagens, LAI e DETER seguem a `CARENCIA`) e todos os
 anos são cortados no mesmo mês (`numerador`, `denominador`); o ano inteiro fica em `numerador_ano`,
 `denominador_ano`, vazio no ano em curso.
 Indicador que não puder ser calculado mantém as linhas da versão anterior, com aviso no status.
@@ -40,7 +40,8 @@ PRODES_MINIMO_KM2 = 100   # abaixo disso, a razão de autos por área dispara e 
 BIOMAS = 6
 # dias entre o fim do mês e a data da base (`referencia`) para o mês contar: fontes em que o registro chega depois do fato
 CARENCIA = {"viagens": 20,   # base de 20/12/2026: novembro com volume normal, 1 a 20/12 com 246 viagens (1.675 em 12/2025)
-            "lai": 30}       # prazo da lei: 20 dias, mais 10 de prorrogação
+            "lai": 30,       # prazo da lei: 20 dias, mais 10 de prorrogação
+            "deter": 0}      # basta a base (data do último alerta, no bioma mais atrasado) alcançar o fim do mês
 LAI_DECIDIDOS = ("Acesso Concedido", "Acesso Parcialmente Concedido", "Acesso Negado", "Informação Inexistente")
 
 
