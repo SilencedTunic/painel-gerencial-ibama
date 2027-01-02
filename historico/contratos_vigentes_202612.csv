@@ -1,0 +1,13 @@
+mes_referencia,categoria,eh_empenho,qtde_contratos,valor_global
+2026-12,A definir,False,35,9539580.47
+2026-12,Cessão,False,2,26987.52
+2026-12,Compras,False,165,165554972.41
+2026-12,Compras,True,89,910062.1
+2026-12,Informática (TIC),False,53,56529948.53
+2026-12,Informática (TIC),True,3,26803.54
+2026-12,Locação Imóveis,False,8,9504343.74
+2026-12,Mão de Obra,False,42,51829641.97
+2026-12,Obras,False,2,8891615.76
+2026-12,Serviços,False,346,1919239759.88
+2026-12,Serviços,True,98,9818919.38
+2026-12,Serviços de Engenharia,False,20,9002938.67

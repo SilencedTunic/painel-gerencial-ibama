@@ -1,0 +1,12 @@
+mes_referencia,categoria,eh_empenho,qtde_contratos,valor_global
+2027-01,A definir,False,35,9539580.47
+2027-01,Cessão,False,2,26987.52
+2027-01,Compras,False,173,172491253.12
+2027-01,Compras,True,1,1510.2
+2027-01,Informática (TIC),False,53,56529948.53
+2027-01,Locação Imóveis,False,8,9504343.74
+2027-01,Mão de Obra,False,42,63739955.58
+2027-01,Obras,False,1,4639526.27
+2027-01,Serviços,False,344,1923936311.89
+2027-01,Serviços,True,1,8632.8
+2027-01,Serviços de Engenharia,False,20,9002938.67
